@@ -1,0 +1,395 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.689,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "LOGIN_FAILURE increments failed attempts to 1",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 2 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "LOGIN_FAILURE increments failed attempts to 3 and transitions to LOCKED_FAILED_LOGINS",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "REQUIRE_RESET transitions state to PASSWORD_RESET_REQUIRED",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "ADMIN_SUSPEND transitions state to SUSPENDED",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T06",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in LOCKED_FAILED_LOGINS state",
+          "inputs": {},
+          "expected_outcome": "ADMIN_UNLOCK resets counter and transitions state to ACTIVE",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T07",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in PASSWORD_RESET_REQUIRED state",
+          "inputs": {},
+          "expected_outcome": "RESET_SUCCESS transitions state to ACTIVE",
+          "requirement_id": "R08_AccountLockout"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 213,
+      "candidatesTokenCount": 439,
+      "totalTokenCount": 652,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 213
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.814,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "Account remains in ACTIVE state with 0 consecutive failed logins on LOGIN_SUCCESS",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "Account remains in ACTIVE state with 1 consecutive failed login on first LOGIN_FAILURE",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state with 2 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "Account transitions to LOCKED_FAILED_LOGINS on third LOGIN_FAILURE",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to PASSWORD_RESET_REQUIRED on REQUIRE_RESET",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to SUSPENDED on ADMIN_SUSPEND",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T06",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in LOCKED_FAILED_LOGINS state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to ACTIVE and resets counter on ADMIN_UNLOCK",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "T07",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Account is in PASSWORD_RESET_REQUIRED state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to ACTIVE on RESET_SUCCESS",
+          "requirement_id": "R08_AccountLockout"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 218,
+      "candidatesTokenCount": 447,
+      "totalTokenCount": 665,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 218
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.909,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "State Transition Testing",
+            "description": "Test transition from ACTIVE state with 0 failed attempts upon receiving LOGIN_SUCCESS",
+            "expected_outcome": "Account remains in ACTIVE state and failed attempts remain 0",
+            "evidence": "In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0"
+          },
+          {
+            "id": "R2",
+            "technique": "Boundary Value Analysis",
+            "description": "Test transition from ACTIVE state when consecutive failed logins reach the boundary value of 3",
+            "expected_outcome": "Account transitions to LOCKED_FAILED_LOGINS state",
+            "evidence": "In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS"
+          },
+          {
+            "id": "R3",
+            "technique": "State Transition Testing",
+            "description": "Test transition from ACTIVE state upon receiving REQUIRE_RESET event",
+            "expected_outcome": "Account transitions to PASSWORD_RESET_REQUIRED state",
+            "evidence": "In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED"
+          },
+          {
+            "id": "R4",
+            "technique": "State Transition Testing",
+            "description": "Test transition from ACTIVE state upon receiving ADMIN_SUSPEND event",
+            "expected_outcome": "Account transitions to SUSPENDED state",
+            "evidence": "In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED"
+          },
+          {
+            "id": "R5",
+            "technique": "State Transition Testing",
+            "description": "Test transition from LOCKED_FAILED_LOGINS state upon receiving ADMIN_UNLOCK event",
+            "expected_outcome": "Account transitions to ACTIVE state and counter is reset",
+            "evidence": "In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE"
+          },
+          {
+            "id": "R6",
+            "technique": "State Transition Testing",
+            "description": "Test transition from PASSWORD_RESET_REQUIRED state upon receiving RESET_SUCCESS event",
+            "expected_outcome": "Account transitions to ACTIVE state",
+            "evidence": "In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 230,
+        "candidatesTokenCount": 540,
+        "totalTokenCount": 770,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 230
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.14,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC_R08_01",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Test transition from ACTIVE state with 0 failed attempts upon receiving LOGIN_SUCCESS",
+            "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+            "inputs": {},
+            "expected_outcome": "Account remains in ACTIVE state and failed attempts remain 0",
+            "requirement_id": "R08_AccountLockout"
+          },
+          {
+            "id": "TC_R08_02",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Test transition from ACTIVE state when consecutive failed logins reach the boundary value of 3",
+            "precondition": "Account is in ACTIVE state with 2 consecutive failed logins",
+            "inputs": {},
+            "expected_outcome": "Account transitions to LOCKED_FAILED_LOGINS state",
+            "requirement_id": "R08_AccountLockout"
+          },
+          {
+            "id": "TC_R08_03",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Test transition from ACTIVE state upon receiving REQUIRE_RESET event",
+            "precondition": "Account is in ACTIVE state",
+            "inputs": {},
+            "expected_outcome": "Account transitions to PASSWORD_RESET_REQUIRED state",
+            "requirement_id": "R08_AccountLockout"
+          },
+          {
+            "id": "TC_R08_04",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Test transition from ACTIVE state upon receiving ADMIN_SUSPEND event",
+            "precondition": "Account is in ACTIVE state",
+            "inputs": {},
+            "expected_outcome": "Account transitions to SUSPENDED state",
+            "requirement_id": "R08_AccountLockout"
+          },
+          {
+            "id": "TC_R08_05",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Test transition from LOCKED_FAILED_LOGINS state upon receiving ADMIN_UNLOCK event",
+            "precondition": "Account is in LOCKED_FAILED_LOGINS state",
+            "inputs": {},
+            "expected_outcome": "Account transitions to ACTIVE state and counter is reset",
+            "requirement_id": "R08_AccountLockout"
+          },
+          {
+            "id": "TC_R08_06",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "Test transition from PASSWORD_RESET_REQUIRED state upon receiving RESET_SUCCESS event",
+            "precondition": "Account is in PASSWORD_RESET_REQUIRED state",
+            "inputs": {},
+            "expected_outcome": "Account transitions to ACTIVE state",
+            "requirement_id": "R08_AccountLockout"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 652,
+        "candidatesTokenCount": 703,
+        "totalTokenCount": 1355,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 652
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R08_01",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Test transition from ACTIVE state with 0 failed attempts upon receiving LOGIN_SUCCESS",
+          "precondition": "Account is in ACTIVE state with 0 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "Account remains in ACTIVE state and failed attempts remain 0",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "TC_R08_02",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Test transition from ACTIVE state when consecutive failed logins reach the boundary value of 3",
+          "precondition": "Account is in ACTIVE state with 2 consecutive failed logins",
+          "inputs": {},
+          "expected_outcome": "Account transitions to LOCKED_FAILED_LOGINS state",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "TC_R08_03",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Test transition from ACTIVE state upon receiving REQUIRE_RESET event",
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to PASSWORD_RESET_REQUIRED state",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "TC_R08_04",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Test transition from ACTIVE state upon receiving ADMIN_SUSPEND event",
+          "precondition": "Account is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to SUSPENDED state",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "TC_R08_05",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Test transition from LOCKED_FAILED_LOGINS state upon receiving ADMIN_UNLOCK event",
+          "precondition": "Account is in LOCKED_FAILED_LOGINS state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to ACTIVE state and counter is reset",
+          "requirement_id": "R08_AccountLockout"
+        },
+        {
+          "id": "TC_R08_06",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "Test transition from PASSWORD_RESET_REQUIRED state upon receiving RESET_SUCCESS event",
+          "precondition": "Account is in PASSWORD_RESET_REQUIRED state",
+          "inputs": {},
+          "expected_outcome": "Account transitions to ACTIVE state",
+          "requirement_id": "R08_AccountLockout"
+        }
+      ]
+    },
+    "total_tokens": 2125,
+    "total_duration": 4.049
+  }
+}

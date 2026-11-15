@@ -1,0 +1,103 @@
+{
+  "benchmark_version": "1.0.0",
+  "generated_date": "2026-11-15",
+  "model_under_test": "gemini-3.5-flash-lite",
+  "units": [
+    {
+      "id": "R01_Pagination",
+      "category": "EP_BVA",
+      "techniques": ["EP", "BVA"],
+      "title": "Query Pagination Boundaries",
+      "implementation_class": "org.research.testdesign.epbva.PaginationService",
+      "test_class": "org.research.testdesign.epbva.PaginationServiceTest"
+    },
+    {
+      "id": "R02_PetAgeValidation",
+      "category": "EP_BVA",
+      "techniques": ["EP", "BVA"],
+      "title": "Birth Date and Lifespan Validation",
+      "implementation_class": "org.research.testdesign.epbva.PetAgeValidator",
+      "test_class": "org.research.testdesign.epbva.PetAgeValidatorTest"
+    },
+    {
+      "id": "R03_PhoneValidation",
+      "category": "EP_BVA",
+      "techniques": ["EP", "BVA"],
+      "title": "Telephone Format and Digit Length Validation",
+      "implementation_class": "org.research.testdesign.epbva.PhoneValidator",
+      "test_class": "org.research.testdesign.epbva.PhoneValidatorTest"
+    },
+    {
+      "id": "R04_CreditApproval",
+      "category": "DTT",
+      "techniques": ["DTT"],
+      "title": "Loan Credit Approval Combinatorial Logic",
+      "implementation_class": "org.research.testdesign.dtt.CreditApprovalService",
+      "test_class": "org.research.testdesign.dtt.CreditApprovalServiceTest"
+    },
+    {
+      "id": "R05_DiscountShipping",
+      "category": "DTT",
+      "techniques": ["DTT"],
+      "title": "Tiered Discount and Free Shipping Policy",
+      "implementation_class": "org.research.testdesign.dtt.DiscountShippingService",
+      "test_class": "org.research.testdesign.dtt.DiscountShippingServiceTest"
+    },
+    {
+      "id": "R06_InsurancePremium",
+      "category": "DTT",
+      "techniques": ["DTT"],
+      "title": "Insurance Underwriting Risk Classification",
+      "implementation_class": "org.research.testdesign.dtt.InsuranceRiskService",
+      "test_class": "org.research.testdesign.dtt.InsuranceRiskServiceTest"
+    },
+    {
+      "id": "R07_OrderLifecycle",
+      "category": "STT",
+      "techniques": ["STT"],
+      "title": "Order Fulfillment State Machine",
+      "implementation_class": "org.research.testdesign.stt.OrderStateMachine",
+      "test_class": "org.research.testdesign.stt.OrderStateMachineTest"
+    },
+    {
+      "id": "R08_AccountLockout",
+      "category": "STT",
+      "techniques": ["STT"],
+      "title": "User Security Lockout State Machine",
+      "implementation_class": "org.research.testdesign.stt.AccountSecurityStateMachine",
+      "test_class": "org.research.testdesign.stt.AccountSecurityStateMachineTest"
+    },
+    {
+      "id": "R09_SubscriptionLifecycle",
+      "category": "STT",
+      "techniques": ["STT"],
+      "title": "SaaS Subscription Lifecycle State Machine",
+      "implementation_class": "org.research.testdesign.stt.SubscriptionStateMachine",
+      "test_class": "org.research.testdesign.stt.SubscriptionStateMachineTest"
+    },
+    {
+      "id": "R10_ATMWithdrawal",
+      "category": "HYBRID",
+      "techniques": ["BVA", "DTT", "STT"],
+      "title": "ATM Cash Withdrawal Workflow",
+      "implementation_class": "org.research.testdesign.hybrid.AtmWithdrawalService",
+      "test_class": "org.research.testdesign.hybrid.AtmWithdrawalServiceTest"
+    },
+    {
+      "id": "R11_EcommerceCheckout",
+      "category": "HYBRID",
+      "techniques": ["BVA", "DTT", "STT"],
+      "title": "Inventory Stock, Pricing, and Checkout Transition",
+      "implementation_class": "org.research.testdesign.hybrid.EcommerceCheckoutService",
+      "test_class": "org.research.testdesign.hybrid.EcommerceCheckoutServiceTest"
+    },
+    {
+      "id": "R12_FlightReservation",
+      "category": "HYBRID",
+      "techniques": ["BVA", "DTT", "STT"],
+      "title": "Flight Booking Seat Limit, Fare Rules, and Booking Status",
+      "implementation_class": "org.research.testdesign.hybrid.FlightReservationService",
+      "test_class": "org.research.testdesign.hybrid.FlightReservationServiceTest"
+    }
+  ]
+}

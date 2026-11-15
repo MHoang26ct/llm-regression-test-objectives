@@ -1,0 +1,377 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.618,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to PAID state upon PAY event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to CANCELLED state upon CANCEL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to FULFILLED state upon FULFILL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to REFUNDED state upon CANCEL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Throws IllegalStateException upon FULFILL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T06",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in FULFILLED state",
+          "inputs": {},
+          "expected_outcome": "Throws IllegalStateException upon any event",
+          "requirement_id": "R07_OrderLifecycle"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 177,
+      "candidatesTokenCount": 349,
+      "totalTokenCount": 526,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 177
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.465,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T1",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to PAID state upon PAY event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T2",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to CANCELLED state upon CANCEL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T3",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to FULFILLED state upon FULFILL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T4",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to REFUNDED state upon CANCEL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T5",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "IllegalStateException is thrown upon FULFILL event",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "T6",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Order is in FULFILLED state",
+          "inputs": {},
+          "expected_outcome": "IllegalStateException is thrown upon any event",
+          "requirement_id": "R07_OrderLifecycle"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 182,
+      "candidatesTokenCount": 339,
+      "totalTokenCount": 521,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 182
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.761,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "State Transition Testing",
+            "description": "Transition from CREATED state using PAY event",
+            "expected_outcome": "Order transitions to PAID state",
+            "evidence": "From CREATED, PAY transitions to PAID"
+          },
+          {
+            "id": "R2",
+            "technique": "State Transition Testing",
+            "description": "Transition from CREATED state using CANCEL event",
+            "expected_outcome": "Order transitions to CANCELLED state",
+            "evidence": "From CREATED, CANCEL transitions to CANCELLED"
+          },
+          {
+            "id": "R3",
+            "technique": "State Transition Testing",
+            "description": "Transition from PAID state using FULFILL event",
+            "expected_outcome": "Order transitions to FULFILLED state",
+            "evidence": "From PAID, FULFILL transitions to FULFILLED"
+          },
+          {
+            "id": "R4",
+            "technique": "State Transition Testing",
+            "description": "Transition from PAID state using CANCEL event",
+            "expected_outcome": "Order transitions to REFUNDED state",
+            "evidence": "From PAID, CANCEL transitions to REFUNDED"
+          },
+          {
+            "id": "R5",
+            "technique": "State Transition Testing",
+            "description": "Trigger FULFILL event while order is in CREATED state",
+            "expected_outcome": "Throws IllegalStateException",
+            "evidence": "illegal event (such as FULFILL from CREATED) throws IllegalStateException"
+          },
+          {
+            "id": "R6",
+            "technique": "State Transition Testing",
+            "description": "Trigger any event while order is in a terminal state (FULFILLED, CANCELLED, or REFUNDED)",
+            "expected_outcome": "Throws IllegalStateException",
+            "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state... throws IllegalStateException"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 195,
+        "candidatesTokenCount": 490,
+        "totalTokenCount": 685,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 195
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 1.895,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC01",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Transition from CREATED state using PAY event",
+            "precondition": "Order is in CREATED state",
+            "inputs": {},
+            "expected_outcome": "Order transitions to PAID state",
+            "requirement_id": "R07_OrderLifecycle"
+          },
+          {
+            "id": "TC02",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Transition from CREATED state using CANCEL event",
+            "precondition": "Order is in CREATED state",
+            "inputs": {},
+            "expected_outcome": "Order transitions to CANCELLED state",
+            "requirement_id": "R07_OrderLifecycle"
+          },
+          {
+            "id": "TC03",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Transition from PAID state using FULFILL event",
+            "precondition": "Order is in PAID state",
+            "inputs": {},
+            "expected_outcome": "Order transitions to FULFILLED state",
+            "requirement_id": "R07_OrderLifecycle"
+          },
+          {
+            "id": "TC04",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Transition from PAID state using CANCEL event",
+            "precondition": "Order is in PAID state",
+            "inputs": {},
+            "expected_outcome": "Order transitions to REFUNDED state",
+            "requirement_id": "R07_OrderLifecycle"
+          },
+          {
+            "id": "TC05",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Trigger FULFILL event while order is in CREATED state",
+            "precondition": "Order is in CREATED state",
+            "inputs": {},
+            "expected_outcome": "Throws IllegalStateException",
+            "requirement_id": "R07_OrderLifecycle"
+          },
+          {
+            "id": "TC06",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "Trigger any event while order is in a terminal state",
+            "precondition": "Order is in FULFILLED state",
+            "inputs": {},
+            "expected_outcome": "Throws IllegalStateException",
+            "requirement_id": "R07_OrderLifecycle"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 566,
+        "candidatesTokenCount": 471,
+        "totalTokenCount": 1037,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 566
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC01",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Transition from CREATED state using PAY event",
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to PAID state",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "TC02",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Transition from CREATED state using CANCEL event",
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to CANCELLED state",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "TC03",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Transition from PAID state using FULFILL event",
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to FULFILLED state",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "TC04",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Transition from PAID state using CANCEL event",
+          "precondition": "Order is in PAID state",
+          "inputs": {},
+          "expected_outcome": "Order transitions to REFUNDED state",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "TC05",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Trigger FULFILL event while order is in CREATED state",
+          "precondition": "Order is in CREATED state",
+          "inputs": {},
+          "expected_outcome": "Throws IllegalStateException",
+          "requirement_id": "R07_OrderLifecycle"
+        },
+        {
+          "id": "TC06",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "Trigger any event while order is in a terminal state",
+          "precondition": "Order is in FULFILLED state",
+          "inputs": {},
+          "expected_outcome": "Throws IllegalStateException",
+          "requirement_id": "R07_OrderLifecycle"
+        }
+      ]
+    },
+    "total_tokens": 1722,
+    "total_duration": 3.656
+  }
+}

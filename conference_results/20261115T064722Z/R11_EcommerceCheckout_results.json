@@ -1,0 +1,334 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.296,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T1",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Cart is in initial CART state",
+          "inputs": {},
+          "expected_outcome": "SessionState transitions to AWAITING_PAYMENT when preparePayment is called with valid inputs",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "T2",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Cart is in AWAITING_PAYMENT state",
+          "inputs": {},
+          "expected_outcome": "Stock is deducted and SessionState transitions to COMPLETED when confirmPayment is called with paymentSuccess true",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "T3",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Cart is in AWAITING_PAYMENT state",
+          "inputs": {},
+          "expected_outcome": "SessionState transitions to ABANDONED when confirmPayment is called with paymentSuccess false",
+          "requirement_id": "R11_EcommerceCheckout"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 227,
+      "candidatesTokenCount": 205,
+      "totalTokenCount": 432,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 227
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.159,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_BVA_QUANTITY_01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Cart is in CART state and stock is sufficient.",
+          "inputs": {},
+          "expected_outcome": "Subtotal calculated, state transitions to AWAITING_PAYMENT",
+          "requirement_id": "R11_EcommerceCheckout"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 232,
+      "candidatesTokenCount": 118,
+      "totalTokenCount": 350,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 232
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.86,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Boundary Value Analysis",
+            "description": "Test quantity with minimum valid boundary value of 1.",
+            "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+            "evidence": "quantity must be between 1 and 50 inclusive."
+          },
+          {
+            "id": "R2",
+            "technique": "Boundary Value Analysis",
+            "description": "Test quantity with maximum valid boundary value of 50.",
+            "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+            "evidence": "quantity must be between 1 and 50 inclusive."
+          },
+          {
+            "id": "R3",
+            "technique": "Boundary Value Analysis",
+            "description": "Test quantity just below minimum valid boundary with value of 0.",
+            "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+            "evidence": "quantity must be between 1 and 50 inclusive."
+          },
+          {
+            "id": "R4",
+            "technique": "Boundary Value Analysis",
+            "description": "Test quantity just above maximum valid boundary with value of 51.",
+            "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+            "evidence": "quantity must be between 1 and 50 inclusive."
+          },
+          {
+            "id": "R5",
+            "technique": "Equivalence Partitioning",
+            "description": "Test when quantity is greater than stock during preparePayment.",
+            "expected_outcome": "Result is OUT_OF_STOCK.",
+            "evidence": "If quantity > stock -> OUT_OF_STOCK."
+          },
+          {
+            "id": "R6",
+            "technique": "State Transition Testing",
+            "description": "Test payment confirmation where paymentSuccess is true while in AWAITING_PAYMENT state.",
+            "expected_outcome": "Stock is deducted and state transitions to COMPLETED.",
+            "evidence": "in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED"
+          },
+          {
+            "id": "R7",
+            "technique": "State Transition Testing",
+            "description": "Test payment confirmation where paymentSuccess is false while in AWAITING_PAYMENT state.",
+            "expected_outcome": "State transitions to ABANDONED.",
+            "evidence": "if paymentSuccess is false -> transitions to ABANDONED."
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 245,
+        "candidatesTokenCount": 445,
+        "totalTokenCount": 690,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 245
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.272,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC_R11_1",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Boundary Value Analysis on quantity = 1",
+            "precondition": "Cart is in CART state and stock is sufficient.",
+            "inputs": {},
+            "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_2",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Boundary Value Analysis on quantity = 50",
+            "precondition": "Cart is in CART state and stock is sufficient.",
+            "inputs": {},
+            "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_3",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Boundary Value Analysis on quantity = 0",
+            "precondition": "Cart is in CART state.",
+            "inputs": {},
+            "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_4",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Boundary Value Analysis on quantity = 51",
+            "precondition": "Cart is in CART state.",
+            "inputs": {},
+            "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_5",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Equivalence Partitioning on quantity > stock",
+            "precondition": "Cart is in CART state, stock is 5, quantity is 10.",
+            "inputs": {},
+            "expected_outcome": "Result is OUT_OF_STOCK.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_6",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "State Transition Testing for successful payment",
+            "precondition": "Cart is in AWAITING_PAYMENT state.",
+            "inputs": {},
+            "expected_outcome": "Stock is deducted and state transitions to COMPLETED.",
+            "requirement_id": "R11_EcommerceCheckout"
+          },
+          {
+            "id": "TC_R11_7",
+            "rule_ids": [
+              "R7"
+            ],
+            "rule_basis": "State Transition Testing for failed payment",
+            "precondition": "Cart is in AWAITING_PAYMENT state.",
+            "inputs": {},
+            "expected_outcome": "State transitions to ABANDONED.",
+            "requirement_id": "R11_EcommerceCheckout"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 726,
+        "candidatesTokenCount": 788,
+        "totalTokenCount": 1514,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 726
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R11_1",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Boundary Value Analysis on quantity = 1",
+          "precondition": "Cart is in CART state and stock is sufficient.",
+          "inputs": {},
+          "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_2",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Boundary Value Analysis on quantity = 50",
+          "precondition": "Cart is in CART state and stock is sufficient.",
+          "inputs": {},
+          "expected_outcome": "Quantity is valid, proceeds with calculation and transitions to AWAITING_PAYMENT.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_3",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Boundary Value Analysis on quantity = 0",
+          "precondition": "Cart is in CART state.",
+          "inputs": {},
+          "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_4",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Boundary Value Analysis on quantity = 51",
+          "precondition": "Cart is in CART state.",
+          "inputs": {},
+          "expected_outcome": "Quantity is invalid, does not meet the 1-50 range.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_5",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Equivalence Partitioning on quantity > stock",
+          "precondition": "Cart is in CART state, stock is 5, quantity is 10.",
+          "inputs": {},
+          "expected_outcome": "Result is OUT_OF_STOCK.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_6",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "State Transition Testing for successful payment",
+          "precondition": "Cart is in AWAITING_PAYMENT state.",
+          "inputs": {},
+          "expected_outcome": "Stock is deducted and state transitions to COMPLETED.",
+          "requirement_id": "R11_EcommerceCheckout"
+        },
+        {
+          "id": "TC_R11_7",
+          "rule_ids": [
+            "R7"
+          ],
+          "rule_basis": "State Transition Testing for failed payment",
+          "precondition": "Cart is in AWAITING_PAYMENT state.",
+          "inputs": {},
+          "expected_outcome": "State transitions to ABANDONED.",
+          "requirement_id": "R11_EcommerceCheckout"
+        }
+      ]
+    },
+    "total_tokens": 2204,
+    "total_duration": 4.132
+  }
+}

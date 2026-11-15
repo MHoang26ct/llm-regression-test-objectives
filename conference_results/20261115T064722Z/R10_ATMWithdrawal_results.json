@@ -1,0 +1,345 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.024,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Card is INSERTED",
+          "inputs": {},
+          "expected_outcome": "PIN_VERIFIED",
+          "requirement_id": "R10_ATMWithdrawal"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 214,
+      "candidatesTokenCount": 97,
+      "totalTokenCount": 311,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 214
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.036,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC1",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "CARD_NOT_VERIFIED",
+          "requirement_id": "R10_ATMWithdrawal"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 219,
+      "candidatesTokenCount": 55,
+      "totalTokenCount": 274,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 219
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 2.069,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "State Transition Testing",
+            "description": "Transition from INSERTED to PIN_VERIFIED when entering correct PIN.",
+            "expected_outcome": "Transitions to PIN_VERIFIED",
+            "evidence": "enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED"
+          },
+          {
+            "id": "R2",
+            "technique": "State Transition Testing",
+            "description": "Transition from INSERTED to PIN_BLOCKED upon reaching 3 failed PIN attempts.",
+            "expected_outcome": "Transitions to PIN_BLOCKED",
+            "evidence": "incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED)"
+          },
+          {
+            "id": "R3",
+            "technique": "Boundary Value Analysis",
+            "description": "Request withdrawal with an amount less than the minimum allowed.",
+            "expected_outcome": "Invalid withdrawal (not meeting minimum $20)",
+            "evidence": "minimum $20"
+          },
+          {
+            "id": "R4",
+            "technique": "Boundary Value Analysis",
+            "description": "Request withdrawal with an amount greater than the maximum single withdrawal.",
+            "expected_outcome": "Invalid withdrawal (exceeding maximum single withdrawal of $500)",
+            "evidence": "maximum single withdrawal of $500"
+          },
+          {
+            "id": "R5",
+            "technique": "Equivalence Partitioning",
+            "description": "Request withdrawal with an amount that is not a multiple of $10.",
+            "expected_outcome": "Invalid withdrawal",
+            "evidence": "amount must be in multiples of $10"
+          },
+          {
+            "id": "R6",
+            "technique": "Decision Table Testing",
+            "description": "Request withdrawal where amount is greater than the current balance.",
+            "expected_outcome": "INSUFFICIENT_FUNDS",
+            "evidence": "If amount > balance -> INSUFFICIENT_FUNDS"
+          },
+          {
+            "id": "R7",
+            "technique": "Decision Table Testing",
+            "description": "Request withdrawal where amount is greater than the remaining daily limit.",
+            "expected_outcome": "DAILY_LIMIT_EXCEEDED",
+            "evidence": "if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED"
+          },
+          {
+            "id": "R8",
+            "technique": "State Transition Testing",
+            "description": "Request withdrawal in a card state other than PIN_VERIFIED.",
+            "expected_outcome": "CARD_NOT_VERIFIED",
+            "evidence": "In other card states, withdrawal returns CARD_NOT_VERIFIED"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 231,
+        "candidatesTokenCount": 517,
+        "totalTokenCount": 748,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 231
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.888,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC1",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Transition from INSERTED to PIN_VERIFIED when entering correct PIN.",
+            "precondition": "Card is INSERTED",
+            "inputs": {},
+            "expected_outcome": "Transitions to PIN_VERIFIED",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC2",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Transition from INSERTED to PIN_BLOCKED upon reaching 3 failed PIN attempts.",
+            "precondition": "Card is INSERTED, 2 failed PIN attempts already recorded",
+            "inputs": {},
+            "expected_outcome": "Transitions to PIN_BLOCKED",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC3",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Request withdrawal with an amount less than the minimum allowed.",
+            "precondition": "Card state is PIN_VERIFIED",
+            "inputs": {},
+            "expected_outcome": "Invalid withdrawal",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC4",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Request withdrawal with an amount greater than the maximum single withdrawal.",
+            "precondition": "Card state is PIN_VERIFIED",
+            "inputs": {},
+            "expected_outcome": "Invalid withdrawal",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC5",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Request withdrawal with an amount that is not a multiple of $10.",
+            "precondition": "Card state is PIN_VERIFIED",
+            "inputs": {},
+            "expected_outcome": "Invalid withdrawal",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC6",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "Request withdrawal where amount is greater than the current balance.",
+            "precondition": "Card state is PIN_VERIFIED",
+            "inputs": {},
+            "expected_outcome": "INSUFFICIENT_FUNDS",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC7",
+            "rule_ids": [
+              "R7"
+            ],
+            "rule_basis": "Request withdrawal where amount is greater than the remaining daily limit.",
+            "precondition": "Card state is PIN_VERIFIED",
+            "inputs": {},
+            "expected_outcome": "DAILY_LIMIT_EXCEEDED",
+            "requirement_id": "R10_ATMWithdrawal"
+          },
+          {
+            "id": "TC8",
+            "rule_ids": [
+              "R8"
+            ],
+            "rule_basis": "Request withdrawal in a card state other than PIN_VERIFIED.",
+            "precondition": "Card state is INSERTED",
+            "inputs": {},
+            "expected_outcome": "CARD_NOT_VERIFIED",
+            "requirement_id": "R10_ATMWithdrawal"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 734,
+        "candidatesTokenCount": 843,
+        "totalTokenCount": 1577,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 734
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC1",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Transition from INSERTED to PIN_VERIFIED when entering correct PIN.",
+          "precondition": "Card is INSERTED",
+          "inputs": {},
+          "expected_outcome": "Transitions to PIN_VERIFIED",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC2",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Transition from INSERTED to PIN_BLOCKED upon reaching 3 failed PIN attempts.",
+          "precondition": "Card is INSERTED, 2 failed PIN attempts already recorded",
+          "inputs": {},
+          "expected_outcome": "Transitions to PIN_BLOCKED",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC3",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Request withdrawal with an amount less than the minimum allowed.",
+          "precondition": "Card state is PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "Invalid withdrawal",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC4",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Request withdrawal with an amount greater than the maximum single withdrawal.",
+          "precondition": "Card state is PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "Invalid withdrawal",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC5",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Request withdrawal with an amount that is not a multiple of $10.",
+          "precondition": "Card state is PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "Invalid withdrawal",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC6",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "Request withdrawal where amount is greater than the current balance.",
+          "precondition": "Card state is PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "INSUFFICIENT_FUNDS",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC7",
+          "rule_ids": [
+            "R7"
+          ],
+          "rule_basis": "Request withdrawal where amount is greater than the remaining daily limit.",
+          "precondition": "Card state is PIN_VERIFIED",
+          "inputs": {},
+          "expected_outcome": "DAILY_LIMIT_EXCEEDED",
+          "requirement_id": "R10_ATMWithdrawal"
+        },
+        {
+          "id": "TC8",
+          "rule_ids": [
+            "R8"
+          ],
+          "rule_basis": "Request withdrawal in a card state other than PIN_VERIFIED.",
+          "precondition": "Card state is INSERTED",
+          "inputs": {},
+          "expected_outcome": "CARD_NOT_VERIFIED",
+          "requirement_id": "R10_ATMWithdrawal"
+        }
+      ]
+    },
+    "total_tokens": 2325,
+    "total_duration": 4.957
+  }
+}

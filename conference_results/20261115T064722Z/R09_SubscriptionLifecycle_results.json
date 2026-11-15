@@ -1,0 +1,471 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.653,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in TRIAL",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in TRIAL",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in ACTIVE",
+          "inputs": {},
+          "expected_outcome": "PAST_DUE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in ACTIVE",
+          "inputs": {},
+          "expected_outcome": "CANCELED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in PAST_DUE",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T06",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in PAST_DUE",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T07",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in CANCELED",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "T08",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in CANCELED",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 184,
+      "candidatesTokenCount": 391,
+      "totalTokenCount": 575,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 184
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 2.255,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state TRIAL",
+          "inputs": {},
+          "expected_outcome": "State becomes ACTIVE after UPGRADE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state TRIAL",
+          "inputs": {},
+          "expected_outcome": "State becomes EXPIRED after CYCLE_END",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state ACTIVE",
+          "inputs": {},
+          "expected_outcome": "State becomes PAST_DUE after PAYMENT_FAILS",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state ACTIVE",
+          "inputs": {},
+          "expected_outcome": "State becomes CANCELED after USER_CANCEL",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state PAST_DUE",
+          "inputs": {},
+          "expected_outcome": "State becomes ACTIVE after PAYMENT_RECOVERS",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC06",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state PAST_DUE",
+          "inputs": {},
+          "expected_outcome": "State becomes EXPIRED after GRACE_EXCEEDED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC07",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state CANCELED",
+          "inputs": {},
+          "expected_outcome": "State becomes ACTIVE after REACTIVATE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC08",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Subscription is in state CANCELED",
+          "inputs": {},
+          "expected_outcome": "State becomes EXPIRED after CYCLE_END",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 189,
+      "candidatesTokenCount": 450,
+      "totalTokenCount": 639,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 189
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.748,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "State Transition Testing",
+            "description": "Transition from TRIAL to ACTIVE upon UPGRADE",
+            "expected_outcome": "ACTIVE",
+            "evidence": "(1) TRIAL + UPGRADE -> ACTIVE"
+          },
+          {
+            "id": "R2",
+            "technique": "State Transition Testing",
+            "description": "Transition from TRIAL to EXPIRED upon CYCLE_END",
+            "expected_outcome": "EXPIRED",
+            "evidence": "(2) TRIAL + CYCLE_END -> EXPIRED"
+          },
+          {
+            "id": "R3",
+            "technique": "State Transition Testing",
+            "description": "Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS",
+            "expected_outcome": "PAST_DUE",
+            "evidence": "(3) ACTIVE + PAYMENT_FAILS -> PAST_DUE"
+          },
+          {
+            "id": "R4",
+            "technique": "State Transition Testing",
+            "description": "Transition from ACTIVE to CANCELED upon USER_CANCEL",
+            "expected_outcome": "CANCELED",
+            "evidence": "(4) ACTIVE + USER_CANCEL -> CANCELED"
+          },
+          {
+            "id": "R5",
+            "technique": "State Transition Testing",
+            "description": "Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS",
+            "expected_outcome": "ACTIVE",
+            "evidence": "(5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE"
+          },
+          {
+            "id": "R6",
+            "technique": "State Transition Testing",
+            "description": "Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED",
+            "expected_outcome": "EXPIRED",
+            "evidence": "(6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED"
+          },
+          {
+            "id": "R7",
+            "technique": "State Transition Testing",
+            "description": "Transition from CANCELED to ACTIVE upon REACTIVATE",
+            "expected_outcome": "ACTIVE",
+            "evidence": "(7) CANCELED + REACTIVATE -> ACTIVE"
+          },
+          {
+            "id": "R8",
+            "technique": "State Transition Testing",
+            "description": "Transition from CANCELED to EXPIRED upon CYCLE_END",
+            "expected_outcome": "EXPIRED",
+            "evidence": "(8) CANCELED + CYCLE_END -> EXPIRED"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 202,
+        "candidatesTokenCount": 473,
+        "totalTokenCount": 675,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 202
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.311,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC01",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Transition from TRIAL to ACTIVE upon UPGRADE",
+            "precondition": "Subscription is in TRIAL state",
+            "inputs": {},
+            "expected_outcome": "ACTIVE",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC02",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Transition from TRIAL to EXPIRED upon CYCLE_END",
+            "precondition": "Subscription is in TRIAL state",
+            "inputs": {},
+            "expected_outcome": "EXPIRED",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC03",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS",
+            "precondition": "Subscription is in ACTIVE state",
+            "inputs": {},
+            "expected_outcome": "PAST_DUE",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC04",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Transition from ACTIVE to CANCELED upon USER_CANCEL",
+            "precondition": "Subscription is in ACTIVE state",
+            "inputs": {},
+            "expected_outcome": "CANCELED",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC05",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS",
+            "precondition": "Subscription is in PAST_DUE state",
+            "inputs": {},
+            "expected_outcome": "ACTIVE",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC06",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED",
+            "precondition": "Subscription is in PAST_DUE state",
+            "inputs": {},
+            "expected_outcome": "EXPIRED",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC07",
+            "rule_ids": [
+              "R7"
+            ],
+            "rule_basis": "Transition from CANCELED to ACTIVE upon REACTIVATE",
+            "precondition": "Subscription is in CANCELED state",
+            "inputs": {},
+            "expected_outcome": "ACTIVE",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          },
+          {
+            "id": "TC08",
+            "rule_ids": [
+              "R8"
+            ],
+            "rule_basis": "Transition from CANCELED to EXPIRED upon CYCLE_END",
+            "precondition": "Subscription is in CANCELED state",
+            "inputs": {},
+            "expected_outcome": "EXPIRED",
+            "requirement_id": "R09_SubscriptionLifecycle"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 660,
+        "candidatesTokenCount": 822,
+        "totalTokenCount": 1482,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 660
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC01",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Transition from TRIAL to ACTIVE upon UPGRADE",
+          "precondition": "Subscription is in TRIAL state",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC02",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Transition from TRIAL to EXPIRED upon CYCLE_END",
+          "precondition": "Subscription is in TRIAL state",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC03",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS",
+          "precondition": "Subscription is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "PAST_DUE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC04",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Transition from ACTIVE to CANCELED upon USER_CANCEL",
+          "precondition": "Subscription is in ACTIVE state",
+          "inputs": {},
+          "expected_outcome": "CANCELED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC05",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS",
+          "precondition": "Subscription is in PAST_DUE state",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC06",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED",
+          "precondition": "Subscription is in PAST_DUE state",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC07",
+          "rule_ids": [
+            "R7"
+          ],
+          "rule_basis": "Transition from CANCELED to ACTIVE upon REACTIVATE",
+          "precondition": "Subscription is in CANCELED state",
+          "inputs": {},
+          "expected_outcome": "ACTIVE",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        },
+        {
+          "id": "TC08",
+          "rule_ids": [
+            "R8"
+          ],
+          "rule_basis": "Transition from CANCELED to EXPIRED upon CYCLE_END",
+          "precondition": "Subscription is in CANCELED state",
+          "inputs": {},
+          "expected_outcome": "EXPIRED",
+          "requirement_id": "R09_SubscriptionLifecycle"
+        }
+      ]
+    },
+    "total_tokens": 2157,
+    "total_duration": 4.059
+  }
+}

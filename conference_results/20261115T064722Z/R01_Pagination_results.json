@@ -1,0 +1,265 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.882,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "The API is running and pet data is available.",
+          "inputs": {},
+          "expected_outcome": "Return 200 with the default page (page=0, size=20) of pets.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "The API is running and pet data is available.",
+          "inputs": {},
+          "expected_outcome": "Return 200 with the specified page (page=1, size=10) of pets.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "The API is running.",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request because page is less than 0.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "The API is running.",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request because size is less than 1.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "The API is running.",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request because size is greater than 100.",
+          "requirement_id": "R01_Pagination"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 156,
+      "candidatesTokenCount": 508,
+      "totalTokenCount": 664,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 156
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.047,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "API is running",
+          "inputs": {},
+          "expected_outcome": "200 OK",
+          "requirement_id": "R01_Pagination"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 161,
+      "candidatesTokenCount": 51,
+      "totalTokenCount": 212,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 161
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.939,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Boundary Value Analysis",
+            "description": "Test pagination with page value below the minimum limit of 0.",
+            "expected_outcome": "Return 400 Bad Request.",
+            "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+          },
+          {
+            "id": "R2",
+            "technique": "Boundary Value Analysis",
+            "description": "Test pagination with size value below the minimum limit of 1.",
+            "expected_outcome": "Return 400 Bad Request.",
+            "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+          },
+          {
+            "id": "R3",
+            "technique": "Boundary Value Analysis",
+            "description": "Test pagination with size value above the maximum limit of 100.",
+            "expected_outcome": "Return 400 Bad Request.",
+            "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+          },
+          {
+            "id": "R4",
+            "technique": "Equivalence Partitioning",
+            "description": "Test pagination with valid parameters within allowed ranges (page >= 0 and 1 <= size <= 100).",
+            "expected_outcome": "Return 200 with a page of pets.",
+            "evidence": "Valid requests return 200 with a page of pets."
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 175,
+        "candidatesTokenCount": 317,
+        "totalTokenCount": 492,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 175
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.165,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC_R01_01",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Boundary Value Analysis",
+            "precondition": "API is available",
+            "inputs": {},
+            "expected_outcome": "Return 400 Bad Request.",
+            "requirement_id": "R01_Pagination"
+          },
+          {
+            "id": "TC_R01_02",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Boundary Value Analysis",
+            "precondition": "API is available",
+            "inputs": {},
+            "expected_outcome": "Return 400 Bad Request.",
+            "requirement_id": "R01_Pagination"
+          },
+          {
+            "id": "TC_R01_03",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Boundary Value Analysis",
+            "precondition": "API is available",
+            "inputs": {},
+            "expected_outcome": "Return 400 Bad Request.",
+            "requirement_id": "R01_Pagination"
+          },
+          {
+            "id": "TC_R01_04",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Equivalence Partitioning",
+            "precondition": "API is available",
+            "inputs": {},
+            "expected_outcome": "Return 200 with a page of pets.",
+            "requirement_id": "R01_Pagination"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 476,
+        "candidatesTokenCount": 404,
+        "totalTokenCount": 880,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 476
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R01_01",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Boundary Value Analysis",
+          "precondition": "API is available",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "TC_R01_02",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Boundary Value Analysis",
+          "precondition": "API is available",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "TC_R01_03",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Boundary Value Analysis",
+          "precondition": "API is available",
+          "inputs": {},
+          "expected_outcome": "Return 400 Bad Request.",
+          "requirement_id": "R01_Pagination"
+        },
+        {
+          "id": "TC_R01_04",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Equivalence Partitioning",
+          "precondition": "API is available",
+          "inputs": {},
+          "expected_outcome": "Return 200 with a page of pets.",
+          "requirement_id": "R01_Pagination"
+        }
+      ]
+    },
+    "total_tokens": 1372,
+    "total_duration": 4.104
+  }
+}

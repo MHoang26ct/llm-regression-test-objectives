@@ -1,0 +1,331 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.094,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready to validate owner contact details",
+          "inputs": {},
+          "expected_outcome": "Accepted with 200",
+          "requirement_id": "R03_PhoneValidation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 133,
+      "candidatesTokenCount": 103,
+      "totalTokenCount": 236,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 133
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.298,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready",
+          "inputs": {},
+          "expected_outcome": "200",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready",
+          "inputs": {},
+          "expected_outcome": "200",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System is ready",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R03_PhoneValidation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 138,
+      "candidatesTokenCount": 239,
+      "totalTokenCount": 377,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 138
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.831,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Equivalence Partitioning",
+            "description": "Test with a valid telephone number consisting of 10 to 11 numeric digits.",
+            "expected_outcome": "Valid telephone numbers are accepted (200).",
+            "evidence": "Valid telephone numbers are accepted (200)."
+          },
+          {
+            "id": "R2",
+            "technique": "Equivalence Partitioning",
+            "description": "Test with an owner contact telephone containing non-digits, null/blank strings, or invalid lengths.",
+            "expected_outcome": "Rejected with 400.",
+            "evidence": "Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400."
+          },
+          {
+            "id": "R3",
+            "technique": "Boundary Value Analysis",
+            "description": "Test with a telephone number having a length of 10 digits.",
+            "expected_outcome": "Accepted with 200.",
+            "evidence": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits."
+          },
+          {
+            "id": "R4",
+            "technique": "Boundary Value Analysis",
+            "description": "Test with a telephone number having a length of 9 digits (shorter than 10).",
+            "expected_outcome": "Rejected with 400.",
+            "evidence": "strings shorter than 10 or longer than 11 digits are rejected with 400."
+          },
+          {
+            "id": "R5",
+            "technique": "Boundary Value Analysis",
+            "description": "Test with a telephone number having a length of 11 digits.",
+            "expected_outcome": "Accepted with 200.",
+            "evidence": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits."
+          },
+          {
+            "id": "R6",
+            "technique": "Boundary Value Analysis",
+            "description": "Test with a telephone number having a length of 12 digits (longer than 11).",
+            "expected_outcome": "Rejected with 400.",
+            "evidence": "strings shorter than 10 or longer than 11 digits are rejected with 400."
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 151,
+        "candidatesTokenCount": 474,
+        "totalTokenCount": 625,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 151
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.672,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC_R03_001",
+            "rule_ids": [
+              "R1",
+              "R3"
+            ],
+            "rule_basis": "Valid 10-digit numeric telephone number",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Accepted with 200",
+            "requirement_id": "R03_PhoneValidation"
+          },
+          {
+            "id": "TC_R03_002",
+            "rule_ids": [
+              "R1",
+              "R5"
+            ],
+            "rule_basis": "Valid 11-digit numeric telephone number",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Accepted with 200",
+            "requirement_id": "R03_PhoneValidation"
+          },
+          {
+            "id": "TC_R03_003",
+            "rule_ids": [
+              "R2",
+              "R4"
+            ],
+            "rule_basis": "Telephone number shorter than 10 digits (9 digits)",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Rejected with 400",
+            "requirement_id": "R03_PhoneValidation"
+          },
+          {
+            "id": "TC_R03_004",
+            "rule_ids": [
+              "R2",
+              "R6"
+            ],
+            "rule_basis": "Telephone number longer than 11 digits (12 digits)",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Rejected with 400",
+            "requirement_id": "R03_PhoneValidation"
+          },
+          {
+            "id": "TC_R03_005",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Telephone number containing non-digit characters",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Rejected with 400",
+            "requirement_id": "R03_PhoneValidation"
+          },
+          {
+            "id": "TC_R03_006",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Null or blank telephone string",
+            "precondition": "System is ready to validate contact details",
+            "inputs": {},
+            "expected_outcome": "Rejected with 400",
+            "requirement_id": "R03_PhoneValidation"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 610,
+        "candidatesTokenCount": 675,
+        "totalTokenCount": 1285,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 610
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R03_001",
+          "rule_ids": [
+            "R1",
+            "R3"
+          ],
+          "rule_basis": "Valid 10-digit numeric telephone number",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Accepted with 200",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "TC_R03_002",
+          "rule_ids": [
+            "R1",
+            "R5"
+          ],
+          "rule_basis": "Valid 11-digit numeric telephone number",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Accepted with 200",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "TC_R03_003",
+          "rule_ids": [
+            "R2",
+            "R4"
+          ],
+          "rule_basis": "Telephone number shorter than 10 digits (9 digits)",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Rejected with 400",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "TC_R03_004",
+          "rule_ids": [
+            "R2",
+            "R6"
+          ],
+          "rule_basis": "Telephone number longer than 11 digits (12 digits)",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Rejected with 400",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "TC_R03_005",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Telephone number containing non-digit characters",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Rejected with 400",
+          "requirement_id": "R03_PhoneValidation"
+        },
+        {
+          "id": "TC_R03_006",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Null or blank telephone string",
+          "precondition": "System is ready to validate contact details",
+          "inputs": {},
+          "expected_outcome": "Rejected with 400",
+          "requirement_id": "R03_PhoneValidation"
+        }
+      ]
+    },
+    "total_tokens": 1910,
+    "total_duration": 4.503
+  }
+}

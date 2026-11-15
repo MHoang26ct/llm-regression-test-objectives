@@ -1,0 +1,305 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.173,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Customer is GOLD tier",
+          "inputs": {},
+          "expected_outcome": "20% discount and FREE shipping",
+          "requirement_id": "R05_DiscountShipping"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 228,
+      "candidatesTokenCount": 98,
+      "totalTokenCount": 326,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 228
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.036,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Customer is GOLD tier",
+          "inputs": {},
+          "expected_outcome": "20% discount and FREE shipping",
+          "requirement_id": "R05_DiscountShipping"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 233,
+      "candidatesTokenCount": 57,
+      "totalTokenCount": 290,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 233
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 2.575,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for GOLD tier with order amount greater than or equal to 50",
+            "expected_outcome": "20% discount and FREE shipping",
+            "evidence": "GOLD tier and order >= $50 -> 20% discount and FREE shipping"
+          },
+          {
+            "id": "R2",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for GOLD tier with order amount less than 50",
+            "expected_outcome": "15% discount and STANDARD shipping",
+            "evidence": "GOLD tier and order < $50 -> 15% discount and STANDARD shipping"
+          },
+          {
+            "id": "R3",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for SILVER tier with order amount greater than or equal to 75",
+            "expected_outcome": "10% discount and FREE shipping",
+            "evidence": "SILVER tier and order >= $75 -> 10% discount and FREE shipping"
+          },
+          {
+            "id": "R4",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for SILVER tier with order amount less than 75 and coupon SAVE5",
+            "expected_outcome": "5% discount and STANDARD shipping",
+            "evidence": "SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping"
+          },
+          {
+            "id": "R5",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for BRONZE tier with order amount greater than or equal to 100",
+            "expected_outcome": "0% discount and FREE shipping",
+            "evidence": "BRONZE tier and order >= $100 -> 0% discount and FREE shipping"
+          },
+          {
+            "id": "R6",
+            "technique": "Decision Table Testing",
+            "description": "Calculate discount and shipping for all other cases not matching specific rules",
+            "expected_outcome": "0% discount and STANDARD shipping",
+            "evidence": "All other cases -> 0% discount and STANDARD shipping"
+          },
+          {
+            "id": "R7",
+            "technique": "Boundary Value Analysis",
+            "description": "Test order amount boundary at 50 for GOLD tier",
+            "expected_outcome": "20% discount and FREE shipping for order = 50",
+            "evidence": "GOLD tier and order >= $50 -> 20% discount and FREE shipping"
+          },
+          {
+            "id": "R8",
+            "technique": "Boundary Value Analysis",
+            "description": "Test order amount boundary just below 50 for GOLD tier",
+            "expected_outcome": "15% discount and STANDARD shipping for order < 50",
+            "evidence": "GOLD tier and order < $50 -> 15% discount and STANDARD shipping"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 246,
+        "candidatesTokenCount": 734,
+        "totalTokenCount": 980,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 246
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 1.54,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC01",
+            "rule_ids": [
+              "R1",
+              "R7"
+            ],
+            "rule_basis": "GOLD tier and order >= $50",
+            "precondition": "Customer is GOLD tier",
+            "inputs": {},
+            "expected_outcome": "20% discount and FREE shipping",
+            "requirement_id": "R05_DiscountShipping"
+          },
+          {
+            "id": "TC02",
+            "rule_ids": [
+              "R2",
+              "R8"
+            ],
+            "rule_basis": "GOLD tier and order < $50",
+            "precondition": "Customer is GOLD tier",
+            "inputs": {},
+            "expected_outcome": "15% discount and STANDARD shipping",
+            "requirement_id": "R05_DiscountShipping"
+          },
+          {
+            "id": "TC03",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "SILVER tier and order >= $75",
+            "precondition": "Customer is SILVER tier",
+            "inputs": {},
+            "expected_outcome": "10% discount and FREE shipping",
+            "requirement_id": "R05_DiscountShipping"
+          },
+          {
+            "id": "TC04",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "SILVER tier and order < $75 with coupon 'SAVE5'",
+            "precondition": "Customer is SILVER tier",
+            "inputs": {},
+            "expected_outcome": "5% discount and STANDARD shipping",
+            "requirement_id": "R05_DiscountShipping"
+          },
+          {
+            "id": "TC05",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "BRONZE tier and order >= $100",
+            "precondition": "Customer is BRONZE tier",
+            "inputs": {},
+            "expected_outcome": "0% discount and FREE shipping",
+            "requirement_id": "R05_DiscountShipping"
+          },
+          {
+            "id": "TC06",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "All other cases",
+            "precondition": "Customer does not match specific rules",
+            "inputs": {},
+            "expected_outcome": "0% discount and STANDARD shipping",
+            "requirement_id": "R05_DiscountShipping"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 829,
+        "candidatesTokenCount": 395,
+        "totalTokenCount": 1224,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 829
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC01",
+          "rule_ids": [
+            "R1",
+            "R7"
+          ],
+          "rule_basis": "GOLD tier and order >= $50",
+          "precondition": "Customer is GOLD tier",
+          "inputs": {},
+          "expected_outcome": "20% discount and FREE shipping",
+          "requirement_id": "R05_DiscountShipping"
+        },
+        {
+          "id": "TC02",
+          "rule_ids": [
+            "R2",
+            "R8"
+          ],
+          "rule_basis": "GOLD tier and order < $50",
+          "precondition": "Customer is GOLD tier",
+          "inputs": {},
+          "expected_outcome": "15% discount and STANDARD shipping",
+          "requirement_id": "R05_DiscountShipping"
+        },
+        {
+          "id": "TC03",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "SILVER tier and order >= $75",
+          "precondition": "Customer is SILVER tier",
+          "inputs": {},
+          "expected_outcome": "10% discount and FREE shipping",
+          "requirement_id": "R05_DiscountShipping"
+        },
+        {
+          "id": "TC04",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "SILVER tier and order < $75 with coupon 'SAVE5'",
+          "precondition": "Customer is SILVER tier",
+          "inputs": {},
+          "expected_outcome": "5% discount and STANDARD shipping",
+          "requirement_id": "R05_DiscountShipping"
+        },
+        {
+          "id": "TC05",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "BRONZE tier and order >= $100",
+          "precondition": "Customer is BRONZE tier",
+          "inputs": {},
+          "expected_outcome": "0% discount and FREE shipping",
+          "requirement_id": "R05_DiscountShipping"
+        },
+        {
+          "id": "TC06",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "All other cases",
+          "precondition": "Customer does not match specific rules",
+          "inputs": {},
+          "expected_outcome": "0% discount and STANDARD shipping",
+          "requirement_id": "R05_DiscountShipping"
+        }
+      ]
+    },
+    "total_tokens": 2204,
+    "total_duration": 4.115
+  }
+}

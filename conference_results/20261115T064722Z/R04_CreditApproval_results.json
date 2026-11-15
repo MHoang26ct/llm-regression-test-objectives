@@ -1,0 +1,129 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.072,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R04_01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Borrower applies for credit",
+          "inputs": {},
+          "expected_outcome": "APPROVED_TIER_1",
+          "requirement_id": "R04_CreditApproval"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 250,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 356,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 250
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 0.882,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Borrower evaluation with valid creditScore, debtToIncome, and employmentYears.",
+          "inputs": {},
+          "expected_outcome": "APPROVED_TIER_1",
+          "requirement_id": "R04_CreditApproval"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 255,
+      "candidatesTokenCount": 72,
+      "totalTokenCount": 327,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 255
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "error",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.561,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Boundary Value Analysis",
+            "description": "Evaluate creditScore >= 720 and debtToIncome <= 0.35 for Tier 1 approval.",
+            "expected_outcome": "APPROVED_TIER_1 (4.5% rate)",
+            "evidence": "creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)"
+          },
+          {
+            "id": "R2",
+            "technique": "Equivalence Partitioning",
+            "description": "Evaluate creditScore in 650-719, debtToIncome <= 0.35, and employmentYears >= 2 for Tier 2 approval.",
+            "expected_outcome": "APPROVED_TIER_2 (6.5% rate)",
+            "evidence": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)"
+          },
+          {
+            "id": "R3",
+            "technique": "Decision Table Testing",
+            "description": "Evaluate creditScore in 650-719, debtToIncome in 0.36-0.45, and employmentYears >= 3 for manual review.",
+            "expected_outcome": "MANUAL_REVIEW",
+            "evidence": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW"
+          },
+          {
+            "id": "R4",
+            "technique": "Boundary Value Analysis",
+            "description": "Evaluate creditScore < 650 or debtToIncome > 0.45 for rejection.",
+            "expected_outcome": "REJECTED",
+            "evidence": "creditScore < 650 or DTI > 0.45 -> REJECTED"
+          },
+          {
+            "id": "R5",
+            "technique": "Equivalence Partitioning",
+            "description": "Evaluate any borrower input not satisfying the explicit approval or manual review conditions as a default rejection.",
+            "expected_outcome": "REJECTED",
+            "evidence": "otherwise REJECTED"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 268,
+        "candidatesTokenCount": 422,
+        "totalTokenCount": 690,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 268
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "error",
+      "http_status": 429,
+      "duration_seconds": 0.424
+    },
+    "parsed": null,
+    "total_tokens": 690,
+    "total_duration": 1.985
+  }
+}

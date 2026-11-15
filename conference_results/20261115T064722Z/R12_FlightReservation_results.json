@@ -1,0 +1,374 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 0.928,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Initial state HOLD, 10 available seats in ECONOMY",
+          "inputs": {},
+          "expected_outcome": "BOOK_SUCCESS_ECONOMY",
+          "requirement_id": "R12_FlightReservation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 266,
+      "candidatesTokenCount": 108,
+      "totalTokenCount": 374,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 266
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.126,
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_BVA_SEATS_01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Initial state HOLD, availableSeats=10",
+          "inputs": {},
+          "expected_outcome": "FLIGHT_FULL",
+          "requirement_id": "R12_FlightReservation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 271,
+      "candidatesTokenCount": 106,
+      "totalTokenCount": 377,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 271
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 2.074,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Boundary Value Analysis",
+            "description": "Test book with seatsRequested below valid range (e.g. 0)",
+            "expected_outcome": "Invalid input or failure",
+            "evidence": "seatsRequested must be 1 to 9"
+          },
+          {
+            "id": "R2",
+            "technique": "Boundary Value Analysis",
+            "description": "Test book with seatsRequested at lower boundary (1)",
+            "expected_outcome": "Successful booking calculation",
+            "evidence": "seatsRequested must be 1 to 9"
+          },
+          {
+            "id": "R3",
+            "technique": "Boundary Value Analysis",
+            "description": "Test book with seatsRequested at upper boundary (9)",
+            "expected_outcome": "Successful booking calculation",
+            "evidence": "seatsRequested must be 1 to 9"
+          },
+          {
+            "id": "R4",
+            "technique": "Boundary Value Analysis",
+            "description": "Test book with seatsRequested above upper boundary (10)",
+            "expected_outcome": "Invalid input or failure",
+            "evidence": "seatsRequested must be 1 to 9"
+          },
+          {
+            "id": "R5",
+            "technique": "Equivalence Partitioning",
+            "description": "Test book when seatsRequested exceeds availableSeats",
+            "expected_outcome": "FLIGHT_FULL",
+            "evidence": "If seatsRequested > availableSeats -> FLIGHT_FULL"
+          },
+          {
+            "id": "R6",
+            "technique": "Decision Table Testing",
+            "description": "Test book with Elite member and 14 or more days before departure",
+            "expected_outcome": "Apply -20% and -10% discounts on base fare",
+            "evidence": "Elite member gets -20%, booking >= 14 days in advance gets -10%"
+          },
+          {
+            "id": "R7",
+            "technique": "State Transition Testing",
+            "description": "Test checkIn from CONFIRMED state",
+            "expected_outcome": "Transitions to CHECKED_IN",
+            "evidence": "checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN"
+          },
+          {
+            "id": "R8",
+            "technique": "State Transition Testing",
+            "description": "Test cancel from CONFIRMED or HOLD state with 7 or more days before departure",
+            "expected_outcome": "Restores availableSeats, transitions to CANCELLED_WITH_REFUND",
+            "evidence": "cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+          },
+          {
+            "id": "R9",
+            "technique": "State Transition Testing",
+            "description": "Test cancel from CONFIRMED or HOLD state with less than 7 days before departure",
+            "expected_outcome": "Restores availableSeats, transitions to CANCELLED_NO_REFUND",
+            "evidence": "cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If < 7 -> CANCELLED_NO_REFUND"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 284,
+        "candidatesTokenCount": 646,
+        "totalTokenCount": 930,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 284
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.566,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC1",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Boundary Value Analysis for seatsRequested below valid range",
+            "precondition": "Flight has available seats",
+            "inputs": {},
+            "expected_outcome": "Invalid input or failure",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC2",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "Boundary Value Analysis for seatsRequested at lower boundary",
+            "precondition": "Flight has available seats",
+            "inputs": {},
+            "expected_outcome": "Successful booking calculation",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC3",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "Boundary Value Analysis for seatsRequested at upper boundary",
+            "precondition": "Flight has available seats",
+            "inputs": {},
+            "expected_outcome": "Successful booking calculation",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC4",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "Boundary Value Analysis for seatsRequested above upper boundary",
+            "precondition": "Flight has available seats",
+            "inputs": {},
+            "expected_outcome": "Invalid input or failure",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC5",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "Equivalence Partitioning for seatsRequested exceeding availableSeats",
+            "precondition": "Flight has fewer available seats than requested",
+            "inputs": {},
+            "expected_outcome": "FLIGHT_FULL",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC6",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "Decision Table Testing for discounts",
+            "precondition": "Flight has available seats and user is elite member booking in advance",
+            "inputs": {},
+            "expected_outcome": "Apply -20% and -10% discounts on base fare",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC7",
+            "rule_ids": [
+              "R7"
+            ],
+            "rule_basis": "State Transition Testing for checkIn from CONFIRMED",
+            "precondition": "Reservation is in CONFIRMED state",
+            "inputs": {},
+            "expected_outcome": "Transitions to CHECKED_IN",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC8",
+            "rule_ids": [
+              "R8"
+            ],
+            "rule_basis": "State Transition Testing for cancel with refund",
+            "precondition": "Reservation is in CONFIRMED or HOLD state",
+            "inputs": {},
+            "expected_outcome": "Restores availableSeats, transitions to CANCELLED_WITH_REFUND",
+            "requirement_id": "R12_FlightReservation"
+          },
+          {
+            "id": "TC9",
+            "rule_ids": [
+              "R9"
+            ],
+            "rule_basis": "State Transition Testing for cancel without refund",
+            "precondition": "Reservation is in CONFIRMED or HOLD state",
+            "inputs": {},
+            "expected_outcome": "Restores availableSeats, transitions to CANCELLED_NO_REFUND",
+            "requirement_id": "R12_FlightReservation"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 915,
+        "candidatesTokenCount": 908,
+        "totalTokenCount": 1823,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 915
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC1",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Boundary Value Analysis for seatsRequested below valid range",
+          "precondition": "Flight has available seats",
+          "inputs": {},
+          "expected_outcome": "Invalid input or failure",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC2",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "Boundary Value Analysis for seatsRequested at lower boundary",
+          "precondition": "Flight has available seats",
+          "inputs": {},
+          "expected_outcome": "Successful booking calculation",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC3",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "Boundary Value Analysis for seatsRequested at upper boundary",
+          "precondition": "Flight has available seats",
+          "inputs": {},
+          "expected_outcome": "Successful booking calculation",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC4",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "Boundary Value Analysis for seatsRequested above upper boundary",
+          "precondition": "Flight has available seats",
+          "inputs": {},
+          "expected_outcome": "Invalid input or failure",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC5",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "Equivalence Partitioning for seatsRequested exceeding availableSeats",
+          "precondition": "Flight has fewer available seats than requested",
+          "inputs": {},
+          "expected_outcome": "FLIGHT_FULL",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC6",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "Decision Table Testing for discounts",
+          "precondition": "Flight has available seats and user is elite member booking in advance",
+          "inputs": {},
+          "expected_outcome": "Apply -20% and -10% discounts on base fare",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC7",
+          "rule_ids": [
+            "R7"
+          ],
+          "rule_basis": "State Transition Testing for checkIn from CONFIRMED",
+          "precondition": "Reservation is in CONFIRMED state",
+          "inputs": {},
+          "expected_outcome": "Transitions to CHECKED_IN",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC8",
+          "rule_ids": [
+            "R8"
+          ],
+          "rule_basis": "State Transition Testing for cancel with refund",
+          "precondition": "Reservation is in CONFIRMED or HOLD state",
+          "inputs": {},
+          "expected_outcome": "Restores availableSeats, transitions to CANCELLED_WITH_REFUND",
+          "requirement_id": "R12_FlightReservation"
+        },
+        {
+          "id": "TC9",
+          "rule_ids": [
+            "R9"
+          ],
+          "rule_basis": "State Transition Testing for cancel without refund",
+          "precondition": "Reservation is in CONFIRMED or HOLD state",
+          "inputs": {},
+          "expected_outcome": "Restores availableSeats, transitions to CANCELLED_NO_REFUND",
+          "requirement_id": "R12_FlightReservation"
+        }
+      ]
+    },
+    "total_tokens": 2753,
+    "total_duration": 4.64
+  }
+}

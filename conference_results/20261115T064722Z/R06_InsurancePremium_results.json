@@ -1,0 +1,294 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.708,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Driver is applying for an auto policy.",
+          "inputs": {},
+          "expected_outcome": "DECLINED",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Driver is applying for an auto policy.",
+          "inputs": {},
+          "expected_outcome": "HIGH risk (50% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Driver is applying for an auto policy.",
+          "inputs": {},
+          "expected_outcome": "MODERATE risk (20% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Driver is applying for an auto policy.",
+          "inputs": {},
+          "expected_outcome": "MODERATE risk (25% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "T05",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Driver is applying for an auto policy.",
+          "inputs": {},
+          "expected_outcome": "STANDARD risk (0% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 217,
+      "candidatesTokenCount": 463,
+      "totalTokenCount": 680,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 217
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 1.023,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "None",
+          "inputs": {},
+          "expected_outcome": "DECLINED",
+          "requirement_id": "R06_InsurancePremium"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 222,
+      "candidatesTokenCount": 57,
+      "totalTokenCount": 279,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 222
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.498,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Decision Table Testing",
+            "description": "Policy application is evaluated when license is suspended",
+            "expected_outcome": "DECLINED",
+            "evidence": "If licenseSuspended is true -> DECLINED"
+          },
+          {
+            "id": "R2",
+            "technique": "Decision Table Testing",
+            "description": "Policy application is evaluated for a driver under 25 years old with horsepower of 200 or more",
+            "expected_outcome": "HIGH risk (50% surcharge)",
+            "evidence": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)"
+          },
+          {
+            "id": "R3",
+            "technique": "Decision Table Testing",
+            "description": "Policy application is evaluated for a driver under 25 years old with horsepower under 200",
+            "expected_outcome": "MODERATE risk (20% surcharge)",
+            "evidence": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)"
+          },
+          {
+            "id": "R4",
+            "technique": "Decision Table Testing",
+            "description": "Policy application is evaluated for a driver 25 years old or older with at-fault accidents and valid license",
+            "expected_outcome": "MODERATE risk (25% surcharge)",
+            "evidence": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)"
+          },
+          {
+            "id": "R5",
+            "technique": "Decision Table Testing",
+            "description": "Policy application is evaluated for a driver 25 years old or older with no accidents and valid license",
+            "expected_outcome": "STANDARD risk (0% surcharge)",
+            "evidence": "driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge)"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 235,
+        "candidatesTokenCount": 343,
+        "totalTokenCount": 578,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 235
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 2.063,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC1",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "If licenseSuspended is true -> DECLINED",
+            "precondition": "Driver applies for an auto policy with a suspended license",
+            "inputs": {},
+            "expected_outcome": "DECLINED",
+            "requirement_id": "R06_InsurancePremium"
+          },
+          {
+            "id": "TC2",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)",
+            "precondition": "Driver is under 25 with a valid license and high horsepower vehicle",
+            "inputs": {},
+            "expected_outcome": "HIGH risk (50% surcharge)",
+            "requirement_id": "R06_InsurancePremium"
+          },
+          {
+            "id": "TC3",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)",
+            "precondition": "Driver is under 25 with a valid license and lower horsepower vehicle",
+            "inputs": {},
+            "expected_outcome": "MODERATE risk (20% surcharge)",
+            "requirement_id": "R06_InsurancePremium"
+          },
+          {
+            "id": "TC4",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)",
+            "precondition": "Driver is 25 or older with a valid license and at-fault accidents",
+            "inputs": {},
+            "expected_outcome": "MODERATE risk (25% surcharge)",
+            "requirement_id": "R06_InsurancePremium"
+          },
+          {
+            "id": "TC5",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge)",
+            "precondition": "Driver is 25 or older with a valid license and no accidents",
+            "inputs": {},
+            "expected_outcome": "STANDARD risk (0% surcharge)",
+            "requirement_id": "R06_InsurancePremium"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 609,
+        "candidatesTokenCount": 595,
+        "totalTokenCount": 1204,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 609
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC1",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "If licenseSuspended is true -> DECLINED",
+          "precondition": "Driver applies for an auto policy with a suspended license",
+          "inputs": {},
+          "expected_outcome": "DECLINED",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "TC2",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)",
+          "precondition": "Driver is under 25 with a valid license and high horsepower vehicle",
+          "inputs": {},
+          "expected_outcome": "HIGH risk (50% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "TC3",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)",
+          "precondition": "Driver is under 25 with a valid license and lower horsepower vehicle",
+          "inputs": {},
+          "expected_outcome": "MODERATE risk (20% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "TC4",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)",
+          "precondition": "Driver is 25 or older with a valid license and at-fault accidents",
+          "inputs": {},
+          "expected_outcome": "MODERATE risk (25% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        },
+        {
+          "id": "TC5",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge)",
+          "precondition": "Driver is 25 or older with a valid license and no accidents",
+          "inputs": {},
+          "expected_outcome": "STANDARD risk (0% surcharge)",
+          "requirement_id": "R06_InsurancePremium"
+        }
+      ]
+    },
+    "total_tokens": 1782,
+    "total_duration": 3.561
+  }
+}

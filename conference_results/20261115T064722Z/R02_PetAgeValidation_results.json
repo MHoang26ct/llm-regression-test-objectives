@@ -1,0 +1,314 @@
+{
+  "b0": {
+    "status": "ok",
+    "duration_seconds": 1.421,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System date is set",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "T02",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System date is set",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "T03",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System date is set",
+          "inputs": {},
+          "expected_outcome": "400",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "T04",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "System date is set",
+          "inputs": {},
+          "expected_outcome": "200",
+          "requirement_id": "R02_PetAgeValidation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 137,
+      "candidatesTokenCount": 352,
+      "totalTokenCount": 489,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 137
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "b1": {
+    "status": "ok",
+    "duration_seconds": 0.981,
+    "parsed": {
+      "tests": [
+        {
+          "id": "T01",
+          "rule_ids": [],
+          "rule_basis": null,
+          "precondition": "Today is 2023-10-01",
+          "inputs": {},
+          "expected_outcome": "200",
+          "requirement_id": "R02_PetAgeValidation"
+        }
+      ]
+    },
+    "usage": {
+      "promptTokenCount": 142,
+      "candidatesTokenCount": 62,
+      "totalTokenCount": 204,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 142
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "model": "gemini-3.5-flash-lite"
+  },
+  "i": {
+    "status": "ok",
+    "stage1": {
+      "status": "ok",
+      "duration_seconds": 1.867,
+      "parsed": {
+        "rules": [
+          {
+            "id": "R1",
+            "technique": "Equivalence Partitioning",
+            "description": "Valid birthDate provided where age is between 0 and 30 years inclusive and not in the future.",
+            "expected_outcome": "Accepted (200)",
+            "evidence": "Valid dates are accepted (200)"
+          },
+          {
+            "id": "R2",
+            "technique": "Equivalence Partitioning",
+            "description": "birthDate is null.",
+            "expected_outcome": "Rejected (400)",
+            "evidence": "The date must not be null... null... are rejected (400)"
+          },
+          {
+            "id": "R3",
+            "technique": "Equivalence Partitioning",
+            "description": "birthDate is in the future relative to today.",
+            "expected_outcome": "Rejected (400)",
+            "evidence": "cannot be in the future relative to today... future... are rejected (400)"
+          },
+          {
+            "id": "R4",
+            "technique": "Equivalence Partitioning",
+            "description": "birthDate results in a pet age exceeding 30 years.",
+            "expected_outcome": "Rejected (400)",
+            "evidence": "The pet age cannot exceed 30 years... age > 30 years are rejected (400)"
+          },
+          {
+            "id": "R5",
+            "technique": "Boundary Value Analysis",
+            "description": "birthDate results in an age exactly equal to 30 years.",
+            "expected_outcome": "Accepted (200)",
+            "evidence": "The pet age cannot exceed 30 years. Valid dates are accepted (200)"
+          },
+          {
+            "id": "R6",
+            "technique": "Boundary Value Analysis",
+            "description": "birthDate results in an age of 30 years and 1 day (exceeding 30 years).",
+            "expected_outcome": "Rejected (400)",
+            "evidence": "The pet age cannot exceed 30 years. age > 30 years are rejected (400)"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 154,
+        "candidatesTokenCount": 525,
+        "totalTokenCount": 679,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 154
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "stage2": {
+      "status": "ok",
+      "duration_seconds": 4.004,
+      "parsed": {
+        "tests": [
+          {
+            "id": "TC_R02_001",
+            "rule_ids": [
+              "R1"
+            ],
+            "rule_basis": "Valid birthDate provided where age is between 0 and 30 years inclusive and not in the future.",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Accepted (200)",
+            "requirement_id": "R02_PetAgeValidation"
+          },
+          {
+            "id": "TC_R02_002",
+            "rule_ids": [
+              "R2"
+            ],
+            "rule_basis": "birthDate is null.",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Rejected (400)",
+            "requirement_id": "R02_PetAgeValidation"
+          },
+          {
+            "id": "TC_R02_003",
+            "rule_ids": [
+              "R3"
+            ],
+            "rule_basis": "birthDate is in the future relative to today.",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Rejected (400)",
+            "requirement_id": "R02_PetAgeValidation"
+          },
+          {
+            "id": "TC_R02_004",
+            "rule_ids": [
+              "R4"
+            ],
+            "rule_basis": "birthDate results in a pet age exceeding 30 years.",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Rejected (400)",
+            "requirement_id": "R02_PetAgeValidation"
+          },
+          {
+            "id": "TC_R02_005",
+            "rule_ids": [
+              "R5"
+            ],
+            "rule_basis": "birthDate results in an age exactly equal to 30 years.",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Accepted (200)",
+            "requirement_id": "R02_PetAgeValidation"
+          },
+          {
+            "id": "TC_R02_006",
+            "rule_ids": [
+              "R6"
+            ],
+            "rule_basis": "birthDate results in an age of 30 years and 1 day (exceeding 30 years).",
+            "precondition": "System date is set and pet registration service is active.",
+            "inputs": {},
+            "expected_outcome": "Rejected (400)",
+            "requirement_id": "R02_PetAgeValidation"
+          }
+        ]
+      },
+      "usage": {
+        "promptTokenCount": 566,
+        "candidatesTokenCount": 707,
+        "totalTokenCount": 1273,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 566
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "model": "gemini-3.5-flash-lite"
+    },
+    "parsed": {
+      "tests": [
+        {
+          "id": "TC_R02_001",
+          "rule_ids": [
+            "R1"
+          ],
+          "rule_basis": "Valid birthDate provided where age is between 0 and 30 years inclusive and not in the future.",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Accepted (200)",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "TC_R02_002",
+          "rule_ids": [
+            "R2"
+          ],
+          "rule_basis": "birthDate is null.",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Rejected (400)",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "TC_R02_003",
+          "rule_ids": [
+            "R3"
+          ],
+          "rule_basis": "birthDate is in the future relative to today.",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Rejected (400)",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "TC_R02_004",
+          "rule_ids": [
+            "R4"
+          ],
+          "rule_basis": "birthDate results in a pet age exceeding 30 years.",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Rejected (400)",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "TC_R02_005",
+          "rule_ids": [
+            "R5"
+          ],
+          "rule_basis": "birthDate results in an age exactly equal to 30 years.",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Accepted (200)",
+          "requirement_id": "R02_PetAgeValidation"
+        },
+        {
+          "id": "TC_R02_006",
+          "rule_ids": [
+            "R6"
+          ],
+          "rule_basis": "birthDate results in an age of 30 years and 1 day (exceeding 30 years).",
+          "precondition": "System date is set and pet registration service is active.",
+          "inputs": {},
+          "expected_outcome": "Rejected (400)",
+          "requirement_id": "R02_PetAgeValidation"
+        }
+      ]
+    },
+    "total_tokens": 1952,
+    "total_duration": 5.871
+  }
+}
