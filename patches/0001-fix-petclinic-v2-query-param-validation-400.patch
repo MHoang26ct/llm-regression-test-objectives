@@ -1,0 +1,74 @@
+From: Research Team <anonymized@research.org>
+Subject: [PATCH] Fix OpenAPI contract mismatch: map ConstraintViolationException and MethodArgumentTypeMismatchException to HTTP 400 Bad Request
+
+---
+ .../rest/advice/ExceptionControllerAdvice.java     | 16 +++++++++++++++
+ .../rest/controller/V2RestControllersTests.java    | 24 ++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
+diff --git a/src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java b/src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java
+index 5f3b15d..0a4b290 100644
+--- a/src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java
++++ b/src/main/java/org/springframework/samples/petclinic/rest/advice/ExceptionControllerAdvice.java
+@@ -24,6 +24,8 @@ import java.util.Objects;
+ import jakarta.servlet.http.HttpServletRequest;
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
++import jakarta.validation.ConstraintViolationException;
++import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+ import org.springframework.dao.DataIntegrityViolationException;
+ import org.springframework.http.HttpStatus;
+ import org.springframework.http.ProblemDetail;
+@@ -107,6 +109,20 @@ public class ExceptionControllerAdvice {
+         return ResponseEntity.status(status).body(detail);
+     }
+ 
++    /**
++     * Handles method-level parameter constraint violations and type mismatch errors.
++     * Returns 400 Bad Request to align with OpenAPI specification.
++     */
++    // ponytail: generic 400 mapping for query param violations; parse individual constraint nodes when fine-grained schemaValidationErrors required.
++    @ExceptionHandler({ConstraintViolationException.class, MethodArgumentTypeMismatchException.class})
++    @ResponseBody
++    public ResponseEntity<ProblemDetail> handleValidationAndTypeMismatch(Exception e, HttpServletRequest request) {
++        logger.debug("Parameter validation or type mismatch at {} {}: {}", request.getMethod(), request.getRequestURI(), e.getMessage());
++        HttpStatus status = HttpStatus.BAD_REQUEST;
++        ProblemDetail detail = this.detailBuild(e, status, request.getRequestURL(), ERROR_INVALID_REQUEST);
++        return ResponseEntity.status(status).body(detail);
++    }
++
+     /**
+      * Handles exception thrown by Bean Validation on controller methods parameters
+      *
+diff --git a/src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java b/src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java
+index 31ba97c..6142959 100644
+--- a/src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java
++++ b/src/test/java/org/springframework/samples/petclinic/rest/controller/V2RestControllersTests.java
+@@ -132,4 +132,28 @@ public class V2RestControllersTests {
+             .andExpect(jsonPath("$.totalPages").value(1));
+     }
++
++    @Test
++    @WithMockUser(roles = "OWNER_ADMIN")
++    void testGetOwnersPageInvalidParametersShouldReturnBadRequest() throws Exception {
++        this.mockMvc.perform(get("/api/v2/owners?page=invalid")
++                .accept(MediaType.APPLICATION_JSON))
++            .andExpect(status().isBadRequest())
++            .andExpect(jsonPath("$.title").value("MethodArgumentTypeMismatchException"));
++
++        this.mockMvc.perform(get("/api/v2/owners?page=-1")
++                .accept(MediaType.APPLICATION_JSON))
++            .andExpect(status().isBadRequest())
++            .andExpect(jsonPath("$.title").value("ConstraintViolationException"));
++
++        this.mockMvc.perform(get("/api/v2/owners?size=0")
++                .accept(MediaType.APPLICATION_JSON))
++            .andExpect(status().isBadRequest())
++            .andExpect(jsonPath("$.title").value("ConstraintViolationException"));
++
++        this.mockMvc.perform(get("/api/v2/owners?size=101")
++                .accept(MediaType.APPLICATION_JSON))
++            .andExpect(status().isBadRequest())
++            .andExpect(jsonPath("$.title").value("ConstraintViolationException"));
++    }
+ }

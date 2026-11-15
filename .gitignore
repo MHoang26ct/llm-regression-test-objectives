@@ -1,0 +1,10 @@
+*.key
+*.secret
+.env
+.DS_Store
+__pycache__/
+*.pyc
+pilot_results/
+target/
+.idea/
+.vscode/
