@@ -1,0 +1,13 @@
+{
+  "purpose": "availability/schema compatibility only, not quality comparison",
+  "config": {
+    "max_calls": 1,
+    "retries": 0,
+    "max_retry_wait": 5,
+    "timeout": 60,
+    "model": "gemini-3.1-flash-lite",
+    "max_output_tokens": 4096,
+    "temperature": 0.7,
+    "budget_ledger": "experiment_results_v2/request_budget.json"
+  }
+}

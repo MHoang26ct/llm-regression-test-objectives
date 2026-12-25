@@ -1,0 +1,49 @@
+{
+  "case": "Cli-24",
+  "project": "Cli",
+  "bug_id": "24",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "26690fba29cf981967f8fa883543bd0bf76e0e8f08f6aa4d3196d60328df2f5d",
+  "revision_buggy": "ac6e754ecfc86822aa1ab74d657b0b3f0222b2e6",
+  "revision_fixed": "02dd7c20646bf67dcfb6f7da6beeb7cdffc6ac22",
+  "modified_classes": [
+    "org.apache.commons.cli.HelpFormatter"
+  ],
+  "started_utc": "2026-11-27T03:36:16.417069+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.HelpFormatter",
+  "source_relative": "src/java/org/apache/commons/cli/HelpFormatter.java",
+  "context_chars": 29194,
+  "source_sha256": "29f02fa9fb48076e039e1170be861913d3b65a11e9e3100d60b4cb721db2ab95",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24b"
+  },
+  "finished_utc": "2026-11-27T03:36:30.730692+00:00"
+}

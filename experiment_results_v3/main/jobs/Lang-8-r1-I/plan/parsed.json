@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct formatting of a simple year pattern",
+      "inputs": "pattern: 'yyyy', date: 2023-01-01 00:00:00 UTC",
+      "oracle": "result equals '2023'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify two-digit year formatting",
+      "inputs": "pattern: 'yy', date: 2023-01-01 00:00:00 UTC",
+      "oracle": "result equals '23'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify unpadded month formatting",
+      "inputs": "pattern: 'M', date: 2023-05-01 00:00:00 UTC",
+      "oracle": "result equals '5'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify padded day of month formatting",
+      "inputs": "pattern: 'dd', date: 2023-01-05 00:00:00 UTC",
+      "oracle": "result equals '05'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify twelve-hour clock formatting for 12 PM",
+      "inputs": "pattern: 'hh', date: 2023-01-01 12:00:00 UTC",
+      "oracle": "result equals '12'"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify twenty-four-hour clock formatting for midnight",
+      "inputs": "pattern: 'kk', date: 2023-01-01 00:00:00 UTC",
+      "oracle": "result equals '24'"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify literal string inclusion in pattern",
+      "inputs": "pattern: \"'Date:' yyyy\", date: 2023-01-01 00:00:00 UTC",
+      "oracle": "result equals 'Date: 2023'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify timezone offset formatting without colon",
+      "inputs": "pattern: 'Z', timeZone: UTC",
+      "oracle": "result equals '+0000'"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify timezone offset formatting with colon",
+      "inputs": "pattern: 'ZZ', timeZone: GMT+05:30",
+      "oracle": "result equals '+05:30'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify AM/PM indicator formatting",
+      "inputs": "pattern: 'a', date: 2023-01-01 09:00:00 UTC",
+      "oracle": "result equals 'AM'"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify character literal escaping",
+      "inputs": "pattern: \"''y''\", date: 2023-01-01 00:00:00 UTC",
+      "oracle": "result equals \"'2023'\""
+    },
+    {
+      "id": "R12",
+      "goal": "Verify handling of millisecond padding",
+      "inputs": "pattern: 'SSS', date: 2023-01-01 00:00:00.005 UTC",
+      "oracle": "result equals '005'"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+Focal production class: org.apache.commons.math.special.Gamma
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.special;
+import java.io.Serializable;
+import org.apache.commons.math.MathException;
+import org.apache.commons.math.MaxIterationsExceededException;
+import org.apache.commons.math.util.ContinuedFraction;
+public class Gamma implements Serializable {
+    private static final long serialVersionUID = -6587513359895466954L;
+    private static final double DEFAULT_EPSILON = 10e-15;
+    private static double[] lanczos =
+    {
+        0.99999999999999709182,
+        57.156235665862923517,
+        -59.597960355475491248,
+        14.136097974741747174,
+        -0.49191381609762019978,
+        .33994649984811888699e-4,
+        .46523628927048575665e-4,
+        -.98374475304879564677e-4,
+        .15808870322491248884e-3,
+        -.21026444172410488319e-3,
+        .21743961811521264320e-3,
+        -.16431810653676389022e-3,
+        .84418223983852743293e-4,
+        -.26190838401581408670e-4,
+        .36899182659531622704e-5,
+    };
+    private static final double HALF_LOG_2_PI = 0.5 * Math.log(2.0 * Math.PI);
+    private Gamma() {
+        super();
+    }
+    public static double logGamma(double x) {
+        double ret;
+        if (Double.isNaN(x) || (x <= 0.0)) {
+            ret = Double.NaN;
+        } else {
+            double g = 607.0 / 128.0;
+            double sum = 0.0;
+            for (int i = lanczos.length - 1; i > 0; --i) {
+                sum = sum + (lanczos[i] / (x + i));
+            }
+            sum = sum + lanczos[0];
+            double tmp = x + g + .5;
+            ret = ((x + .5) * Math.log(tmp)) - tmp +
+                HALF_LOG_2_PI + Math.log(sum / x);
+        }
+        return ret;
+    }
+    public static double regularizedGammaP(double a, double x)
+        throws MathException
+    {
+        return regularizedGammaP(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);
+    }
+    public static double regularizedGammaP(double a,
+                                           double x,
+                                           double epsilon,
+                                           int maxIterations)
+        throws MathException
+    {
+        double ret;
+        if (Double.isNaN(a) || Double.isNaN(x) || (a <= 0.0) || (x < 0.0)) {
+            ret = Double.NaN;
+        } else if (x == 0.0) {
+            ret = 0.0;
+        } else if (a >= 1.0 && x > a) {
+            ret = 1.0 - regularizedGammaQ(a, x, epsilon, maxIterations);
+        } else {
+            double n = 0.0;
+            double an = 1.0 / a;
+            double sum = an;
+            while (Math.abs(an) > epsilon && n < maxIterations) {
+                n = n + 1.0;
+                an = an * (x / (a + n));
+                sum = sum + an;
+            }
+            if (n >= maxIterations) {
+                throw new MaxIterationsExceededException(maxIterations);
+            } else {
+                ret = Math.exp(-x + (a * Math.log(x)) - logGamma(a)) * sum;
+            }
+        }
+        return ret;
+    }
+    public static double regularizedGammaQ(double a, double x)
+        throws MathException
+    {
+        return regularizedGammaQ(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);
+    }
+    public static double regularizedGammaQ(final double a,
+                                           double x,
+                                           double epsilon,
+                                           int maxIterations)
+        throws MathException
+    {
+        double ret;
+        if (Double.isNaN(a) || Double.isNaN(x) || (a <= 0.0) || (x < 0.0)) {
+            ret = Double.NaN;
+        } else if (x == 0.0) {
+            ret = 1.0;
+        } else if (x < a || a < 1.0) {
+            ret = 1.0 - regularizedGammaP(a, x, epsilon, maxIterations);
+        } else {
+            ContinuedFraction cf = new ContinuedFraction() {
+                private static final long serialVersionUID = 5378525034886164398L;
+                protected double getA(int n, double x) {
+                    return ((2.0 * n) + 1.0) - a + x;
+                }
+                protected double getB(int n, double x) {
+                    return n * (a - n);
+                }
+            };
+            ret = 1.0 / cf.evaluate(x, epsilon, maxIterations);
+            ret = Math.exp(-x + (a * Math.log(x)) - logGamma(a)) * ret;
+        }
+        return ret;
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.special; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify logGamma returns NaN for non-positive input", "inputs": "x = -1.0", "oracle": "result should be Double.NaN"}, {"id": "R2", "goal": "Verify logGamma returns NaN for NaN input", "inputs": "x = Double.NaN", "oracle": "result should be Double.NaN"}, {"id": "R3", "goal": "Verify regularizedGammaP returns 0.0 for x = 0.0", "inputs": "a = 1.0, x = 0.0", "oracle": "result should be 0.0"}, {"id": "R4", "goal": "Verify regularizedGammaP returns NaN for invalid parameters", "inputs": "a = -1.0, x = 1.0", "oracle": "result should be Double.NaN"}, {"id": "R5", "goal": "Verify regularizedGammaQ returns 1.0 for x = 0.0", "inputs": "a = 1.0, x = 0.0", "oracle": "result should be 1.0"}, {"id": "R6", "goal": "Verify regularizedGammaQ returns NaN for invalid parameters", "inputs": "a = 1.0, x = -1.0", "oracle": "result should be Double.NaN"}, {"id": "R7", "goal": "Verify consistency between P and Q for specific inputs", "inputs": "a = 2.0, x = 1.0", "oracle": "regularizedGammaP(2.0, 1.0) + regularizedGammaQ(2.0, 1.0) should be approximately 1.0"}, {"id": "R8", "goal": "Verify exception for MaxIterationsExceeded in regularizedGammaP", "inputs": "a = 1.0, x = 1.0, epsilon = 1e-20, maxIterations = 1", "oracle": "should throw MaxIterationsExceededException"}, {"id": "R9", "goal": "Verify logGamma for a known positive value", "inputs": "x = 1.0", "oracle": "result should be 0.0 (since Gamma(1) = 1, log(1) = 0)"}, {"id": "R10", "goal": "Verify regularizedGammaP with a > 1 and x > a", "inputs": "a = 1.5, x = 2.5", "oracle": "result should be calculated using 1 - Q(a, x)"}, {"id": "R11", "goal": "Verify boundary condition for regularizedGammaQ where x < a", "inputs": "a = 5.0, x = 1.0", "oracle": "result should be 1 - P(a, x)"}, {"id": "R12", "goal": "Verify regularizedGammaP for small x", "inputs": "a = 1.0, x = 0.1", "oracle": "result should be 1 - exp(-0.1) approximately 0.09516"}]}

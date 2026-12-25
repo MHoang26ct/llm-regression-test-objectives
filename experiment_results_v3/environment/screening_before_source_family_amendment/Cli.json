@@ -1,0 +1,1165 @@
+{
+  "project": "Cli",
+  "selection_seed": "v3-defects4j-selection-20261127",
+  "requested_eligible": 20,
+  "cases": [
+    {
+      "case": "Cli-7",
+      "project": "Cli",
+      "bug_id": "7",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "04673f16693d48351204a14a1f3bfcea65dcac183427c3a17027c7dfa2ab395f",
+      "revision_buggy": "73276486b1f39510bf27cb6c0684da805b121f5d",
+      "revision_fixed": "4ee0d6c4f1b553858aeabf3ee6fb37d764f263e2",
+      "modified_classes": [
+        "org.apache.commons.cli2.builder.PatternBuilder"
+      ],
+      "started_utc": "2026-11-27T03:35:33.638650+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli2.builder.PatternBuilder",
+      "source_relative": "src/java/org/apache/commons/cli2/builder/PatternBuilder.java",
+      "context_chars": 5151,
+      "source_sha256": "fb8c9df9066e4eb15abc5d162c01cdfe929ea2d3d7c223e5d41d8fe371cfe3e8",
+      "package": "org.apache.commons.cli2.builder",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7f/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7f/target/lib/jdepend/jars/jdepend-2.5.jar",
+        "tests.trigger": "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7b/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7b/target/lib/jdepend/jars/jdepend-2.5.jar",
+        "tests.trigger": "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli2.bug.Bug27575Test::testRequiredOptions",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-7b"
+      },
+      "finished_utc": "2026-11-27T03:35:46.715585+00:00"
+    },
+    {
+      "case": "Cli-20",
+      "project": "Cli",
+      "bug_id": "20",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "0bf1484c78a5639930f93986c2cc0b85e75e5504e56a73575dab42dc8780f71c",
+      "revision_buggy": "b1331806960001da95424315b6103d755107b519",
+      "revision_fixed": "99aa05af2bfef3980ad8f94230cd077e8d30c5ea",
+      "modified_classes": [
+        "org.apache.commons.cli.PosixParser"
+      ],
+      "started_utc": "2026-11-27T03:35:46.720960+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.PosixParser",
+      "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+      "context_chars": 9566,
+      "source_sha256": "762ddab06bf5c376cb8947ed015719fd4486570bcd62507c0d69cd20aa7f93dc",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop3",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStop3",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop3",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStop3",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b"
+      },
+      "finished_utc": "2026-11-27T03:36:02.105718+00:00"
+    },
+    {
+      "case": "Cli-3",
+      "project": "Cli",
+      "bug_id": "3",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "17eafa172fa68175b08537ac01b17699291761af53a0b6996b06be657836ccca",
+      "revision_buggy": "85248e8ae52232ed75c2b4c52d4071bdf192db37",
+      "revision_fixed": "d35f2fa7a06457469a617677eeb4c1dc21484006",
+      "modified_classes": [
+        "org.apache.commons.cli.TypeHandler"
+      ],
+      "started_utc": "2026-11-27T03:36:02.110745+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.TypeHandler",
+      "source_relative": "src/java/org/apache/commons/cli/TypeHandler.java",
+      "context_chars": 6318,
+      "source_sha256": "fb70fc9f3274719ec15bb84893fc40ea09150b04fa21654401702de238663ae7",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b"
+      },
+      "finished_utc": "2026-11-27T03:36:16.412990+00:00"
+    },
+    {
+      "case": "Cli-24",
+      "project": "Cli",
+      "bug_id": "24",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "26690fba29cf981967f8fa883543bd0bf76e0e8f08f6aa4d3196d60328df2f5d",
+      "revision_buggy": "ac6e754ecfc86822aa1ab74d657b0b3f0222b2e6",
+      "revision_fixed": "02dd7c20646bf67dcfb6f7da6beeb7cdffc6ac22",
+      "modified_classes": [
+        "org.apache.commons.cli.HelpFormatter"
+      ],
+      "started_utc": "2026-11-27T03:36:16.417069+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.HelpFormatter",
+      "source_relative": "src/java/org/apache/commons/cli/HelpFormatter.java",
+      "context_chars": 29194,
+      "source_sha256": "29f02fa9fb48076e039e1170be861913d3b65a11e9e3100d60b4cb721db2ab95",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI162Test::testLongLineChunkingIndentIgnored",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24b"
+      },
+      "finished_utc": "2026-11-27T03:36:30.730692+00:00"
+    },
+    {
+      "case": "Cli-1",
+      "project": "Cli",
+      "bug_id": "1",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "31cc657c1c91ef868c820d3dd92ef371785b3777b4fe739f12acea49b0af90ef",
+      "revision_buggy": "8f46f467a33ace44ccd9f394910940b6c48a3827",
+      "revision_fixed": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+      "modified_classes": [
+        "org.apache.commons.cli.CommandLine"
+      ],
+      "started_utc": "2026-11-27T03:36:30.735172+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.CommandLine",
+      "source_relative": "src/java/org/apache/commons/cli/CommandLine.java",
+      "context_chars": 7836,
+      "source_sha256": "724e5753416d8b4924b00f542e9812cae19fee6484a2a10dbf5f231a98db8120",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI13Test::testCLI13",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI13Test::testCLI13",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1b/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI13Test::testCLI13",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI13Test::testCLI13",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1b"
+      },
+      "finished_utc": "2026-11-27T03:36:45.408814+00:00"
+    },
+    {
+      "case": "Cli-22",
+      "project": "Cli",
+      "bug_id": "22",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "32945bcab43655414643054cb130307f967d10818d53a2d63299bbd23f12c062",
+      "revision_buggy": "ae2ff1d12efd8f0f55bfa1febd8c77af4bb433c7",
+      "revision_fixed": "db4a638cf642fd7d031fcaebffa306b0a16ba771",
+      "modified_classes": [
+        "org.apache.commons.cli.PosixParser"
+      ],
+      "started_utc": "2026-11-27T03:36:45.413550+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.PosixParser",
+      "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+      "context_chars": 8805,
+      "source_sha256": "55e675a6f718a35b2d7cd6b5933f3e3254d9c81e72722f5ba8f7875456a6c6d1",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.ApplicationTest::testGroovy\norg.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.ApplicationTest::testGroovy",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.ApplicationTest::testGroovy\norg.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.ApplicationTest::testGroovy",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22b"
+      },
+      "finished_utc": "2026-11-27T03:37:03.241782+00:00"
+    },
+    {
+      "case": "Cli-39",
+      "project": "Cli",
+      "bug_id": "39",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "36018218108176dd2affc0b3126cba69383d10f3b1a88c65d264e9382b7ab01c",
+      "revision_buggy": "70a392756c713f404fed0e3ddd48aa18ce20485f",
+      "revision_fixed": "0b453953fa5f55cf2e8fd034d4d55972deb7647a",
+      "modified_classes": [
+        "org.apache.commons.cli.TypeHandler"
+      ],
+      "started_utc": "2026-11-27T03:37:03.248065+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.TypeHandler",
+      "source_relative": "src/main/java/org/apache/commons/cli/TypeHandler.java",
+      "context_chars": 7217,
+      "source_sha256": "171468661f757506a9211de5c90f44fb7b032a4b3a8c49e7530844c630f001a9",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern\norg.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern\norg.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39b"
+      },
+      "finished_utc": "2026-11-27T03:37:18.273318+00:00"
+    },
+    {
+      "case": "Cli-38",
+      "project": "Cli",
+      "bug_id": "38",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "482af1eaa37f0e936a4c4afe27ec4982b38628f62dff20a3259133b1fb7f4366",
+      "revision_buggy": "5764b6270287a74d31cb83f70ab38bdd916e619e",
+      "revision_fixed": "ac2a1c85616f0140418de9190389fe7b80296c39",
+      "modified_classes": [
+        "org.apache.commons.cli.DefaultParser"
+      ],
+      "started_utc": "2026-11-27T03:37:18.279211+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.DefaultParser",
+      "source_relative": "src/main/java/org/apache/commons/cli/DefaultParser.java",
+      "context_chars": 19924,
+      "source_sha256": "a1bbff02c759305574828d03a771923a54662468b9848208a989772d97e44262",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38b"
+      },
+      "finished_utc": "2026-11-27T03:37:30.580074+00:00"
+    },
+    {
+      "case": "Cli-18",
+      "project": "Cli",
+      "bug_id": "18",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "4e071793859adf87882d804b391aa57bba00c840d8d598f0a71292f73b7e4bc3",
+      "revision_buggy": "9c5ce3501938cff01d78b7a1fff10a60abe9e0cf",
+      "revision_fixed": "c8606251c904dfaf5303f71b788e12f7fff15fab",
+      "modified_classes": [
+        "org.apache.commons.cli.PosixParser"
+      ],
+      "started_utc": "2026-11-27T03:38:45.006683+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.PosixParser",
+      "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+      "context_chars": 9441,
+      "source_sha256": "dee78a4dea461b28d94bb4e7aab2a2da02ec63e3ab7dddbbe052cfcb72844a9e",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop2",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStop2",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop2",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testStop2",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18b"
+      },
+      "finished_utc": "2026-11-27T03:38:57.820044+00:00"
+    },
+    {
+      "case": "Cli-15",
+      "project": "Cli",
+      "bug_id": "15",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "4e9055621605ebb17047f89a57dd48b09961eaa9128e9e1ce9b18a88f1d84b2a",
+      "revision_buggy": "c338c8aca40d43efda580057f6d41ba228e26ec1",
+      "revision_fixed": "a93139165b160af1c908c85a06b0af6b3dda3387",
+      "modified_classes": [
+        "org.apache.commons.cli2.commandline.WriteableCommandLineImpl"
+      ],
+      "started_utc": "2026-11-27T03:38:57.824281+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli2.commandline.WriteableCommandLineImpl",
+      "source_relative": "src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java",
+      "context_chars": 8247,
+      "source_sha256": "4ea9f82a2d181f2d48fc046c140754a7783866056016d259a818bade1be1b9fd",
+      "package": "org.apache.commons.cli2.commandline",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/jdepend/jars/jdepend-2.5.jar",
+        "tests.trigger": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument\norg.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/jdepend/jars/jdepend-2.5.jar",
+        "tests.trigger": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument\norg.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b"
+      },
+      "finished_utc": "2026-11-27T03:39:13.576980+00:00"
+    },
+    {
+      "case": "Cli-4",
+      "project": "Cli",
+      "bug_id": "4",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "52cb35549d6f3ed9847bed5f846664f86ac1a1a4bf19fd9d28924388a05841cc",
+      "revision_buggy": "8ca630b76ebcfe24915a9edb3a6de756cab761c9",
+      "revision_fixed": "f78959477b207bf710049aa35730ef7659f0a1b9",
+      "modified_classes": [
+        "org.apache.commons.cli.Parser"
+      ],
+      "started_utc": "2026-11-27T03:39:13.582269+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.Parser",
+      "source_relative": "src/java/org/apache/commons/cli/Parser.java",
+      "context_chars": 12092,
+      "source_sha256": "19b9fbe58c55d9fe494993e55d31dea901356efa46133f7f2b2daccc0dd1169a",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.OptionsTest::testMissingOptionException",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionException",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.OptionsTest::testMissingOptionException",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionException",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b"
+      },
+      "finished_utc": "2026-11-27T03:39:29.715173+00:00"
+    },
+    {
+      "case": "Cli-26",
+      "project": "Cli",
+      "bug_id": "26",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "5387339e1ac969d085d38dd367de499ce340ca2d8af09f444026f88bca0a6bf9",
+      "revision_buggy": "879c762baac4a9d7aade43d302e730e239a54c21",
+      "revision_fixed": "aa2434d301c49d100f50af544333886a6767ce9d",
+      "modified_classes": [
+        "org.apache.commons.cli.OptionBuilder"
+      ],
+      "started_utc": "2026-11-27T03:39:29.719360+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.OptionBuilder",
+      "source_relative": "src/java/org/apache/commons/cli/OptionBuilder.java",
+      "context_chars": 9239,
+      "source_sha256": "0b71620555252d98b72e2ed9bbab31b2dd19bbf5fa2929f302aecd908f1247fe",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26b"
+      },
+      "finished_utc": "2026-11-27T03:39:42.676543+00:00"
+    },
+    {
+      "case": "Cli-19",
+      "project": "Cli",
+      "bug_id": "19",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "5473cd8e5d6f082779d9c845201492c3578df2028c449ae8f573045c2205607f",
+      "revision_buggy": "c8606251c904dfaf5303f71b788e12f7fff15fab",
+      "revision_fixed": "b1331806960001da95424315b6103d755107b519",
+      "modified_classes": [
+        "org.apache.commons.cli.PosixParser"
+      ],
+      "started_utc": "2026-11-27T03:39:42.680522+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.PosixParser",
+      "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+      "context_chars": 9407,
+      "source_sha256": "c666f38f4617c8fce269ba82b322cd69cd825754a9611f52ecb0b179adb3c2f1",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testUnrecognizedOption2",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testUnrecognizedOption2",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.PosixParserTest::testUnrecognizedOption2",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.PosixParserTest::testUnrecognizedOption2",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-19b"
+      },
+      "finished_utc": "2026-11-27T03:39:57.165173+00:00"
+    },
+    {
+      "case": "Cli-9",
+      "project": "Cli",
+      "bug_id": "9",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "5be5e0732e4d3dc779b88c69138b297eeaa3f66a6e40d5faead2e65a2acd1add",
+      "revision_buggy": "298804b71d4e5f8b621f48a300f421229a3f5c86",
+      "revision_fixed": "fea35870b69c0d37ab36ab6783edbc7aacc0842c",
+      "modified_classes": [
+        "org.apache.commons.cli.Parser"
+      ],
+      "started_utc": "2026-11-27T03:39:57.169418+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.Parser",
+      "source_relative": "src/java/org/apache/commons/cli/Parser.java",
+      "context_chars": 12488,
+      "source_sha256": "3354ecbcce7e60d6d3d7030917db3dd93e7d4dc3589a4ff08562dca41eaec44a",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli.ParseRequiredTest::testMissingRequiredOptions",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-9b"
+      },
+      "finished_utc": "2026-11-27T03:40:11.809222+00:00"
+    },
+    {
+      "case": "Cli-28",
+      "project": "Cli",
+      "bug_id": "28",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "5ece9ca817d23720362369800d735b4a435198b468716140b00fa0f6aee7b0e7",
+      "revision_buggy": "10b14afb9ff42a3f216296f526f65d001b545e3f",
+      "revision_fixed": "3433f467554985a6bd9bf530a4810376be6fe250",
+      "modified_classes": [
+        "org.apache.commons.cli.Parser"
+      ],
+      "started_utc": "2026-11-27T03:40:11.813772+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.Parser",
+      "source_relative": "src/java/org/apache/commons/cli/Parser.java",
+      "context_chars": 12233,
+      "source_sha256": "41251924c8349af1c844e29da6fa5ac1d44cdc74686707839324db03e8f50716",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28b"
+      },
+      "finished_utc": "2026-11-27T03:40:24.897097+00:00"
+    },
+    {
+      "case": "Cli-8",
+      "project": "Cli",
+      "bug_id": "8",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "6baa0223c41cf7f5d17644d0d424978455af11c3498a2ce63e8d5b89ca08d90f",
+      "revision_buggy": "6a6bb48840aa0043200a5d9f6fffea47aea1a8db",
+      "revision_fixed": "4f407378c93b9e2a8e24c855e8bed5eb12bf7a06",
+      "modified_classes": [
+        "org.apache.commons.cli.HelpFormatter"
+      ],
+      "started_utc": "2026-11-27T03:40:24.901531+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.HelpFormatter",
+      "source_relative": "src/java/org/apache/commons/cli/HelpFormatter.java",
+      "context_chars": 28669,
+      "source_sha256": "008c8417fc6c5bb83aae5f10d165f96fa312d41c02bf4d1789e5311cbd527cf9",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b"
+      },
+      "finished_utc": "2026-11-27T03:40:37.682055+00:00"
+    },
+    {
+      "case": "Cli-37",
+      "project": "Cli",
+      "bug_id": "37",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "701be0e197ff5e77eb3466555fba24eb7d7b4eee4739703e79e02d5bddf3a2da",
+      "revision_buggy": "9e51962309fac2806f5fe0e4e3df94e0e187607a",
+      "revision_fixed": "1bf9e6c551b6a2e7d37291673a1ff77c338ce131",
+      "modified_classes": [
+        "org.apache.commons.cli.DefaultParser"
+      ],
+      "started_utc": "2026-11-27T03:40:37.686409+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.DefaultParser",
+      "source_relative": "src/main/java/org/apache/commons/cli/DefaultParser.java",
+      "context_chars": 19728,
+      "source_sha256": "1a528fd469e7d17ccaaf79f82a0b266f58e6f8eb8b46a79ecbb5ab575a6734aa",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37b"
+      },
+      "finished_utc": "2026-11-27T03:40:50.907792+00:00"
+    },
+    {
+      "case": "Cli-35",
+      "project": "Cli",
+      "bug_id": "35",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "70b4a11c8b9d811cfdb28ba18cfb3edb0483c52f3efec37bbf8dbb79143df625",
+      "revision_buggy": "a154084dbf5af77f6f3a64a7561fd77aadb78429",
+      "revision_fixed": "085a1538fa20d8e48faad49eaffd697f024bf1af",
+      "modified_classes": [
+        "org.apache.commons.cli.Options"
+      ],
+      "started_utc": "2026-11-27T03:40:50.912023+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.Options",
+      "source_relative": "src/main/java/org/apache/commons/cli/Options.java",
+      "context_chars": 8888,
+      "source_sha256": "f13e8a10229451c4cad47d9a0d7bd965d914d871e6de6561d6710bf9824eaf95",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35f/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35b/target/classes",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35b"
+      },
+      "finished_utc": "2026-11-27T03:41:04.021535+00:00"
+    },
+    {
+      "case": "Cli-5",
+      "project": "Cli",
+      "bug_id": "5",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "762556f456bc2a9a6ac2704dcc6805528c80d85791a0f7941531d2f12c213500",
+      "revision_buggy": "2b0a94aee899d9e7d855c402ad40eb4e318f46e7",
+      "revision_fixed": "3880640ee6268a2ecb2912e1ae896153dc2229e5",
+      "modified_classes": [
+        "org.apache.commons.cli.Util"
+      ],
+      "started_utc": "2026-11-27T03:41:04.027340+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.Util",
+      "source_relative": "src/java/org/apache/commons/cli/Util.java",
+      "context_chars": 1385,
+      "source_sha256": "0a0bd1f4c72747282e680b248f033dcae3028b643d8043c9c9dd1458257d5d22",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens\norg.apache.commons.cli.bug.BugCLI133Test::testOrder",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI133Test::testOrder",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b/target/lib/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens\norg.apache.commons.cli.bug.BugCLI133Test::testOrder",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI133Test::testOrder",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b"
+      },
+      "finished_utc": "2026-11-27T03:41:20.578513+00:00"
+    },
+    {
+      "case": "Cli-2",
+      "project": "Cli",
+      "bug_id": "2",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "94d6e1a7ea9e00effa5238e528ff0f21a7a3164f3cbc3eb46a01c9df5c94b0fc",
+      "revision_buggy": "b0e1b80b6d4a10a9c9f46539bc4c7a3cce55886e",
+      "revision_fixed": "2ff9573ffb08dd52ec3a55a49f2d77a1e94efbdf",
+      "modified_classes": [
+        "org.apache.commons.cli.PosixParser"
+      ],
+      "started_utc": "2026-11-27T03:41:20.587358+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.cli.PosixParser",
+      "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+      "context_chars": 9905,
+      "source_sha256": "62633f0d63322819f7259d43c230bacd46910295b36de7b319bac7da9898760c",
+      "package": "org.apache.commons.cli",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2f/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI51Test::test",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI51Test::test",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2b/target/lib/junit/jars/junit-3.8.1.jar",
+        "tests.trigger": "org.apache.commons.cli.bug.BugCLI51Test::test",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.cli.bug.BugCLI51Test::test",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-2b"
+      },
+      "finished_utc": "2026-11-27T03:41:35.464065+00:00"
+    }
+  ],
+  "screening": [
+    {
+      "case": "Cli-7",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "04673f16693d48351204a14a1f3bfcea65dcac183427c3a17027c7dfa2ab395f"
+    },
+    {
+      "case": "Cli-20",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "0bf1484c78a5639930f93986c2cc0b85e75e5504e56a73575dab42dc8780f71c"
+    },
+    {
+      "case": "Cli-3",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "17eafa172fa68175b08537ac01b17699291761af53a0b6996b06be657836ccca"
+    },
+    {
+      "case": "Cli-24",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "26690fba29cf981967f8fa883543bd0bf76e0e8f08f6aa4d3196d60328df2f5d"
+    },
+    {
+      "case": "Cli-1",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "31cc657c1c91ef868c820d3dd92ef371785b3777b4fe739f12acea49b0af90ef"
+    },
+    {
+      "case": "Cli-22",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "32945bcab43655414643054cb130307f967d10818d53a2d63299bbd23f12c062"
+    },
+    {
+      "case": "Cli-39",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "36018218108176dd2affc0b3126cba69383d10f3b1a88c65d264e9382b7ab01c"
+    },
+    {
+      "case": "Cli-38",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "482af1eaa37f0e936a4c4afe27ec4982b38628f62dff20a3259133b1fb7f4366"
+    },
+    {
+      "case": "Cli-18",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "4e071793859adf87882d804b391aa57bba00c840d8d598f0a71292f73b7e4bc3"
+    },
+    {
+      "case": "Cli-15",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "4e9055621605ebb17047f89a57dd48b09961eaa9128e9e1ce9b18a88f1d84b2a"
+    },
+    {
+      "case": "Cli-4",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "52cb35549d6f3ed9847bed5f846664f86ac1a1a4bf19fd9d28924388a05841cc"
+    },
+    {
+      "case": "Cli-26",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "5387339e1ac969d085d38dd367de499ce340ca2d8af09f444026f88bca0a6bf9"
+    },
+    {
+      "case": "Cli-19",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "5473cd8e5d6f082779d9c845201492c3578df2028c449ae8f573045c2205607f"
+    },
+    {
+      "case": "Cli-9",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "5be5e0732e4d3dc779b88c69138b297eeaa3f66a6e40d5faead2e65a2acd1add"
+    },
+    {
+      "case": "Cli-28",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "5ece9ca817d23720362369800d735b4a435198b468716140b00fa0f6aee7b0e7"
+    },
+    {
+      "case": "Cli-8",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "6baa0223c41cf7f5d17644d0d424978455af11c3498a2ce63e8d5b89ca08d90f"
+    },
+    {
+      "case": "Cli-37",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "701be0e197ff5e77eb3466555fba24eb7d7b4eee4739703e79e02d5bddf3a2da"
+    },
+    {
+      "case": "Cli-35",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "70b4a11c8b9d811cfdb28ba18cfb3edb0483c52f3efec37bbf8dbb79143df625"
+    },
+    {
+      "case": "Cli-5",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "762556f456bc2a9a6ac2704dcc6805528c80d85791a0f7941531d2f12c213500"
+    },
+    {
+      "case": "Cli-30",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "7dbac87c5bee03bed7e33f9065d61f6475d6ab0193cfbfc690780fb5fb55fb81"
+    },
+    {
+      "case": "Cli-2",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "94d6e1a7ea9e00effa5238e528ff0f21a7a3164f3cbc3eb46a01c9df5c94b0fc"
+    }
+  ],
+  "finished": true,
+  "updated_utc": "2026-11-27T03:41:35.465888+00:00"
+}

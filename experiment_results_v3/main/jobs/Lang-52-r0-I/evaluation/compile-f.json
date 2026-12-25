@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-52f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f",
+  "returncode": 1,
+  "timeout": false,
+  "duration_seconds": 0.4337964579999607,
+  "stdout": "",
+  "stderr": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e33e2d506924638c8a29/f/GeneratedRegressionTest.java:1: error: unreported exception IOException; must be caught or declared to be thrown\npackage org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.io.StringWriter; import java.io.Writer; public class GeneratedRegressionTest { @Test public void testEscapeJavaControlChars() { String input = \"\\b\\n\\t\\f\\r\"; Assert.assertEquals(\"\\\\b\\\\n\\\\t\\\\f\\\\r\", StringEscapeUtils.escapeJava(input)); } @Test public void testEscapeJavaQuotesAndBackslash() { String input = \"\\\"\\\\/\"; Assert.assertEquals(\"\\\\\\\"\\\\\\\\\\\\/\", StringEscapeUtils.escapeJava(input)); } @Test public void testEscapeJavaScriptSingleQuotes() { String input = \"'\"; Assert.assertEquals(\"\\\\'\", StringEscapeUtils.escapeJavaScript(input)); } @Test public void testUnescapeJavaUnicode() { String input = \"\\\\u0041\"; Assert.assertEquals(\"A\", StringEscapeUtils.unescapeJava(input)); } @Test public void testUnescapeJavaControlChars() { String input = \"\\\\n\\\\t\"; Assert.assertEquals(\"\\n\\t\", StringEscapeUtils.unescapeJava(input)); } @Test public void testEscapeSql() { String input = \"O'Reilly\"; Assert.assertEquals(\"O''Reilly\", StringEscapeUtils.escapeSql(input)); } @Test public void testEscapeJavaNull() { Assert.assertNull(StringEscapeUtils.escapeJava(null)); } @Test public void testEscapeJavaNonASCII() { String input = \"\\u1234\"; Assert.assertEquals(\"\\\\u1234\", StringEscapeUtils.escapeJava(input)); } @Test public void testUnescapeJavaTrailingSlash() { String input = \"abc\\\\\"; Assert.assertEquals(\"abc\\\\\", StringEscapeUtils.unescapeJava(input)); } @Test public void testEscapeJavaWriterNull() { try { StringEscapeUtils.escapeJava(null, \"test\"); Assert.fail(); } catch (IllegalArgumentException e) { } } }\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ^\n1 error\n",
+  "finished_utc": "2026-11-27T05:01:02.056402+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test clone method with a standard Serializable object",
+      "inputs": "String object = 'testString'",
+      "oracle": "result equals 'testString' and is not the same reference"
+    },
+    {
+      "id": "R2",
+      "goal": "Test clone method with null input",
+      "inputs": "null",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R3",
+      "goal": "Test serialize to byte array with valid object",
+      "inputs": "Integer object = 123",
+      "oracle": "result is a non-empty byte array"
+    },
+    {
+      "id": "R4",
+      "goal": "Test deserialize from byte array",
+      "inputs": "byte array created from Integer 123",
+      "oracle": "result equals 123"
+    },
+    {
+      "id": "R5",
+      "goal": "Test deserialize from null byte array",
+      "inputs": "null",
+      "oracle": "IllegalArgumentException is thrown"
+    },
+    {
+      "id": "R6",
+      "goal": "Test serialize with null output stream",
+      "inputs": "obj = 'test', outputStream = null",
+      "oracle": "IllegalArgumentException is thrown"
+    },
+    {
+      "id": "R7",
+      "goal": "Test deserialize from null input stream",
+      "inputs": "inputStream = null",
+      "oracle": "IllegalArgumentException is thrown"
+    },
+    {
+      "id": "R8",
+      "goal": "Test ClassLoaderAwareObjectInputStream resolves primitive types",
+      "inputs": "Serialized byte array of a primitive type class name",
+      "oracle": "The corresponding primitive class is returned"
+    },
+    {
+      "id": "R9",
+      "goal": "Test clone method with a complex custom Serializable object",
+      "inputs": "CustomObject with nested fields",
+      "oracle": "Deep copy is created and fields are equal"
+    },
+    {
+      "id": "R10",
+      "goal": "Test serialize/deserialize of an empty object",
+      "inputs": "new Object()",
+      "oracle": "NotSerializableException is thrown as Object is not Serializable"
+    }
+  ]
+}

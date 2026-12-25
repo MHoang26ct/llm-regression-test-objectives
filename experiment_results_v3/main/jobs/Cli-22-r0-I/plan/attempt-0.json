@@ -1,0 +1,62 @@
+{
+  "attempt": 94,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:14:58.504807+00:00",
+  "input_token_estimate": 1169,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8625,
+  "request_sha256": "bd45cd94e5872c7e8b553403335aafb2ca445b9490b74041f852fc24e8619a25",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test flattening of long options with equals sign\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"f\\\", \\\"file\\\", true, \\\"file\\\"); String[] args = {\\\"--file=test.txt\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"--file\\\", \\\"test.txt\\\"}\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test short option bursting\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"a\\\", false, \\\"a\\\").addOption(\\\"b\\\", false, \\\"b\\\"); String[] args = {\\\"-ab\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"-a\\\", \\\"-b\\\"}\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test stopAtNonOption behavior with non-option argument\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"arg1\\\", \\\"arg2\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);\",\n      \"oracle\": \"result should be {\\\"--\\\", \\\"arg1\\\", \\\"arg2\\\"}\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test single dash as argument\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"-\\\"}\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test short option with argument inside burst\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"f\\\", \\\"file\\\", true, \\\"file\\\"); String[] args = {\\\"-fvalue\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"-f\\\", \\\"value\\\"}\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test stopAtNonOption with long option without argument\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"v\\\", \\\"verbose\\\", false, \\\"verbose\\\"); String[] args = {\\\"--verbose\\\", \\\"non-opt\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);\",\n      \"oracle\": \"result should be {\\\"--verbose\\\", \\\"--\\\", \\\"non-opt\\\"}\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test unknown short option in burst mode without stopAtNonOption\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"a\\\", false, \\\"a\\\"); String[] args = {\\\"-ax\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"-a\\\", \\\"-ax\\\"}\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test unknown short option in burst mode with stopAtNonOption\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"a\\\", false, \\\"a\\\"); String[] args = {\\\"-ax\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);\",\n      \"oracle\": \"result should be {\\\"-a\\\", \\\"--\\\", \\\"x\\\"}\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test empty arguments array\",\n      \"inputs\": \"Options options = new Options(); String[] args = {}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be empty array\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test long option without equals sign\",\n      \"inputs\": \"Options options = new Options().addOption(\\\"v\\\", \\\"version\\\", false, \\\"version\\\"); String[] args = {\\\"--version\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);\",\n      \"oracle\": \"result should be {\\\"--version\\\"}\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMScFa12CpMJ8DwQqk7vH04CV4Xouw4V4Ud76Sc34tjtLjvg7oaam6K+FyFIop7wqecmA8tdKF8eNbdW8ZghNJNx4/aDXPJMSzQ33FZdjy3WD+gpICLHzRkGmJJMfGfInM5c58EVCmqcT0Qa3MN/hsQW96BBymp8hAlNj6/OAJtch8k2OXI81My64MjEBPWvQ51iO8357XU7ahcUe96Hc31Sg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1169,
+        "candidatesTokenCount": 1065,
+        "totalTokenCount": 2234,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1169
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "xAMJa4zOC5O20-kP_N6t6A0"
+    }
+  },
+  "latency_seconds": 18.209969499999943,
+  "finished_utc": "2026-11-27T04:15:16.717068+00:00",
+  "usage": {
+    "promptTokenCount": 1169,
+    "candidatesTokenCount": 1065,
+    "totalTokenCount": 2234,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1169
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7559,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

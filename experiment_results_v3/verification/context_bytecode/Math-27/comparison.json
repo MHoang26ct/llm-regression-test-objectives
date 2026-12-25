@@ -1,0 +1,18 @@
+{
+  "case": "Math-27",
+  "raw_sha256": "aa43f80c6d4c81fa6c6f0becbbb9d3b30120c3db787ce438859d2a9804654ddf",
+  "sanitized_sha256": "e07fc831e42683b3febe99029c41adf5ac242cba5629b3bf3cd8be3124771fb5",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math3/fraction/Fraction.class": "3b5c25dd95d7ce2cf251a05007fc62439713e209ed0f3279ec86bef5f32047c1"
+    },
+    "sanitized": {
+      "org/apache/commons/math3/fraction/Fraction.class": "3b5c25dd95d7ce2cf251a05007fc62439713e209ed0f3279ec86bef5f32047c1"
+    }
+  },
+  "identical_bytecode": true
+}

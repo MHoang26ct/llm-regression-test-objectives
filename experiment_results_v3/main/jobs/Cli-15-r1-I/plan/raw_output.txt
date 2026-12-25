@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify addOption correctly registers an option and its triggers",
+      "inputs": "Create WriteableCommandLineImpl, create a mock Option with preferred name 'test' and trigger 't', call addOption(option)",
+      "oracle": "getOption('test') and getOption('t') should return the same option instance"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify addValue correctly stores and retrieves values for an option",
+      "inputs": "Create WriteableCommandLineImpl, call addValue(option, 'val1'), call addValue(option, 'val2')",
+      "oracle": "getUndefaultedValues(option) should return a list containing ['val1', 'val2']"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify addSwitch throws exception when adding the same switch twice",
+      "inputs": "Create WriteableCommandLineImpl, call addSwitch(option, true), call addSwitch(option, false)",
+      "oracle": "The second call to addSwitch should throw IllegalStateException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify getSwitch returns correct value including defaults",
+      "inputs": "Create WriteableCommandLineImpl, call setDefaultSwitch(option, true), call getSwitch(option, null)",
+      "oracle": "getSwitch should return true"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify getValues merges default values correctly when value list is smaller",
+      "inputs": "Create WriteableCommandLineImpl, call addValue(option, 'val1'), call setDefaultValues(option, ['val1', 'val2']), call getValues(option, null)",
+      "oracle": "The returned list should contain ['val1', 'val2']"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getProperty returns default value when property is missing",
+      "inputs": "Create WriteableCommandLineImpl, call getProperty(option, 'nonexistent', 'default')",
+      "oracle": "The returned value should be 'default'"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify addProperty stores property correctly for an option",
+      "inputs": "Create WriteableCommandLineImpl, call addProperty(option, 'k', 'v'), call getProperty(option, 'k', null)",
+      "oracle": "The returned value should be 'v'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify looksLikeOption identifies valid prefixes",
+      "inputs": "Create WriteableCommandLineImpl with rootOption having prefix '-', call looksLikeOption('-test')",
+      "oracle": "The method should return true"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify toString formats arguments with spaces correctly",
+      "inputs": "Create WriteableCommandLineImpl with arguments ['arg1', 'arg with space'], call toString()",
+      "oracle": "The output string should be 'arg1 \"arg with space\"'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getProperties returns correct keyset",
+      "inputs": "Create WriteableCommandLineImpl, call addProperty(option, 'k1', 'v1'), call getProperties(option)",
+      "oracle": "The returned set should contain 'k1'"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getUndefaultedValues returns empty list for unknown option",
+      "inputs": "Create WriteableCommandLineImpl, call getUndefaultedValues(unknownOption)",
+      "oracle": "The returned list should be empty"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify getOption returns null for unregistered trigger",
+      "inputs": "Create WriteableCommandLineImpl, call getOption('unknown')",
+      "oracle": "The returned value should be null"
+    }
+  ]
+}

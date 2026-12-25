@@ -1,0 +1,62 @@
+{
+  "attempt": 12,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:39:15.130279+00:00",
+  "input_token_estimate": 2361,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9817,
+  "request_sha256": "752ce3a65a88e501b16b390c418d0451b2f6f46e2ad75189b21fd051366c275a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getValue returns the correct value set during initialization\",\n      \"inputs\": \"Create a subclass of ValuedEnum with name 'Test' and value 5. Call getValue().\",\n      \"oracle\": \"The returned integer should be 5.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify getEnum throws IllegalArgumentException when class is null\",\n      \"inputs\": \"Call ValuedEnum.getEnum(null, 10).\",\n      \"oracle\": \"An IllegalArgumentException with message 'The Enum Class must not be null' is thrown.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify getEnum returns null when value does not exist in the enum class\",\n      \"inputs\": \"Define a dummy enum class with no items. Call getEnum on that class with any integer.\",\n      \"oracle\": \"The method should return null.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify compareTo returns 0 when comparing the same object\",\n      \"inputs\": \"Create an instance 'e1'. Call e1.compareTo(e1).\",\n      \"oracle\": \"The result should be 0.\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify compareTo throws ClassCastException for different enum classes\",\n      \"inputs\": \"Create instances of two different ValuedEnum subclasses. Call compareTo between them.\",\n      \"oracle\": \"A ClassCastException should be thrown.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify compareTo works correctly for same class instances\",\n      \"inputs\": \"Create two instances of the same subclass with values 10 and 20. Call compareTo.\",\n      \"oracle\": \"10.compareTo(20) should return a negative value, 20.compareTo(10) a positive value.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify toString returns correctly formatted string\",\n      \"inputs\": \"Create an instance with name 'Test' and value 1. Call toString().\",\n      \"oracle\": \"The result should match the pattern 'ShortClassName[Test=1]'.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify compareTo throws NullPointerException when parameter is null\",\n      \"inputs\": \"Call compareTo(null) on a ValuedEnum instance.\",\n      \"oracle\": \"A NullPointerException should be thrown.\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify getValueInOtherClassLoader works via reflection\",\n      \"inputs\": \"Simulate two instances of the same class loaded by different loaders (or mock behavior) where names match but class objects differ.\",\n      \"oracle\": \"compareTo should return the difference of the values.\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNMKcSXYJl3JISz6JUb33GJPD9o4CDHKLcEeCNztJZKEcLe5nV0tJVzNpJUavd1D2miMUyjlD0N5OJuf7YCzP5mn9/rFZPe+s2zsBxd81qAFvr8MfmOC3OQ47KXROcnSuq3AD+9mxDdp33OI82GWqn+5g4V5QYDgUucRFdBJIe7R5l3P1HL+d/XufqsiK72Yt+dDX23pr1qFwSVrKuUz0pPfw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2361,
+        "candidatesTokenCount": 674,
+        "totalTokenCount": 3035,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2361
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Y_sIa_GeJcD71e8P3ZKe4QU"
+    }
+  },
+  "latency_seconds": 3.0447878749999973,
+  "finished_utc": "2026-11-27T03:39:18.175424+00:00",
+  "usage": {
+    "promptTokenCount": 2361,
+    "candidatesTokenCount": 674,
+    "totalTokenCount": 3035,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2361
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6405,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

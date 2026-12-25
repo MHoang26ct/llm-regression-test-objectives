@@ -1,0 +1,68 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000003",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R10_ATM_01",
+          "technique": "EP",
+          "description": "Entering correct PIN transitions to PIN_VERIFIED",
+          "expected_outcome": "transitions to PIN_VERIFIED",
+          "evidence": "matching PIN transitions to PIN_VERIFIED"
+        },
+        {
+          "id": "R10_ATM_02",
+          "technique": "EP",
+          "description": "At 3 failed attempts, transitions to PIN_BLOCKED",
+          "expected_outcome": "transitions to PIN_BLOCKED",
+          "evidence": "at 3 failed attempts, transitions to PIN_BLOCKED"
+        },
+        {
+          "id": "R10_ATM_03",
+          "technique": "BVA",
+          "description": "Withdrawal amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500",
+          "expected_outcome": "Validates amount multiples and limits",
+          "evidence": "amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500"
+        },
+        {
+          "id": "R10_ATM_04",
+          "technique": "EP",
+          "description": "If amount greater than balance, returns INSUFFICIENT_FUNDS",
+          "expected_outcome": "INSUFFICIENT_FUNDS",
+          "evidence": "If amount > balance -> INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "R10_ATM_05",
+          "technique": "EP",
+          "description": "If amount greater than dailyLimitRemaining, returns DAILY_LIMIT_EXCEEDED",
+          "expected_outcome": "DAILY_LIMIT_EXCEEDED",
+          "evidence": "if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED"
+        },
+        {
+          "id": "R10_ATM_06",
+          "technique": "EP",
+          "description": "If valid, deducts from balance and dailyLimitRemaining and returns SUCCESS",
+          "expected_outcome": "SUCCESS",
+          "evidence": "if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS"
+        },
+        {
+          "id": "R10_ATM_07",
+          "technique": "STT",
+          "description": "In other card states, withdrawal returns CARD_NOT_VERIFIED",
+          "expected_outcome": "CARD_NOT_VERIFIED",
+          "evidence": "In other card states, withdrawal returns CARD_NOT_VERIFIED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000003.json"
+  },
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000004.json"
+}

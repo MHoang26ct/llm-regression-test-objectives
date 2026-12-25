@@ -1,0 +1,247 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000149",
+  "quality": {
+    "unit_id": "R01_Pagination",
+    "total_tests": 4,
+    "valid_tests": 4,
+    "invalid_tests": 0,
+    "total_gold_rules": 7,
+    "covered_rule_ids": [
+      "G-R01-P-LOW",
+      "G-R01-P-MIN",
+      "G-R01-S-HIGH",
+      "G-R01-S-LOW"
+    ],
+    "uncovered_rule_ids": [
+      "G-R01-DEF",
+      "G-R01-S-MAX",
+      "G-R01-S-MIN"
+    ],
+    "coverage": 0.5714285714285714,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_INVALID_PAGE_NEG",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-LOW"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_INVALID_SIZE_LOW",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-LOW"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_INVALID_SIZE_HIGH",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-HIGH"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_VALID_REQUEST",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-MIN"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R01_Pagination",
+      "total_tests": 4,
+      "valid_tests": 4,
+      "invalid_tests": 0,
+      "total_gold_rules": 7,
+      "covered_rule_ids": [
+        "G-R01-P-LOW",
+        "G-R01-P-MIN",
+        "G-R01-S-HIGH",
+        "G-R01-S-LOW"
+      ],
+      "uncovered_rule_ids": [
+        "G-R01-DEF",
+        "G-R01-S-MAX",
+        "G-R01-S-MIN"
+      ],
+      "coverage": 0.5714285714285714,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_INVALID_PAGE_NEG",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-LOW"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_INVALID_SIZE_LOW",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-LOW"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_INVALID_SIZE_HIGH",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-HIGH"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_VALID_REQUEST",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-MIN"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 4,
+        "denominator": 7
+      },
+      "valid_test_rate": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "strict_artifact_validity": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "structural_traceability": {
+        "numerator": 4,
+        "denominator": 4
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R01_BVA_01",
+          "technique": "BVA",
+          "description": "Verify page parameter with a value less than 0",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "page < 0"
+        },
+        {
+          "id": "R01_BVA_02",
+          "technique": "BVA",
+          "description": "Verify size parameter with a value less than 1",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "size < 1"
+        },
+        {
+          "id": "R01_BVA_03",
+          "technique": "BVA",
+          "description": "Verify size parameter with a value greater than 100",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "size > 100"
+        },
+        {
+          "id": "R01_EP_01",
+          "technique": "EP",
+          "description": "Verify valid page and size parameters within allowed ranges",
+          "expected_outcome": "Return 200 with a page of pets",
+          "evidence": "Valid requests return 200 with a page of pets"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000193.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_INVALID_PAGE_NEG",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_01"
+        ],
+        "rule_basis": "page < 0",
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T02_INVALID_SIZE_LOW",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_02"
+        ],
+        "rule_basis": "size < 1",
+        "inputs": {
+          "page": 0,
+          "size": 0
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T03_INVALID_SIZE_HIGH",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_03"
+        ],
+        "rule_basis": "size > 100",
+        "inputs": {
+          "page": 0,
+          "size": 101
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04_VALID_REQUEST",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_EP_01"
+        ],
+        "rule_basis": "Valid requests return 200 with a page of pets",
+        "inputs": {
+          "page": 0,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000194.json"
+}

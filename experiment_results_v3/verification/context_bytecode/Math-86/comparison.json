@@ -1,0 +1,20 @@
+{
+  "case": "Math-86",
+  "raw_sha256": "d61c068ad8ae7972b18b4b0dcc29f8c1e21f6d36b83b7a24abd09180ebad24a4",
+  "sanitized_sha256": "77b470f379af6bdf16acbec46c831718720b95f452f005a602d3125d03028584",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/linear/CholeskyDecompositionImpl$Solver.class": "5e366804bbb19e5e3bde5119c2b88900769d3410ce8820f5569169be91fba4c3",
+      "org/apache/commons/math/linear/CholeskyDecompositionImpl.class": "95af7328409f187e4de38d68e6d32b3644ccc5e4963d6bc7da00048b9cfd2935"
+    },
+    "sanitized": {
+      "org/apache/commons/math/linear/CholeskyDecompositionImpl$Solver.class": "5e366804bbb19e5e3bde5119c2b88900769d3410ce8820f5569169be91fba4c3",
+      "org/apache/commons/math/linear/CholeskyDecompositionImpl.class": "95af7328409f187e4de38d68e6d32b3644ccc5e4963d6bc7da00048b9cfd2935"
+    }
+  },
+  "identical_bytecode": true
+}

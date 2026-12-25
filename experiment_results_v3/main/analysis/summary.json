@@ -1,0 +1,245 @@
+{
+  "analyzed_utc": "2026-12-01T13:56:34.462880+00:00",
+  "phase": "main",
+  "status": "complete",
+  "scheduled_jobs": 240,
+  "bugs": 60,
+  "projects": [
+    "Cli",
+    "Lang",
+    "Math"
+  ],
+  "endpoint": "stable historical detection with recorded automated relevance audit",
+  "relevance_audit_metadata": {
+    "reviewer_role": "Automated assistant that also implemented the experiment; no independent human adjudicator",
+    "blinding": "Unblinded; condition and rule comments may be visible",
+    "policy": "Accept only stable candidates whose observed assertion or exception is directly attributable to the focal repair. Preserve all tests unchanged. Record uncertainty explicitly.",
+    "review_material": "Unchanged suite, stable fixed/buggy results and traces, fixed focal source and complete focal repair diff; evidence collected in audit_evidence/"
+  },
+  "pending_relevance_audits": [],
+  "margin": 0.05,
+  "point_estimate_I_minus_B2": -0.041666666666666664,
+  "bootstrap": {
+    "estimate": -0.041666666666666664,
+    "ci95": [
+      -0.1111111111111111,
+      0.014585129310344669
+    ],
+    "ci90": [
+      -0.0981504144004144,
+      0.007799564270152472
+    ],
+    "draws": 20000,
+    "seed": 20261127,
+    "resampling_unit": "focal class within fixed project",
+    "project_count": 3,
+    "bug_count": 60,
+    "class_count": 43,
+    "classes_per_project": {
+      "Lang": 14,
+      "Math": 18,
+      "Cli": 11
+    },
+    "warning": "Percentile intervals with few independent classes can under-cover; interpret with sensitivity bounds and no universal project claim."
+  },
+  "independent_class_conservative_bound": {
+    "estimate": -0.041666666666666664,
+    "ci95": [
+      -0.5164629621406854,
+      0.43312962880735206
+    ],
+    "radius": 0.47479629547401875,
+    "alpha": 0.05,
+    "assumption": "independent focal-class clusters; fixed projects"
+  },
+  "decision": "insufficient_precision",
+  "strong_claim_requires_both_intervals": true,
+  "summaries": {
+    "overall": {
+      "B2": {
+        "scheduled": 120,
+        "generated_suites": 116,
+        "detections": 12,
+        "candidate_detections": 12,
+        "compiled_fixed": 98,
+        "stable_fixed_pass": 45,
+        "conditional_branch_coverage_mean": 0.609100163862507,
+        "coverage_observed_suites": 44,
+        "failure_breakdown": {
+          "fixed_failing": 53,
+          "candidate_detection": 12,
+          "stable_no_detection": 32,
+          "compile_failure_fixed": 18,
+          "job_budget_exhausted": 4,
+          "compile_failure_buggy": 1
+        },
+        "api_attempts": 120,
+        "observed_price_equivalent_usd": 0.21847150000000004,
+        "conservative_price_equivalent_usd": 0.2784685,
+        "api_latency_seconds": 1071.4010919160005
+      },
+      "I": {
+        "scheduled": 120,
+        "generated_suites": 114,
+        "detections": 7,
+        "candidate_detections": 7,
+        "compiled_fixed": 89,
+        "stable_fixed_pass": 49,
+        "conditional_branch_coverage_mean": 0.5213031682141253,
+        "coverage_observed_suites": 47,
+        "failure_breakdown": {
+          "fixed_failing": 40,
+          "compile_failure_fixed": 25,
+          "stable_no_detection": 40,
+          "candidate_detection": 7,
+          "job_budget_exhausted": 3,
+          "compile_failure_buggy": 2,
+          "parse_or_structure_failure": 3
+        },
+        "api_attempts": 242,
+        "observed_price_equivalent_usd": 0.4620722500000001,
+        "conservative_price_equivalent_usd": 0.5144785,
+        "api_latency_seconds": 2124.090577821
+      }
+    },
+    "Cli": {
+      "B2": {
+        "scheduled": 40,
+        "generated_suites": 38,
+        "detections": 3,
+        "candidate_detections": 3,
+        "compiled_fixed": 30,
+        "stable_fixed_pass": 12,
+        "conditional_branch_coverage_mean": 0.5829583295492387,
+        "coverage_observed_suites": 11,
+        "failure_breakdown": {
+          "candidate_detection": 3,
+          "fixed_failing": 18,
+          "compile_failure_fixed": 8,
+          "job_budget_exhausted": 2,
+          "compile_failure_buggy": 1,
+          "stable_no_detection": 8
+        },
+        "api_attempts": 40,
+        "observed_price_equivalent_usd": 0.061879,
+        "conservative_price_equivalent_usd": 0.091877,
+        "api_latency_seconds": 558.8716141680009
+      },
+      "I": {
+        "scheduled": 40,
+        "generated_suites": 36,
+        "detections": 4,
+        "candidate_detections": 4,
+        "compiled_fixed": 29,
+        "stable_fixed_pass": 17,
+        "conditional_branch_coverage_mean": 0.4959430880772344,
+        "coverage_observed_suites": 15,
+        "failure_breakdown": {
+          "candidate_detection": 4,
+          "fixed_failing": 12,
+          "compile_failure_fixed": 7,
+          "job_budget_exhausted": 3,
+          "compile_failure_buggy": 2,
+          "stable_no_detection": 11,
+          "parse_or_structure_failure": 1
+        },
+        "api_attempts": 81,
+        "observed_price_equivalent_usd": 0.13579125000000003,
+        "conservative_price_equivalent_usd": 0.17950225,
+        "api_latency_seconds": 776.5922127069982
+      }
+    },
+    "Lang": {
+      "B2": {
+        "scheduled": 40,
+        "generated_suites": 40,
+        "detections": 5,
+        "candidate_detections": 5,
+        "compiled_fixed": 39,
+        "stable_fixed_pass": 19,
+        "conditional_branch_coverage_mean": 0.6440801095497963,
+        "coverage_observed_suites": 19,
+        "failure_breakdown": {
+          "fixed_failing": 20,
+          "stable_no_detection": 14,
+          "candidate_detection": 5,
+          "compile_failure_fixed": 1
+        },
+        "api_attempts": 40,
+        "observed_price_equivalent_usd": 0.0841805,
+        "conservative_price_equivalent_usd": 0.0841805,
+        "api_latency_seconds": 246.47435933099922
+      },
+      "I": {
+        "scheduled": 40,
+        "generated_suites": 38,
+        "detections": 2,
+        "candidate_detections": 2,
+        "compiled_fixed": 34,
+        "stable_fixed_pass": 16,
+        "conditional_branch_coverage_mean": 0.48215628836909064,
+        "coverage_observed_suites": 16,
+        "failure_breakdown": {
+          "fixed_failing": 18,
+          "stable_no_detection": 14,
+          "compile_failure_fixed": 4,
+          "parse_or_structure_failure": 2,
+          "candidate_detection": 2
+        },
+        "api_attempts": 80,
+        "observed_price_equivalent_usd": 0.1606225,
+        "conservative_price_equivalent_usd": 0.1660875,
+        "api_latency_seconds": 614.931758579
+      }
+    },
+    "Math": {
+      "B2": {
+        "scheduled": 40,
+        "generated_suites": 38,
+        "detections": 4,
+        "candidate_detections": 4,
+        "compiled_fixed": 29,
+        "stable_fixed_pass": 14,
+        "conditional_branch_coverage_mean": 0.582167393104468,
+        "coverage_observed_suites": 14,
+        "failure_breakdown": {
+          "fixed_failing": 15,
+          "compile_failure_fixed": 9,
+          "stable_no_detection": 10,
+          "candidate_detection": 4,
+          "job_budget_exhausted": 2
+        },
+        "api_attempts": 40,
+        "observed_price_equivalent_usd": 0.072412,
+        "conservative_price_equivalent_usd": 0.102411,
+        "api_latency_seconds": 266.0551184170003
+      },
+      "I": {
+        "scheduled": 40,
+        "generated_suites": 40,
+        "detections": 1,
+        "candidate_detections": 1,
+        "compiled_fixed": 26,
+        "stable_fixed_pass": 16,
+        "conditional_branch_coverage_mean": 0.5842251231874949,
+        "coverage_observed_suites": 16,
+        "failure_breakdown": {
+          "compile_failure_fixed": 14,
+          "stable_no_detection": 15,
+          "fixed_failing": 10,
+          "candidate_detection": 1
+        },
+        "api_attempts": 81,
+        "observed_price_equivalent_usd": 0.16565849999999996,
+        "conservative_price_equivalent_usd": 0.16888875,
+        "api_latency_seconds": 732.5666065350019
+      }
+    }
+  },
+  "source_hashes": {
+    "manifest": "d1dc0097a3183426374f4c4bd89eb8804706d3b0378e568f34e23ed28fbd20f9",
+    "schedule": "3c4d3b8c02b37c2b3824d11bc70dbccf49302a66b07905964b0aad78278369ff",
+    "analysis_code": "b56860390960a6c3569731e5e54e39abf862b3e5f961d85c7a9bbfcb905678ad",
+    "statistics_code": "7e648c2561280b693f37edc7ddc812031b6eebc6c865f718f1dbe2e9115e9a3b"
+  }
+}

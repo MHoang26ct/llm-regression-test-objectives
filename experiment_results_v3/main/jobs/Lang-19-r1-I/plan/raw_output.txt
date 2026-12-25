@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test decimal numeric entity unescaping",
+      "inputs": "input: \"&#65;\", index: 0",
+      "oracle": "out: 'A', return: 5"
+    },
+    {
+      "id": "R2",
+      "goal": "Test hexadecimal numeric entity unescaping",
+      "inputs": "input: \"&#x41;\", index: 0",
+      "oracle": "out: 'A', return: 6"
+    },
+    {
+      "id": "R3",
+      "goal": "Test supplementary character unescaping (> 0xFFFF)",
+      "inputs": "input: \"&#x1D306;\", index: 0",
+      "oracle": "out: \"\\uD834\\uDF06\", return: 8"
+    },
+    {
+      "id": "R4",
+      "goal": "Test input without semicolon at the end",
+      "inputs": "input: \"&#65\", index: 0",
+      "oracle": "out: 'A', return: 4"
+    },
+    {
+      "id": "R5",
+      "goal": "Test invalid character sequence (non-hex)",
+      "inputs": "input: \"&#xG;\", index: 0",
+      "oracle": "out: empty, return: 0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test index pointing to non-entity",
+      "inputs": "input: \"abc\", index: 0",
+      "oracle": "out: empty, return: 0"
+    },
+    {
+      "id": "R7",
+      "goal": "Test short input sequence that cannot be an entity",
+      "inputs": "input: \"&#\", index: 0",
+      "oracle": "out: empty, return: 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test hex entity missing digits",
+      "inputs": "input: \"&#x;\", index: 0",
+      "oracle": "out: empty, return: 0"
+    },
+    {
+      "id": "R9",
+      "goal": "Test uppercase hex prefix",
+      "inputs": "input: \"&#X41;\", index: 0",
+      "oracle": "out: 'A', return: 6"
+    },
+    {
+      "id": "R10",
+      "goal": "Test numeric entity at non-zero index",
+      "inputs": "input: \"test&#65;\", index: 4",
+      "oracle": "out: 'A', return: 5"
+    },
+    {
+      "id": "R11",
+      "goal": "Test hex entity with mixed case letters",
+      "inputs": "input: \"&#x1aF;\", index: 0",
+      "oracle": "out: 431, return: 7"
+    },
+    {
+      "id": "R12",
+      "goal": "Test numeric entity with trailing non-semicolon char",
+      "inputs": "input: \"&#65a\", index: 0",
+      "oracle": "out: 'A', return: 4"
+    }
+  ]
+}

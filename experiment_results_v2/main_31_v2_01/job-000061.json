@@ -1,0 +1,225 @@
+{
+  "unit": "R02_PetAgeValidation",
+  "repeat": 4,
+  "condition": "B1",
+  "job_id": "job-000061",
+  "quality": {
+    "unit_id": "R02_PetAgeValidation",
+    "total_tests": 5,
+    "valid_tests": 4,
+    "invalid_tests": 1,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [
+      "G-R02-MAX30",
+      "G-R02-NULL"
+    ],
+    "uncovered_rule_ids": [
+      "G-R02-FUT",
+      "G-R02-OVER30",
+      "G-R02-TODAY"
+    ],
+    "coverage": 0.4,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-MAX30"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": false,
+        "errors": [
+          "Ambiguous age between 30th and 31st anniversaries"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "unsupported_oracle_domain"
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-NULL"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R02_PetAgeValidation",
+      "total_tests": 5,
+      "valid_tests": 4,
+      "invalid_tests": 1,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [
+        "G-R02-MAX30",
+        "G-R02-NULL"
+      ],
+      "uncovered_rule_ids": [
+        "G-R02-FUT",
+        "G-R02-OVER30",
+        "G-R02-TODAY"
+      ],
+      "coverage": 0.4,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-MAX30"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": false,
+          "errors": [
+            "Ambiguous age between 30th and 31st anniversaries"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "unsupported_oracle_domain"
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-NULL"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 4,
+        "denominator": 5
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2023-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2025-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1994-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1993-12-31"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": null
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000085.json"
+}

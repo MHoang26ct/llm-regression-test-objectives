@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/0c2646f0ebad9592d071/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-jar",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/jacoco/cli.jar",
+    "report",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/0c2646f0ebad9592d071/f/coverage.exec",
+    "--xml",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/0c2646f0ebad9592d071/f/coverage.xml",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f/target/classes/org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.class",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f/target/classes/org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver$1.class"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/0c2646f0ebad9592d071/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.17548841699999684,
+  "stdout": "[INFO] Loading execution data file /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/0c2646f0ebad9592d071/f/coverage.exec.\n[INFO] Analyzing 1 classes.\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T04:31:04.813338+00:00"
+}

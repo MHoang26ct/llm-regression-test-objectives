@@ -1,0 +1,49 @@
+{
+  "case": "Lang-53",
+  "project": "Lang",
+  "bug_id": "53",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "6e194bacd31277f7048be22980e552db03537decfaaa75aac935bf7364a7e230",
+  "revision_buggy": "2dfca4a424fe60e2bbb99cf5e0a5f9352142cc08",
+  "revision_fixed": "050fe8e916507c9716983868284d64e58c1b56d2",
+  "modified_classes": [
+    "org.apache.commons.lang.time.DateUtils"
+  ],
+  "started_utc": "2026-11-27T03:41:49.570206+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.time.DateUtils",
+  "source_relative": "src/java/org/apache/commons/lang/time/DateUtils.java",
+  "context_chars": 38600,
+  "source_sha256": "623e79e4a726cde46722f0fd50a946a3ff288bc66619ff107e90828053f02c97",
+  "package": "org.apache.commons.lang.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53b"
+  },
+  "finished_utc": "2026-11-27T03:42:10.865067+00:00"
+}

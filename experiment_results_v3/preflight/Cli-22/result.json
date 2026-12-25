@@ -1,0 +1,57 @@
+{
+  "case": "Cli-22",
+  "project": "Cli",
+  "bug_id": "22",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "32945bcab43655414643054cb130307f967d10818d53a2d63299bbd23f12c062",
+  "revision_buggy": "ae2ff1d12efd8f0f55bfa1febd8c77af4bb433c7",
+  "revision_fixed": "db4a638cf642fd7d031fcaebffa306b0a16ba771",
+  "modified_classes": [
+    "org.apache.commons.cli.PosixParser"
+  ],
+  "started_utc": "2026-11-27T03:36:45.413550+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.PosixParser",
+  "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+  "context_chars": 8805,
+  "source_sha256": "55e675a6f718a35b2d7cd6b5933f3e3254d9c81e72722f5ba8f7875456a6c6d1",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.ApplicationTest::testGroovy\norg.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.ApplicationTest::testGroovy",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.ApplicationTest::testGroovy\norg.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.ApplicationTest::testGroovy",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.cli.PosixParserTest::testStopAtExpectedArg",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-22b"
+  },
+  "finished_utc": "2026-11-27T03:37:03.241782+00:00"
+}

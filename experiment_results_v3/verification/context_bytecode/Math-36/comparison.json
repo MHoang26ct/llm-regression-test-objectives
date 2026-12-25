@@ -1,0 +1,18 @@
+{
+  "case": "Math-36",
+  "raw_sha256": "4be303646cbae50dc28a0cdcb86876697d4f34d7da05dd19c0ffd573518956ff",
+  "sanitized_sha256": "41064e2851d82952a19da6b5b88e2f7a4366ebf0f60380a0569c69f9d2b9fd7d",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/fraction/BigFraction.class": "cc205c7d28937230f7d6ec1f57cfe3b9cc3a62b4ab673c0aa1cabcd3c724b1fc"
+    },
+    "sanitized": {
+      "org/apache/commons/math/fraction/BigFraction.class": "cc205c7d28937230f7d6ec1f57cfe3b9cc3a62b4ab673c0aa1cabcd3c724b1fc"
+    }
+  },
+  "identical_bytecode": true
+}

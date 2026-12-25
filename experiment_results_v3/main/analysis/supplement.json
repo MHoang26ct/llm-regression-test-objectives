@@ -1,0 +1,2103 @@
+{
+  "created_utc": "2026-12-01T13:57:04.093987+00:00",
+  "scope": "Post-run descriptive supplement; frozen primary estimator unchanged",
+  "integrity_checks": {
+    "run_experiment_v3.py": true,
+    "evaluate_v3.py": true,
+    "v3_common.py": true,
+    "v3_junit_runner.java": true,
+    "prepare_v3.py": true,
+    "screen_v3.py": true,
+    "stats_v3.py": true,
+    "analyze_results_v3.py": true,
+    "simulate_design_v3.py": true,
+    "freeze_main_v3.py": true,
+    "EXPERIMENT_PROTOCOL_V3.md": true,
+    "PROTOCOL_AMENDMENTS_V3.md": true,
+    "manifest": true,
+    "schedule_has_exactly_all_job_rows": true,
+    "unique_job_ids": true,
+    "all_candidate_jobs_audited_once": true,
+    "no_job_token_cap_violation": true,
+    "all_context_hashes_match": true,
+    "global_attempt_cap_respected": true,
+    "global_reserved_unit_cap_respected": true,
+    "audit_hashes_match_collected_evidence": true,
+    "all_generated_suite_hashes_match": true,
+    "maintainer_test_output_absent_from_runtime": true,
+    "generation_attempt_numbers_unique": true
+  },
+  "all_integrity_checks_pass": true,
+  "audit_decisions": {
+    "accept": 19
+  },
+  "audit_sensitivity": {
+    "uncertain_jobs": 0,
+    "point_estimate_lower": -0.041666666666666664,
+    "point_estimate_upper": -0.041666666666666664,
+    "meaning": "Assign uncertain I=0/B2=1 for lower endpoint and I=1/B2=0 for upper endpoint; not sampling intervals."
+  },
+  "instruction_adherence": {
+    "all_suites_within_lexical_annotation_limit": true,
+    "lexical_annotation_limit_violations": [],
+    "catalog_id_lexical_check_all_pass": false,
+    "catalog_id_issues_count": 111,
+    "note": "Lexical descriptive checks; no post-hoc exclusion, repair or regeneration."
+  },
+  "catalog_id_lexical_issues": [
+    {
+      "job_id": "Lang-46-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-85-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-90-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-3-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-55-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-8-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-88-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-1-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-7-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-23-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-32-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-46-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-63-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-19-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-9-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-78-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-39-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-24-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-18-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-9-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-49-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-44-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-22-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-7-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-19-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-36-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-86-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-104-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-42-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-8-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-44-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-9-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-38-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-37-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-13-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-56-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-27-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-28-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-63-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-20-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-35-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-78-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-49-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-90-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-28-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-28-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-56-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-102-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-40-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-15-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-102-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-10-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-92-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-4-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-104-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-97-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-33-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-18-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-22-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-40-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-27-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-23-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-28-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-97-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-88-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-62-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-43-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-70-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-19-r0-I",
+      "allowed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-32-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-35-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-38-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-62-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-20-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-85-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-58-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-52-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-8-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-43-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-19-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-55-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-26-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-2-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-5-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-22-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-44-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-53-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-26-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-86-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-42-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-3-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-4-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-70-r1-I",
+      "allowed": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-36-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-44-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-33-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-9-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-24-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-4-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-53-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-74-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-13-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-52-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-9-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-39-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Lang-10-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-4-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Cli-22-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-58-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-74-r1-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    },
+    {
+      "job_id": "Math-92-r0-I",
+      "allowed": [
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9"
+      ],
+      "cited": []
+    }
+  ],
+  "metrics": {
+    "B2": {
+      "scheduled_jobs": 120,
+      "detections": 12,
+      "unique_detected_bugs_in_two_repetitions": 8,
+      "unique_bug_denominator": 60,
+      "input_tokens": 292180,
+      "output_and_thinking_tokens": 96951,
+      "generation_attempts": 120,
+      "retry_attempts": 0,
+      "attempt_statuses": {
+        "ok": 116,
+        "api_or_network_failure": 4
+      },
+      "returned_model_versions": {
+        "gemini-3.1-flash-lite": 116,
+        "<not returned>": 4
+      },
+      "median_generation_attempt_seconds": 4.0283632914997725,
+      "mean_generation_attempt_seconds": 8.928342432633336,
+      "mean_api_seconds_per_scheduled_job": 8.928342432633338,
+      "mean_observed_equivalent_usd_per_job": 0.0018205958333333337,
+      "mean_charged_equivalent_usd_per_job": 0.0023205708333333334,
+      "coverage_available": 44,
+      "conditional_coverage_median": 0.6191637630662021,
+      "lexical_test_annotation_count_range": [
+        2,
+        12
+      ],
+      "lexical_test_annotation_count_mean": 10.198275862068966
+    },
+    "I": {
+      "scheduled_jobs": 120,
+      "detections": 7,
+      "unique_detected_bugs_in_two_repetitions": 6,
+      "unique_bug_denominator": 60,
+      "input_tokens": 677281,
+      "output_and_thinking_tokens": 195168,
+      "generation_attempts": 242,
+      "retry_attempts": 5,
+      "attempt_statuses": {
+        "ok": 231,
+        "api_or_network_failure": 8,
+        "parse_or_structure_failure": 3
+      },
+      "returned_model_versions": {
+        "gemini-3.1-flash-lite": 234,
+        "<not returned>": 8
+      },
+      "median_generation_attempt_seconds": 3.9799919370000225,
+      "mean_generation_attempt_seconds": 8.777233792648762,
+      "mean_api_seconds_per_scheduled_job": 17.700754815175,
+      "mean_observed_equivalent_usd_per_job": 0.003850602083333334,
+      "mean_charged_equivalent_usd_per_job": 0.004287320833333333,
+      "coverage_available": 47,
+      "conditional_coverage_median": 0.4823529411764706,
+      "lexical_test_annotation_count_range": [
+        7,
+        12
+      ],
+      "lexical_test_annotation_count_mean": 11.201754385964913
+    }
+  },
+  "screening": {
+    "Lang": {
+      "considered": 47,
+      "selected": 20,
+      "exclusions": {
+        "focal_source_exceeds_context_limit": 23,
+        "development_focal_class": 4
+      }
+    },
+    "Math": {
+      "considered": 30,
+      "selected": 20,
+      "exclusions": {
+        "not_exactly_one_modified_class": 5,
+        "focal_source_exceeds_context_limit": 5
+      }
+    },
+    "Cli": {
+      "considered": 21,
+      "selected": 20,
+      "exclusions": {
+        "not_exactly_one_modified_class": 1
+      }
+    }
+  },
+  "environment": {
+    "python": "3.9.6",
+    "os": "macOS-26.7.3-arm64-arm-64bit"
+  },
+  "global_request_ledger": {
+    "created_utc": "2026-11-27T03:32:27.290523+00:00",
+    "scope": "fresh V3 only; excludes historical V2 ledger",
+    "authorization": "User requested running the V3 experiments; numeric limits are conservative operator-selected caps, not a user-quoted amount.",
+    "max_generation_attempts": 450,
+    "max_reserved_cost_units": 20000000,
+    "generation_attempts": 381,
+    "reserved_cost_units": 15275575
+  },
+  "generation_window_utc": [
+    "2026-11-27T03:57:16.079045+00:00",
+    "2026-11-27T05:10:28.486254+00:00"
+  ],
+  "source_hashes": {
+    "supplement_code": "c4fb79bcb57b8634b9fe0474e13de3bb7789d20d8a396b21573e2af4fa15f61f",
+    "primary_summary": "e4f61254587d3c2722a74cb61436b0e9aefe01dc58be7c47b19a2b1ad26fe800"
+  }
+}

@@ -1,0 +1,411 @@
+{
+  "call": 61,
+  "job_id": "job-000044",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R07_01\", \"technique\": \"STT\", \"description\": \"Transition from CREATED to PAID via PAY event\", \"expected_outcome\": \"Order state becomes PAID\", \"evidence\": \"From CREATED, PAY transitions to PAID\"}, {\"id\": \"R07_02\", \"technique\": \"STT\", \"description\": \"Transition from CREATED to CANCELLED via CANCEL event\", \"expected_outcome\": \"Order state becomes CANCELLED\", \"evidence\": \"From CREATED, CANCEL transitions to CANCELLED\"}, {\"id\": \"R07_03\", \"technique\": \"STT\", \"description\": \"Transition from PAID to FULFILLED via FULFILL event\", \"expected_outcome\": \"Order state becomes FULFILLED\", \"evidence\": \"From PAID, FULFILL transitions to FULFILLED\"}, {\"id\": \"R07_04\", \"technique\": \"STT\", \"description\": \"Transition from PAID to REFUNDED via CANCEL event\", \"expected_outcome\": \"Order state becomes REFUNDED\", \"evidence\": \"From PAID, CANCEL transitions to REFUNDED\"}, {\"id\": \"R07_05\", \"technique\": \"STT\", \"description\": \"Illegal state transition attempt from CREATED via FULFILL\", \"expected_outcome\": \"Throws IllegalStateException\", \"evidence\": \"any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R07_OrderLifecycle",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "CANCEL",
+                      "FULFILL"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "CREATED",
+                      "PAID",
+                      "FULFILLED",
+                      "CANCELLED",
+                      "REFUNDED"
+                    ],
+                    "type": "string"
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R07_OrderLifecycle",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R07-INV-CREATE-FULFILL",
+      "G-R07-T1-PAY",
+      "G-R07-T2-CANCEL",
+      "G-R07-T3-FULFILL",
+      "G-R07-T4-REFUND"
+    ],
+    "uncovered_rule_ids": [
+      "G-R07-INV-TERM"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_CREATED_TO_PAID",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_CREATED_TO_CANCELLED",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T2-CANCEL"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_PAID_TO_FULFILLED",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY",
+          "G-R07-T3-FULFILL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_PAID_TO_REFUNDED",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY",
+          "G-R07-T4-REFUND"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_ILLEGAL_CREATED_TO_FULFILL",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-INV-CREATE-FULFILL"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R07_OrderLifecycle",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R07-INV-CREATE-FULFILL",
+        "G-R07-T1-PAY",
+        "G-R07-T2-CANCEL",
+        "G-R07-T3-FULFILL",
+        "G-R07-T4-REFUND"
+      ],
+      "uncovered_rule_ids": [
+        "G-R07-INV-TERM"
+      ],
+      "coverage": 0.8333333333333334,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_CREATED_TO_PAID",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_CREATED_TO_CANCELLED",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T2-CANCEL"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_PAID_TO_FULFILLED",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY",
+            "G-R07-T3-FULFILL"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_PAID_TO_REFUNDED",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY",
+            "G-R07-T4-REFUND"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_ILLEGAL_CREATED_TO_FULFILL",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-INV-CREATE-FULFILL"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "structural_traceability": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:36:16.076017+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01_CREATED_TO_PAID\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R07_01\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from CREATED to PAID via PAY event\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"PAY\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"PAID\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T02_CREATED_TO_CANCELLED\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R07_02\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from CREATED to CANCELLED via CANCEL event\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"CANCEL\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CANCELLED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T03_PAID_TO_FULFILLED\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R07_01\\\", \\\"R07_03\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from PAID to FULFILLED via FULFILL event\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"PAY\\\", \\\"FULFILL\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"PAID\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"FULFILLED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T04_PAID_TO_REFUNDED\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R07_01\\\", \\\"R07_04\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from PAID to REFUNDED via CANCEL event\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"PAY\\\", \\\"CANCEL\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"PAID\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"REFUNDED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T05_ILLEGAL_CREATED_TO_FULFILL\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R07_05\\\"],\\n      \\\"rule_basis\\\": \\\"Illegal state transition attempt from CREATED via FULFILL\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"FULFILL\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CREATED\\\",\\n          \\\"exception\\\": \\\"IllegalStateException\\\"\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRNenwY4Vfh69wvNHtqrhAb4AOLkVILScRi80dhbIRY/MMcinH+g4+0UfHcv8m48aUJPkBI6qJaVsfXZnSSbmdUGBI9z1bo93tg31gZBVW8g8poJxESDc0ZS13D4CaExL1CSLpcZ27LtmkiAkzDdOVqQFpGWHGHtxDTdayPpBvUu8uokZcgrsyE=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 926,\n    \"candidatesTokenCount\": 736,\n    \"totalTokenCount\": 1662,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 926\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"MMD_apTVGvXw2roPheWu2QU\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 2.504257750000022,
+  "usage": {
+    "promptTokenCount": 926,
+    "candidatesTokenCount": 736,
+    "totalTokenCount": 1662,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 926
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_CREATED_TO_PAID",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [
+          "R07_01"
+        ],
+        "rule_basis": "Transition from CREATED to PAID via PAY event",
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T02_CREATED_TO_CANCELLED",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [
+          "R07_02"
+        ],
+        "rule_basis": "Transition from CREATED to CANCELLED via CANCEL event",
+        "inputs": {
+          "steps": [
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T03_PAID_TO_FULFILLED",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [
+          "R07_01",
+          "R07_03"
+        ],
+        "rule_basis": "Transition from PAID to FULFILLED via FULFILL event",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T04_PAID_TO_REFUNDED",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [
+          "R07_01",
+          "R07_04"
+        ],
+        "rule_basis": "Transition from PAID to REFUNDED via CANCEL event",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "REFUNDED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T05_ILLEGAL_CREATED_TO_FULFILL",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [
+          "R07_05"
+        ],
+        "rule_basis": "Illegal state transition attempt from CREATED via FULFILL",
+        "inputs": {
+          "steps": [
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CREATED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

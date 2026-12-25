@@ -1,0 +1,62 @@
+{
+  "attempt": 55,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:03:35.776736+00:00",
+  "input_token_estimate": 3644,
+  "max_output_tokens": 7990,
+  "reserved_cost_units": 51840,
+  "request_sha256": "399d269c1e0577502d28a98c60e375f03629a7df260e34e54d6dd2696252c027",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.builder; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { static class Empty {} static class A { int x = 1; int y = 2; } static class B { transient int x = 1; } @Test(expected = IllegalArgumentException.class) public void testConstructorEvenInitialValue() { new HashCodeBuilder(16, 37); } @Test(expected = IllegalArgumentException.class) public void testConstructorZeroMultiplier() { new HashCodeBuilder(17, 0); } @Test public void testReflectionHashCodeEmpty() { Assert.assertEquals(17, HashCodeBuilder.reflectionHashCode(new Empty())); } @Test public void testReflectionHashCodePrimitiveField() { Assert.assertEquals(630, HashCodeBuilder.reflectionHashCode(new A())); } @Test public void testReflectionHashCodeExcludedField() { Assert.assertEquals(630, HashCodeBuilder.reflectionHashCode(new A(), new String[]{\\\"y\\\"})); } @Test public void testAppendBooleanArray() { Assert.assertEquals(23315, new HashCodeBuilder().append(new boolean[]{true, false}).toHashCode()); } @Test public void testAppendNullArray() { Assert.assertEquals(629, new HashCodeBuilder().append((int[]) null).toHashCode()); } @Test public void testAppendDoubleValue() { long bits = Double.doubleToLongBits(1.0); int expected = 17 * 37 + (int) (bits ^ (bits >> 32)); Assert.assertEquals(expected, new HashCodeBuilder().append(1.0).toHashCode()); } @Test public void testReflectionHashCodeTransientDefault() { Assert.assertEquals(17, HashCodeBuilder.reflectionHashCode(new B())); } @Test public void testReflectionHashCodeTransientTrue() { Assert.assertEquals(630, HashCodeBuilder.reflectionHashCode(new B(), true)); } @Test public void testAppendSuper() { Assert.assertEquals(729, new HashCodeBuilder().appendSuper(100).toHashCode()); } @Test(expected = IllegalArgumentException.class) public void testReflectionHashCodeNull() { HashCodeBuilder.reflectionHashCode(null); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRM7p5Zb07KxQNhtmqoLsmTde82OFJeD9LV2fzH4tepdfdh+h0osG73RDa1GtH68ueIvz85XIXNe9pEyruAk9h1WWV1eScej8y+E62htxw2OR4XXPXAFXGFG7KFiCfRWjbh2TLXQ28Bq/zGVTIMGoKXKW3CmmgLUkI3LD+CDqo1Xq1V2ChZir2EXQLVK8cfv8y3jMTJdf4JlwLNBePV68w5kqQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3644,
+        "candidatesTokenCount": 497,
+        "totalTokenCount": 4141,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3644
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "GQEJa-6fF83n2roPsaCIuAU"
+    }
+  },
+  "latency_seconds": 4.987450416999991,
+  "finished_utc": "2026-11-27T04:03:40.769431+00:00",
+  "usage": {
+    "promptTokenCount": 3644,
+    "candidatesTokenCount": 497,
+    "totalTokenCount": 4141,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3644
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6626,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

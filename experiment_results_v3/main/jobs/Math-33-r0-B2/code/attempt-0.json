@@ -1,0 +1,62 @@
+{
+  "attempt": 329,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:56.815162+00:00",
+  "input_token_estimate": 3839,
+  "max_output_tokens": 9317,
+  "reserved_cost_units": 59997,
+  "request_sha256": "3b0e80b46a4801c93218f5618746f5cb49f1afe578d0fbd586aca6b755568fb2",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math3.optimization.linear;import org.junit.Assert;import org.junit.Test;import org.apache.commons.math3.linear.ArrayRealVector;import org.apache.commons.math3.optimization.GoalType;import java.util.ArrayList;import java.util.List;public class GeneratedRegressionTest {@Test public void testTableauInitialization() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0, 1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0, 1.0}, Relationship.LEQ, 1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(1, tableau.getNumSlackVariables());Assert.assertEquals(0, tableau.getNumArtificialVariables());Assert.assertEquals(4, tableau.getWidth());}@Test public void testNormalizeConstraints() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0}, Relationship.GEQ, -1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);List<LinearConstraint> normalized = tableau.normalizeConstraints(constraints);Assert.assertEquals(Relationship.LEQ, normalized.get(0).getRelationship());Assert.assertEquals(1.0, normalized.get(0).getValue(), 1e-6);}@Test public void testGetBasicRow() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0}, Relationship.EQ, 1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertNotNull(tableau.getBasicRow(2));}@Test public void testDivideRow() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{2.0}, Relationship.EQ, 4.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);tableau.divideRow(1, 2.0);Assert.assertEquals(1.0, tableau.getEntry(1, 1), 1e-6);Assert.assertEquals(2.0, tableau.getEntry(1, tableau.getWidth() - 1), 1e-6);}@Test public void testSubtractRow() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0}, Relationship.EQ, 1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);tableau.subtractRow(1, 1, 0.5);Assert.assertEquals(0.5, tableau.getEntry(1, 1), 1e-6);}@Test public void testIsOptimal() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0}, Relationship.LEQ, 1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MINIMIZE, true, 1e-6);Assert.assertTrue(tableau.isOptimal());}@Test public void testArtificialVariablesCount() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1.0}, 0.0);List<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0}, Relationship.GEQ, 1.0));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(1, tableau.getNumArtificialVariables());}@Test public void testGetInvertedCoefficientSum() {ArrayRealVector vec = new ArrayRealVector(new double[]{1.0, -2.0, 3.0});double sum = SimplexTableau.getInvertedCoefficientSum(vec);Assert.assertEquals(-2.0, sum, 1e-6);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3u0tOprTQb6m4KlbZduwwaxdvN3bb6bcamutznniyAlmsuY4Hp9xtL3dX4uPZ/OvdhwOPk0akSq7AS8Qtgn9C5GpTDKUGKlgLpVKK6t4vxLT7i0ZeE11r1T485N1WTAuf/n4qqHEnNGMEENEVJTDlPa/8W9VIe8WX+Eztg6su5nQ/Lh8Xb6edIYpfGsp7uZLlbSiZnvVZ6FKqmcRe3p9d15XA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3839,
+        "candidatesTokenCount": 1076,
+        "totalTokenCount": 4915,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3839
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "1Q0Ja-DEF_GZ0-kPp8_GGA"
+    }
+  },
+  "latency_seconds": 4.441564042000209,
+  "finished_utc": "2026-11-27T04:58:01.261076+00:00",
+  "usage": {
+    "promptTokenCount": 3839,
+    "candidatesTokenCount": 1076,
+    "totalTokenCount": 4915,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3839
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10295,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

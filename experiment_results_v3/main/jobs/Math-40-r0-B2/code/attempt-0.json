@@ -1,0 +1,62 @@
+{
+  "attempt": 214,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:35:57.291727+00:00",
+  "input_token_estimate": 2696,
+  "max_output_tokens": 9508,
+  "reserved_cost_units": 60000,
+  "request_sha256": "e6f83868b9af59989db9459ad49665c1c7597fb32ab3fe3ae105c7a20a530514",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis.solvers;import org.apache.commons.math.analysis.UnivariateFunction;import org.junit.Assert;import org.junit.Test;public class GeneratedRegressionTest {@Test public void testSolveLinear() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 2.0;double result = solver.solve(100, f, 0.0, 5.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(2.0, result, 1e-10);}@Test public void testSolveQuadratic() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> (x - 1.0) * (x + 1.0);double result = solver.solve(100, f, 0.0, 2.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(1.0, result, 1e-10);}@Test public void testAllowedSideLeft() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 2.0;double result = solver.solve(100, f, 0.0, 5.0, AllowedSolution.LEFT_SIDE);Assert.assertTrue(result <= 2.0);}@Test public void testAllowedSideRight() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 2.0;double result = solver.solve(100, f, 0.0, 5.0, AllowedSolution.RIGHT_SIDE);Assert.assertTrue(result >= 2.0);}@Test public void testStartValueInsideBracketing() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 2.0;double result = solver.solve(100, f, 0.0, 5.0, 2.5, AllowedSolution.ANY_SIDE);Assert.assertEquals(2.0, result, 1e-10);}@Test public void testMaximalOrderConstraint() {try {new BracketingNthOrderBrentSolver(1e-6, 1);Assert.fail(\\\"Should have thrown NumberIsTooSmallException\\\");} catch (Exception e) {Assert.assertTrue(e instanceof org.apache.commons.math.exception.NumberIsTooSmallException);}}@Test public void testNoBracketing() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x * x + 1.0;try {solver.solve(100, f, 0.0, 1.0, AllowedSolution.ANY_SIDE);Assert.fail(\\\"Should have thrown NoBracketingException\\\");} catch (Exception e) {Assert.assertTrue(e instanceof org.apache.commons.math.exception.NoBracketingException);}}@Test public void testFunctionValueAccuracy() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 1e-10, 1e-2, 5);UnivariateFunction f = x -> x - 2.0;double result = solver.solve(100, f, 0.0, 5.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(2.0, result, 1e-2);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uIU8dR3XZuo45ISqVgJNld7G3Vx/Hp3bBjyeBnf055wiLzdadWkR+mPU9vNGTLqCMQAKB5j9ofO5YPppP34kvPsidDopKE08Z6GSZ8LFrtsuTop+DmWGwabMBTG5ZznriWF1LlflZ9OI15oU8W6tftiK6iqqAq1imh1J83S3HZrLRTK8aIJVvVjGThDBwBEmzeQuswzeFjzPIlBP6imXUW1g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2696,
+        "candidatesTokenCount": 853,
+        "totalTokenCount": 3549,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2696
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "rQgJa73WLpG31e8P9PibgQs"
+    }
+  },
+  "latency_seconds": 2.7322062919997734,
+  "finished_utc": "2026-11-27T04:36:00.028793+00:00",
+  "usage": {
+    "promptTokenCount": 2696,
+    "candidatesTokenCount": 853,
+    "totalTokenCount": 3549,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2696
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7814,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

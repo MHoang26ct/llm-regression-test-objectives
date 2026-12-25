@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-74-r1-B2",
+  "case": "Math-74",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T05:07:10.100152+00:00",
+  "status": "ok",
+  "charged_units": 6282,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T05:08:05.371183+00:00",
+  "source_sha256": "25be421b961778f0a255dc4739226f9c5646feb88390e00b1481ea8f88d8d5bd",
+  "evaluation_classification": "fixed_failing"
+}

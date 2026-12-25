@@ -1,0 +1,13 @@
+{
+  "job_id": "Cli-5-r0-B2",
+  "case": "Cli-5",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:51:48.002961+00:00",
+  "status": "ok",
+  "charged_units": 2925,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:51:52.928488+00:00",
+  "source_sha256": "735ef94142986c65da921e04da3e8287643bb400624f1e8475e4f75c523108a1",
+  "evaluation_classification": "fixed_failing"
+}

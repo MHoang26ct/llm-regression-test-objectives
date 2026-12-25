@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/8837d5600894da3794bf/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-jar",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/jacoco/cli.jar",
+    "report",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/8837d5600894da3794bf/f/coverage.exec",
+    "--xml",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/8837d5600894da3794bf/f/coverage.xml",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27f/target/classes/org/apache/commons/math3/fraction/Fraction.class"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/8837d5600894da3794bf/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.17695020900009695,
+  "stdout": "[INFO] Loading execution data file /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/8837d5600894da3794bf/f/coverage.exec.\n[INFO] Analyzing 1 classes.\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T04:36:35.592563+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 151,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:25:25.759525+00:00",
+  "input_token_estimate": 3814,
+  "max_output_tokens": 9321,
+  "reserved_cost_units": 59996,
+  "request_sha256": "5a7f6c7f60ec0fa1ac3f91bbc67377941112ac9e69c9e0ae08d89690bb6500a9",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.time; import org.junit.Test; import org.junit.Assert; import java.util.TimeZone; public class GeneratedRegressionTest { @Test public void testFormatDurationHMS() { Assert.assertEquals(\\\"0:00:01.000\\\", DurationFormatUtils.formatDurationHMS(1000)); Assert.assertEquals(\\\"1:01:01.001\\\", DurationFormatUtils.formatDurationHMS(3661001)); } @Test public void testFormatDurationISO() { Assert.assertEquals(\\\"P0Y0M0DT0H0M1.000S\\\", DurationFormatUtils.formatDurationISO(1000)); } @Test public void testFormatDurationBasic() { Assert.assertEquals(\\\"1 days\\\", DurationFormatUtils.formatDuration(86400000L, \\\"d' days'\\\")); Assert.assertEquals(\\\"24 hours\\\", DurationFormatUtils.formatDuration(86400000L, \\\"H' hours'\\\")); } @Test public void testFormatDurationWords() { String result = DurationFormatUtils.formatDurationWords(86400000L + 3600000L, true, true); Assert.assertEquals(\\\"1 day 1 hour\\\", result); } @Test public void testFormatPeriodISO() { long start = 0L; long end = 1000L; Assert.assertEquals(\\\"P0Y0M0DT0H0M1.000S\\\", DurationFormatUtils.formatPeriodISO(start, end)); } @Test public void testFormatPeriodEdgeCases() { long start = 0L; long end = 0L; Assert.assertEquals(\\\"0\\\", DurationFormatUtils.formatPeriod(start, end, \\\"s\\\")); } @Test public void testFormatPeriodMonths() { long start = 0L; long end = 2629746000L; Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatPeriod(start, end, \\\"M\\\")); } @Test public void testFormatPeriodDays() { long start = 0L; long end = 86400000L * 2; Assert.assertEquals(\\\"2\\\", DurationFormatUtils.formatPeriod(start, end, \\\"d\\\")); } @Test public void testFormatDurationPadding() { Assert.assertEquals(\\\"01\\\", DurationFormatUtils.formatDuration(1000, \\\"ss\\\", true)); Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatDuration(1000, \\\"ss\\\", false)); } @Test public void testTokenContains() { Assert.assertTrue(DurationFormatUtils.Token.containsTokenWithValue(DurationFormatUtils.lexx(\\\"d\\\"), DurationFormatUtils.d)); Assert.assertFalse(DurationFormatUtils.Token.containsTokenWithValue(DurationFormatUtils.lexx(\\\"d\\\"), DurationFormatUtils.H)); } @Test public void testFormatDurationMilliseconds() { Assert.assertEquals(\\\"005\\\", DurationFormatUtils.formatDuration(5, \\\"SSS\\\", true)); Assert.assertEquals(\\\"5\\\", DurationFormatUtils.formatDuration(5, \\\"SSS\\\", false)); } @Test public void testFormatPeriodLarge() { long start = 0L; long end = 31536000000L; Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatPeriod(start, end, \\\"y\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNnRaC27UtaW6Cu6ylRIbS3Sgu4V39wgtd1C3ADEv+1+m+xw4QxQ6v9frlk3DNAlWoeoD8d3sejabAZ72pRGJuMPDCwF2gsANA3w4rwUh45+4z5uhTfiFDUGw1iEapKJImvLmM6YtCmzf63pWmutESKRxHbzd7jKR7f9ZJG23i6CToV3dEZ0Xk3QR/21sWs5b4F1r2+pu0QpWyGj6oTfOP/qQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3814,
+        "candidatesTokenCount": 773,
+        "totalTokenCount": 4587,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3814
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "NgYJa9noEK3Z9tMP9Jvv8Ao"
+    }
+  },
+  "latency_seconds": 3.2117821669999103,
+  "finished_utc": "2026-11-27T04:25:28.973397+00:00",
+  "usage": {
+    "promptTokenCount": 3814,
+    "candidatesTokenCount": 773,
+    "totalTokenCount": 4587,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3814
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8452,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

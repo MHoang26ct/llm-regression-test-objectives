@@ -1,0 +1,20 @@
+{
+  "case": "Math-90",
+  "raw_sha256": "0c05768b681c96420a62d9f18666ce134c9f420a3e373f9e246048a4d9e9e916",
+  "sanitized_sha256": "32b26f36bc9dd07fbd04163633f34790a5e3563097917fa8168bc34f939f0914",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/stat/Frequency$NaturalComparator.class": "2080c740fcb77cf5df1b2f237aa18e361beb288d21c596ade3bc90b71bae02ca",
+      "org/apache/commons/math/stat/Frequency.class": "276664d56c689c7d5d40baecdf899f6f70cf2a4c0b8d15fd1f0a26e556e47920"
+    },
+    "sanitized": {
+      "org/apache/commons/math/stat/Frequency$NaturalComparator.class": "2080c740fcb77cf5df1b2f237aa18e361beb288d21c596ade3bc90b71bae02ca",
+      "org/apache/commons/math/stat/Frequency.class": "276664d56c689c7d5d40baecdf899f6f70cf2a4c0b8d15fd1f0a26e556e47920"
+    }
+  },
+  "identical_bytecode": true
+}

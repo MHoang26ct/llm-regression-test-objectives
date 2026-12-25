@@ -1,0 +1,309 @@
+{
+  "call": 45,
+  "job_id": "job-000033",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R02_PetAgeValidation: Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Choose an explicit precondition.referenceDate representing today; birthDate is a date or null. Avoid dates strictly between the 30th and 31st anniversaries and leap-day anniversary ambiguity. Status maps accepted/rejected to 200/400.\nIn this single response, apply all applicable techniques among EP, BVA, DTT and STT to design tests. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"status\": {\"enum\": [200, 400], \"type\": \"number\"}}, \"required\": [\"status\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"birthDate\": {\"format\": \"date\", \"type\": [\"string\", \"null\"]}}, \"required\": [\"birthDate\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"referenceDate\": {\"format\": \"date\", \"type\": \"string\"}}, \"required\": [\"referenceDate\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R02_PetAgeValidation\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R02_PetAgeValidation",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "birthDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                }
+              },
+              "required": [
+                "birthDate"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {
+                "referenceDate": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "referenceDate"
+              ],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    200,
+                    400
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R02_PetAgeValidation",
+    "total_tests": 4,
+    "valid_tests": 2,
+    "invalid_tests": 2,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [],
+    "uncovered_rule_ids": [
+      "G-R02-FUT",
+      "G-R02-MAX30",
+      "G-R02-NULL",
+      "G-R02-OVER30",
+      "G-R02-TODAY"
+    ],
+    "coverage": 0.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T001",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 1,
+        "id": "T002",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 2,
+        "id": "T003",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "wrong_oracle"
+      },
+      {
+        "index": 3,
+        "id": "T004",
+        "valid": false,
+        "errors": [
+          "Ambiguous age between 30th and 31st anniversaries"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "unsupported_oracle_domain"
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R02_PetAgeValidation",
+      "total_tests": 4,
+      "valid_tests": 2,
+      "invalid_tests": 2,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [],
+      "uncovered_rule_ids": [
+        "G-R02-FUT",
+        "G-R02-MAX30",
+        "G-R02-NULL",
+        "G-R02-OVER30",
+        "G-R02-TODAY"
+      ],
+      "coverage": 0.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T001",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 1,
+          "id": "T002",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 2,
+          "id": "T003",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "wrong_oracle"
+        },
+        {
+          "index": 3,
+          "id": "T004",
+          "valid": false,
+          "errors": [
+            "Ambiguous age between 30th and 31st anniversaries"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "unsupported_oracle_domain"
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 2,
+        "denominator": 4
+      },
+      "strict_artifact_validity": {
+        "numerator": 2,
+        "denominator": 4
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:35:21.802825+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T001\\\",\\n      \\\"requirement_id\\\": \\\"R02_PetAgeValidation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"birthDate\\\": \\\"2020-01-01\\\"\\n      },\\n      \\\"precondition\\\": {\\n        \\\"referenceDate\\\": \\\"2024-01-01\\\"\\n      },\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T002\\\",\\n      \\\"requirement_id\\\": \\\"R02_PetAgeValidation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"birthDate\\\": \\\"2025-01-01\\\"\\n      },\\n      \\\"precondition\\\": {\\n        \\\"referenceDate\\\": \\\"2024-01-01\\\"\\n      },\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T003\\\",\\n      \\\"requirement_id\\\": \\\"R02_PetAgeValidation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"birthDate\\\": \\\"1990-01-01\\\"\\n      },\\n      \\\"precondition\\\": {\\n        \\\"referenceDate\\\": \\\"2024-01-01\\\"\\n      },\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T004\\\",\\n      \\\"requirement_id\\\": \\\"R02_PetAgeValidation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"birthDate\\\": \\\"1993-01-02\\\"\\n      },\\n      \\\"precondition\\\": {\\n        \\\"referenceDate\\\": \\\"2024-01-01\\\"\\n      },\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROK/pduGcuBdiBoogbS/ONvAyoHNXtWkjoBp6itASB+eBCo+wGRuaCInt32rWYXbx/olzhuhQvwLVmjY7l+UmEhc10OVG9hz/OAnoC4y2mPTkb8skOGp0UAN5ALzJ3YeJZ5thMwbg0UZf5IAFvrgeOuLz1ft4eq6OuvuU8mN/KDk0Bhk2XLt8g=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 542,\n    \"candidatesTokenCount\": 512,\n    \"totalTokenCount\": 1054,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 542\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"-r__armbOYO-vr0P_7St-QE\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 2.968283833000001,
+  "usage": {
+    "promptTokenCount": 542,
+    "candidatesTokenCount": 512,
+    "totalTokenCount": 1054,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 542
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T001",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2020-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T002",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2025-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T003",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1990-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T004",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1993-01-02"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

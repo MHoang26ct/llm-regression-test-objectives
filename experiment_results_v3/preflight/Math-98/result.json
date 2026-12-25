@@ -1,0 +1,19 @@
+{
+  "case": "Math-98",
+  "project": "Math",
+  "bug_id": "98",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "0eff33cfce6f4634356c27db66e18985a8f40edfd5fa751e178ed0cd59545c03",
+  "revision_buggy": "87e066ad31da8a3f92754e60cbd7b02a435d6188",
+  "revision_fixed": "6f4e48d42aa880e7ba49ff651aa701313e1aec31",
+  "modified_classes": [
+    "org.apache.commons.math.linear.BigMatrixImpl",
+    "org.apache.commons.math.linear.RealMatrixImpl"
+  ],
+  "started_utc": "2026-11-27T03:36:52.245218+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:36:52.245700+00:00"
+}

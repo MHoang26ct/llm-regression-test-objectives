@@ -1,0 +1,18 @@
+{
+  "case": "Lang-55",
+  "raw_sha256": "5989e2f623006bd0ef625348b6c9ca07fc618609eae545824ec9aba8204ded5f",
+  "sanitized_sha256": "92da13dc2509fa90291784d20b0498024b39ce121c46632db1e234e8462af5d7",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang/time/StopWatch.class": "ab323b3e054509b13bc99b49b91c97633ce01e9904a1c7c63b152e8fb5847061"
+    },
+    "sanitized": {
+      "org/apache/commons/lang/time/StopWatch.class": "ab323b3e054509b13bc99b49b91c97633ce01e9904a1c7c63b152e8fb5847061"
+    }
+  },
+  "identical_bytecode": true
+}

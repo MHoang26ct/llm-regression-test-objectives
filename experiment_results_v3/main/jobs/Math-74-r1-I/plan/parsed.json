@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getter and setter for safety parameter",
+      "inputs": "setSafety(0.85); getSafety()",
+      "oracle": "return 0.85"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getter and setter for minReduction parameter",
+      "inputs": "setMinReduction(0.3); getMinReduction()",
+      "oracle": "return 0.3"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getter and setter for maxGrowth parameter",
+      "inputs": "setMaxGrowth(5.0); getMaxGrowth()",
+      "oracle": "return 5.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Ensure integration fails if initial state dimensions mismatch ODE equations",
+      "inputs": "Integrate with y0.length != equations.getDimension()",
+      "oracle": "throws IntegratorException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify that integrate returns the final step time",
+      "inputs": "Integrate from t0=0.0 to t=1.0",
+      "oracle": "returned value should equal 1.0 (assuming no events stop it earlier)"
+    },
+    {
+      "id": "R6",
+      "goal": "Test behavior when forward integration is requested (t > t0)",
+      "inputs": "t0 = 0, t = 10",
+      "oracle": "forward boolean flag in integrate should be true"
+    },
+    {
+      "id": "R7",
+      "goal": "Test behavior when backward integration is requested (t < t0)",
+      "inputs": "t0 = 10, t = 0",
+      "oracle": "forward boolean flag in integrate should be false"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify that sanityChecks are performed at the start of integration",
+      "inputs": "Integrate with null equations",
+      "oracle": "throws NullPointerException or specific sanity check exception"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify that stepHandlers are reset at the beginning of integration",
+      "inputs": "Add a mock StepHandler and call integrate",
+      "oracle": "mock handler reset() method should be called"
+    },
+    {
+      "id": "R10",
+      "goal": "Ensure integration state is cleared after completion",
+      "inputs": "Integrate once then check internal state flags",
+      "oracle": "internal state should be reset to initial configuration"
+    }
+  ]
+}

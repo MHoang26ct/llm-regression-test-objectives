@@ -1,0 +1,18 @@
+{
+  "case": "Math-102",
+  "raw_sha256": "c62841d6b58203cf76b2881bc3fb4316f792862b5ab11e3ea39788126d388b46",
+  "sanitized_sha256": "c033a534395a102d2c416e5145ab08f1aa40b6e3a55fe13f9fbf3127dbde092f",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/stat/inference/ChiSquareTestImpl.class": "59f428c7b65cfa8fbaf4756783acca141c0fd5a076d35557c3fa7601e3e49a6f"
+    },
+    "sanitized": {
+      "org/apache/commons/math/stat/inference/ChiSquareTestImpl.class": "d49cc99264b32872fe09762af15243046569377150227ce844b88c71fd8dd5f1"
+    }
+  },
+  "identical_bytecode": false
+}

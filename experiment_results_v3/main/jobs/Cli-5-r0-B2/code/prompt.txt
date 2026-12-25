@@ -1,0 +1,36 @@
+Focal production class: org.apache.commons.cli.Util
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+class Util {
+    static String stripLeadingHyphens(String str)
+    {
+        if (str == null) {
+            return null;
+        }
+        if (str.startsWith("--"))
+        {
+            return str.substring(2, str.length());
+        }
+        else if (str.startsWith("-"))
+        {
+            return str.substring(1, str.length());
+        }
+        return str;
+    }
+    static String stripLeadingAndTrailingQuotes(String str)
+    {
+        if (str.startsWith("\"")) {
+            str = str.substring(1, str.length());
+        }
+        if (str.endsWith("\"")) {
+            str = str.substring(0, str.length()-1);
+        }
+        return str;
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Generate the test suite directly in this response.

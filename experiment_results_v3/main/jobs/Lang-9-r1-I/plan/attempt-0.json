@@ -1,0 +1,62 @@
+{
+  "attempt": 128,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:55.614751+00:00",
+  "input_token_estimate": 5385,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 12841,
+  "request_sha256": "98126749f2baf60c2ee5391689f24fb67d8086e3b4ae99960a846b682721c7e6",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test basic date parsing with standard pattern\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"2023-10-27\\\"\",\n      \"oracle\": \"Date object representing October 27, 2023\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test parsing with abbreviated year adjustment\",\n      \"inputs\": \"pattern: \\\"yy-MM-dd\\\", input: \\\"23-10-27\\\"\",\n      \"oracle\": \"Date object representing October 27, 2023 (assuming current year threshold)\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test parsing with AM/PM text strategy\",\n      \"inputs\": \"pattern: \\\"h a\\\", input: \\\"10 PM\\\"\",\n      \"oracle\": \"Calendar object with HOUR=10 and AM_PM=1\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test parsing with month as text\",\n      \"inputs\": \"pattern: \\\"MMMM\\\", input: \\\"January\\\", locale: Locale.US\",\n      \"oracle\": \"Calendar object with MONTH=0\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test handling of invalid pattern exception\",\n      \"inputs\": \"pattern: \\\"invalid\\\"\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test parsing failure for unparseable input\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"not-a-date\\\"\",\n      \"oracle\": \"ParseException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test TimeZone parsing with GMT offset\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd Z\\\", input: \\\"2023-01-01 +0500\\\"\",\n      \"oracle\": \"Calendar object with TimeZone set to GMT+05:00\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test equality of two FastDateParser instances with same configuration\",\n      \"inputs\": \"instance1: FastDateParser(\\\"yyyy\\\", UTC, US), instance2: FastDateParser(\\\"yyyy\\\", UTC, US)\",\n      \"oracle\": \"instance1.equals(instance2) is true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test parsing with quoted literal in pattern\",\n      \"inputs\": \"pattern: \\\"yyyy 'year'\\\", input: \\\"2023 year\\\"\",\n      \"oracle\": \"Date object representing year 2023\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test parsing with Japanese Imperial locale restriction\",\n      \"inputs\": \"pattern: \\\"yyyy\\\", input: \\\"1800\\\", locale: FastDateParser.JAPANESE_IMPERIAL\",\n      \"oracle\": \"ParseException\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test parsing with multiple strategies combined\",\n      \"inputs\": \"pattern: \\\"yyyyMMddHHmmss\\\", input: \\\"20231027143000\\\"\",\n      \"oracle\": \"Date object representing 2023-10-27 14:30:00\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test parsing with modulo hour strategy\",\n      \"inputs\": \"pattern: \\\"HH\\\", input: \\\"25\\\"\",\n      \"oracle\": \"Calendar with HOUR_OF_DAY set to 1 (25 % 24)\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRN3qkp5CJeEuB/QCySn/oFDpJCFLK8MGaliZS/5eqfj3iTomraJpA2d0y+y8Ly8uP65uGt0wemd/K1BIxgWS6DUZDGU0kR+iq6F1iIPjv/f4wRk1EUgzBxrtiqbyQ3Y5PrSsOfu3hGy9caCsiyeQAgZlwpPl3L8aISxgacugYFFu/tdH0M1KHY+NXjZ0GctCtRzziqPxVakH0AvVtBNwLZFZw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5385,
+        "candidatesTokenCount": 885,
+        "totalTokenCount": 6270,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5385
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "oAUJa8z0B8y32roP7J69gAI"
+    }
+  },
+  "latency_seconds": 3.2461678749998555,
+  "finished_utc": "2026-11-27T04:22:58.865463+00:00",
+  "usage": {
+    "promptTokenCount": 5385,
+    "candidatesTokenCount": 885,
+    "totalTokenCount": 6270,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5385
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10695,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

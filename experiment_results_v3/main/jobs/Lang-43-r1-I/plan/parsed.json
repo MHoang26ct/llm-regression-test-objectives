@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify basic pattern application without registry",
+      "inputs": "pattern = \"{0,number,integer}\"",
+      "oracle": "toPattern() returns \"{0,number,integer}\""
+    },
+    {
+      "id": "R2",
+      "goal": "Verify pattern with custom format factory",
+      "inputs": "pattern = \"{0,test}\", registry = Map containing 'test' -> FormatFactory",
+      "oracle": "toPattern() returns \"{0,test}\" and format is correctly applied"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify handling of quoted strings in pattern",
+      "inputs": "pattern = \"'{' {0} '}'\"",
+      "oracle": "toPattern() returns \"'{' {0} '}'\""
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception for invalid format argument index",
+      "inputs": "pattern = \"{abc}\"",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception for unterminated format element",
+      "inputs": "pattern = \"{0,\"",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify exception for unterminated quoted string",
+      "inputs": "pattern = \"'{0\"",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify UnsupportedOperationException for setFormat",
+      "inputs": "formatElementIndex = 0, newFormat = null",
+      "oracle": "throws UnsupportedOperationException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify handling of multiple format elements",
+      "inputs": "pattern = \"{0,number} {1,date}\"",
+      "oracle": "toPattern() returns \"{0,number} {1,date}\""
+    },
+    {
+      "id": "R9",
+      "goal": "Verify whitespace handling in format element",
+      "inputs": "pattern = \"{ 0 , number }\"",
+      "oracle": "toPattern() returns \"{0,number}\""
+    },
+    {
+      "id": "R10",
+      "goal": "Verify nested braces in format description",
+      "inputs": "pattern = \"{0,test,{1}}\"",
+      "oracle": "toPattern() returns \"{0,test,{1}}\""
+    },
+    {
+      "id": "R11",
+      "goal": "Verify registry lookup failure falls back to string representation",
+      "inputs": "pattern = \"{0,unknown}\", registry = empty map",
+      "oracle": "toPattern() returns \"{0,unknown}\""
+    },
+    {
+      "id": "R12",
+      "goal": "Verify escaped quote handling",
+      "inputs": "pattern = \"''{0}''\"",
+      "oracle": "toPattern() returns \"''{0}''\""
+    }
+  ]
+}

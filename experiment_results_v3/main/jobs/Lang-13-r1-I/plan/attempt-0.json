@@ -1,0 +1,62 @@
+{
+  "attempt": 138,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:24:00.752807+00:00",
+  "input_token_estimate": 1375,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8831,
+  "request_sha256": "b89ec52ab79fc0b13aee685fa6856cb949fb82a72c5d1e401b27643ccfb6e1c3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify clone method returns null when input is null\",\n      \"inputs\": \"SerializationUtils.clone(null)\",\n      \"oracle\": \"assertNull(result)\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify clone method creates a deep copy of a serializable object\",\n      \"inputs\": \"String obj = \\\"test\\\"; String clone = SerializationUtils.clone(obj);\",\n      \"oracle\": \"assertEquals(obj, clone); assertNotSame(obj, clone);\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify serialize throws IllegalArgumentException when OutputStream is null\",\n      \"inputs\": \"SerializationUtils.serialize(\\\"test\\\", null)\",\n      \"oracle\": \"assertThrows(IllegalArgumentException.class)\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify deserialize throws IllegalArgumentException when InputStream is null\",\n      \"inputs\": \"SerializationUtils.deserialize((InputStream) null)\",\n      \"oracle\": \"assertThrows(IllegalArgumentException.class)\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify deserialize throws IllegalArgumentException when byte array is null\",\n      \"inputs\": \"SerializationUtils.deserialize((byte[]) null)\",\n      \"oracle\": \"assertThrows(IllegalArgumentException.class)\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify round-trip serialization and deserialization for a simple object\",\n      \"inputs\": \"Integer obj = 123; byte[] data = SerializationUtils.serialize(obj); Integer result = (Integer) SerializationUtils.deserialize(data);\",\n      \"oracle\": \"assertEquals(obj, result)\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify serialization of an empty object\",\n      \"inputs\": \"Object obj = new Object(); SerializationUtils.serialize((java.io.Serializable) obj);\",\n      \"oracle\": \"assertThrows(java.io.NotSerializableException.class)\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify ClassLoaderAwareObjectInputStream resolves primitive types correctly\",\n      \"inputs\": \"byte[] data = SerializationUtils.serialize(100); Object result = SerializationUtils.deserialize(data);\",\n      \"oracle\": \"assertEquals(100, result)\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify clone throws SerializationException for non-serializable objects\",\n      \"inputs\": \"SerializationUtils.clone(new Object())\",\n      \"oracle\": \"assertThrows(SerializationException.class)\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify deserialize handles corrupted byte array input\",\n      \"inputs\": \"byte[] data = new byte[]{1, 2, 3}; SerializationUtils.deserialize(data);\",\n      \"oracle\": \"assertThrows(SerializationException.class)\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNgc7LeS9lqHsYrla8XbeO8AW02a858zUcXIZbcmt2moT7i7B0cEo+NWvQejzYlsM9M01bncq9dW7/cE1MsQ4oZUe7zH5AQfm4kjjdbTNYtRDQ3CKtESwLEKYc/Q4DGYG6IXlL+l6KMNX6YVu86Ksvt2A2TVeBFce6gF9QL7IVjUQOUBRU0rc2aFTJ/+cqzZ15/DMG0HkdIWF7nru9k+vokbQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1375,
+        "candidatesTokenCount": 695,
+        "totalTokenCount": 2070,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1375
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "4QUJa4ueD8-M0-kP65LQ8QM"
+    }
+  },
+  "latency_seconds": 2.713340917000096,
+  "finished_utc": "2026-11-27T04:24:03.472484+00:00",
+  "usage": {
+    "promptTokenCount": 1375,
+    "candidatesTokenCount": 695,
+    "totalTokenCount": 2070,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1375
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5545,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

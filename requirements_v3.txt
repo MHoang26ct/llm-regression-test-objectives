@@ -1,0 +1,3 @@
+# Presentation/PDF QA only. The frozen primary analysis uses Python stdlib.
+matplotlib==3.9.4
+PyMuPDF==1.26.5

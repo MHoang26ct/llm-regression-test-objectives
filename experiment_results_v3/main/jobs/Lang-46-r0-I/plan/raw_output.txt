@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test escapeJava with special characters",
+      "inputs": "String input = \"\\b\\n\\t\\f\\r\";",
+      "oracle": "assertEquals(\"\\\\b\\\\n\\\\t\\\\f\\\\r\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R2",
+      "goal": "Test unescapeJava with unicode sequences",
+      "inputs": "String input = \"\\\\u0041\";",
+      "oracle": "assertEquals(\"A\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R3",
+      "goal": "Test escapeJavaScript with single quotes",
+      "inputs": "String input = \"'test'\";",
+      "oracle": "assertEquals(\"\\\\'test\\\\'\", StringEscapeUtils.escapeJavaScript(input));"
+    },
+    {
+      "id": "R4",
+      "goal": "Test escapeSql with single quote",
+      "inputs": "String input = \"O'Reilly\";",
+      "oracle": "assertEquals(\"O''Reilly\", StringEscapeUtils.escapeSql(input));"
+    },
+    {
+      "id": "R5",
+      "goal": "Test escapeCsv with special characters",
+      "inputs": "String input = \"\\\"quoted\\\", value\";",
+      "oracle": "assertEquals(\"\\\"\\\"\\\"quoted\\\"\\\"\\\", value\\\"\", StringEscapeUtils.escapeCsv(input));"
+    },
+    {
+      "id": "R6",
+      "goal": "Test unescapeCsv with quoted string",
+      "inputs": "String input = \"\\\"val\\\"\\\"ue\\\"\";",
+      "oracle": "assertEquals(\"val\\\"ue\", StringEscapeUtils.unescapeCsv(input));"
+    },
+    {
+      "id": "R7",
+      "goal": "Test escapeJava with null input",
+      "inputs": "String input = null;",
+      "oracle": "assertNull(StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R8",
+      "goal": "Test escapeJava with non-ASCII characters",
+      "inputs": "String input = \"\\u1234\";",
+      "oracle": "assertEquals(\"\\\\u1234\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R9",
+      "goal": "Test unescapeJava with incomplete slash",
+      "inputs": "String input = \"\\\\\";",
+      "oracle": "assertEquals(\"\\\\\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R10",
+      "goal": "Test escapeCsv with simple string",
+      "inputs": "String input = \"simple\";",
+      "oracle": "assertEquals(\"simple\", StringEscapeUtils.escapeCsv(input));"
+    }
+  ]
+}

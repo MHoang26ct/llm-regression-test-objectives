@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/338954d0bc64ea79865a/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-jar",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/jacoco/cli.jar",
+    "report",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/338954d0bc64ea79865a/f/coverage.exec",
+    "--xml",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/338954d0bc64ea79865a/f/coverage.xml",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28f/target/classes/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/338954d0bc64ea79865a/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.15882595899984153,
+  "stdout": "[INFO] Loading execution data file /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/338954d0bc64ea79865a/f/coverage.exec.\n[INFO] Analyzing 1 classes.\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T04:37:56.117692+00:00"
+}

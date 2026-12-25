@@ -1,0 +1,62 @@
+{
+  "attempt": 349,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:39.941321+00:00",
+  "input_token_estimate": 1793,
+  "max_output_tokens": 8867,
+  "reserved_cost_units": 55251,
+  "request_sha256": "40b4d3e1b40968e84834c128a5ed41a226094844954349e5fab7b2ae0c03ace7",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3; import org.junit.Test; import org.junit.Assert; import java.io.Serializable; import java.io.ByteArrayInputStream; import java.io.ByteArrayOutputStream; import java.io.ObjectOutputStream; import java.io.IOException; public class GeneratedRegressionTest { static class CustomObject implements Serializable { private static final long serialVersionUID = 1L; String data; CustomObject(String data) { this.data = data; } @Override public boolean equals(Object o) { if (this == o) return true; if (!(o instanceof CustomObject)) return false; return data.equals(((CustomObject) o).data); } } @Test public void testCloneSerializable() { String original = \\\"testString\\\"; String cloned = SerializationUtils.clone(original); Assert.assertEquals(original, cloned); Assert.assertNotSame(original, cloned); } @Test public void testCloneNull() { Assert.assertNull(SerializationUtils.clone(null)); } @Test public void testSerializeToByteArray() { byte[] data = SerializationUtils.serialize(123); Assert.assertNotNull(data); Assert.assertTrue(data.length > 0); } @Test public void testDeserializeFromByteArray() { byte[] data = SerializationUtils.serialize(123); Integer result = (Integer) SerializationUtils.deserialize(data); Assert.assertEquals(Integer.valueOf(123), result); } @Test(expected = IllegalArgumentException.class) public void testDeserializeNullByteArray() { SerializationUtils.deserialize((byte[]) null); } @Test(expected = IllegalArgumentException.class) public void testSerializeNullOutputStream() { SerializationUtils.serialize(\\\"test\\\", null); } @Test(expected = IllegalArgumentException.class) public void testDeserializeNullInputStream() { SerializationUtils.deserialize((java.io.InputStream) null); } @Test public void testCloneComplexObject() { CustomObject original = new CustomObject(\\\"nested\\\"); CustomObject cloned = SerializationUtils.clone(original); Assert.assertEquals(original, cloned); Assert.assertNotSame(original, cloned); } @Test(expected = SerializationException.class) public void testSerializeNonSerializable() { Object obj = new Object(); SerializationUtils.serialize((Serializable) obj); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uFRkNTGTWiFB9RFsgAPpSNcwplo7/pkFxqs6A/kvNcL5tP5MnqPRjjgUrhWDMvdEQqeCMmIjt/2lWuhhB7ic4ryzdsSWWEd3jjapnMiDBQoAoDS0mvVyGQqTwcXJlGg+/9enkDSbAle+zCnwtVZs7Wofv+bhMu8JJBNtwubVHXP7UIkRC8h0yGEKIMBYY9OsPRNF7W1sGZSE5jfbkrRU0Mjg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1793,
+        "candidatesTokenCount": 493,
+        "totalTokenCount": 2286,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1793
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "eA4Ja_DuHsaXosUP69HQ4Ao"
+    }
+  },
+  "latency_seconds": 4.209135458000219,
+  "finished_utc": "2026-11-27T05:00:44.154168+00:00",
+  "usage": {
+    "promptTokenCount": 1793,
+    "candidatesTokenCount": 493,
+    "totalTokenCount": 2286,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1793
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4751,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

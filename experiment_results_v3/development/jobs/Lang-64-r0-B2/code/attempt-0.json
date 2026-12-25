@@ -1,0 +1,62 @@
+{
+  "attempt": 11,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:39:08.125724+00:00",
+  "input_token_estimate": 2343,
+  "max_output_tokens": 9566,
+  "reserved_cost_units": 59995,
+  "request_sha256": "de431934b12fc0b274dbb9292d2a57eb4f5d00469399db71c5290da0e4ee6bd3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.enums;import org.junit.Test;import org.junit.Assert;public class GeneratedRegressionTest {private static final class TestEnum extends ValuedEnum {public TestEnum(String name, int value) {super(name, value);}public static TestEnum getEnum(int value) {return (TestEnum) getEnum(TestEnum.class, value);}}@Test public void testGetValue() {TestEnum e = new TestEnum(\\\"Test\\\", 10);Assert.assertEquals(10, e.getValue());}@Test public void testGetEnumFound() {TestEnum e = new TestEnum(\\\"Test\\\", 20);Assert.assertSame(e, TestEnum.getEnum(20));}@Test public void testGetEnumNotFound() {Assert.assertNull(TestEnum.getEnum(999));}@Test(expected = IllegalArgumentException.class) public void testGetEnumNullClass() {ValuedEnum.getEnum(null, 10);}@Test public void testCompareToEqual() {TestEnum e1 = new TestEnum(\\\"A\\\", 1);TestEnum e2 = new TestEnum(\\\"A\\\", 1);Assert.assertEquals(0, e1.compareTo(e1));Assert.assertEquals(0, e1.compareTo(e2));}@Test public void testCompareToGreater() {TestEnum e1 = new TestEnum(\\\"A\\\", 10);TestEnum e2 = new TestEnum(\\\"B\\\", 5);Assert.assertTrue(e1.compareTo(e2) > 0);}@Test public void testCompareToLess() {TestEnum e1 = new TestEnum(\\\"A\\\", 5);TestEnum e2 = new TestEnum(\\\"B\\\", 10);Assert.assertTrue(e1.compareTo(e2) < 0);}@Test(expected = ClassCastException.class) public void testCompareToDifferentClass() {TestEnum e1 = new TestEnum(\\\"A\\\", 1);Enum e2 = new Enum(\\\"B\\\") {};e1.compareTo(e2);}@Test(expected = NullPointerException.class) public void testCompareToNull() {TestEnum e1 = new TestEnum(\\\"A\\\", 1);e1.compareTo(null);}@Test public void testToString() {TestEnum e = new TestEnum(\\\"Name\\\", 100);String str = e.toString();Assert.assertTrue(str.startsWith(\\\"GeneratedRegressionTest$TestEnum\\\"));Assert.assertTrue(str.contains(\\\"Name=100\\\"));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRN9hogpWOSr0U68LYNOhkfiExMf0+ZbK25fc2PDgJ7k+MccyFAM16To4R3Nba9Ey1ZHOVI92hsLbMDW9GyafahyVmAblabei/a75GU6OvTUxt39ZwYn63PDBiKNjCT2GflVPo/W2t6JNNlQ/vtn79FwE6ehZeMGsa7coKsDfNyHfsOUhkIuwlQx+nNYCsbjJqSKycJWYMU0fxnpGfa54IXsyg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2343,
+        "candidatesTokenCount": 569,
+        "totalTokenCount": 2912,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2343
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "XfsIa_PAIsP11e8Pn5vQkAs"
+    }
+  },
+  "latency_seconds": 4.723013374999997,
+  "finished_utc": "2026-11-27T03:39:12.849104+00:00",
+  "usage": {
+    "promptTokenCount": 2343,
+    "candidatesTokenCount": 569,
+    "totalTokenCount": 2912,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2343
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5757,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

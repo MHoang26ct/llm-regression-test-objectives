@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify adding basic values and calculating sum frequency",
+      "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(1L);",
+      "oracle": "f.getSumFreq() == 3L && f.getCount(1L) == 2L && f.getCount(2L) == 1L"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify percentage calculation on empty frequency table",
+      "inputs": "f = new Frequency();",
+      "oracle": "Double.isNaN(f.getPct(1L)) && Double.isNaN(f.getCumPct(1L))"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify cumulative frequency for values present in the table",
+      "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(3L);",
+      "oracle": "f.getCumFreq(2L) == 2L"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify cumulative frequency for values below the range",
+      "inputs": "f = new Frequency(); f.addValue(10L);",
+      "oracle": "f.getCumFreq(5L) == 0L"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify cumulative frequency for values above the range",
+      "inputs": "f = new Frequency(); f.addValue(10L);",
+      "oracle": "f.getCumFreq(15L) == 1L"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify handling of Integer/Long type normalization in addValue",
+      "inputs": "f = new Frequency(); f.addValue(10); f.addValue(10L);",
+      "oracle": "f.getCount(10L) == 2L"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify clear() resets the frequency table",
+      "inputs": "f = new Frequency(); f.addValue(1L); f.clear();",
+      "oracle": "f.getSumFreq() == 0L && f.getCount(1L) == 0L"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify character value handling",
+      "inputs": "f = new Frequency(); f.addValue('a'); f.addValue('a');",
+      "oracle": "f.getCount('a') == 2L && f.getPct('a') == 1.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify cumulative percentage calculation",
+      "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(3L);",
+      "oracle": "f.getCumPct(2L) == 2.0/3.0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify invalid type insertion handles gracefully via exception",
+      "inputs": "f = new Frequency(); f.addValue(1L);",
+      "oracle": "try { f.addValue('a'); } catch (IllegalArgumentException e) { return true; } return false;"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify valuesIterator returns keys",
+      "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L);",
+      "oracle": "i = f.valuesIterator(); i.next().equals(1L) && i.next().equals(2L)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify getCount for non-existent value",
+      "inputs": "f = new Frequency(); f.addValue(1L);",
+      "oracle": "f.getCount(99L) == 0L"
+    }
+  ]
+}

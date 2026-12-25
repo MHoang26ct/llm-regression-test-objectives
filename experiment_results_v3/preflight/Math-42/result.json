@@ -1,0 +1,49 @@
+{
+  "case": "Math-42",
+  "project": "Math",
+  "bug_id": "42",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "1de6891001cd7b307d984a0f8b9d701e15b4a96a60a5a0c4076dab3093ee1c90",
+  "revision_buggy": "f14fdb5447f4ed1e103db2cecc148f391294f342",
+  "revision_fixed": "f656676e3a9a9611c368d1da462ed0ce5c93308d",
+  "modified_classes": [
+    "org.apache.commons.math.optimization.linear.SimplexTableau"
+  ],
+  "started_utc": "2026-11-27T03:39:36.937346+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+  "source_relative": "src/main/java/org/apache/commons/math/optimization/linear/SimplexTableau.java",
+  "context_chars": 22192,
+  "source_sha256": "f96fe01ad69a0cc38e8f872de4bc87ef1b5d05b042498ae37de2fbb3c9e30998",
+  "package": "org.apache.commons.math.optimization.linear",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42f/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42b/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42b"
+  },
+  "finished_utc": "2026-11-27T03:40:06.393103+00:00"
+}

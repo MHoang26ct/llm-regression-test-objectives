@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify translation of a single character match",
+      "inputs": "lookup: [['a', '1']], input: 'a', index: 0",
+      "oracle": "translate returns 1, output written is '1'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify translation of a multi-character match",
+      "inputs": "lookup: [['abc', '123']], input: 'abc', index: 0",
+      "oracle": "translate returns 3, output written is '123'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify behavior when no match exists",
+      "inputs": "lookup: [['a', '1']], input: 'b', index: 0",
+      "oracle": "translate returns 0, output written is empty"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify longest match preference",
+      "inputs": "lookup: [['a', '1'], ['ab', '2']], input: 'ab', index: 0",
+      "oracle": "translate returns 2, output written is '2'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify translation at a non-zero index",
+      "inputs": "lookup: [['b', '2']], input: 'abc', index: 1",
+      "oracle": "translate returns 1, output written is '2'"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify handling of null lookup array",
+      "inputs": "lookup: null, input: 'abc', index: 0",
+      "oracle": "translate returns 0, output written is empty"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify partial match at end of string",
+      "inputs": "lookup: [['abc', '1']], input: 'ab', index: 0",
+      "oracle": "translate returns 0, output written is empty"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify shortest matching sequence boundary",
+      "inputs": "lookup: [['aa', '1']], input: 'a', index: 0",
+      "oracle": "translate returns 0, output written is empty"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify exact match at boundary of string length",
+      "inputs": "lookup: [['abc', '1']], input: 'abc', index: 0",
+      "oracle": "translate returns 3, output written is '1'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify multiple possible matches with same length",
+      "inputs": "lookup: [['a', '1'], ['a', '2']], input: 'a', index: 0",
+      "oracle": "translate returns 1, output written is '2' (last one provided in lookup overrides)"
+    }
+  ]
+}

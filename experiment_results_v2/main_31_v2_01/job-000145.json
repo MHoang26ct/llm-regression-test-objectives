@@ -1,0 +1,219 @@
+{
+  "unit": "R02_PetAgeValidation",
+  "repeat": 4,
+  "condition": "B0",
+  "job_id": "job-000145",
+  "quality": {
+    "unit_id": "R02_PetAgeValidation",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [
+      "G-R02-MAX30",
+      "G-R02-NULL"
+    ],
+    "uncovered_rule_ids": [
+      "G-R02-FUT",
+      "G-R02-OVER30",
+      "G-R02-TODAY"
+    ],
+    "coverage": 0.4,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_ValidDate",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 1,
+        "id": "T02_NullDate",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-NULL"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_FutureDate",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 3,
+        "id": "T04_AgeExceeds30Years",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 4,
+        "id": "T05_Exactly30YearsOld",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-MAX30"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R02_PetAgeValidation",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [
+        "G-R02-MAX30",
+        "G-R02-NULL"
+      ],
+      "uncovered_rule_ids": [
+        "G-R02-FUT",
+        "G-R02-OVER30",
+        "G-R02-TODAY"
+      ],
+      "coverage": 0.4,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_ValidDate",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 1,
+          "id": "T02_NullDate",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-NULL"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_FutureDate",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 3,
+          "id": "T04_AgeExceeds30Years",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 4,
+          "id": "T05_Exactly30YearsOld",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-MAX30"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_ValidDate",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2020-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02_NullDate",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": null
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T03_FutureDate",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "2025-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04_AgeExceeds30Years",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1990-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05_Exactly30YearsOld",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "birthDate": "1994-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000188.json"
+}

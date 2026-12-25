@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "legacy_hashes_unchanged": true,
+    "primary_source_hashes_unchanged": true,
+    "schedule_240_unique_jobs": true,
+    "stored_quality_reproduces": true,
+    "single_returned_model_label": true,
+    "returned_model_matches_requested": true,
+    "global_reservations_within_400": true,
+    "common_pit_mutant_identities": true,
+    "clock_filtered_subset_same_all_arms": true,
+    "latex_no_overfull_boxes": true
+  },
+  "blocking_check_failures": [],
+  "model_labels": [
+    "gemini-3.1-flash-lite"
+  ],
+  "request_reservations": 387,
+  "requirement_model_vs_java_cases_needing_review": [],
+  "human_annotation": "not_assumed_completed",
+  "public_archive": "not_assumed_available",
+  "interpretation": "Passing deterministic checks is not independent peer review or conference acceptance."
+}

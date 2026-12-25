@@ -1,0 +1,199 @@
+Focal production class: org.apache.commons.cli2.commandline.WriteableCommandLineImpl
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli2.commandline;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Properties;
+import java.util.Set;
+import org.apache.commons.cli2.Argument;
+import org.apache.commons.cli2.Option;
+import org.apache.commons.cli2.WriteableCommandLine;
+import org.apache.commons.cli2.option.PropertyOption;
+import org.apache.commons.cli2.resource.ResourceConstants;
+import org.apache.commons.cli2.resource.ResourceHelper;
+public class WriteableCommandLineImpl
+    extends CommandLineImpl implements WriteableCommandLine {
+    private final Map optionToProperties = new HashMap();
+    private final List options = new ArrayList();
+    private final Map nameToOption = new HashMap();
+    private final Map values = new HashMap();
+    private final Map switches = new HashMap();
+    private final Map defaultValues = new HashMap();
+    private final Map defaultSwitches = new HashMap();
+    private final List normalised;
+    private final Set prefixes;
+    public WriteableCommandLineImpl(final Option rootOption,
+                                    final List arguments) {
+        this.prefixes = rootOption.getPrefixes();
+        this.normalised = arguments;
+    }
+    public void addOption(Option option) {
+        options.add(option);
+        nameToOption.put(option.getPreferredName(), option);
+        for (Iterator i = option.getTriggers().iterator(); i.hasNext();) {
+            nameToOption.put(i.next(), option);
+        }
+    }
+    public void addValue(final Option option,
+                         final Object value) {
+        if (option instanceof Argument) {
+            addOption(option);
+        }
+        List valueList = (List) values.get(option);
+        if (valueList == null) {
+            valueList = new ArrayList();
+            values.put(option, valueList);
+        }
+        valueList.add(value);
+    }
+    public void addSwitch(final Option option,
+                          final boolean value) {
+        addOption(option);
+        if (switches.containsKey(option)) {
+            throw new IllegalStateException(ResourceHelper.getResourceHelper().getMessage(ResourceConstants.SWITCH_ALREADY_SET));
+        } else {
+            switches.put(option, value ? Boolean.TRUE : Boolean.FALSE);
+        }
+    }
+    public boolean hasOption(final Option option) {
+        final boolean present = options.contains(option);
+        return present;
+    }
+    public Option getOption(final String trigger) {
+        return (Option) nameToOption.get(trigger);
+    }
+    public List getValues(final Option option,
+                          List defaultValues) {
+        List valueList = (List) values.get(option);
+        if (defaultValues == null || defaultValues.isEmpty()) {
+            defaultValues = (List) this.defaultValues.get(option);
+        }
+        if (defaultValues != null && !defaultValues.isEmpty()) {
+            if (valueList == null || valueList.isEmpty()) {
+                valueList = defaultValues;
+            } else {
+                if (defaultValues.size() > valueList.size()) {
+                    valueList = new ArrayList(valueList);
+                    for (int i=valueList.size(); i<defaultValues.size(); i++) {
+                        valueList.add(defaultValues.get(i));
+                    }
+                }
+            }
+        }
+        return valueList == null ? Collections.EMPTY_LIST : valueList;
+    }
+    public List getUndefaultedValues(Option option) {
+      List valueList = (List) values.get(option);
+      if (valueList == null) {
+        valueList = Collections.EMPTY_LIST;
+      }
+      return valueList;
+    }
+    public Boolean getSwitch(final Option option,
+                             final Boolean defaultValue) {
+        Boolean bool = (Boolean) switches.get(option);
+        if (bool == null) {
+            bool = defaultValue;
+        }
+        if (bool == null) {
+            bool = (Boolean) this.defaultSwitches.get(option);
+        }
+        return bool;
+    }
+    public String getProperty(final String property) {
+        return getProperty(new PropertyOption(), property);
+    }
+    public void addProperty(final Option option,
+                            final String property,
+                            final String value) {
+        Properties properties = (Properties) optionToProperties.get(option);
+        if (properties == null) {
+            properties = new Properties();
+            optionToProperties.put(option, properties);
+        }
+        properties.setProperty(property, value);
+    }
+    public void addProperty(final String property, final String value) {
+        addProperty(new PropertyOption(), property, value);
+    }
+    public String getProperty(final Option option,
+                              final String property,
+                              final String defaultValue) {
+        Properties properties = (Properties) optionToProperties.get(option);
+        if (properties == null) {
+            return defaultValue;
+        }
+        return properties.getProperty(property, defaultValue);
+    }
+    public Set getProperties(final Option option) {
+        Properties properties = (Properties) optionToProperties.get(option);
+        if (properties == null) {
+            return Collections.EMPTY_SET;
+        }
+        return Collections.unmodifiableSet(properties.keySet());
+    }
+    public Set getProperties() {
+        return getProperties(new PropertyOption());
+    }
+    public boolean looksLikeOption(final String trigger) {
+        for (final Iterator i = prefixes.iterator(); i.hasNext();) {
+            final String prefix = (String) i.next();
+            if (trigger.startsWith(prefix)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    public String toString() {
+        final StringBuffer buffer = new StringBuffer();
+        for (final Iterator i = normalised.iterator(); i.hasNext();) {
+            final String arg = (String) i.next();
+            if (arg.indexOf(' ') >= 0) {
+                buffer.append("\"").append(arg).append("\"");
+            } else {
+                buffer.append(arg);
+            }
+            if (i.hasNext()) {
+                buffer.append(' ');
+            }
+        }
+        return buffer.toString();
+    }
+    public List getOptions() {
+        return Collections.unmodifiableList(options);
+    }
+    public Set getOptionTriggers() {
+        return Collections.unmodifiableSet(nameToOption.keySet());
+    }
+    public void setDefaultValues(final Option option,
+                                 final List defaults) {
+        if (defaults == null) {
+            defaultValues.remove(option);
+        } else {
+            defaultValues.put(option, defaults);
+        }
+    }
+    public void setDefaultSwitch(final Option option,
+                                 final Boolean defaultSwitch) {
+        if (defaultSwitch == null) {
+            defaultSwitches.remove(option);
+        } else {
+            defaultSwitches.put(option, defaultSwitch);
+        }
+    }
+    public List getNormalised() {
+        return Collections.unmodifiableList(normalised);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli2.commandline; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify addOption correctly registers an option and its triggers", "inputs": "Create WriteableCommandLineImpl, create a mock Option with preferred name 'test' and trigger 't', call addOption(option)", "oracle": "getOption('test') and getOption('t') should return the same option instance"}, {"id": "R2", "goal": "Verify addValue correctly stores and retrieves values for an option", "inputs": "Create WriteableCommandLineImpl, call addValue(option, 'val1'), call addValue(option, 'val2')", "oracle": "getUndefaultedValues(option) should return a list containing ['val1', 'val2']"}, {"id": "R3", "goal": "Verify addSwitch throws exception when adding the same switch twice", "inputs": "Create WriteableCommandLineImpl, call addSwitch(option, true), call addSwitch(option, false)", "oracle": "The second call to addSwitch should throw IllegalStateException"}, {"id": "R4", "goal": "Verify getSwitch returns correct value including defaults", "inputs": "Create WriteableCommandLineImpl, call setDefaultSwitch(option, true), call getSwitch(option, null)", "oracle": "getSwitch should return true"}, {"id": "R5", "goal": "Verify getValues merges default values correctly when value list is smaller", "inputs": "Create WriteableCommandLineImpl, call addValue(option, 'val1'), call setDefaultValues(option, ['val1', 'val2']), call getValues(option, null)", "oracle": "The returned list should contain ['val1', 'val2']"}, {"id": "R6", "goal": "Verify getProperty returns default value when property is missing", "inputs": "Create WriteableCommandLineImpl, call getProperty(option, 'nonexistent', 'default')", "oracle": "The returned value should be 'default'"}, {"id": "R7", "goal": "Verify addProperty stores property correctly for an option", "inputs": "Create WriteableCommandLineImpl, call addProperty(option, 'k', 'v'), call getProperty(option, 'k', null)", "oracle": "The returned value should be 'v'"}, {"id": "R8", "goal": "Verify looksLikeOption identifies valid prefixes", "inputs": "Create WriteableCommandLineImpl with rootOption having prefix '-', call looksLikeOption('-test')", "oracle": "The method should return true"}, {"id": "R9", "goal": "Verify toString formats arguments with spaces correctly", "inputs": "Create WriteableCommandLineImpl with arguments ['arg1', 'arg with space'], call toString()", "oracle": "The output string should be 'arg1 \"arg with space\"'"}, {"id": "R10", "goal": "Verify getProperties returns correct keyset", "inputs": "Create WriteableCommandLineImpl, call addProperty(option, 'k1', 'v1'), call getProperties(option)", "oracle": "The returned set should contain 'k1'"}, {"id": "R11", "goal": "Verify getUndefaultedValues returns empty list for unknown option", "inputs": "Create WriteableCommandLineImpl, call getUndefaultedValues(unknownOption)", "oracle": "The returned list should be empty"}, {"id": "R12", "goal": "Verify getOption returns null for unregistered trigger", "inputs": "Create WriteableCommandLineImpl, call getOption('unknown')", "oracle": "The returned value should be null"}]}

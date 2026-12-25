@@ -1,0 +1,62 @@
+{
+  "attempt": 291,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:51:37.249230+00:00",
+  "input_token_estimate": 2248,
+  "max_output_tokens": 8243,
+  "reserved_cost_units": 51962,
+  "request_sha256": "4cd9725695595ca75eb68b7402c5f1bceccfda7361d4e1784679682235606f78",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { @Test public void testLongOptionWithEquals() { Options options = new Options(); String[] args = {\\\"--file=test.txt\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(2, result.length); Assert.assertEquals(\\\"--file\\\", result[0]); Assert.assertEquals(\\\"test.txt\\\", result[1]); } @Test public void testSingleHyphen() { Options options = new Options(); String[] args = {\\\"-\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(1, result.length); Assert.assertEquals(\\\"-\\\", result[0]); } @Test public void testStopAtNonOption() { Options options = new Options(); String[] args = {\\\"-z\\\", \\\"nonOption\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(3, result.length); Assert.assertEquals(\\\"--\\\", result[0]); Assert.assertEquals(\\\"-z\\\", result[1]); Assert.assertEquals(\\\"nonOption\\\", result[2]); } @Test public void testBurstTokenMultipleShortOptions() { Options options = new Options(); options.addOption(OptionBuilder.create(\\\"a\\\")); options.addOption(OptionBuilder.create(\\\"b\\\")); String[] args = {\\\"-ab\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(2, result.length); Assert.assertEquals(\\\"-a\\\", result[0]); Assert.assertEquals(\\\"-b\\\", result[1]); } @Test public void testBurstTokenArgumentConsumption() { Options options = new Options(); options.addOption(OptionBuilder.hasArg().create(\\\"f\\\")); String[] args = {\\\"-fvalue\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(2, result.length); Assert.assertEquals(\\\"-f\\\", result[0]); Assert.assertEquals(\\\"value\\\", result[1]); } @Test public void testLongOptionNoEquals() { Options options = new Options(); String[] args = {\\\"--verbose\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(1, result.length); Assert.assertEquals(\\\"--verbose\\\", result[0]); } @Test public void testNonOptionWithoutStopAtNonOption() { Options options = new Options(); String[] args = {\\\"arg1\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false); Assert.assertEquals(1, result.length); Assert.assertEquals(\\\"arg1\\\", result[0]); } @Test public void testBurstTokenFallback() { Options options = new Options(); String[] args = {\\\"-x\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false); Assert.assertEquals(1, result.length); Assert.assertEquals(\\\"-x\\\", result[0]); } @Test public void testProcessOptionToken() { Options options = new Options(); options.addOption(OptionBuilder.create(\\\"v\\\")); String[] args = {\\\"-v\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(1, result.length); Assert.assertEquals(\\\"-v\\\", result[0]); } @Test public void testGobbleFunctionality() { Options options = new Options(); String[] args = {\\\"-unknown\\\", \\\"arg1\\\", \\\"arg2\\\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true); Assert.assertEquals(4, result.length); Assert.assertEquals(\\\"--\\\", result[0]); Assert.assertEquals(\\\"-unknown\\\", result[1]); Assert.assertEquals(\\\"arg1\\\", result[2]); Assert.assertEquals(\\\"arg2\\\", result[3]); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPAAjk/79ww7ODrbhRYf8o1IH5jwyn83f5ACHwlxAi2+BIOTreUVNI8P+92FPAH9naSfXZhHf9ux26nb9c8Z9csUzNxabZxvla81pL3v50liSpybynaKQypK5mPtoGbC6ho5QZabBuACdleBFhsc6Tk4LesMWZl6URh5MdNu1amg3dSZvqitrgtxDBo+SYl+NOUxdTWgtQEJ/C/2wWNRGhNhQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2248,
+        "candidatesTokenCount": 930,
+        "totalTokenCount": 3178,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2248
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "WQwJa7aZLa7K2roPzpq9cA"
+    }
+  },
+  "latency_seconds": 4.507845125000131,
+  "finished_utc": "2026-11-27T04:51:41.760449+00:00",
+  "usage": {
+    "promptTokenCount": 2248,
+    "candidatesTokenCount": 930,
+    "totalTokenCount": 3178,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2248
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7828,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

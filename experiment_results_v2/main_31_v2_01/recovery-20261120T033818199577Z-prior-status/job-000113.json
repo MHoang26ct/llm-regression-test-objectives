@@ -1,0 +1,8 @@
+{
+  "unit": "R11_EcommerceCheckout",
+  "repeat": 4,
+  "condition": "B2",
+  "job_id": "job-000113",
+  "quality": null,
+  "status": "service_circuit_open"
+}

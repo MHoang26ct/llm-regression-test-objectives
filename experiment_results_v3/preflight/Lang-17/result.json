@@ -1,0 +1,49 @@
+{
+  "case": "Lang-17",
+  "project": "Lang",
+  "bug_id": "17",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "1af5466e24751bcc13c3a67bf2723e2b9d15c53ce99e70fa45ccf1eae52548fc",
+  "revision_buggy": "8a3e8603455c6dbfc595ab7a7e4a32f171a8b245",
+  "revision_fixed": "2c1b5be146585dc8b27aedebca959f92da19094e",
+  "modified_classes": [
+    "org.apache.commons.lang3.text.translate.CharSequenceTranslator"
+  ],
+  "started_utc": "2026-11-27T03:25:11.489780+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslator",
+  "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/CharSequenceTranslator.java",
+  "context_chars": 4143,
+  "source_sha256": "dcded5e1093e79e376c3967b4e9b28f81b0787d9840e9dc9c882fb5406b1dcd5",
+  "package": "org.apache.commons.lang3.text.translate",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17b"
+  },
+  "finished_utc": "2026-11-27T03:25:31.954760+00:00"
+}

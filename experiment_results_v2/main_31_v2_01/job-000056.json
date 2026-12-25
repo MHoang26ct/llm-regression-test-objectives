@@ -1,0 +1,52 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 5,
+  "condition": "I",
+  "job_id": "job-000056",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R12_EP_01",
+          "technique": "EP",
+          "description": "Test valid number of seats requested for booking",
+          "expected_outcome": "Booking proceeds if seats available",
+          "evidence": "seatsRequested must be 1 to 9"
+        },
+        {
+          "id": "R12_BVA_01",
+          "technique": "BVA",
+          "description": "Check boundary for booking seats requested",
+          "expected_outcome": "Booking rejected if seatsRequested is 0",
+          "evidence": "seatsRequested must be 1 to 9"
+        },
+        {
+          "id": "R12_STT_01",
+          "technique": "STT",
+          "description": "Verify transition from CONFIRMED to CHECKED_IN",
+          "expected_outcome": "State becomes CHECKED_IN",
+          "evidence": "only valid in CONFIRMED state, transitions to CHECKED_IN"
+        },
+        {
+          "id": "R12_DTT_01",
+          "technique": "DTT",
+          "description": "Verify refund eligibility based on cancellation timing",
+          "expected_outcome": "CANCELLED_WITH_REFUND if daysBeforeDeparture >= 7",
+          "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+        },
+        {
+          "id": "R12_DTT_02",
+          "technique": "DTT",
+          "description": "Verify no refund eligibility based on cancellation timing",
+          "expected_outcome": "CANCELLED_NO_REFUND if daysBeforeDeparture < 7",
+          "evidence": "if < 7 -> CANCELLED_NO_REFUND"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000080.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

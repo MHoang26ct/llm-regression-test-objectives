@@ -1,0 +1,12 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000125",
+  "quality": null,
+  "stage1": {
+    "status": "service_circuit_open",
+    "quality": null
+  },
+  "status": "stage1_service_circuit_open"
+}

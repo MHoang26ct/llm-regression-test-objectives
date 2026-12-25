@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic XML entity escaping",
+      "inputs": "Entities.XML.escape(\"<\")",
+      "oracle": "return \"&lt;\""
+    },
+    {
+      "id": "R2",
+      "goal": "Test unescaping of basic XML entities",
+      "inputs": "Entities.XML.unescape(\"&amp;\")",
+      "oracle": "return \"&\""
+    },
+    {
+      "id": "R3",
+      "goal": "Test unescaping of numeric decimal entities",
+      "inputs": "Entities.XML.unescape(\"&#65;\")",
+      "oracle": "return \"A\""
+    },
+    {
+      "id": "R4",
+      "goal": "Test unescaping of numeric hex entities",
+      "inputs": "Entities.XML.unescape(\"&#x41;\")",
+      "oracle": "return \"A\""
+    },
+    {
+      "id": "R5",
+      "goal": "Test behavior when entity is not found",
+      "inputs": "Entities.XML.unescape(\"&unknown;\")",
+      "oracle": "return \"&unknown;\""
+    },
+    {
+      "id": "R6",
+      "goal": "Test escaping of non-ASCII characters without entity names",
+      "inputs": "Entities.XML.escape(\" \")",
+      "oracle": "return \"&#160;\""
+    },
+    {
+      "id": "R7",
+      "goal": "Test unescaping with malformed entity (missing semicolon)",
+      "inputs": "Entities.XML.unescape(\"&amp\")",
+      "oracle": "return \"&amp\""
+    },
+    {
+      "id": "R8",
+      "goal": "Test unescaping with nested ampersands",
+      "inputs": "Entities.XML.unescape(\"&amp&lt;\")",
+      "oracle": "return \"&amp&lt;\""
+    },
+    {
+      "id": "R9",
+      "goal": "Test HTML40 entities population",
+      "inputs": "Entities.HTML40.entityValue(\"euro\")",
+      "oracle": "return 8364"
+    },
+    {
+      "id": "R10",
+      "goal": "Test unescaping of empty numeric entity",
+      "inputs": "Entities.XML.unescape(\"&#;\")",
+      "oracle": "return \"&#;\""
+    },
+    {
+      "id": "R11",
+      "goal": "Test escaping of strings containing multiple entities",
+      "inputs": "Entities.XML.escape(\"<>\")",
+      "oracle": "return \"&lt;&gt;\""
+    },
+    {
+      "id": "R12",
+      "goal": "Test unescaping with invalid hex format",
+      "inputs": "Entities.XML.unescape(\"&#xZZ;\")",
+      "oracle": "return \"&#xZZ;\""
+    }
+  ]
+}

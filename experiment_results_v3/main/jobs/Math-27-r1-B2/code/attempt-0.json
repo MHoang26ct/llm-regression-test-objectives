@@ -1,0 +1,62 @@
+{
+  "attempt": 219,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:36:29.856864+00:00",
+  "input_token_estimate": 3268,
+  "max_output_tokens": 9412,
+  "reserved_cost_units": 59996,
+  "request_sha256": "983cb2a76556335425c8e77816e4140913c409dccf887d19c967b49f98431625",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math3.fraction; import org.junit.Assert; import org.junit.Test; import org.apache.commons.math3.exception.MathArithmeticException; import org.apache.commons.math3.exception.NullArgumentException; public class GeneratedRegressionTest { @Test public void testConstructorWithInts() { Fraction f = new Fraction(2, 4); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testConstructorDouble() { Fraction f = new Fraction(0.5); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testAdd() { Fraction f1 = new Fraction(1, 2); Fraction f2 = new Fraction(1, 3); Fraction result = f1.add(f2); Assert.assertEquals(5, result.getNumerator()); Assert.assertEquals(6, result.getDenominator()); } @Test public void testSubtract() { Fraction f1 = new Fraction(3, 4); Fraction f2 = new Fraction(1, 4); Fraction result = f1.subtract(f2); Assert.assertEquals(1, result.getNumerator()); Assert.assertEquals(2, result.getDenominator()); } @Test public void testMultiply() { Fraction f1 = new Fraction(2, 3); Fraction f2 = new Fraction(3, 4); Fraction result = f1.multiply(f2); Assert.assertEquals(1, result.getNumerator()); Assert.assertEquals(2, result.getDenominator()); } @Test public void testDivide() { Fraction f1 = new Fraction(1, 2); Fraction f2 = new Fraction(3, 4); Fraction result = f1.divide(f2); Assert.assertEquals(2, result.getNumerator()); Assert.assertEquals(3, result.getDenominator()); } @Test public void testAbs() { Fraction f = new Fraction(-5, 6); Assert.assertEquals(5, f.abs().getNumerator()); } @Test(expected = MathArithmeticException.class) public void testZeroDenominator() { new Fraction(1, 0); } @Test public void testEquals() { Fraction f1 = new Fraction(1, 2); Fraction f2 = new Fraction(2, 4); Assert.assertTrue(f1.equals(f2)); } @Test public void testCompareTo() { Fraction f1 = new Fraction(1, 3); Fraction f2 = new Fraction(1, 2); Assert.assertTrue(f1.compareTo(f2) < 0); } @Test public void testToString() { Fraction f = new Fraction(3, 4); Assert.assertEquals(\\\"3 / 4\\\", f.toString()); } @Test public void testReciprocal() { Fraction f = new Fraction(2, 3); Assert.assertEquals(3, f.reciprocal().getNumerator()); Assert.assertEquals(2, f.reciprocal().getDenominator()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3txtXvbeTFF5IxEPcurjWEsjYp42VerjeaUPQr5aZV8Jj2YTkD3kQwtk7soSJOxNkeTAK1V28NU3YGwy0nJwwfrNJKMmi4CJi39vB5eqZTpRBcCcayqhYSuLjMaOFLZUkErfw311KesgkqAyr28HbFZnrm7Va74cXOt/xW0jt0TycLz7X5bj/QwJtiB1LfgdhKw+g4bZNZDcpwQuA2DEjJDUA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3268,
+        "candidatesTokenCount": 665,
+        "totalTokenCount": 3933,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3268
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "zggJa_yyFc-e0-kP06GZuAo"
+    }
+  },
+  "latency_seconds": 3.5281938339999215,
+  "finished_utc": "2026-11-27T04:36:33.388322+00:00",
+  "usage": {
+    "promptTokenCount": 3268,
+    "candidatesTokenCount": 665,
+    "totalTokenCount": 3933,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3268
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7258,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

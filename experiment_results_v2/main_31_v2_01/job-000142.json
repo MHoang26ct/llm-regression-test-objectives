@@ -1,0 +1,321 @@
+{
+  "unit": "R02_PetAgeValidation",
+  "repeat": 5,
+  "condition": "I",
+  "job_id": "job-000142",
+  "quality": {
+    "unit_id": "R02_PetAgeValidation",
+    "total_tests": 6,
+    "valid_tests": 5,
+    "invalid_tests": 1,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [
+      "G-R02-MAX30",
+      "G-R02-NULL"
+    ],
+    "uncovered_rule_ids": [
+      "G-R02-FUT",
+      "G-R02-OVER30",
+      "G-R02-TODAY"
+    ],
+    "coverage": 0.4,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-NULL"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R02-MAX30"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06",
+        "valid": false,
+        "errors": [
+          "Ambiguous age between 30th and 31st anniversaries"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "unsupported_oracle_domain"
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R02_PetAgeValidation",
+      "total_tests": 6,
+      "valid_tests": 5,
+      "invalid_tests": 1,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [
+        "G-R02-MAX30",
+        "G-R02-NULL"
+      ],
+      "uncovered_rule_ids": [
+        "G-R02-FUT",
+        "G-R02-OVER30",
+        "G-R02-TODAY"
+      ],
+      "coverage": 0.4,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-NULL"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R02-MAX30"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06",
+          "valid": false,
+          "errors": [
+            "Ambiguous age between 30th and 31st anniversaries"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "unsupported_oracle_domain"
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "structural_traceability": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R02_01",
+          "technique": "EP",
+          "description": "Verify that a valid birth date in the past is accepted",
+          "expected_outcome": "200",
+          "evidence": "Valid dates are accepted (200)"
+        },
+        {
+          "id": "R02_02",
+          "technique": "EP",
+          "description": "Verify that a null birth date is rejected",
+          "expected_outcome": "400",
+          "evidence": "null, future, or age > 30 years are rejected (400)"
+        },
+        {
+          "id": "R02_03",
+          "technique": "EP",
+          "description": "Verify that a future birth date is rejected",
+          "expected_outcome": "400",
+          "evidence": "null, future, or age > 30 years are rejected (400)"
+        },
+        {
+          "id": "R02_04",
+          "technique": "EP",
+          "description": "Verify that a birth date resulting in an age greater than 30 years is rejected",
+          "expected_outcome": "400",
+          "evidence": "null, future, or age > 30 years are rejected (400)"
+        },
+        {
+          "id": "R02_05",
+          "technique": "BVA",
+          "description": "Verify that a birth date exactly 30 years ago is accepted",
+          "expected_outcome": "200",
+          "evidence": "Valid dates are accepted (200)"
+        },
+        {
+          "id": "R02_06",
+          "technique": "BVA",
+          "description": "Verify that a birth date representing 30 years and one day is rejected",
+          "expected_outcome": "400",
+          "evidence": "null, future, or age > 30 years are rejected (400)"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000183.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_01"
+        ],
+        "rule_basis": "EP - Valid birth date in the past",
+        "inputs": {
+          "birthDate": "2020-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_02"
+        ],
+        "rule_basis": "EP - Null birth date",
+        "inputs": {
+          "birthDate": null
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_03"
+        ],
+        "rule_basis": "EP - Future birth date",
+        "inputs": {
+          "birthDate": "2025-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_04"
+        ],
+        "rule_basis": "EP - Age > 30 years",
+        "inputs": {
+          "birthDate": "1990-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_05"
+        ],
+        "rule_basis": "BVA - Birth date exactly 30 years ago",
+        "inputs": {
+          "birthDate": "1994-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T06",
+        "requirement_id": "R02_PetAgeValidation",
+        "rule_ids": [
+          "R02_06"
+        ],
+        "rule_basis": "BVA - Birth date 30 years and one day",
+        "inputs": {
+          "birthDate": "1993-12-31"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000184.json"
+}

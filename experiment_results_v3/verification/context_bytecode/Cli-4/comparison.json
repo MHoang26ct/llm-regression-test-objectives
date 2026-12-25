@@ -1,0 +1,18 @@
+{
+  "case": "Cli-4",
+  "raw_sha256": "19b9fbe58c55d9fe494993e55d31dea901356efa46133f7f2b2daccc0dd1169a",
+  "sanitized_sha256": "14f674e4e37d298538c7e4eb20822dd3b3d2b40777024a6531f1d2be92321f2f",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/cli/Parser.class": "db4415e511f8b3cf38a1df27224c6a6392b61694efbc6476456d9207cf8b89d0"
+    },
+    "sanitized": {
+      "org/apache/commons/cli/Parser.class": "db4415e511f8b3cf38a1df27224c6a6392b61694efbc6476456d9207cf8b89d0"
+    }
+  },
+  "identical_bytecode": true
+}

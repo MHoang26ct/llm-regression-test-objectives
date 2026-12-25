@@ -1,0 +1,288 @@
+{
+  "unit": "R05_DiscountShipping",
+  "repeat": 1,
+  "condition": "B2",
+  "job_id": "job-000129",
+  "quality": {
+    "unit_id": "R05_DiscountShipping",
+    "total_tests": 6,
+    "valid_tests": 0,
+    "invalid_tests": 6,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [],
+    "uncovered_rule_ids": [
+      "G-R05-R1-GOLD-HIGH",
+      "G-R05-R2-GOLD-LOW",
+      "G-R05-R3-SILVER-HIGH",
+      "G-R05-R4-SILVER-COUPON",
+      "G-R05-R5-BRONZE-HIGH",
+      "G-R05-R6-DEFAULT"
+    ],
+    "coverage": 0.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_1"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_2"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_3"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_4"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_5"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      },
+      {
+        "index": 5,
+        "id": "T06",
+        "valid": false,
+        "errors": [
+          "Unknown rule IDs: RULE_6"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "traceability"
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R05_DiscountShipping",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R05-R1-GOLD-HIGH",
+        "G-R05-R2-GOLD-LOW",
+        "G-R05-R3-SILVER-HIGH",
+        "G-R05-R4-SILVER-COUPON",
+        "G-R05-R5-BRONZE-HIGH",
+        "G-R05-R6-DEFAULT"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R1-GOLD-HIGH"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R2-GOLD-LOW"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R3-SILVER-HIGH"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R4-SILVER-COUPON"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R5-BRONZE-HIGH"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R6-DEFAULT"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 0,
+        "denominator": 6
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_1"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 50.0,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 20,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_2"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 49.99,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 15,
+          "shippingType": "STANDARD"
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_3"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "SILVER",
+          "orderAmount": 75.0,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 10,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_4"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "SILVER",
+          "orderAmount": 50.0,
+          "couponCode": "SAVE5"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 5,
+          "shippingType": "STANDARD"
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_5"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "BRONZE",
+          "orderAmount": 100.0,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 0,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T06",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [
+          "RULE_6"
+        ],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "BRONZE",
+          "orderAmount": 10.0,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 0,
+          "shippingType": "STANDARD"
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000168.json"
+}

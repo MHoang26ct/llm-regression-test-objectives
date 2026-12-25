@@ -8,3 +8,5 @@ pilot_results/
 target/
 .idea/
 .vscode/
+.tools/
+.work_v3/

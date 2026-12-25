@@ -1,0 +1,296 @@
+Focal production class: org.apache.commons.lang.StringEscapeUtils
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.lang;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.io.Writer;
+import org.apache.commons.lang.exception.NestableRuntimeException;
+public class StringEscapeUtils {
+    public StringEscapeUtils() {
+      super();
+    }
+    public static String escapeJava(String str) {
+        return escapeJavaStyleString(str, false);
+    }
+    public static void escapeJava(Writer out, String str) throws IOException {
+        escapeJavaStyleString(out, str, false);
+    }
+    public static String escapeJavaScript(String str) {
+        return escapeJavaStyleString(str, true);
+    }
+    public static void escapeJavaScript(Writer out, String str) throws IOException {
+        escapeJavaStyleString(out, str, true);
+    }
+    private static String escapeJavaStyleString(String str, boolean escapeSingleQuotes) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            StringWriter writer = new StringWriter(str.length() * 2);
+            escapeJavaStyleString(writer, str, escapeSingleQuotes);
+            return writer.toString();
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+            return null;
+        }
+    }
+    private static void escapeJavaStyleString(Writer out, String str, boolean escapeSingleQuote) throws IOException {
+        if (out == null) {
+            throw new IllegalArgumentException("The Writer must not be null");
+        }
+        if (str == null) {
+            return;
+        }
+        int sz;
+        sz = str.length();
+        for (int i = 0; i < sz; i++) {
+            char ch = str.charAt(i);
+            if (ch > 0xfff) {
+                out.write("\\u" + hex(ch));
+            } else if (ch > 0xff) {
+                out.write("\\u0" + hex(ch));
+            } else if (ch > 0x7f) {
+                out.write("\\u00" + hex(ch));
+            } else if (ch < 32) {
+                switch (ch) {
+                    case '\b':
+                        out.write('\\');
+                        out.write('b');
+                        break;
+                    case '\n':
+                        out.write('\\');
+                        out.write('n');
+                        break;
+                    case '\t':
+                        out.write('\\');
+                        out.write('t');
+                        break;
+                    case '\f':
+                        out.write('\\');
+                        out.write('f');
+                        break;
+                    case '\r':
+                        out.write('\\');
+                        out.write('r');
+                        break;
+                    default :
+                        if (ch > 0xf) {
+                            out.write("\\u00" + hex(ch));
+                        } else {
+                            out.write("\\u000" + hex(ch));
+                        }
+                        break;
+                }
+            } else {
+                switch (ch) {
+                    case '\'':
+                        if (escapeSingleQuote) {
+                          out.write('\\');
+                        }
+                        out.write('\'');
+                        break;
+                    case '"':
+                        out.write('\\');
+                        out.write('"');
+                        break;
+                    case '\\':
+                        out.write('\\');
+                        out.write('\\');
+                        break;
+                    case '/':
+                        out.write('\\');
+                        out.write('/');
+                        break;
+                    default :
+                        out.write(ch);
+                        break;
+                }
+            }
+        }
+    }
+    private static String hex(char ch) {
+        return Integer.toHexString(ch).toUpperCase();
+    }
+    public static String unescapeJava(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            StringWriter writer = new StringWriter(str.length());
+            unescapeJava(writer, str);
+            return writer.toString();
+        } catch (IOException ioe) {
+            ioe.printStackTrace();
+            return null;
+        }
+    }
+    public static void unescapeJava(Writer out, String str) throws IOException {
+        if (out == null) {
+            throw new IllegalArgumentException("The Writer must not be null");
+        }
+        if (str == null) {
+            return;
+        }
+        int sz = str.length();
+        StringBuffer unicode = new StringBuffer(4);
+        boolean hadSlash = false;
+        boolean inUnicode = false;
+        for (int i = 0; i < sz; i++) {
+            char ch = str.charAt(i);
+            if (inUnicode) {
+                unicode.append(ch);
+                if (unicode.length() == 4) {
+                    try {
+                        int value = Integer.parseInt(unicode.toString(), 16);
+                        out.write((char) value);
+                        unicode.setLength(0);
+                        inUnicode = false;
+                        hadSlash = false;
+                    } catch (NumberFormatException nfe) {
+                        throw new NestableRuntimeException("Unable to parse unicode value: " + unicode, nfe);
+                    }
+                }
+                continue;
+            }
+            if (hadSlash) {
+                hadSlash = false;
+                switch (ch) {
+                    case '\\':
+                        out.write('\\');
+                        break;
+                    case '\'':
+                        out.write('\'');
+                        break;
+                    case '\"':
+                        out.write('"');
+                        break;
+                    case 'r':
+                        out.write('\r');
+                        break;
+                    case 'f':
+                        out.write('\f');
+                        break;
+                    case 't':
+                        out.write('\t');
+                        break;
+                    case 'n':
+                        out.write('\n');
+                        break;
+                    case 'b':
+                        out.write('\b');
+                        break;
+                    case 'u':
+                        {
+                            inUnicode = true;
+                            break;
+                        }
+                    default :
+                        out.write(ch);
+                        break;
+                }
+                continue;
+            } else if (ch == '\\') {
+                hadSlash = true;
+                continue;
+            }
+            out.write(ch);
+        }
+        if (hadSlash) {
+            out.write('\\');
+        }
+    }
+    public static String unescapeJavaScript(String str) {
+        return unescapeJava(str);
+    }
+    public static void unescapeJavaScript(Writer out, String str) throws IOException {
+        unescapeJava(out, str);
+    }
+    public static String escapeHtml(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));
+            escapeHtml(writer, str);
+            return writer.toString();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+    public static void escapeHtml(Writer writer, String string) throws IOException {
+        if (writer == null ) {
+            throw new IllegalArgumentException ("The Writer must not be null.");
+        }
+        if (string == null) {
+            return;
+        }
+        Entities.HTML40.escape(writer, string);
+    }
+    public static String unescapeHtml(String str) {
+        if (str == null) {
+            return null;
+        }
+        try {
+            StringWriter writer = new StringWriter ((int)(str.length() * 1.5));
+            unescapeHtml(writer, str);
+            return writer.toString();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+    public static void unescapeHtml(Writer writer, String string) throws IOException {
+        if (writer == null ) {
+            throw new IllegalArgumentException ("The Writer must not be null.");
+        }
+        if (string == null) {
+            return;
+        }
+        Entities.HTML40.unescape(writer, string);
+    }
+    public static void escapeXml(Writer writer, String str) throws IOException {
+        if (writer == null ) {
+            throw new IllegalArgumentException ("The Writer must not be null.");
+        }
+        if (str == null) {
+            return;
+        }
+        Entities.XML.escape(writer, str);
+    }
+    public static String escapeXml(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Entities.XML.escape(str);
+    }
+    public static void unescapeXml(Writer writer, String str) throws IOException {
+        if (writer == null ) {
+            throw new IllegalArgumentException ("The Writer must not be null.");
+        }
+        if (str == null) {
+            return;
+        }
+        Entities.XML.unescape(writer, str);
+    }
+    public static String unescapeXml(String str) {
+        if (str == null) {
+            return null;
+        }
+        return Entities.XML.unescape(str);
+    }
+    public static String escapeSql(String str) {
+        if (str == null) {
+            return null;
+        }
+        return StringUtils.replace(str, "'", "''");
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.lang; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Test escapeJava with special control characters", "inputs": "String input = \"\\b\\n\\t\\f\\r\";", "oracle": "assertEquals(\"\\\\b\\\\n\\\\t\\\\f\\\\r\", StringEscapeUtils.escapeJava(input));"}, {"id": "R2", "goal": "Test escapeJava with double quotes and backslashes", "inputs": "String input = \"\\\"\\\\/\";", "oracle": "assertEquals(\"\\\\\\\"\\\\\\\\\\\\/\", StringEscapeUtils.escapeJava(input));"}, {"id": "R3", "goal": "Test escapeJavaScript with single quotes", "inputs": "String input = \"'\";", "oracle": "assertEquals(\"\\\\'\", StringEscapeUtils.escapeJavaScript(input));"}, {"id": "R4", "goal": "Test unescapeJava for unicode sequences", "inputs": "String input = \"\\\\u0041\";", "oracle": "assertEquals(\"A\", StringEscapeUtils.unescapeJava(input));"}, {"id": "R5", "goal": "Test unescapeJava for escaped control characters", "inputs": "String input = \"\\\\n\\\\t\";", "oracle": "assertEquals(\"\\n\\t\", StringEscapeUtils.unescapeJava(input));"}, {"id": "R6", "goal": "Test escapeSql with single quote", "inputs": "String input = \"O'Reilly\";", "oracle": "assertEquals(\"O''Reilly\", StringEscapeUtils.escapeSql(input));"}, {"id": "R7", "goal": "Test null input handling for escapeJava", "inputs": "String input = null;", "oracle": "assertNull(StringEscapeUtils.escapeJava(input));"}, {"id": "R8", "goal": "Test escapeJava with non-ASCII characters", "inputs": "String input = \"\\u1234\";", "oracle": "assertEquals(\"\\\\u1234\", StringEscapeUtils.escapeJava(input));"}, {"id": "R9", "goal": "Test unescapeJava with trailing slash", "inputs": "String input = \"abc\\\\\";", "oracle": "assertEquals(\"abc\\\\\", StringEscapeUtils.unescapeJava(input));"}, {"id": "R10", "goal": "Test illegal argument exception for writer null check", "inputs": "Writer w = null; String s = \"test\";", "oracle": "try { StringEscapeUtils.escapeJava(w, s); fail(); } catch (IllegalArgumentException e) { }"}]}

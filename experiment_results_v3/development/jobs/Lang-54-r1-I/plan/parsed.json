@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test toLocale with valid language code",
+      "inputs": "\"en\"",
+      "oracle": "new Locale(\"en\", \"\")"
+    },
+    {
+      "id": "R2",
+      "goal": "Test toLocale with valid language and country code",
+      "inputs": "\"en_GB\"",
+      "oracle": "new Locale(\"en\", \"GB\")"
+    },
+    {
+      "id": "R3",
+      "goal": "Test toLocale with valid language, country, and variant",
+      "inputs": "\"en_GB_xxx\"",
+      "oracle": "new Locale(\"en\", \"GB\", \"xxx\")"
+    },
+    {
+      "id": "R4",
+      "goal": "Test toLocale with null input",
+      "inputs": "null",
+      "oracle": "null"
+    },
+    {
+      "id": "R5",
+      "goal": "Test toLocale with invalid length",
+      "inputs": "\"a\"",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test localeLookupList with simple locale",
+      "inputs": "new Locale(\"en\", \"GB\")",
+      "oracle": "[new Locale(\"en\", \"GB\"), new Locale(\"en\", \"\")]"
+    },
+    {
+      "id": "R7",
+      "goal": "Test localeLookupList with variant locale and default",
+      "inputs": "new Locale(\"fr\", \"CA\", \"xxx\"), new Locale(\"en\")",
+      "oracle": "[new Locale(\"fr\", \"CA\", \"xxx\"), new Locale(\"fr\", \"CA\"), new Locale(\"fr\", \"\"), new Locale(\"en\")]"
+    },
+    {
+      "id": "R8",
+      "goal": "Test isAvailableLocale with known locale",
+      "inputs": "Locale.US",
+      "oracle": "true"
+    },
+    {
+      "id": "R9",
+      "goal": "Test languagesByCountry with valid country code",
+      "inputs": "\"GB\"",
+      "oracle": "List containing locales with country 'GB' and no variant"
+    },
+    {
+      "id": "R10",
+      "goal": "Test countriesByLanguage with valid language code",
+      "inputs": "\"en\"",
+      "oracle": "List containing locales with language 'en', country present, no variant"
+    },
+    {
+      "id": "R11",
+      "goal": "Test toLocale with invalid character case",
+      "inputs": "\"EN\"",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Test availableLocaleSet is unmodifiable",
+      "inputs": "None",
+      "oracle": "Set should be unmodifiable"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 265,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:45:07.888793+00:00",
+  "input_token_estimate": 1122,
+  "max_output_tokens": 9770,
+  "reserved_cost_units": 59998,
+  "request_sha256": "bbc7f5877509bc48a5ab9a2eea14984f75a448830ed0295f2353ca5413487e69",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.analysis.solvers; import org.junit.Assert; import org.junit.Test; import org.apache.commons.math.analysis.UnivariateRealFunction; import org.apache.commons.math.ConvergenceException; import org.apache.commons.math.FunctionEvaluationException; public class GeneratedRegressionTest { @Test public void testMidpoint() { Assert.assertEquals(1.5, UnivariateRealSolverUtils.midpoint(1.0, 2.0), 1e-15); Assert.assertEquals(0.0, UnivariateRealSolverUtils.midpoint(-1.0, 1.0), 1e-15); } @Test public void testBracketValid() throws Exception { UnivariateRealFunction f = x -> x * x - 4.0; double[] result = UnivariateRealSolverUtils.bracket(f, 3.0, 0.0, 5.0); Assert.assertTrue(result[0] < 3.0); Assert.assertTrue(result[1] > 3.0); Assert.assertTrue(f.value(result[0]) * f.value(result[1]) <= 0.0); } @Test(expected = org.apache.commons.math.MathRuntimeException.class) public void testBracketNullFunction() throws Exception { UnivariateRealSolverUtils.bracket(null, 0.0, -1.0, 1.0); } @Test(expected = org.apache.commons.math.MathRuntimeException.class) public void testBracketInvalidBounds() throws Exception { UnivariateRealFunction f = x -> x; UnivariateRealSolverUtils.bracket(f, 0.0, 5.0, 2.0); } @Test(expected = ConvergenceException.class) public void testBracketNoConvergence() throws Exception { UnivariateRealFunction f = x -> 1.0; UnivariateRealSolverUtils.bracket(f, 0.0, -1.0, 1.0, 1); } @Test public void testSolveBasic() throws Exception { UnivariateRealFunction f = x -> x - 2.0; double result = UnivariateRealSolverUtils.solve(f, 0.0, 4.0); Assert.assertEquals(2.0, result, 1e-6); } @Test public void testSolveWithAccuracy() throws Exception { UnivariateRealFunction f = x -> x - 2.0; double result = UnivariateRealSolverUtils.solve(f, 0.0, 4.0, 1e-9); Assert.assertEquals(2.0, result, 1e-9); } @Test(expected = org.apache.commons.math.MathRuntimeException.class) public void testSolveNullFunction() throws Exception { UnivariateRealSolverUtils.solve(null, 0.0, 1.0); } @Test public void testBracketIterationLimit() throws Exception { UnivariateRealFunction f = x -> x * x - 2.0; double[] result = UnivariateRealSolverUtils.bracket(f, 1.0, 0.0, 2.0, 2); Assert.assertNotNull(result); Assert.assertEquals(2, result.length); } @Test(expected = org.apache.commons.math.MathRuntimeException.class) public void testBracketInvalidIterations() throws Exception { UnivariateRealFunction f = x -> x; UnivariateRealSolverUtils.bracket(f, 0.0, -1.0, 1.0, 0); } @Test public void testBracketBoundaryAtInitial() throws Exception { UnivariateRealFunction f = x -> x - 1.0; double[] result = UnivariateRealSolverUtils.bracket(f, 1.0, 0.0, 2.0); Assert.assertEquals(0.0, result[0], 1e-15); Assert.assertEquals(2.0, result[1], 1e-15); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vSt5/7tZfrmpJSSrQ2ZwwC6C0j9qubt1pyxE4GsNJAdqHWDULhXbhagWQ7k5mQ3F5iuykQctD2hMEdHy+DSE/CFsHRKKr+JOWzIR99dhTW3vT6jVQHgsXSuWvrIjYk+yMCHpAtflYr7IGPq9qVPfIskIskED7fn6KxTgNRhneZRiq1ntd50r0JZKFobZLCBduqa4rNupcAjSilAjQ1e8UZHQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1122,
+        "candidatesTokenCount": 883,
+        "totalTokenCount": 2005,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1122
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "1AoJa4GJDs6s1e8PlaeA8Qk"
+    }
+  },
+  "latency_seconds": 3.923077166999974,
+  "finished_utc": "2026-11-27T04:45:11.816088+00:00",
+  "usage": {
+    "promptTokenCount": 1122,
+    "candidatesTokenCount": 883,
+    "totalTokenCount": 2005,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1122
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6420,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

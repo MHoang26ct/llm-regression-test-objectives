@@ -1,0 +1,62 @@
+{
+  "attempt": 144,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:24:39.890453+00:00",
+  "input_token_estimate": 3285,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10741,
+  "request_sha256": "d43782e4a3e10867d5d7ad47bb3480cbf9763387bffc63ee4ea092c26a1e817c",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test Fraction constructor with zero denominator\",\n      \"inputs\": \"new Fraction(1, 0)\",\n      \"oracle\": \"MathArithmeticException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test fraction reduction on construction\",\n      \"inputs\": \"new Fraction(2, 4)\",\n      \"oracle\": \"numerator is 1, denominator is 2\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test negation with integer overflow\",\n      \"inputs\": \"new Fraction(Integer.MIN_VALUE, 1)\",\n      \"oracle\": \"MathArithmeticException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test addition of two fractions\",\n      \"inputs\": \"new Fraction(1, 3).add(new Fraction(1, 6))\",\n      \"oracle\": \"numerator is 1, denominator is 2\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test multiplication by zero\",\n      \"inputs\": \"new Fraction(5, 7).multiply(new Fraction(0, 1))\",\n      \"oracle\": \"numerator is 0, denominator is 1\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test division by zero fraction\",\n      \"inputs\": \"new Fraction(1, 2).divide(new Fraction(0, 1))\",\n      \"oracle\": \"MathArithmeticException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test getReducedFraction with negative denominator\",\n      \"inputs\": \"Fraction.getReducedFraction(1, -2)\",\n      \"oracle\": \"numerator is -1, denominator is 2\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test doubleValue precision\",\n      \"inputs\": \"new Fraction(1, 3).doubleValue()\",\n      \"oracle\": \"approximately 0.3333333333333333\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test equality check\",\n      \"inputs\": \"new Fraction(1, 2).equals(new Fraction(2, 4))\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test toString format\",\n      \"inputs\": \"new Fraction(1, 3).toString()\",\n      \"oracle\": \"1 / 3\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test reciprocal\",\n      \"inputs\": \"new Fraction(2, 3).reciprocal()\",\n      \"oracle\": \"numerator is 3, denominator is 2\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test abs with negative numerator\",\n      \"inputs\": \"new Fraction(-5, 2).abs()\",\n      \"oracle\": \"numerator is 5, denominator is 2\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMUyzfp+NhVbfCV2i5GD5TgKuFmraDgymOQ1CkSRY5kVDOp9UyhdRsSpQ5mUlQlBOfrNfD1hgay5Ivs0RxgpVuqTreS9j/nKgEv6ZDiILnYgdlDrfeo3PdY+zMc1PBdG9UbzecmRf8BuUEPoCUoJygzv6roAQm56Eg3mUKPvqixRohGhUi/9+0jX0r4BxTGEixEwwN1YHej9mzHQ3xUCNBebA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3285,
+        "candidatesTokenCount": 738,
+        "totalTokenCount": 4023,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3285
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "CAYJa5vMF-nZ9tMP-vT5gAo"
+    }
+  },
+  "latency_seconds": 3.2099799590000657,
+  "finished_utc": "2026-11-27T04:24:43.101902+00:00",
+  "usage": {
+    "promptTokenCount": 3285,
+    "candidatesTokenCount": 738,
+    "totalTokenCount": 4023,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3285
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7713,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

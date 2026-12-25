@@ -1,0 +1,62 @@
+{
+  "attempt": 232,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:38:31.049972+00:00",
+  "input_token_estimate": 3164,
+  "max_output_tokens": 9430,
+  "reserved_cost_units": 60000,
+  "request_sha256": "7cfd30ef88f35419afc9f13d00fe2c7fe3957f636932e35fa5a424b7d825afa1",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.optimization.linear;import org.junit.Assert;import org.junit.Test;import java.util.ArrayList;import java.util.Collection;import org.apache.commons.math.linear.ArrayRealVector;import org.apache.commons.math.optimization.GoalType;public class GeneratedRegressionTest {private LinearObjectiveFunction createObjective() {return new LinearObjectiveFunction(new double[]{1.0, 1.0}, 0.0);}private Collection<LinearConstraint> createConstraints() {Collection<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0, 0.0}, Relationship.LEQ, 1.0));constraints.add(new LinearConstraint(new double[]{0.0, 1.0}, Relationship.LEQ, 1.0));return constraints;}@Test public void testSimplexTableauInitialization() {SimplexTableau st = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(2, st.getNumDecisionVariables());Assert.assertEquals(2, st.getNumSlackVariables());Assert.assertEquals(0, st.getNumArtificialVariables());}@Test public void testNormalization() {SimplexTableau st = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);LinearConstraint c = new LinearConstraint(new double[]{1.0, 1.0}, Relationship.GEQ, -5.0);LinearConstraint normalized = st.getNormalizedConstraints().get(0);Assert.assertTrue(normalized.getValue() >= 0);}@Test public void testInvertedCoefficientSum() {Assert.assertEquals(-3.0, SimplexTableau.getInvertedCoeffiecientSum(new ArrayRealVector(new double[]{1.0, 2.0})), 1e-9);}@Test public void testTableauDimensions() {SimplexTableau st = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(3, st.getHeight());Assert.assertEquals(5, st.getWidth());}@Test public void testArtificialVariablesCount() {Collection<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0, 1.0}, Relationship.EQ, 1.0));SimplexTableau st = new SimplexTableau(createObjective(), constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(1, st.getNumArtificialVariables());}@Test public void testDiscardArtificialVariables() {Collection<LinearConstraint> constraints = new ArrayList<>();constraints.add(new LinearConstraint(new double[]{1.0, 1.0}, Relationship.EQ, 1.0));SimplexTableau st = new SimplexTableau(createObjective(), constraints, GoalType.MAXIMIZE, true, 1e-6);st.discardArtificialVariables();Assert.assertEquals(0, st.getNumArtificialVariables());}@Test public void testRowOperations() {SimplexTableau st = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);st.setEntry(1, 1, 10.0);st.divideRow(1, 2.0);Assert.assertEquals(5.0, st.getEntry(1, 1), 1e-9);st.subtractRow(1, 1, 1.0);Assert.assertEquals(0.0, st.getEntry(1, 1), 1e-9);}@Test public void testEqualsAndHashCode() {SimplexTableau st1 = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);SimplexTableau st2 = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(st1, st2);Assert.assertEquals(st1.hashCode(), st2.hashCode());}@Test public void testGetOriginalNumDecisionVariables() {SimplexTableau st = new SimplexTableau(createObjective(), createConstraints(), GoalType.MAXIMIZE, false, 1e-6);Assert.assertEquals(2, st.getNumDecisionVariables());Assert.assertEquals(1, st.getOriginalNumDecisionVariables());}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3toCnZcuTx32vz/VsG7JUP/ypomrv4IC8rQ5xXM+5cKG36nI+ZoNan9POkHCdHRR/dghxDnnwohNjaL5A9/lbqjLuQgo0e6JoFnL6LMzXvEbbYK7ndLUYO2K5Zz10xmuCYTqHAkfGlHeXF3f299N7E9a1Nc1Nn09jIFcLURZHimQojt6KZ45p1CxHAUKTuLw59aqjzJKowaR1wqnMKX0LCj1A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3164,
+        "candidatesTokenCount": 998,
+        "totalTokenCount": 4162,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3164
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "RwkJa8mTKKOf0-kPg7uLyQg"
+    }
+  },
+  "latency_seconds": 3.029452708000008,
+  "finished_utc": "2026-11-27T04:38:34.083437+00:00",
+  "usage": {
+    "promptTokenCount": 3164,
+    "candidatesTokenCount": 998,
+    "totalTokenCount": 4162,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3164
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9152,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,82 @@
+{
+  "unit": "R11_EcommerceCheckout",
+  "repeat": 4,
+  "condition": "I",
+  "job_id": "job-000016",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "BVA_01",
+          "technique": "BVA",
+          "description": "Check lower boundary of quantity (1)",
+          "expected_outcome": "Valid quantity",
+          "evidence": "quantity must be between 1 and 50 inclusive"
+        },
+        {
+          "id": "BVA_02",
+          "technique": "BVA",
+          "description": "Check upper boundary of quantity (50)",
+          "expected_outcome": "Valid quantity",
+          "evidence": "quantity must be between 1 and 50 inclusive"
+        },
+        {
+          "id": "EP_01",
+          "technique": "EP",
+          "description": "Quantity exceeds available stock",
+          "expected_outcome": "OUT_OF_STOCK",
+          "evidence": "If quantity > stock -> OUT_OF_STOCK"
+        },
+        {
+          "id": "DTT_01",
+          "technique": "DTT",
+          "description": "Calculate discount for VIP member",
+          "expected_outcome": "15% discount applied",
+          "evidence": "VIP gets +15%"
+        },
+        {
+          "id": "DTT_02",
+          "technique": "DTT",
+          "description": "Calculate discount for coupon DISCOUNT10",
+          "expected_outcome": "10% discount applied",
+          "evidence": "coupon 'DISCOUNT10' gets +10%"
+        },
+        {
+          "id": "DTT_03",
+          "technique": "DTT",
+          "description": "Calculate discount for subtotal >= 100",
+          "expected_outcome": "5% discount applied",
+          "evidence": "subtotal >= $100 gets +5%"
+        },
+        {
+          "id": "STT_01",
+          "technique": "STT",
+          "description": "Transition to AWAITING_PAYMENT after preparePayment",
+          "expected_outcome": "State becomes AWAITING_PAYMENT",
+          "evidence": "State transitions to AWAITING_PAYMENT"
+        },
+        {
+          "id": "STT_02",
+          "technique": "STT",
+          "description": "Transition to COMPLETED after successful confirmPayment",
+          "expected_outcome": "State becomes COMPLETED",
+          "evidence": "if paymentSuccess is true -> stock deducted, transitions to COMPLETED"
+        },
+        {
+          "id": "STT_03",
+          "technique": "STT",
+          "description": "Transition to ABANDONED after failed confirmPayment",
+          "expected_outcome": "State becomes ABANDONED",
+          "evidence": "if paymentSuccess is false -> transitions to ABANDONED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000024.json"
+  },
+  "status": "network_error",
+  "parsed": null,
+  "last_attempt": "attempt-000026.json"
+}

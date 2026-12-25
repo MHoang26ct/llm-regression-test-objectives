@@ -1,0 +1,49 @@
+{
+  "case": "Lang-54",
+  "project": "Lang",
+  "bug_id": "54",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "1e4d25c673cb7bbad68db18694d68aa86b62be1cf8741ca58966f9cc6a0ad812",
+  "revision_buggy": "77a3c20bc0f30ca44f30aadad7f8ef0bc2528d0b",
+  "revision_fixed": "75d931a3264b73caa9cdd7d3373375cc33008ddf",
+  "modified_classes": [
+    "org.apache.commons.lang.LocaleUtils"
+  ],
+  "started_utc": "2026-11-27T03:25:31.960606+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.LocaleUtils",
+  "source_relative": "src/java/org/apache/commons/lang/LocaleUtils.java",
+  "context_chars": 10871,
+  "source_sha256": "86d2b3595f15fbd7ab947268dfa0073c5fa8e2b4380886a0b934122ed81611a1",
+  "package": "org.apache.commons.lang",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54b"
+  },
+  "finished_utc": "2026-11-27T03:25:52.021753+00:00"
+}

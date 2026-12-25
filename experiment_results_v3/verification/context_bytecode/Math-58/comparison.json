@@ -1,0 +1,24 @@
+{
+  "case": "Math-58",
+  "raw_sha256": "3357d15c5c03e8a227e017a4bb34ee93c27e37602b0e0c6a38cae9ee5c8ca93f",
+  "sanitized_sha256": "6dafdbbf8ac9d46e4ae63b0a30a8fdff158d03d964e90ad498f474d3dbadab02",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$1.class": "2f99ecf0d39be2c46f8e09171c3a97c8c6b5b8c618ee987bbd60a804ccca675b",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser$1.class": "ca3d7ea728cf2b17d590d507d9f8fb7c4ecd6999b45443549329c3ca0ca2805e",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser.class": "14a85e20a269205ce2eee0b74507e907373e677ca470dada3edb37be7fdf1c35",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter.class": "c64b9d7ebd170073f198b07f0c54f0a7516eb56f0621e178b0a044c5c3dd8ba6"
+    },
+    "sanitized": {
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$1.class": "2f99ecf0d39be2c46f8e09171c3a97c8c6b5b8c618ee987bbd60a804ccca675b",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser$1.class": "ca3d7ea728cf2b17d590d507d9f8fb7c4ecd6999b45443549329c3ca0ca2805e",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser.class": "14a85e20a269205ce2eee0b74507e907373e677ca470dada3edb37be7fdf1c35",
+      "org/apache/commons/math/optimization/fitting/GaussianFitter.class": "c64b9d7ebd170073f198b07f0c54f0a7516eb56f0621e178b0a044c5c3dd8ba6"
+    }
+  },
+  "identical_bytecode": true
+}

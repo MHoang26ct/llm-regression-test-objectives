@@ -1,0 +1,31 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Focal production class: org.apache.commons.lang3.text.translate.LookupTranslator\nThe following is the complete production class with comments removed uniformly.\n<source>\npackage org.apache.commons.lang3.text.translate;\nimport java.io.IOException;\nimport java.io.Writer;\nimport java.util.HashMap;\npublic class LookupTranslator extends CharSequenceTranslator {\n    private final HashMap<String, CharSequence> lookupMap;\n    private final int shortest;\n    private final int longest;\n    public LookupTranslator(final CharSequence[]... lookup) {\n        lookupMap = new HashMap<String, CharSequence>();\n        int _shortest = Integer.MAX_VALUE;\n        int _longest = 0;\n        if (lookup != null) {\n            for (final CharSequence[] seq : lookup) {\n                this.lookupMap.put(seq[0].toString(), seq[1]);\n                final int sz = seq[0].length();\n                if (sz < _shortest) {\n                    _shortest = sz;\n                }\n                if (sz > _longest) {\n                    _longest = sz;\n                }\n            }\n        }\n        shortest = _shortest;\n        longest = _longest;\n    }\n    @Override\n    public int translate(final CharSequence input, final int index, final Writer out) throws IOException {\n        int max = longest;\n        if (index + longest > input.length()) {\n            max = input.length() - index;\n        }\n        for (int i = max; i >= shortest; i--) {\n            final CharSequence subSeq = input.subSequence(index, index + i);\n            final CharSequence result = lookupMap.get(subSeq.toString());\n            if (result != null) {\n                out.write(result.toString());\n                return i;\n            }\n        }\n        return 0;\n    }\n}\n\n</source>\nAvailable environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.\nConsider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.lang3.text.translate; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.\nImplement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.\nCandidate plan:\n{\"rules\": [{\"id\": \"R1\", \"goal\": \"Verify basic translation of a single mapping\", \"inputs\": \"lookup = {{'a', 'b'}}, input = 'a', index = 0\", \"oracle\": \"result is 1, output is 'b'\"}, {\"id\": \"R2\", \"goal\": \"Verify translation when no match is found\", \"inputs\": \"lookup = {{'a', 'b'}}, input = 'c', index = 0\", \"oracle\": \"result is 0, output is ''\"}, {\"id\": \"R3\", \"goal\": \"Verify longest match preference\", \"inputs\": \"lookup = {{'a', '1'}, {'ab', '2'}}, input = 'ab', index = 0\", \"oracle\": \"result is 2, output is '2'\"}, {\"id\": \"R4\", \"goal\": \"Verify shortest match boundary\", \"inputs\": \"lookup = {{'a', '1'}}, input = 'a', index = 0\", \"oracle\": \"result is 1, output is '1'\"}, {\"id\": \"R5\", \"goal\": \"Verify behavior with null lookup map\", \"inputs\": \"lookup = null, input = 'a', index = 0\", \"oracle\": \"result is 0, output is ''\"}, {\"id\": \"R6\", \"goal\": \"Verify translation at the end of string\", \"inputs\": \"lookup = {{'a', 'b'}}, input = 'ca', index = 1\", \"oracle\": \"result is 1, output is 'b'\"}, {\"id\": \"R7\", \"goal\": \"Verify behavior when index exceeds string length\", \"inputs\": \"lookup = {{'a', 'b'}}, input = 'a', index = 5\", \"oracle\": \"result is 0, output is ''\"}, {\"id\": \"R8\", \"goal\": \"Verify translation with empty lookup array\", \"inputs\": \"lookup = {}, input = 'a', index = 0\", \"oracle\": \"result is 0, output is ''\"}, {\"id\": \"R9\", \"goal\": \"Verify lookup with multiple non-overlapping mappings\", \"inputs\": \"lookup = {{'a', '1'}, {'b', '2'}}, input = 'b', index = 0\", \"oracle\": \"result is 1, output is '2'\"}, {\"id\": \"R10\", \"goal\": \"Verify translation when input substring is shorter than shortest key\", \"inputs\": \"lookup = {{'abc', '1'}}, input = 'ab', index = 0\", \"oracle\": \"result is 0, output is ''\"}, {\"id\": \"R11\", \"goal\": \"Verify lookup map handles special characters\", \"inputs\": \"lookup = {{'\\\\n', 'newline'}}, input = '\\\\n', index = 0\", \"oracle\": \"result is 1, output is 'newline'\"}, {\"id\": \"R12\", \"goal\": \"Verify index boundary when remaining input length is less than longest key\", \"inputs\": \"lookup = {{'abc', '1'}}, input = 'ab', index = 0\", \"oracle\": \"result is 0, output is ''\"}]}\n"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "thinkingConfig": {
+      "thinkingLevel": "minimal"
+    },
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "java_source"
+      ],
+      "properties": {
+        "java_source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

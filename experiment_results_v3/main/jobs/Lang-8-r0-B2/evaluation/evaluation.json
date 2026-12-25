@@ -1,0 +1,136 @@
+{
+  "case": "Lang-8",
+  "suite_sha256": "d50cf0784bc6c24a8ced4cba7d2d2ff65fb69901c4e81775ab9e3331ff28b75d",
+  "started_utc": "2026-11-27T04:00:23.035351+00:00",
+  "stability_repeats": 3,
+  "classification": "stable_no_detection",
+  "fixed": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.15451170800000114,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.130202292000007,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.12146929100001103,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "buggy": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.12464437500000258,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.1352596249999749,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.13578645799998412,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "fixed_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "buggy_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8b/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "coverage": {
+    "status": "ok",
+    "tool": "JaCoCo 0.8.13",
+    "scope": "focal class and nested classes",
+    "counters": {
+      "INSTRUCTION": {
+        "missed": 551,
+        "covered": 876
+      },
+      "BRANCH": {
+        "missed": 78,
+        "covered": 72
+      },
+      "LINE": {
+        "missed": 131,
+        "covered": 206
+      },
+      "COMPLEXITY": {
+        "missed": 82,
+        "covered": 80
+      },
+      "METHOD": {
+        "missed": 24,
+        "covered": 53
+      },
+      "CLASS": {
+        "missed": 4,
+        "covered": 11
+      }
+    },
+    "classfiles": [
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNameRule.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$NumberRule.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TimeZoneDisplayKey.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$PaddedNumberField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$Rule.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$UnpaddedNumberField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$StringLiteral.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TwentyFourHourField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TwoDigitYearField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TextField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TwoDigitNumberField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TwoDigitMonthField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TwelveHourField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$UnpaddedMonthField.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNumberRule.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes/org/apache/commons/lang3/time/FastDatePrinter$CharacterLiteral.class"
+    ]
+  },
+  "finished_utc": "2026-11-27T04:00:25.123652+00:00"
+}

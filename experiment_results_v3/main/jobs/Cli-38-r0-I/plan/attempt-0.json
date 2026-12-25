@@ -1,0 +1,62 @@
+{
+  "attempt": 255,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:43:55.178035+00:00",
+  "input_token_estimate": 3316,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10772,
+  "request_sha256": "b9e7a17d369893018992ea62385802ae7270ca29aab4638685ab05d10204c0d0",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify parsing of simple flag options\",\n      \"inputs\": \"Options: '-a', Arguments: ['-a']\",\n      \"oracle\": \"CommandLine should contain option 'a'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify parsing of long options with values using equals sign\",\n      \"inputs\": \"Options: '--file', Arguments: ['--file=test.txt']\",\n      \"oracle\": \"CommandLine should contain option 'file' with value 'test.txt'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify handling of -- to stop parsing options\",\n      \"inputs\": \"Options: '-a', Arguments: ['--', '-a']\",\n      \"oracle\": \"CommandLine should contain no options, and '-a' should be in the list of remaining arguments\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify exception thrown for missing required option\",\n      \"inputs\": \"Options: Required 'r', Arguments: []\",\n      \"oracle\": \"Throws MissingOptionException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify concatenated short options handling\",\n      \"inputs\": \"Options: '-a', '-b', Arguments: ['-ab']\",\n      \"oracle\": \"CommandLine should contain both options 'a' and 'b'\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify property handling when option is defined\",\n      \"inputs\": \"Options: 'p', Properties: {'p': 'value'}\",\n      \"oracle\": \"CommandLine should contain option 'p' with value 'value'\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify stopAtNonOption behavior\",\n      \"inputs\": \"Options: '-a', Arguments: ['-a', 'arg', '-b'], stopAtNonOption: true\",\n      \"oracle\": \"CommandLine should contain option 'a', and list of remaining arguments should contain 'arg' and '-b'\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify parsing of negative numbers as arguments\",\n      \"inputs\": \"Options: '-n' (takes arg), Arguments: ['-n', '-1.5']\",\n      \"oracle\": \"CommandLine should contain option 'n' with value '-1.5'\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify ambiguous long option handling\",\n      \"inputs\": \"Options: '--file', '--filename', Arguments: ['--fil']\",\n      \"oracle\": \"Throws AmbiguousOptionException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify missing argument exception for option requiring value\",\n      \"inputs\": \"Options: '-f' (takes arg), Arguments: ['-f']\",\n      \"oracle\": \"Throws MissingArgumentException\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify UnrecognizedOptionException for unknown option\",\n      \"inputs\": \"Options: empty, Arguments: ['-z']\",\n      \"oracle\": \"Throws UnrecognizedOptionException\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify option group mutual exclusivity\",\n      \"inputs\": \"OptionGroup: 'a', 'b', Arguments: ['-a', '-b']\",\n      \"oracle\": \"OptionGroup should have last selected option or throw exception depending on implementation details\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPAFXjc035TXG2zdFU1UFUFwSdXZol5AOWkKqvMHU48U4/A+jigui0Pm3jMwU475tHybygDKxolPUC5g9+9DGojXgAdw8iZwzGm0TUGZQVCuE8Nuz8pDamFO+Lahn73Vl9sCda3a8kD82tFTvgSiZYQnRDBSGZ+c1Q9yOxouT7FOQvZg1Dz2ViNJ0yje/ze4TaA1W2iUsvA2C4A3Ixwvb6exQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3316,
+        "candidatesTokenCount": 828,
+        "totalTokenCount": 4144,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3316
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "iwoJa_2DLOe00-kPwrGvgAo"
+    }
+  },
+  "latency_seconds": 10.992825708000055,
+  "finished_utc": "2026-11-27T04:44:06.177158+00:00",
+  "usage": {
+    "promptTokenCount": 3316,
+    "candidatesTokenCount": 828,
+    "totalTokenCount": 4144,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3316
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8284,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

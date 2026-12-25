@@ -1,0 +1,62 @@
+{
+  "attempt": 23,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:58:04.998509+00:00",
+  "input_token_estimate": 1137,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8593,
+  "request_sha256": "5340da41f6d5aa46f60e9d65324bf24361790bc8a5d0c8a880c3340ff56908b5",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify bracket throws exception when function is null\",\n      \"inputs\": \"function=null, initial=0.0, lowerBound=-1.0, upperBound=1.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify bracket throws exception for invalid iterations\",\n      \"inputs\": \"function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify bracket throws exception for invalid bounds\",\n      \"inputs\": \"function=x->x, initial=0.5, lowerBound=1.0, upperBound=0.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify bracket finds a valid root interval\",\n      \"inputs\": \"function=x->x, initial=0.0, lowerBound=-2.0, upperBound=2.0\",\n      \"oracle\": \"result[0] <= 0.0 && result[1] >= 0.0 && (result[0]*result[1] <= 0.0)\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify bracket throws ConvergenceException when no root found\",\n      \"inputs\": \"function=x->x*x+1, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=1\",\n      \"oracle\": \"ConvergenceException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify midpoint calculation\",\n      \"inputs\": \"a=1.0, b=3.0\",\n      \"oracle\": \"result == 2.0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify bracket behavior at exact boundaries\",\n      \"inputs\": \"function=x->x-0.5, initial=0.5, lowerBound=0.0, upperBound=1.0\",\n      \"oracle\": \"result[0] == 0.0 && result[1] == 1.0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify solve throws exception for null function\",\n      \"inputs\": \"f=null, x0=0.0, x1=1.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify bracket handles maximum iteration limit\",\n      \"inputs\": \"function=x->x*x+1, initial=0.0, lowerBound=-10.0, upperBound=10.0, maxIterations=2\",\n      \"oracle\": \"ConvergenceException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify midpoint with negative values\",\n      \"inputs\": \"a=-5.0, b=-1.0\",\n      \"oracle\": \"result == -3.0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROl0woFTTF/3y7OXTLJbV78yNaoBpDP7DkD8x70Xjs0dpJpHHPLGUtQe00WKup/wuXXH/HECQewV6PkFhuRC60Fj7rmS8Gudb8dga1Qe50PzaGa0xugRCmIgsxyZSjPEEDTYP5VW3L2o9Wfx2w32SJtlOWjPbvYOGLWjacmyiNsi1zpuBgrGdvms3rbORTX6lTrssjPFN3+VUJjzMYS516osQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1137,
+        "candidatesTokenCount": 749,
+        "totalTokenCount": 1886,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1137
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "zv8Ia4fYG83n2roP3NWT8AI"
+    }
+  },
+  "latency_seconds": 4.091102125000006,
+  "finished_utc": "2026-11-27T03:58:09.095374+00:00",
+  "usage": {
+    "promptTokenCount": 1137,
+    "candidatesTokenCount": 749,
+    "totalTokenCount": 1886,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1137
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5631,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

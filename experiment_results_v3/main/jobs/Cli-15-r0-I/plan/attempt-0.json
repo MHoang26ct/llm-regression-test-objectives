@@ -1,0 +1,62 @@
+{
+  "attempt": 182,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:31:05.142576+00:00",
+  "input_token_estimate": 1980,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9436,
+  "request_sha256": "f8d797f962902658d6db40c51f16510b123ba5f679bcf197ff82c7b5d6d2e772",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify addOption correctly registers an option and its triggers\",\n      \"inputs\": \"Mock Option with preferred name 'opt' and triggers ['o']\",\n      \"oracle\": \"getOption('opt') and getOption('o') should return the option instance\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify addValue registers a value for an option\",\n      \"inputs\": \"Option 'opt', value 'val1'\",\n      \"oracle\": \"getUndefaultedValues('opt') should return a list containing 'val1'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify addSwitch throws IllegalStateException when adding a switch twice\",\n      \"inputs\": \"Option 'opt', first addSwitch(opt, true), second addSwitch(opt, false)\",\n      \"oracle\": \"The second call must throw an IllegalStateException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify getValues returns default values when no value is set\",\n      \"inputs\": \"Option 'opt', defaultValue ['def1'], values map is empty\",\n      \"oracle\": \"getValues(opt, ['def1']) should return ['def1']\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify getValues merges default values when partial values exist\",\n      \"inputs\": \"Option 'opt', set value ['val1'], default value ['val1', 'def2']\",\n      \"oracle\": \"getValues(opt, ['val1', 'def2']) should return ['val1', 'def2']\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify getSwitch returns default switch value when no switch is set\",\n      \"inputs\": \"Option 'opt', defaultValue Boolean.TRUE, no switch set\",\n      \"oracle\": \"getSwitch(opt, true) should return Boolean.TRUE\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify addProperty and getProperty functionality\",\n      \"inputs\": \"Option 'opt', property 'key', value 'val'\",\n      \"oracle\": \"getProperty(opt, 'key', null) should return 'val'\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify looksLikeOption detects valid prefixes\",\n      \"inputs\": \"RootOption with prefixes ['--'], trigger '--test'\",\n      \"oracle\": \"looksLikeOption('--test') should return true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify toString handles arguments with spaces correctly\",\n      \"inputs\": \"normalised arguments list ['arg1', 'arg 2']\",\n      \"oracle\": \"toString() should return 'arg1 \\\"arg 2\\\"'\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify getProperties returns empty set when no properties are set\",\n      \"inputs\": \"Option 'opt' with no properties added\",\n      \"oracle\": \"getProperties(opt) should return an empty set\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify setDefaultValues removes default values if null is passed\",\n      \"inputs\": \"Option 'opt', setDefaultValues(opt, ['val']), setDefaultValues(opt, null)\",\n      \"oracle\": \"getValues(opt, ['val']) should return empty list\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify getUndefaultedValues returns empty list for unknown option\",\n      \"inputs\": \"Option 'opt' never added\",\n      \"oracle\": \"getUndefaultedValues(opt) should return Collections.EMPTY_LIST\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMkxrKVF6VltUKx1PR8cGzWq/pkazuSRNhxf/BtU1aGjwBBbKZ8Pc6B3JmPhw4KkqL7/lIw2tZ+zWprniJ15NXykpOa8VCI6mmP5TxYQ8FJzyZuyPI+ybROMrGv5ukos+UPaeUyQEHFBHt0BuLe//5mo1RFdUFMNmWpeOCbUxqOgwcbAN/2/gsiraGh2gJvNAwZkEstq8xJqqjwSfQjFAspQA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1980,
+        "candidatesTokenCount": 879,
+        "totalTokenCount": 2859,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1980
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "iQcJa-yMJrWWosUP8Kva0A8"
+    }
+  },
+  "latency_seconds": 4.357151833999978,
+  "finished_utc": "2026-11-27T04:31:09.501897+00:00",
+  "usage": {
+    "promptTokenCount": 1980,
+    "candidatesTokenCount": 879,
+    "totalTokenCount": 2859,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1980
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7254,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

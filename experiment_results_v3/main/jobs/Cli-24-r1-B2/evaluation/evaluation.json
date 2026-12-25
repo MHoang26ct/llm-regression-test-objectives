@@ -1,0 +1,122 @@
+{
+  "case": "Cli-24",
+  "suite_sha256": "4602f012906c25352a6a93e245d7c836f27f243d7e2d9d8b277bd24628e89251",
+  "started_utc": "2026-11-27T04:59:07.417445+00:00",
+  "stability_repeats": 3,
+  "classification": "stable_no_detection",
+  "fixed": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.12652016599986382,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11553604199980327,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.12555970799985516,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "buggy": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.12947850000000471,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11485979200006113,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.10834083400004602,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "fixed_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "buggy_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24b/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "coverage": {
+    "status": "ok",
+    "tool": "JaCoCo 0.8.13",
+    "scope": "focal class and nested classes",
+    "counters": {
+      "INSTRUCTION": {
+        "missed": 610,
+        "covered": 292
+      },
+      "BRANCH": {
+        "missed": 89,
+        "covered": 23
+      },
+      "LINE": {
+        "missed": 121,
+        "covered": 76
+      },
+      "COMPLEXITY": {
+        "missed": 63,
+        "covered": 33
+      },
+      "METHOD": {
+        "missed": 13,
+        "covered": 27
+      },
+      "CLASS": {
+        "missed": 1,
+        "covered": 1
+      }
+    },
+    "classfiles": [
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes/org/apache/commons/cli/HelpFormatter.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes/org/apache/commons/cli/HelpFormatter$OptionComparator.class",
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-24f/target/classes/org/apache/commons/cli/HelpFormatter$1.class"
+    ]
+  },
+  "finished_utc": "2026-11-27T04:59:09.306211+00:00"
+}

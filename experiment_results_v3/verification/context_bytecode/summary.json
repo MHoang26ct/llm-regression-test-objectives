@@ -1,0 +1,1216 @@
+{
+  "checked_utc": "2026-11-27T04:27:25.731691+00:00",
+  "purpose": "Post-freeze descriptive context integrity; no outcome filtering or prompt changes",
+  "method": "javac Java11 -g:none -proc:none -implicit:none; identical source filename and classpath; compare all emitted classfiles",
+  "cases": 60,
+  "identical_cases": 53,
+  "all_identical": false,
+  "records": [
+    {
+      "case": "Lang-52",
+      "raw_sha256": "6530dd6fcbaf9387522a98ff9e7841d0edeec230ef183550a65d7aff5a91f580",
+      "sanitized_sha256": "3fca661ede8c59df0a80194949e1409de7bcfb5a6dfe781b97329c367ca5e1a2",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/StringEscapeUtils.class": "d83a088c367d3e9949c768055a88c04f07f04646a007c947e3e39dd4d1f79c48"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/StringEscapeUtils.class": "d83a088c367d3e9949c768055a88c04f07f04646a007c947e3e39dd4d1f79c48"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-65",
+      "raw_sha256": "76f8035fc241e19ef4dfd4605109e86f1e73ae622ee9e1aec7543f814e4beb3b",
+      "sanitized_sha256": "817e1bf7eceda3ccaedf653aa5ea921a9dd93e1ba5221b75bbb9f2bd90bce44b",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+          "org/apache/commons/lang/time/DateUtils.class": "4a22e3669bdecf4354c7d9a5dcf3e298b4e43d5072ab104de9aaa6661ddc94f9"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+          "org/apache/commons/lang/time/DateUtils.class": "05e93be0cd94f3de9ee6f674979443e380bd278dfb2adab5b7e8e26e5cca2203"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Lang-43",
+      "raw_sha256": "8057c3736a59b8259419ccabb828b5b89355e7f5fb4d3293d4eb7dd0095cbf8d",
+      "sanitized_sha256": "dc35cb8d48a6c45edaa189be2189d003d0bf95fa5d07db4c1eea4086f58a42d7",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/text/ExtendedMessageFormat.class": "5c32f70297f70fe38d41027b4521984641955dc78e38686e6920ea30404008ca"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/text/ExtendedMessageFormat.class": "5c32f70297f70fe38d41027b4521984641955dc78e38686e6920ea30404008ca"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-22",
+      "raw_sha256": "caa7144d63a9a23f10131b358cca61a83c699cc5bf16aaa89e45b1d5477481fd",
+      "sanitized_sha256": "35386ab9bc1706cc3bb5f36655c83c5741286936d02822c0f9f7c0816fa492e4",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/math/Fraction.class": "67061f89b4ed9f3176d41aa193c5925ea66f84072895d702afb7a9573d773022"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/math/Fraction.class": "67061f89b4ed9f3176d41aa193c5925ea66f84072895d702afb7a9573d773022"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-62",
+      "raw_sha256": "674cb82165a1df98e51470761bde4562dcaa0f6866e037c547809781472ffccf",
+      "sanitized_sha256": "464e7c0288c07f0e3f400518b3e7ddd0ed880533ae20823d3bde9b17f6a41dc0",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/Entities$ArrayEntityMap.class": "a08b5e3b2f5fddc4b3504c74e1ba3ba60542c5dc4c9779caf3af6acddebd2adb",
+          "org/apache/commons/lang/Entities$BinaryEntityMap.class": "61d4f2ae8202b8b83cbf74adc220a1159319334ab626a5af738920d762689b21",
+          "org/apache/commons/lang/Entities$EntityMap.class": "3e1ab1e676effb0d1797441e5efcd780ec6210f20eaf0bc87dcfafbecec757b5",
+          "org/apache/commons/lang/Entities$HashEntityMap.class": "ebbf575cdb63abe832e25a4c1820fd6b031e690d1a43618f64bfeb89dad8321c",
+          "org/apache/commons/lang/Entities$LookupEntityMap.class": "459a9dd54366cb56171ec5516d8833c2d5403e437b12dc09bfdbe3dc0734628b",
+          "org/apache/commons/lang/Entities$MapIntMap.class": "edf79125aea7bf6caf8b308d8707ee07a9fcd5cb66396d0377fa9f097ee9c0b6",
+          "org/apache/commons/lang/Entities$PrimitiveEntityMap.class": "4155209b3ac6bac6a4aaaf4e166dab4352ee7e40ecef20662eb776b98ad1b88b",
+          "org/apache/commons/lang/Entities$TreeEntityMap.class": "b6f9369bfc0ee7a899bbd1bbf00002e58644c383cfc00e5463b3e887ffb1eadf",
+          "org/apache/commons/lang/Entities.class": "0dd54fbb8c7010b9fe4352d54b3cdc71d7f78933f5da94663771900f6b2c01b5"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/Entities$ArrayEntityMap.class": "a08b5e3b2f5fddc4b3504c74e1ba3ba60542c5dc4c9779caf3af6acddebd2adb",
+          "org/apache/commons/lang/Entities$BinaryEntityMap.class": "61d4f2ae8202b8b83cbf74adc220a1159319334ab626a5af738920d762689b21",
+          "org/apache/commons/lang/Entities$EntityMap.class": "3e1ab1e676effb0d1797441e5efcd780ec6210f20eaf0bc87dcfafbecec757b5",
+          "org/apache/commons/lang/Entities$HashEntityMap.class": "ebbf575cdb63abe832e25a4c1820fd6b031e690d1a43618f64bfeb89dad8321c",
+          "org/apache/commons/lang/Entities$LookupEntityMap.class": "459a9dd54366cb56171ec5516d8833c2d5403e437b12dc09bfdbe3dc0734628b",
+          "org/apache/commons/lang/Entities$MapIntMap.class": "edf79125aea7bf6caf8b308d8707ee07a9fcd5cb66396d0377fa9f097ee9c0b6",
+          "org/apache/commons/lang/Entities$PrimitiveEntityMap.class": "4155209b3ac6bac6a4aaaf4e166dab4352ee7e40ecef20662eb776b98ad1b88b",
+          "org/apache/commons/lang/Entities$TreeEntityMap.class": "b6f9369bfc0ee7a899bbd1bbf00002e58644c383cfc00e5463b3e887ffb1eadf",
+          "org/apache/commons/lang/Entities.class": "0dd54fbb8c7010b9fe4352d54b3cdc71d7f78933f5da94663771900f6b2c01b5"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-32",
+      "raw_sha256": "77fa76843c64633501580ef9090d58ecfb8d1bbec089bf3f4634b046ee8015c9",
+      "sanitized_sha256": "17d78d06133cfab9b21b2d4dccb3002320a851ae8b0c6209f16ed199a87a9fdc",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/builder/HashCodeBuilder.class": "47d338b70258bb1be0b6dc5ddf93fcad1b316f2d9f66b27479088eae7656b7ae"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/builder/HashCodeBuilder.class": "47d338b70258bb1be0b6dc5ddf93fcad1b316f2d9f66b27479088eae7656b7ae"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-9",
+      "raw_sha256": "2953b483f14ebc42026ccdf99d69457fabfb9ce1e7b20fb3a6270cd2551d904c",
+      "sanitized_sha256": "99209cfcb39d0f34921c1d3d212ba88cafec52891c9b49700bc7120b39f40ffe",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+          "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+          "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+          "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+          "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+          "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+          "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+          "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+          "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+          "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+          "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+          "org/apache/commons/lang3/time/FastDateParser.class": "970e644127ffb8e9e0587dad2f2f85db4ced0308063db8aede33aa23bda56205"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+          "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+          "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+          "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+          "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+          "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+          "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+          "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+          "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+          "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+          "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+          "org/apache/commons/lang3/time/FastDateParser.class": "970e644127ffb8e9e0587dad2f2f85db4ced0308063db8aede33aa23bda56205"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-46",
+      "raw_sha256": "271ad4495b5a52d3b9bc7c3eb58c9de0e4952556b6dd59192245f56ee8a657b6",
+      "sanitized_sha256": "921a6f903f2cdd2a5209d7a02bfda2872f0c6b08963f0c2ec6dd2ed637bbda31",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/StringEscapeUtils.class": "0d359efd8018a753b0e1027ab6150696a3ad8de536523479aea7e826afcb6fb0"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/StringEscapeUtils.class": "0d359efd8018a753b0e1027ab6150696a3ad8de536523479aea7e826afcb6fb0"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-10",
+      "raw_sha256": "55bfa954910ab53f32d918c254470457319e5677ea83a8c3a6d8f6b259908d47",
+      "sanitized_sha256": "cb7559de048d54fb97d5b8ce0a09ec0db0bb3de2d7157c96b35f3e9ee24b2280",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+          "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+          "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+          "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+          "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+          "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+          "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+          "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+          "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+          "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+          "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+          "org/apache/commons/lang3/time/FastDateParser.class": "250c54eb871a96bb91306ee1b6df1a97291fa1f6c60ce89455adfce29216f57e"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+          "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+          "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+          "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+          "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+          "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+          "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+          "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+          "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+          "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+          "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+          "org/apache/commons/lang3/time/FastDateParser.class": "250c54eb871a96bb91306ee1b6df1a97291fa1f6c60ce89455adfce29216f57e"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-53",
+      "raw_sha256": "623e79e4a726cde46722f0fd50a946a3ff288bc66619ff107e90828053f02c97",
+      "sanitized_sha256": "6d8f36ef340e87eb8c9fd6b81e49195496dcfc6bfdddab4fccd0fc88d1833feb",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+          "org/apache/commons/lang/time/DateUtils.class": "86689e13e95f15bef2ee5519b2ccd52f68d73d9765534a10df2ba0f1724736a4"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+          "org/apache/commons/lang/time/DateUtils.class": "dd57356cd813a12d66d5cddca97a065a18b0c10942c7e83327fa08f40cfb0dd2"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Lang-28",
+      "raw_sha256": "8e80bd649a6e7ff8674fdf9e10d4abefab27e0761bc22bdbb6310220cbb6b08e",
+      "sanitized_sha256": "cb30b3c93e9ae7b7af0ef260969c290d4bef23a307146c388ab9f2becf8f7822",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "43f5570fbeeb30211c03814c5c81c3577fbf575e64c06a441c0b21be835faa3c"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "43f5570fbeeb30211c03814c5c81c3577fbf575e64c06a441c0b21be835faa3c"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-4",
+      "raw_sha256": "89dfd5ce5aa1bbcfcd365eea9f20e34d08af2a6301053b0b866ae5e6fc81fdce",
+      "sanitized_sha256": "8cdacf94c41fa85f4c8f116a301327f6c8118976c787e72424399dfee100e43a",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/text/translate/LookupTranslator.class": "9dd33c9eef4ef857075d44b2335f476ba340a2075349ea3916e1acb21f479a69"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/text/translate/LookupTranslator.class": "9dd33c9eef4ef857075d44b2335f476ba340a2075349ea3916e1acb21f479a69"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-13",
+      "raw_sha256": "4d8bfe8036574c59b75154f47e216345062eeff361d04421e7164c467440a85f",
+      "sanitized_sha256": "831539cf764232ef4a20ad56690ed4efd2fbee6a45a76decbef9c6511d3daeea",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/SerializationUtils$ClassLoaderAwareObjectInputStream.class": "44f3bf28a8aec06ef0bc162e6bff921d2357953bfc78d7818f68c022f8e60756",
+          "org/apache/commons/lang3/SerializationUtils.class": "37e68e401371fa933f5111c60b4a6d2aa5532ee8507cb9b61bbd031b61b60785"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/SerializationUtils$ClassLoaderAwareObjectInputStream.class": "44f3bf28a8aec06ef0bc162e6bff921d2357953bfc78d7818f68c022f8e60756",
+          "org/apache/commons/lang3/SerializationUtils.class": "37e68e401371fa933f5111c60b4a6d2aa5532ee8507cb9b61bbd031b61b60785"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-44",
+      "raw_sha256": "272996004527abf30fd13fa3556728956bac7542db8201e8792b713fd4cb29e1",
+      "sanitized_sha256": "b91b4ad06c6199aa25463b8f2b58ea0962b524614f93483c2476346886ca9575",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/NumberUtils.class": "ef6b7862b4140e10cbe4a6794159ac4c7b31fc95c7bac4abac424ab5ff58a128"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/NumberUtils.class": "7bf7ff2386ef0d6a8cb90340f58ab0d1ebafa655164348c31bfd42eb162b33a7"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Lang-8",
+      "raw_sha256": "000e07569243bb116c9ccf8af48a6c2127e197c29e03a779a3c1804cb47e56aa",
+      "sanitized_sha256": "720300764fbe5519b2b8735cce3f22c7fe4da2943000216f087134bd80b10720",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/time/FastDatePrinter$CharacterLiteral.class": "d2957ed6acbcb0956c373bd12f933e92665cd8d8ce6cf601856cc553569be63e",
+          "org/apache/commons/lang3/time/FastDatePrinter$NumberRule.class": "7ac8449f69cb418616848801b6e41caf02d06ed4b5b3103a7eadf21a835c0a36",
+          "org/apache/commons/lang3/time/FastDatePrinter$PaddedNumberField.class": "ad2d525afde573c858c339aece6aace0095262825710699777aae39c1f2654b2",
+          "org/apache/commons/lang3/time/FastDatePrinter$Rule.class": "5310dfaba6775de40c0972a05960a2ad6bebd9dd180421bd63b2222c2d8a4acd",
+          "org/apache/commons/lang3/time/FastDatePrinter$StringLiteral.class": "def90e6e4a1fb10cddd000436cd4536f2c897a39a64aed5f75aa56f6dadbb506",
+          "org/apache/commons/lang3/time/FastDatePrinter$TextField.class": "0ba0fa24319fbedfaf97f5871d9562a7be31df7fcb60705f91692bc4e1f978ab",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneDisplayKey.class": "2ebed37ade9a772feceab8e3ba2f71367ac5654a737cdec15a953e254d345ec0",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNameRule.class": "f225f8382599b4cb19e3f3592d7da3ab311c4e7b82545583fb77592d59eda1b5",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNumberRule.class": "7c395c9e58482503c65448c26634a4cca620e64f9de5a5a284b74b8cd2ecec10",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwelveHourField.class": "256d51e08981290c14eae7680c82c984a951fba89124bf631bc15013ceb4ca54",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwentyFourHourField.class": "12daa543e6b5394308abe30bfe3e8e55a023f030938920989d25347d86b17d78",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitMonthField.class": "96b9e77c6a2720fb9405b2c46093c555abc597e47f241c0ecf589099666eaacd",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitNumberField.class": "a1285070a2588a66d0a4344f13855ffad6977775a4617a89963fb9b2d15e15b8",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitYearField.class": "e8d3fd4a3703a78b26fba59111664bf209f1bf18afb4ee0e2fab3adca3b4a6e5",
+          "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedMonthField.class": "ab3f8ec96f83b1e36be24896722204fd723fca33d3993769e57bd86d4a8df615",
+          "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedNumberField.class": "3cc7f7c15a813445f551cf64e553041867abc39cec83ccbf8a6eb7fdb3d0cbd2",
+          "org/apache/commons/lang3/time/FastDatePrinter.class": "7e00102dc93efd4376dbf3f76f8f9ebbae7cc682e2343841465c1e07f6948032"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/time/FastDatePrinter$CharacterLiteral.class": "d2957ed6acbcb0956c373bd12f933e92665cd8d8ce6cf601856cc553569be63e",
+          "org/apache/commons/lang3/time/FastDatePrinter$NumberRule.class": "7ac8449f69cb418616848801b6e41caf02d06ed4b5b3103a7eadf21a835c0a36",
+          "org/apache/commons/lang3/time/FastDatePrinter$PaddedNumberField.class": "ad2d525afde573c858c339aece6aace0095262825710699777aae39c1f2654b2",
+          "org/apache/commons/lang3/time/FastDatePrinter$Rule.class": "5310dfaba6775de40c0972a05960a2ad6bebd9dd180421bd63b2222c2d8a4acd",
+          "org/apache/commons/lang3/time/FastDatePrinter$StringLiteral.class": "def90e6e4a1fb10cddd000436cd4536f2c897a39a64aed5f75aa56f6dadbb506",
+          "org/apache/commons/lang3/time/FastDatePrinter$TextField.class": "0ba0fa24319fbedfaf97f5871d9562a7be31df7fcb60705f91692bc4e1f978ab",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneDisplayKey.class": "2ebed37ade9a772feceab8e3ba2f71367ac5654a737cdec15a953e254d345ec0",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNameRule.class": "f225f8382599b4cb19e3f3592d7da3ab311c4e7b82545583fb77592d59eda1b5",
+          "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNumberRule.class": "7c395c9e58482503c65448c26634a4cca620e64f9de5a5a284b74b8cd2ecec10",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwelveHourField.class": "256d51e08981290c14eae7680c82c984a951fba89124bf631bc15013ceb4ca54",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwentyFourHourField.class": "12daa543e6b5394308abe30bfe3e8e55a023f030938920989d25347d86b17d78",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitMonthField.class": "96b9e77c6a2720fb9405b2c46093c555abc597e47f241c0ecf589099666eaacd",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitNumberField.class": "a1285070a2588a66d0a4344f13855ffad6977775a4617a89963fb9b2d15e15b8",
+          "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitYearField.class": "e8d3fd4a3703a78b26fba59111664bf209f1bf18afb4ee0e2fab3adca3b4a6e5",
+          "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedMonthField.class": "ab3f8ec96f83b1e36be24896722204fd723fca33d3993769e57bd86d4a8df615",
+          "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedNumberField.class": "3cc7f7c15a813445f551cf64e553041867abc39cec83ccbf8a6eb7fdb3d0cbd2",
+          "org/apache/commons/lang3/time/FastDatePrinter.class": "7e00102dc93efd4376dbf3f76f8f9ebbae7cc682e2343841465c1e07f6948032"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-55",
+      "raw_sha256": "5989e2f623006bd0ef625348b6c9ca07fc618609eae545824ec9aba8204ded5f",
+      "sanitized_sha256": "92da13dc2509fa90291784d20b0498024b39ce121c46632db1e234e8462af5d7",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/time/StopWatch.class": "ab323b3e054509b13bc99b49b91c97633ce01e9904a1c7c63b152e8fb5847061"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/time/StopWatch.class": "ab323b3e054509b13bc99b49b91c97633ce01e9904a1c7c63b152e8fb5847061"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-19",
+      "raw_sha256": "3748a4a7d3ebe7690a2fc25c9f0eb7afe953c7c02b9f3729596528dd0e9a3c24",
+      "sanitized_sha256": "0542ab969d3094aa36eff3bae8f85f4fba0d925da80dfdb886109e6a32171b6a",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "f5c74aa8a1c12351d18c3c961a90dcf249a49e0186b93199514e5fc3aca8350c"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "f5c74aa8a1c12351d18c3c961a90dcf249a49e0186b93199514e5fc3aca8350c"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-63",
+      "raw_sha256": "9fcc2d57e4c5470fdc7894b3a7eab6bd0387b9d67647efd8b7a57ebd7fb179f2",
+      "sanitized_sha256": "70e99ab1d2416fe10a43caa41c3a523d91343707f8b3a4f5b68e6a453312a32f",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/time/DurationFormatUtils$Token.class": "8d49dd4ef093ada56565550c4b415af73fbf90da2244c9fa3a1a95d57b7ccd0d",
+          "org/apache/commons/lang/time/DurationFormatUtils.class": "b221ff91923709e6da33276c62332198caee2b93f7e202bc4d7aacdb1f4535a1"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/time/DurationFormatUtils$Token.class": "8d49dd4ef093ada56565550c4b415af73fbf90da2244c9fa3a1a95d57b7ccd0d",
+          "org/apache/commons/lang/time/DurationFormatUtils.class": "b221ff91923709e6da33276c62332198caee2b93f7e202bc4d7aacdb1f4535a1"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-23",
+      "raw_sha256": "8a08a1ea252c52203a3db8ad7876a31566df6bf610c969f66c6a07a522f58390",
+      "sanitized_sha256": "5d7eeeb309e7a1ff27b55dd39572228f3776d09d00128356a17491970509500d",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang3/text/ExtendedMessageFormat.class": "8ba8c4da44f03b3fd74f60d62a7578661bbdd7c9c83256ddd59809841efe3102"
+        },
+        "sanitized": {
+          "org/apache/commons/lang3/text/ExtendedMessageFormat.class": "8ba8c4da44f03b3fd74f60d62a7578661bbdd7c9c83256ddd59809841efe3102"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Lang-49",
+      "raw_sha256": "a7a9d23aec9d5ee6b4fcc064b95d29b79206e2503f4e0c8a8a191e0801836d90",
+      "sanitized_sha256": "f6c47a27f3b317a66573344e38af0523bb10fe4b644f42a96cabd548ec932a39",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/lang/math/Fraction.class": "6629d749e0718ac8e0c910b15afc48edac86a24a342a9178f15801abf899242e"
+        },
+        "sanitized": {
+          "org/apache/commons/lang/math/Fraction.class": "6629d749e0718ac8e0c910b15afc48edac86a24a342a9178f15801abf899242e"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-102",
+      "raw_sha256": "c62841d6b58203cf76b2881bc3fb4316f792862b5ab11e3ea39788126d388b46",
+      "sanitized_sha256": "c033a534395a102d2c416e5145ab08f1aa40b6e3a55fe13f9fbf3127dbde092f",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/stat/inference/ChiSquareTestImpl.class": "59f428c7b65cfa8fbaf4756783acca141c0fd5a076d35557c3fa7601e3e49a6f"
+        },
+        "sanitized": {
+          "org/apache/commons/math/stat/inference/ChiSquareTestImpl.class": "d49cc99264b32872fe09762af15243046569377150227ce844b88c71fd8dd5f1"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Math-33",
+      "raw_sha256": "8f64a69ccd830113a9bbf73ef33175aba60bca4d3539e866c57767b802ec3e20",
+      "sanitized_sha256": "15b17036071bae941ce98ce8e967ced70ea9b1634b79e9d62a91c7d3e6ac78d0",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math3/optimization/linear/SimplexTableau.class": "8c1617e271da1583468d08ab313d3e8e2ca5c8345fa40ff6e4bc89a8b54c3c3d"
+        },
+        "sanitized": {
+          "org/apache/commons/math3/optimization/linear/SimplexTableau.class": "8c1617e271da1583468d08ab313d3e8e2ca5c8345fa40ff6e4bc89a8b54c3c3d"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-86",
+      "raw_sha256": "d61c068ad8ae7972b18b4b0dcc29f8c1e21f6d36b83b7a24abd09180ebad24a4",
+      "sanitized_sha256": "77b470f379af6bdf16acbec46c831718720b95f452f005a602d3125d03028584",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/linear/CholeskyDecompositionImpl$Solver.class": "5e366804bbb19e5e3bde5119c2b88900769d3410ce8820f5569169be91fba4c3",
+          "org/apache/commons/math/linear/CholeskyDecompositionImpl.class": "95af7328409f187e4de38d68e6d32b3644ccc5e4963d6bc7da00048b9cfd2935"
+        },
+        "sanitized": {
+          "org/apache/commons/math/linear/CholeskyDecompositionImpl$Solver.class": "5e366804bbb19e5e3bde5119c2b88900769d3410ce8820f5569169be91fba4c3",
+          "org/apache/commons/math/linear/CholeskyDecompositionImpl.class": "95af7328409f187e4de38d68e6d32b3644ccc5e4963d6bc7da00048b9cfd2935"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-58",
+      "raw_sha256": "3357d15c5c03e8a227e017a4bb34ee93c27e37602b0e0c6a38cae9ee5c8ca93f",
+      "sanitized_sha256": "6dafdbbf8ac9d46e4ae63b0a30a8fdff158d03d964e90ad498f474d3dbadab02",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$1.class": "2f99ecf0d39be2c46f8e09171c3a97c8c6b5b8c618ee987bbd60a804ccca675b",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser$1.class": "ca3d7ea728cf2b17d590d507d9f8fb7c4ecd6999b45443549329c3ca0ca2805e",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser.class": "14a85e20a269205ce2eee0b74507e907373e677ca470dada3edb37be7fdf1c35",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter.class": "c64b9d7ebd170073f198b07f0c54f0a7516eb56f0621e178b0a044c5c3dd8ba6"
+        },
+        "sanitized": {
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$1.class": "2f99ecf0d39be2c46f8e09171c3a97c8c6b5b8c618ee987bbd60a804ccca675b",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser$1.class": "ca3d7ea728cf2b17d590d507d9f8fb7c4ecd6999b45443549329c3ca0ca2805e",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter$ParameterGuesser.class": "14a85e20a269205ce2eee0b74507e907373e677ca470dada3edb37be7fdf1c35",
+          "org/apache/commons/math/optimization/fitting/GaussianFitter.class": "c64b9d7ebd170073f198b07f0c54f0a7516eb56f0621e178b0a044c5c3dd8ba6"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-70",
+      "raw_sha256": "8b2934e15a764b2d7c271f94f7632b38b80bfef9312a2498630534c1559a354a",
+      "sanitized_sha256": "bc98ea4fbc13d2e79e539c1db4952121b11fdd8b9bd806bb697fd46366ab6189",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/analysis/solvers/BisectionSolver.class": "a3e97d6202bc84370058848db21627728644dc43a5bcdcb85c05a77493435e3a"
+        },
+        "sanitized": {
+          "org/apache/commons/math/analysis/solvers/BisectionSolver.class": "a3e97d6202bc84370058848db21627728644dc43a5bcdcb85c05a77493435e3a"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-42",
+      "raw_sha256": "f96fe01ad69a0cc38e8f872de4bc87ef1b5d05b042498ae37de2fbb3c9e30998",
+      "sanitized_sha256": "7e408fdd0d391c2e40b99f6ce8001619b3cf2b9bfc7d551ee4fff65e1a9040e7",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/optimization/linear/SimplexTableau.class": "e75fee3bf334b4f2c11a70a3a3d3a30431b90f08109132ce6a0db3d1727cf4b6"
+        },
+        "sanitized": {
+          "org/apache/commons/math/optimization/linear/SimplexTableau.class": "e75fee3bf334b4f2c11a70a3a3d3a30431b90f08109132ce6a0db3d1727cf4b6"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-92",
+      "raw_sha256": "98b201b06c1bf9d541b282b3edddcd2827dd28a678a708ff000b2431779b7f45",
+      "sanitized_sha256": "ef72e1343e74ad185cca98921728120024968d86dd71e1dbf0726637e9a71b0d",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/util/MathUtils.class": "91eb3772bb6980826ee4d44a73e03343031aa38031897966de9f3f4d66f80213"
+        },
+        "sanitized": {
+          "org/apache/commons/math/util/MathUtils.class": "91eb3772bb6980826ee4d44a73e03343031aa38031897966de9f3f4d66f80213"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-36",
+      "raw_sha256": "4be303646cbae50dc28a0cdcb86876697d4f34d7da05dd19c0ffd573518956ff",
+      "sanitized_sha256": "41064e2851d82952a19da6b5b88e2f7a4366ebf0f60380a0569c69f9d2b9fd7d",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/fraction/BigFraction.class": "cc205c7d28937230f7d6ec1f57cfe3b9cc3a62b4ab673c0aa1cabcd3c724b1fc"
+        },
+        "sanitized": {
+          "org/apache/commons/math/fraction/BigFraction.class": "cc205c7d28937230f7d6ec1f57cfe3b9cc3a62b4ab673c0aa1cabcd3c724b1fc"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-90",
+      "raw_sha256": "0c05768b681c96420a62d9f18666ce134c9f420a3e373f9e246048a4d9e9e916",
+      "sanitized_sha256": "32b26f36bc9dd07fbd04163633f34790a5e3563097917fa8168bc34f939f0914",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/stat/Frequency$NaturalComparator.class": "2080c740fcb77cf5df1b2f237aa18e361beb288d21c596ade3bc90b71bae02ca",
+          "org/apache/commons/math/stat/Frequency.class": "276664d56c689c7d5d40baecdf899f6f70cf2a4c0b8d15fd1f0a26e556e47920"
+        },
+        "sanitized": {
+          "org/apache/commons/math/stat/Frequency$NaturalComparator.class": "2080c740fcb77cf5df1b2f237aa18e361beb288d21c596ade3bc90b71bae02ca",
+          "org/apache/commons/math/stat/Frequency.class": "276664d56c689c7d5d40baecdf899f6f70cf2a4c0b8d15fd1f0a26e556e47920"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-74",
+      "raw_sha256": "417d0e1955452f6ea692a028613b1813445f004476e8ad495d2f34ddbddf9965",
+      "sanitized_sha256": "a8e8ff1940cae40c19b410a03aae19b664c44495fbaa8fbb7c4a822af1f757f4",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.class": "d74678379ffa9e8367a31c5168f0e6110668233cc14ea0291ee2d01f8cb2155e"
+        },
+        "sanitized": {
+          "org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.class": "d74678379ffa9e8367a31c5168f0e6110668233cc14ea0291ee2d01f8cb2155e"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-44",
+      "raw_sha256": "1636bde1ec27a8ff2537e9602409dae37026242c4384e608f72a1cd28284f69f",
+      "sanitized_sha256": "df01b906c02a9926265edd21964bb810100a1786b3575a535b7bfc105e65d89a",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/ode/AbstractIntegrator$1.class": "224a5421a419e69241882ab183d8a9f535d9aa8f8a08752d5f3aa95ad346f016",
+          "org/apache/commons/math/ode/AbstractIntegrator.class": "55dbf590775e0e2cbec236009155883c47052623a464b837cb2cb488452e5eff"
+        },
+        "sanitized": {
+          "org/apache/commons/math/ode/AbstractIntegrator$1.class": "224a5421a419e69241882ab183d8a9f535d9aa8f8a08752d5f3aa95ad346f016",
+          "org/apache/commons/math/ode/AbstractIntegrator.class": "55dbf590775e0e2cbec236009155883c47052623a464b837cb2cb488452e5eff"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-88",
+      "raw_sha256": "e1061556c2638ecb6759de8652af87020162fc853dcbcbaf79c690d4989cc8cc",
+      "sanitized_sha256": "d0bd2045b383b8e768849fd399b0acaf6317103fd0c2e1675a0a231ddf6c7b53",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/optimization/linear/SimplexTableau.class": "a1103909d6b41d75ad535aa636f9db415819402314e6fc9e0606b85ad817542c"
+        },
+        "sanitized": {
+          "org/apache/commons/math/optimization/linear/SimplexTableau.class": "a1103909d6b41d75ad535aa636f9db415819402314e6fc9e0606b85ad817542c"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-85",
+      "raw_sha256": "1c1f0805276d527bfc64fc0a2c8b2243abc4c1c6711e046d3fcad8439b3c0be7",
+      "sanitized_sha256": "3a73eb78044b663cafffaba146f8006af20d25c439cd2d936feaca124c275981",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils$LazyHolder.class": "9765870be5fa5d05dd1c38f9fbd04fb64c1185f3c527b0c032879bf9566e1e2f",
+          "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.class": "a6992f3a391b186bca1856b421e3b2b6e1c52fa3aef3b88e4fff79eeb9f90004"
+        },
+        "sanitized": {
+          "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils$LazyHolder.class": "9765870be5fa5d05dd1c38f9fbd04fb64c1185f3c527b0c032879bf9566e1e2f",
+          "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.class": "a6992f3a391b186bca1856b421e3b2b6e1c52fa3aef3b88e4fff79eeb9f90004"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-97",
+      "raw_sha256": "c56dca9b6c55db56f819a5bb9f688f12ae18292e958a247a3056db999f93fea2",
+      "sanitized_sha256": "b7b9f226460cb8668c963e6cf0f3182c6f79f79af8393a19d7a83509c9a8d6bb",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/analysis/BrentSolver.class": "d6b68c1186f94e003f95d8ba168c2355c5cc614a47eacbef1cf3d66884d370c8"
+        },
+        "sanitized": {
+          "org/apache/commons/math/analysis/BrentSolver.class": "d6b68c1186f94e003f95d8ba168c2355c5cc614a47eacbef1cf3d66884d370c8"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-56",
+      "raw_sha256": "991db737e1fbad4d2030080b939b38e4c3d3e30e3c11593ceb3758320cfa3ec2",
+      "sanitized_sha256": "9b31c2c62f6483c89965f77e656dbae56366411adb98cfd9ddb790f469e34f26",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/util/MultidimensionalCounter$Iterator.class": "163f175968dcd7c6bb50099a7459afd6e3d7c041f7c762e7da60ad973e4e5be1",
+          "org/apache/commons/math/util/MultidimensionalCounter.class": "8da2d4906b6b9fe40e4cee1eb72ccd83e2d2824f27e9b830310fc4c81a52b5ce"
+        },
+        "sanitized": {
+          "org/apache/commons/math/util/MultidimensionalCounter$Iterator.class": "163f175968dcd7c6bb50099a7459afd6e3d7c041f7c762e7da60ad973e4e5be1",
+          "org/apache/commons/math/util/MultidimensionalCounter.class": "8da2d4906b6b9fe40e4cee1eb72ccd83e2d2824f27e9b830310fc4c81a52b5ce"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-78",
+      "raw_sha256": "2d6a49bb17034171673798b257e243dd058776734b2cef05f33587c4c32d72d3",
+      "sanitized_sha256": "ffb6d3dad2edca96340f3d134a595c06dd8a5852ad8cfa857d70f2316dd2c157",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/ode/events/EventState$1.class": "6d954c90ac161dff7516b9d1d0e729ea757622965315c1c4d5c43259b76726a9",
+          "org/apache/commons/math/ode/events/EventState.class": "7e051d6be61f7f7918b9b68b5d936e57b12f5a63a3786ec10988fdf78af0fb99"
+        },
+        "sanitized": {
+          "org/apache/commons/math/ode/events/EventState$1.class": "6d954c90ac161dff7516b9d1d0e729ea757622965315c1c4d5c43259b76726a9",
+          "org/apache/commons/math/ode/events/EventState.class": "7e051d6be61f7f7918b9b68b5d936e57b12f5a63a3786ec10988fdf78af0fb99"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-27",
+      "raw_sha256": "aa43f80c6d4c81fa6c6f0becbbb9d3b30120c3db787ce438859d2a9804654ddf",
+      "sanitized_sha256": "e07fc831e42683b3febe99029c41adf5ac242cba5629b3bf3cd8be3124771fb5",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math3/fraction/Fraction.class": "3b5c25dd95d7ce2cf251a05007fc62439713e209ed0f3279ec86bef5f32047c1"
+        },
+        "sanitized": {
+          "org/apache/commons/math3/fraction/Fraction.class": "3b5c25dd95d7ce2cf251a05007fc62439713e209ed0f3279ec86bef5f32047c1"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-9",
+      "raw_sha256": "2f8cbc637627c2e2252e59be43891450d56a8b74be2a57a7b0fde9fd11b3416e",
+      "sanitized_sha256": "02a87b6173ab4f0f5e9bff80866543543e5beaf69ed1b6a81563bbf2335e7ea3",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math3/geometry/euclidean/threed/Line.class": "90a7998c9540c1564572d24e76bf59a492aec04e3294c58b63cedc479ce63745"
+        },
+        "sanitized": {
+          "org/apache/commons/math3/geometry/euclidean/threed/Line.class": "90a7998c9540c1564572d24e76bf59a492aec04e3294c58b63cedc479ce63745"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-40",
+      "raw_sha256": "824a92b3640d849b49702e29c9e7e15f3b5d75898561c16c58c15a484d7c7221",
+      "sanitized_sha256": "5a56cd59c276804681abd3adc2d846b44c340775e3ecb330c7465d09b5471c8e",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver$1.class": "5897a9251b40c734ed825fee21302fc344f2d9e50f75e9144c998eb1097e7b81",
+          "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.class": "549d3adcaec12e37d5ca0488f5a2c2122af931575afe73c6a3ba97be288841cb"
+        },
+        "sanitized": {
+          "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver$1.class": "5897a9251b40c734ed825fee21302fc344f2d9e50f75e9144c998eb1097e7b81",
+          "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.class": "549d3adcaec12e37d5ca0488f5a2c2122af931575afe73c6a3ba97be288841cb"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Math-104",
+      "raw_sha256": "caf27af2589742e8b2f2bc8c483928c1499245dce4f781f9a83b04cbfdd810e4",
+      "sanitized_sha256": "d4af89cf3c7659d9f8cb0abd5e6e73f37c10c33acec802fb35d801804b699e77",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/math/special/Gamma$1.class": "787a22cae1b88ef017b657975dd6d2e2048bd8feafb98de46183fda6f8c21682",
+          "org/apache/commons/math/special/Gamma.class": "a5ce35b836fabb1b8b47f57cf36cf0160188949a6df4e4066b9345bcea1c9588"
+        },
+        "sanitized": {
+          "org/apache/commons/math/special/Gamma$1.class": "787a22cae1b88ef017b657975dd6d2e2048bd8feafb98de46183fda6f8c21682",
+          "org/apache/commons/math/special/Gamma.class": "a5ce35b836fabb1b8b47f57cf36cf0160188949a6df4e4066b9345bcea1c9588"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-7",
+      "raw_sha256": "fb8c9df9066e4eb15abc5d162c01cdfe929ea2d3d7c223e5d41d8fe371cfe3e8",
+      "sanitized_sha256": "3e72c7453706c7a58110354b06cbe01fe7389b3a84ee2c47e3e952c1e6bdd4bb",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli2/builder/PatternBuilder.class": "2e3468a93baec401b0673c03890229977e6b05a9a7220e2239e26bc55e6c2fc7"
+        },
+        "sanitized": {
+          "org/apache/commons/cli2/builder/PatternBuilder.class": "2e3468a93baec401b0673c03890229977e6b05a9a7220e2239e26bc55e6c2fc7"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-20",
+      "raw_sha256": "762ddab06bf5c376cb8947ed015719fd4486570bcd62507c0d69cd20aa7f93dc",
+      "sanitized_sha256": "7a0709753ea99226862057f15536296b2e17525fe60cb52c1e5df87693a27a13",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/PosixParser.class": "a9e06b941c020048a325247d76f89d95505c41ad5c88603e11ed519194131144"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/PosixParser.class": "a9e06b941c020048a325247d76f89d95505c41ad5c88603e11ed519194131144"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-3",
+      "raw_sha256": "fb70fc9f3274719ec15bb84893fc40ea09150b04fa21654401702de238663ae7",
+      "sanitized_sha256": "c5c0c83d10747e629499959394c32285d9b869824dfb6f6a06a0b50f32054f78",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/TypeHandler.class": "ae65f567bc2e0bccf67b9283e90b0e955440304cf291e1412b8c6b8989426c17"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/TypeHandler.class": "ae65f567bc2e0bccf67b9283e90b0e955440304cf291e1412b8c6b8989426c17"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-24",
+      "raw_sha256": "29f02fa9fb48076e039e1170be861913d3b65a11e9e3100d60b4cb721db2ab95",
+      "sanitized_sha256": "a48f5f511d8b5e3c439fa1ec2ca9ae73ed751b68e3817e63f433bfaea2ebb3f2",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+          "org/apache/commons/cli/HelpFormatter.class": "3dee95de5dfd4970bf11067c487d2d9227ec37d268760bce4125f8de0891eeb3"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+          "org/apache/commons/cli/HelpFormatter.class": "c19a48535441552b28d4e910e416acc3b7148b41f0daff509f3165fa3073f158"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Cli-1",
+      "raw_sha256": "724e5753416d8b4924b00f542e9812cae19fee6484a2a10dbf5f231a98db8120",
+      "sanitized_sha256": "9e28386df8dd45c2ee1c41e63fd39a0520ce3be6c84efd7a4ce17417e585cc58",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/CommandLine.class": "b874435aca460794cf205c2066789286222c9493cd7b05f039892a5439eeea43"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/CommandLine.class": "b874435aca460794cf205c2066789286222c9493cd7b05f039892a5439eeea43"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-22",
+      "raw_sha256": "55e675a6f718a35b2d7cd6b5933f3e3254d9c81e72722f5ba8f7875456a6c6d1",
+      "sanitized_sha256": "16f71fde5c454de17e284e70d93336cbb6440d52c1e0d07b53dd7fc1f64c3888",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/PosixParser.class": "d875ac3b5cd128acd0140ca26f1bb0e82c1121bd7e732bd6978a950751ddedec"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/PosixParser.class": "d875ac3b5cd128acd0140ca26f1bb0e82c1121bd7e732bd6978a950751ddedec"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-39",
+      "raw_sha256": "171468661f757506a9211de5c90f44fb7b032a4b3a8c49e7530844c630f001a9",
+      "sanitized_sha256": "6f0da1b48c56903ae6dc0a035339c6c48c97227d24026a4277972fbfb73efbc3",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/TypeHandler.class": "7a9ffd3709b3ab5c55a90697ad5db4860c2abba655d3256f87b81239908d1657"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/TypeHandler.class": "7a9ffd3709b3ab5c55a90697ad5db4860c2abba655d3256f87b81239908d1657"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-38",
+      "raw_sha256": "a1bbff02c759305574828d03a771923a54662468b9848208a989772d97e44262",
+      "sanitized_sha256": "a2f28c0e48dc57ecc10041556becbd9b5c2b80909ea67eac7714b5fba06c3af5",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/DefaultParser.class": "b7fe263f281b3cdfd63fee655a5b96cd5a92a1bdbbf2e9c102b45200f6786666"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/DefaultParser.class": "b7fe263f281b3cdfd63fee655a5b96cd5a92a1bdbbf2e9c102b45200f6786666"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-18",
+      "raw_sha256": "dee78a4dea461b28d94bb4e7aab2a2da02ec63e3ab7dddbbe052cfcb72844a9e",
+      "sanitized_sha256": "ac14f8f340ae3aa498e1b10ca980843aeebe9d3e4f8284ad4dee92b6ff244531",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/PosixParser.class": "2edd8d51e2cd3a1212f17a1589866b2df623b73092b4e08bd501f0d4864baacc"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/PosixParser.class": "2edd8d51e2cd3a1212f17a1589866b2df623b73092b4e08bd501f0d4864baacc"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-15",
+      "raw_sha256": "4ea9f82a2d181f2d48fc046c140754a7783866056016d259a818bade1be1b9fd",
+      "sanitized_sha256": "4a40f27e06c4135a44f03b6e202173cd83dd05194722994b31fd6c01ab38e594",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli2/commandline/WriteableCommandLineImpl.class": "fa28f5dc28a864ebacb7d9922c3c1fc0551a60ca27b5d87a754c39551e2a8c5c"
+        },
+        "sanitized": {
+          "org/apache/commons/cli2/commandline/WriteableCommandLineImpl.class": "fa28f5dc28a864ebacb7d9922c3c1fc0551a60ca27b5d87a754c39551e2a8c5c"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-4",
+      "raw_sha256": "19b9fbe58c55d9fe494993e55d31dea901356efa46133f7f2b2daccc0dd1169a",
+      "sanitized_sha256": "14f674e4e37d298538c7e4eb20822dd3b3d2b40777024a6531f1d2be92321f2f",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/Parser.class": "db4415e511f8b3cf38a1df27224c6a6392b61694efbc6476456d9207cf8b89d0"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/Parser.class": "db4415e511f8b3cf38a1df27224c6a6392b61694efbc6476456d9207cf8b89d0"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-26",
+      "raw_sha256": "0b71620555252d98b72e2ed9bbab31b2dd19bbf5fa2929f302aecd908f1247fe",
+      "sanitized_sha256": "dbd567442a578a98067a908181370288eca51b32ee2223b638c665a306c9e32e",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/OptionBuilder.class": "4b292592009cfe03096a9287b4c8eb6ab8ccbe09f0291ddced63d7a00ee57972"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/OptionBuilder.class": "4b292592009cfe03096a9287b4c8eb6ab8ccbe09f0291ddced63d7a00ee57972"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-19",
+      "raw_sha256": "c666f38f4617c8fce269ba82b322cd69cd825754a9611f52ecb0b179adb3c2f1",
+      "sanitized_sha256": "78f24dc639ec25a7d30a184340099ddb7c56e0617a77f5dbfe4447954ecbe04b",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/PosixParser.class": "38d7d9ffbb6270bb8c86742251b2122353c4b293d0b54b69e68e53023f4be7dc"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/PosixParser.class": "38d7d9ffbb6270bb8c86742251b2122353c4b293d0b54b69e68e53023f4be7dc"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-9",
+      "raw_sha256": "3354ecbcce7e60d6d3d7030917db3dd93e7d4dc3589a4ff08562dca41eaec44a",
+      "sanitized_sha256": "261143f3e1c4b3225696b5b4c5159baf28cad300ecb5c8ceadc7cbffa0c9db4f",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/Parser.class": "96d3ce344cba38727845a0d16a1e4dc9ca1a4baf431d3d64e3664daab0f5e7dd"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/Parser.class": "96d3ce344cba38727845a0d16a1e4dc9ca1a4baf431d3d64e3664daab0f5e7dd"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-28",
+      "raw_sha256": "41251924c8349af1c844e29da6fa5ac1d44cdc74686707839324db03e8f50716",
+      "sanitized_sha256": "9489009893110b9ae6ba00c74cf3723193253680c864410985f1adf1802ed138",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/Parser.class": "39d71391bc99221dbce713ad8777f8b5fefc344497b6465ff5c89af67aaee451"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/Parser.class": "0efa2939f61a01ccccd7709910228f4c92bf8f308596aa98993e0ce7fda4e30c"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Cli-8",
+      "raw_sha256": "008c8417fc6c5bb83aae5f10d165f96fa312d41c02bf4d1789e5311cbd527cf9",
+      "sanitized_sha256": "728d5a694f8d624e24316eb50b1a5109b741cf52fca64dee0cb2ba60678fbd51",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+          "org/apache/commons/cli/HelpFormatter.class": "c92d5d79c8bb8691d058526dddc3ae5d7ab00edd832e64f55db5a247e3233620"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+          "org/apache/commons/cli/HelpFormatter.class": "7d56d242c70c0e4271a16699865ba07017359bcecaa22144bcee4e90452541aa"
+        }
+      },
+      "identical_bytecode": false
+    },
+    {
+      "case": "Cli-37",
+      "raw_sha256": "1a528fd469e7d17ccaaf79f82a0b266f58e6f8eb8b46a79ecbb5ab575a6734aa",
+      "sanitized_sha256": "16c698044c4a498fbf8d5beb79c12ac554f31b2a621b33dcbc4496979a062bef",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/DefaultParser.class": "66eb14b04af54abeb255ef29938be88ba78700e9186171f5746fe71eebdd4bfa"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/DefaultParser.class": "66eb14b04af54abeb255ef29938be88ba78700e9186171f5746fe71eebdd4bfa"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-35",
+      "raw_sha256": "f13e8a10229451c4cad47d9a0d7bd965d914d871e6de6561d6710bf9824eaf95",
+      "sanitized_sha256": "b96df0ac58e761dc5514c830d42b6e40c818e7c901647675bcc91572b4915daa",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/Options.class": "487ed7f6c07d6229a68617d9884c77ba3332109c35ecd2000cf029ab6c8b0dbe"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/Options.class": "487ed7f6c07d6229a68617d9884c77ba3332109c35ecd2000cf029ab6c8b0dbe"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-5",
+      "raw_sha256": "0a0bd1f4c72747282e680b248f033dcae3028b643d8043c9c9dd1458257d5d22",
+      "sanitized_sha256": "aa77c998682a83d60f6c0720b2b329bc8183959aca6dd2d2a3bc6cf4e62998f4",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/Util.class": "26f58a2eceb2e03fcbc7c8e101bc30110c7d49b3a5ae7c602cee84959b4799eb"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/Util.class": "26f58a2eceb2e03fcbc7c8e101bc30110c7d49b3a5ae7c602cee84959b4799eb"
+        }
+      },
+      "identical_bytecode": true
+    },
+    {
+      "case": "Cli-2",
+      "raw_sha256": "62633f0d63322819f7259d43c230bacd46910295b36de7b319bac7da9898760c",
+      "sanitized_sha256": "c41079ab0c4da1f73eb2e88923b35e11fcd86c0ede95a6db384ff56ef3bd4949",
+      "compiled": {
+        "raw": true,
+        "sanitized": true
+      },
+      "classfile_hashes": {
+        "raw": {
+          "org/apache/commons/cli/PosixParser.class": "f3e2df70bf203c02bd0e90a4f25278d1fc35dce4f6ba61decc0f43e8d967ceeb"
+        },
+        "sanitized": {
+          "org/apache/commons/cli/PosixParser.class": "f3e2df70bf203c02bd0e90a4f25278d1fc35dce4f6ba61decc0f43e8d967ceeb"
+        }
+      },
+      "identical_bytecode": true
+    }
+  ]
+}

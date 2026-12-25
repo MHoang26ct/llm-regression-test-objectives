@@ -1,0 +1,13 @@
+{
+  "job_id": "Lang-13-r1-B2",
+  "case": "Lang-13",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:23:53.386960+00:00",
+  "status": "ok",
+  "charged_units": 4602,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:23:56.923840+00:00",
+  "source_sha256": "bf268e5e77f4f447edf66ee834082b913fad1e726b9e627e0b791d48650160ee",
+  "evaluation_classification": "stable_no_detection"
+}

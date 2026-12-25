@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/76cdd2d9dece3379e59b/b/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-Djava.awt.headless=true",
+    "-Duser.timezone=America/Los_Angeles",
+    "-Djava.io.tmpdir=/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/76cdd2d9dece3379e59b/b",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/76cdd2d9dece3379e59b/b/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "V3JUnitRunner",
+    "org.apache.commons.math.stat.GeneratedRegressionTest"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/76cdd2d9dece3379e59b/b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.11433191700000123,
+  "stdout": "V3_RESULT={\"run_count\":10,\"failure_count\":1,\"ignore_count\":0,\"failures\":[{\"test\":\"testGetPct(org.apache.commons.math.stat.GeneratedRegressionTest)\",\"exception\":\"java.lang.AssertionError\",\"message\":\"expected:<NaN> but was:<0.0>\",\"trace\":\"java.lang.AssertionError: expected:<NaN> but was:<0.0>\\n\\tat org.junit.Assert.fail(Assert.java:88)\\n\\tat org.junit.Assert.failNotEquals(Assert.java:834)\\n\\tat org.junit.Assert.assertEquals(Assert.java:553)\\n\\tat org.junit.Assert.assertEquals(Assert.java:683)\\n\\tat org.apache.commons.math.stat.GeneratedRegressionTest.testGetPct(GeneratedRegressionTest.java:1)\\n\\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\\n\\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\\n\\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\\n\\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\\n\\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\\n\\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\\n\\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\\n\\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\\n\\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\\n\\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\\n\\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\\n\\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\\n\\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\\n\\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\\n\\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\\n\\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\\n\\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\\n\\tat org.junit.runners.Suite.runChild(Suite.java:128)\\n\\tat org.junit.runners.Suite.runChild(Suite.java:27)\\n\\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\\n\\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\\n\\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\\n\\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\\n\\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\\n\\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\\n\\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\\n\\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\\n\\tat org.junit.runner.JUnitCore.run(JUnitCore.java:105)\\n\\tat org.junit.runner.JUnitCore.run(JUnitCore.java:94)\\n\\tat V3JUnitRunner.main(v3_junit_runner.java:21)\\n\"}]}\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T03:58:29.773624+00:00"
+}

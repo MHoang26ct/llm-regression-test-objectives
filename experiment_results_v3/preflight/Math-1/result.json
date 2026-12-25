@@ -1,0 +1,19 @@
+{
+  "case": "Math-1",
+  "project": "Math",
+  "bug_id": "1",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "0c3a1e8c7fae8e5a27a0feddd8553201911ef7b412fb7e102ea9ea3c125a07c4",
+  "revision_buggy": "d7fd760eb8c5ba8dc7bc30fd565575f2547e0c86",
+  "revision_fixed": "86545dab3ed57872ad98b23e46924d67ddad03fc",
+  "modified_classes": [
+    "org.apache.commons.math3.fraction.BigFraction",
+    "org.apache.commons.math3.fraction.Fraction"
+  ],
+  "started_utc": "2026-11-27T03:36:52.238824+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:36:52.239279+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "case": "Math-16",
+  "project": "Math",
+  "bug_id": "16",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "274cde1d46b1fbe4d99eb8da265861ff33e41c4df173782a7b9f959fa491b2c0",
+  "revision_buggy": "9e75d6faa92de5d0046f8b5957f9f0bee57e8e3f",
+  "revision_fixed": "46ed0af1c2d274d273b1b3ac89e61e62ba98cefa",
+  "modified_classes": [
+    "org.apache.commons.math3.util.FastMath"
+  ],
+  "started_utc": "2026-11-27T03:42:39.254032+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math3.util.FastMath",
+  "context_chars": 120409,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:42:44.791190+00:00"
+}

@@ -1,0 +1,49 @@
+{
+  "case": "Math-70",
+  "project": "Math",
+  "bug_id": "70",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "19e85163625c1671455fd3ba04360cbadacf51eb41a3da4e0ed9060b5360683c",
+  "revision_buggy": "58f8b21d3587e1419f0a421731280f84a8c0afe4",
+  "revision_fixed": "f4a4464beea8118386b84bace4b08e6c16443dab",
+  "modified_classes": [
+    "org.apache.commons.math.analysis.solvers.BisectionSolver"
+  ],
+  "started_utc": "2026-11-27T03:39:08.262020+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.analysis.solvers.BisectionSolver",
+  "source_relative": "src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java",
+  "context_chars": 2833,
+  "source_sha256": "8b2934e15a764b2d7c271f94f7632b38b80bfef9312a2498630534c1559a354a",
+  "package": "org.apache.commons.math.analysis.solvers",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70f/target/classes",
+    "tests.trigger": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70b/target/classes",
+    "tests.trigger": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70b"
+  },
+  "finished_utc": "2026-11-27T03:39:36.930119+00:00"
+}

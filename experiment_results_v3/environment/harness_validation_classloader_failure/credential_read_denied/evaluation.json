@@ -1,0 +1,56 @@
+{
+  "case": "Lang-17",
+  "suite_sha256": "c8acf3ac7759dcc6302561cc815f52af8fa535be8713a7e83dcce00add6bac8e",
+  "started_utc": "2026-11-27T03:31:30.112900+00:00",
+  "stability_repeats": 3,
+  "classification": "runtime_environment_failure",
+  "fixed": [
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.06982487500000012,
+      "junit": null
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.06709008300000008,
+      "junit": null
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.06689295800000039,
+      "junit": null
+    }
+  ],
+  "buggy": [
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.06842283299999963,
+      "junit": null
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.0725238749999999,
+      "junit": null
+    },
+    {
+      "returncode": 1,
+      "timeout": false,
+      "duration_seconds": 0.0675534579999999,
+      "junit": null
+    }
+  ],
+  "fixed_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "buggy_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17b/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "finished_utc": "2026-11-27T03:31:31.294083+00:00"
+}

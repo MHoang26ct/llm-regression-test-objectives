@@ -1,0 +1,8 @@
+{
+  "unit": "R07_OrderLifecycle",
+  "repeat": 2,
+  "condition": "B1",
+  "job_id": "job-000136",
+  "quality": null,
+  "status": "service_circuit_open"
+}

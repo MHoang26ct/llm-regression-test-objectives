@@ -1,0 +1,57 @@
+{
+  "case": "Cli-4",
+  "project": "Cli",
+  "bug_id": "4",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "52cb35549d6f3ed9847bed5f846664f86ac1a1a4bf19fd9d28924388a05841cc",
+  "revision_buggy": "8ca630b76ebcfe24915a9edb3a6de756cab761c9",
+  "revision_fixed": "f78959477b207bf710049aa35730ef7659f0a1b9",
+  "modified_classes": [
+    "org.apache.commons.cli.Parser"
+  ],
+  "started_utc": "2026-11-27T03:39:13.582269+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.Parser",
+  "source_relative": "src/java/org/apache/commons/cli/Parser.java",
+  "context_chars": 12092,
+  "source_sha256": "19b9fbe58c55d9fe494993e55d31dea901356efa46133f7f2b2daccc0dd1169a",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.OptionsTest::testMissingOptionException",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.cli.OptionsTest::testMissingOptionException",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.OptionsTest::testMissingOptionsException\norg.apache.commons.cli.OptionsTest::testMissingOptionException",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.OptionsTest::testMissingOptionsException",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.cli.OptionsTest::testMissingOptionException",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-4b"
+  },
+  "finished_utc": "2026-11-27T03:39:29.715173+00:00"
+}

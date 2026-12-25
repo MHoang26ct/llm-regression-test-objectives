@@ -1,0 +1,1227 @@
+{
+  "project": "Math",
+  "selection_seed": "v3-defects4j-selection-20261127",
+  "requested_eligible": 20,
+  "cases": [
+    {
+      "case": "Math-102",
+      "project": "Math",
+      "bug_id": "102",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "026bb863b4c8b32c9832e20d9400c890e30f6b2975a5df08d895a620bae532bf",
+      "revision_buggy": "fb4949bd078ab201835dc932eec27557f0b9102a",
+      "revision_fixed": "a3dc59a94da24e46c252453f08c4b4b4a91c3ce7",
+      "modified_classes": [
+        "org.apache.commons.math.stat.inference.ChiSquareTestImpl"
+      ],
+      "started_utc": "2026-11-27T03:35:33.653140+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.stat.inference.ChiSquareTestImpl",
+      "source_relative": "src/java/org/apache/commons/math/stat/inference/ChiSquareTestImpl.java",
+      "context_chars": 15310,
+      "source_sha256": "c62841d6b58203cf76b2881bc3fb4316f792862b5ab11e3ea39788126d388b46",
+      "package": "org.apache.commons.math.stat.inference",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-102f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquare\norg.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquare\norg.apache.commons.math.stat.inference.TestUtilsTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.TestUtilsTest::testChiSquare",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquareLargeTestStatistic",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquare",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquareLargeTestStatistic",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquare",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.TestUtilsTest::testChiSquareLargeTestStatistic",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.TestUtilsTest::testChiSquare",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-102b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquare\norg.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquare\norg.apache.commons.math.stat.inference.TestUtilsTest::testChiSquareLargeTestStatistic\norg.apache.commons.math.stat.inference.TestUtilsTest::testChiSquare",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquareLargeTestStatistic",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareFactoryTest::testChiSquare",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquareLargeTestStatistic",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.ChiSquareTestTest::testChiSquare",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.TestUtilsTest::testChiSquareLargeTestStatistic",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.stat.inference.TestUtilsTest::testChiSquare",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-102f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-102b"
+      },
+      "finished_utc": "2026-11-27T03:36:22.604468+00:00"
+    },
+    {
+      "case": "Math-33",
+      "project": "Math",
+      "bug_id": "33",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "0c2518c1e09d47692755ca645e9e9d42f1d5e04578012bb81fe43a8f979ff2e0",
+      "revision_buggy": "450456208cf75b865fd3c0878b6b4f70f6b329b1",
+      "revision_fixed": "3c4cb189cc91c5ca78cab3ba95dc82bee715d39a",
+      "modified_classes": [
+        "org.apache.commons.math3.optimization.linear.SimplexTableau"
+      ],
+      "started_utc": "2026-11-27T03:36:22.622715+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math3.optimization.linear.SimplexTableau",
+      "source_relative": "src/main/java/org/apache/commons/math3/optimization/linear/SimplexTableau.java",
+      "context_chars": 22187,
+      "source_sha256": "8f64a69ccd830113a9bbf73ef33175aba60bca4d3539e866c57767b802ec3e20",
+      "package": "org.apache.commons.math3.optimization.linear",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-33f/target/classes",
+        "tests.trigger": "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath781",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath781",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-33b/target/classes",
+        "tests.trigger": "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath781",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.optimization.linear.SimplexSolverTest::testMath781",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-33f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-33b"
+      },
+      "finished_utc": "2026-11-27T03:36:52.226332+00:00"
+    },
+    {
+      "case": "Math-86",
+      "project": "Math",
+      "bug_id": "86",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "147720e16c57ee31c77d9a3d2bfe86cb82f583ecd88190c07540ce5c0e86f4a9",
+      "revision_buggy": "59434c2dce49e0104b4c7d51b7502e4eae7d2773",
+      "revision_fixed": "6b547ba222e6d70b0351cfd354e1d3497da9e24f",
+      "modified_classes": [
+        "org.apache.commons.math.linear.CholeskyDecompositionImpl"
+      ],
+      "started_utc": "2026-11-27T03:36:52.251923+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.linear.CholeskyDecompositionImpl",
+      "source_relative": "src/java/org/apache/commons/math/linear/CholeskyDecompositionImpl.java",
+      "context_chars": 11812,
+      "source_sha256": "d61c068ad8ae7972b18b4b0dcc29f8c1e21f6d36b83b7a24abd09180ebad24a4",
+      "package": "org.apache.commons.math.linear",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86f/target/classes",
+        "tests.trigger": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274\norg.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86b/target/classes",
+        "tests.trigger": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274\norg.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86b"
+      },
+      "finished_utc": "2026-11-27T03:37:23.927712+00:00"
+    },
+    {
+      "case": "Math-58",
+      "project": "Math",
+      "bug_id": "58",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "14efad37d666574d071af4820225fcb6ba92978303c0015f63b6979142f37aae",
+      "revision_buggy": "73a227619d6671f69f9dcfb614f1b6abd83e2d62",
+      "revision_fixed": "26a610776cefacb898994e8e4ea493b6b1263022",
+      "modified_classes": [
+        "org.apache.commons.math.optimization.fitting.GaussianFitter"
+      ],
+      "started_utc": "2026-11-27T03:38:45.016527+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.optimization.fitting.GaussianFitter",
+      "source_relative": "src/main/java/org/apache/commons/math/optimization/fitting/GaussianFitter.java",
+      "context_chars": 12770,
+      "source_sha256": "3357d15c5c03e8a227e017a4bb34ee93c27e37602b0e0c6a38cae9ee5c8ca93f",
+      "package": "org.apache.commons.math.optimization.fitting",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58f/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58b/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58b"
+      },
+      "finished_utc": "2026-11-27T03:39:08.254039+00:00"
+    },
+    {
+      "case": "Math-70",
+      "project": "Math",
+      "bug_id": "70",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "19e85163625c1671455fd3ba04360cbadacf51eb41a3da4e0ed9060b5360683c",
+      "revision_buggy": "58f8b21d3587e1419f0a421731280f84a8c0afe4",
+      "revision_fixed": "f4a4464beea8118386b84bace4b08e6c16443dab",
+      "modified_classes": [
+        "org.apache.commons.math.analysis.solvers.BisectionSolver"
+      ],
+      "started_utc": "2026-11-27T03:39:08.262020+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.analysis.solvers.BisectionSolver",
+      "source_relative": "src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java",
+      "context_chars": 2833,
+      "source_sha256": "8b2934e15a764b2d7c271f94f7632b38b80bfef9312a2498630534c1559a354a",
+      "package": "org.apache.commons.math.analysis.solvers",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70f/target/classes",
+        "tests.trigger": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70b/target/classes",
+        "tests.trigger": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.solvers.BisectionSolverTest::testMath369",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-70b"
+      },
+      "finished_utc": "2026-11-27T03:39:36.930119+00:00"
+    },
+    {
+      "case": "Math-42",
+      "project": "Math",
+      "bug_id": "42",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "1de6891001cd7b307d984a0f8b9d701e15b4a96a60a5a0c4076dab3093ee1c90",
+      "revision_buggy": "f14fdb5447f4ed1e103db2cecc148f391294f342",
+      "revision_fixed": "f656676e3a9a9611c368d1da462ed0ce5c93308d",
+      "modified_classes": [
+        "org.apache.commons.math.optimization.linear.SimplexTableau"
+      ],
+      "started_utc": "2026-11-27T03:39:36.937346+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+      "source_relative": "src/main/java/org/apache/commons/math/optimization/linear/SimplexTableau.java",
+      "context_chars": 22192,
+      "source_sha256": "f96fe01ad69a0cc38e8f872de4bc87ef1b5d05b042498ae37de2fbb3c9e30998",
+      "package": "org.apache.commons.math.optimization.linear",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42f/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42b/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath713NegativeVariable",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-42b"
+      },
+      "finished_utc": "2026-11-27T03:40:06.393103+00:00"
+    },
+    {
+      "case": "Math-92",
+      "project": "Math",
+      "bug_id": "92",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "1e03e77da3b0bdc3e3628e06e5dd86a1c4d8bccad48eda6b5391f01c4a12cbdd",
+      "revision_buggy": "e8cfb4889e0bc0f9062d45068448a5e468f8203c",
+      "revision_fixed": "944446a1a8a3004ddd81298e0e922e4d47b99997",
+      "modified_classes": [
+        "org.apache.commons.math.util.MathUtils"
+      ],
+      "started_utc": "2026-11-27T03:40:06.400035+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.util.MathUtils",
+      "source_relative": "src/java/org/apache/commons/math/util/MathUtils.java",
+      "context_chars": 39561,
+      "source_sha256": "98b201b06c1bf9d541b282b3edddcd2827dd28a678a708ff000b2431779b7f45",
+      "package": "org.apache.commons.math.util",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92b"
+      },
+      "finished_utc": "2026-11-27T03:40:32.338175+00:00"
+    },
+    {
+      "case": "Math-36",
+      "project": "Math",
+      "bug_id": "36",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "1e2dc204f69e38835dff4801f74a6b5ed51938713b31ed96094631285acc8294",
+      "revision_buggy": "57a0248da2129e0a2244385a4574d7434682f3f0",
+      "revision_fixed": "8a83581eaf0fb46000ffe3093b8b4152dcc18b91",
+      "modified_classes": [
+        "org.apache.commons.math.fraction.BigFraction"
+      ],
+      "started_utc": "2026-11-27T03:40:32.345624+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.fraction.BigFraction",
+      "source_relative": "src/main/java/org/apache/commons/math/fraction/BigFraction.java",
+      "context_chars": 37445,
+      "source_sha256": "4be303646cbae50dc28a0cdcb86876697d4f34d7da05dd19c0ffd573518956ff",
+      "package": "org.apache.commons.math.fraction",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36f/target/classes",
+        "tests.trigger": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator\norg.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36b/target/classes",
+        "tests.trigger": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator\norg.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36b"
+      },
+      "finished_utc": "2026-11-27T03:41:05.585599+00:00"
+    },
+    {
+      "case": "Math-90",
+      "project": "Math",
+      "bug_id": "90",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "20f3e09b483d3a097d9911bea1d2f9aaf003ee9f14f7a5bbd4782af83f0f9074",
+      "revision_buggy": "04d470232ee8de204fad5d0339c32d646be3a5c5",
+      "revision_fixed": "aa13ac4d77bed5c1c8b8394ea92c48aeb75277d0",
+      "modified_classes": [
+        "org.apache.commons.math.stat.Frequency"
+      ],
+      "started_utc": "2026-11-27T03:41:05.593038+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.stat.Frequency",
+      "source_relative": "src/java/org/apache/commons/math/stat/Frequency.java",
+      "context_chars": 14728,
+      "source_sha256": "0c05768b681c96420a62d9f18666ce134c9f420a3e373f9e246048a4d9e9e916",
+      "package": "org.apache.commons.math.stat",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90f/target/classes",
+        "tests.trigger": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b/target/classes",
+        "tests.trigger": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b"
+      },
+      "finished_utc": "2026-11-27T03:41:33.104243+00:00"
+    },
+    {
+      "case": "Math-74",
+      "project": "Math",
+      "bug_id": "74",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "21af9783cb4c4fa80aa0785f6b47f5fda8db38c718fe647eb99cc6110a3b28ac",
+      "revision_buggy": "e00564e3b7f437b0771eedd72d24082e8219a077",
+      "revision_fixed": "8dd2239074e3e1bbadc9f6ce55cd2c2b02a7c9fc",
+      "modified_classes": [
+        "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator"
+      ],
+      "started_utc": "2026-11-27T03:41:33.112113+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator",
+      "source_relative": "src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java",
+      "context_chars": 13706,
+      "source_sha256": "417d0e1955452f6ea692a028613b1813445f004476e8ad495d2f34ddbddf9965",
+      "package": "org.apache.commons.math.ode.nonstiff",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74f/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b"
+      },
+      "finished_utc": "2026-11-27T03:42:00.181724+00:00"
+    },
+    {
+      "case": "Math-44",
+      "project": "Math",
+      "bug_id": "44",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "266af8036c354d11aa6c07c2a231eaeda7f1ecd6419583ecb720daf80c599fbd",
+      "revision_buggy": "3e6a8820703bbdeb97825db66daecf5c4410bde6",
+      "revision_fixed": "7980a24266d463bacc8f1271a83865a7d5638891",
+      "modified_classes": [
+        "org.apache.commons.math.ode.AbstractIntegrator"
+      ],
+      "started_utc": "2026-11-27T03:42:10.534262+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.ode.AbstractIntegrator",
+      "source_relative": "src/main/java/org/apache/commons/math/ode/AbstractIntegrator.java",
+      "context_chars": 14890,
+      "source_sha256": "1636bde1ec27a8ff2537e9602409dae37026242c4384e608f72a1cd28284f69f",
+      "package": "org.apache.commons.math.ode",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44f/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::testIssue695",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.events.EventStateTest::testIssue695",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44b/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::testIssue695",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.events.EventStateTest::testIssue695",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44b"
+      },
+      "finished_utc": "2026-11-27T03:42:39.245986+00:00"
+    },
+    {
+      "case": "Math-88",
+      "project": "Math",
+      "bug_id": "88",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "2997d5816505e93a866c9e3bc5e02fb3a7ac0b99fa80b93d7035bd9878cdd77b",
+      "revision_buggy": "ca9d46257a9d4026d790adec555096d453e3f629",
+      "revision_fixed": "ed813abf79e11a2c7ab7f2368acf8f3174db80e5",
+      "modified_classes": [
+        "org.apache.commons.math.optimization.linear.SimplexTableau"
+      ],
+      "started_utc": "2026-11-27T03:42:44.798703+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+      "source_relative": "src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java",
+      "context_chars": 19180,
+      "source_sha256": "e1061556c2638ecb6759de8652af87020162fc853dcbcbaf79c690d4989cc8cc",
+      "package": "org.apache.commons.math.optimization.linear",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88f/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88b/target/classes",
+        "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88b"
+      },
+      "finished_utc": "2026-11-27T03:43:10.466482+00:00"
+    },
+    {
+      "case": "Math-85",
+      "project": "Math",
+      "bug_id": "85",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "2bc4748e75a665e9985d962c89f2688850c101b495cd464584457fb0540dea05",
+      "revision_buggy": "26281773d85fa96594c16aee56e36805f3254064",
+      "revision_fixed": "b9d8c68e2f5f7f3a13773140a7ee4bf62972f17c",
+      "modified_classes": [
+        "org.apache.commons.math.analysis.solvers.UnivariateRealSolverUtils"
+      ],
+      "started_utc": "2026-11-27T03:43:10.473819+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.analysis.solvers.UnivariateRealSolverUtils",
+      "source_relative": "src/java/org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.java",
+      "context_chars": 9443,
+      "source_sha256": "1c1f0805276d527bfc64fc0a2c8b2243abc4c1c6711e046d3fcad8439b3c0be7",
+      "package": "org.apache.commons.math.analysis.solvers",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85f/target/classes",
+        "tests.trigger": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85b/target/classes",
+        "tests.trigger": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85b"
+      },
+      "finished_utc": "2026-11-27T03:43:38.121725+00:00"
+    },
+    {
+      "case": "Math-97",
+      "project": "Math",
+      "bug_id": "97",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "2fd5b531e5d45a24f423a5fadaa26c806f47105d804c1e2ca8d4d0ce45dde3ed",
+      "revision_buggy": "0010754c0b2eb5a5dc490acdf4f4948330363e23",
+      "revision_fixed": "f11d7217fd977897eb3ef6c443770795f947599c",
+      "modified_classes": [
+        "org.apache.commons.math.analysis.BrentSolver"
+      ],
+      "started_utc": "2026-11-27T03:43:43.805118+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.analysis.BrentSolver",
+      "source_relative": "src/java/org/apache/commons/math/analysis/BrentSolver.java",
+      "context_chars": 9914,
+      "source_sha256": "c56dca9b6c55db56f819a5bb9f688f12ae18292e958a247a3056db999f93fea2",
+      "package": "org.apache.commons.math.analysis",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97b"
+      },
+      "finished_utc": "2026-11-27T03:44:07.439475+00:00"
+    },
+    {
+      "case": "Math-56",
+      "project": "Math",
+      "bug_id": "56",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "3145d67e2bdba94d5b0fe564ac64d3314beee605f8cdd73ebe5cd49327337d49",
+      "revision_buggy": "3f53445d1173ae53cf07d056f8b6cbf5dc5afff0",
+      "revision_fixed": "368f17d194d3d03c73cc459f1af6fcc1a1b7d598",
+      "modified_classes": [
+        "org.apache.commons.math.util.MultidimensionalCounter"
+      ],
+      "started_utc": "2026-11-27T03:44:07.447326+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.util.MultidimensionalCounter",
+      "source_relative": "src/main/java/org/apache/commons/math/util/MultidimensionalCounter.java",
+      "context_chars": 7969,
+      "source_sha256": "991db737e1fbad4d2030080b939b38e4c3d3e30e3c11593ceb3758320cfa3ec2",
+      "package": "org.apache.commons.math.util",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56f/target/classes",
+        "tests.trigger": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56b/target/classes",
+        "tests.trigger": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56b"
+      },
+      "finished_utc": "2026-11-27T03:44:33.821283+00:00"
+    },
+    {
+      "case": "Math-78",
+      "project": "Math",
+      "bug_id": "78",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "38b14601393438956c4e5deb238a0bb6b6a3190c45fd5a0a3f212c728477feee",
+      "revision_buggy": "335572b99ea84b7b0665e6a818cba41e34f97203",
+      "revision_fixed": "f7c0b403d2585912e40b471cf83ac1d72cdd459b",
+      "modified_classes": [
+        "org.apache.commons.math.ode.events.EventState"
+      ],
+      "started_utc": "2026-11-27T03:44:39.518568+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.ode.events.EventState",
+      "source_relative": "src/main/java/org/apache/commons/math/ode/events/EventState.java",
+      "context_chars": 13165,
+      "source_sha256": "2d6a49bb17034171673798b257e243dd058776734b2cef05f33587c4c32d72d3",
+      "package": "org.apache.commons.math.ode.events",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78b/target/classes",
+        "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78b"
+      },
+      "finished_utc": "2026-11-27T03:45:06.130496+00:00"
+    },
+    {
+      "case": "Math-27",
+      "project": "Math",
+      "bug_id": "27",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "3a02662ef15cf97e6e71af5059a8e514b9e0f441fd743e5098e12d65e1445f40",
+      "revision_buggy": "a49e443c44766df45d254e13bea377d4133f5ee6",
+      "revision_fixed": "63a48705a496bf2506121dcddbd8cac2a78f877c",
+      "modified_classes": [
+        "org.apache.commons.math3.fraction.Fraction"
+      ],
+      "started_utc": "2026-11-27T03:45:06.138341+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math3.fraction.Fraction",
+      "source_relative": "src/main/java/org/apache/commons/math3/fraction/Fraction.java",
+      "context_chars": 22570,
+      "source_sha256": "aa43f80c6d4c81fa6c6f0becbbb9d3b30120c3db787ce438859d2a9804654ddf",
+      "package": "org.apache.commons.math3.fraction",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27f/target/classes",
+        "tests.trigger": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27b/target/classes",
+        "tests.trigger": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27b"
+      },
+      "finished_utc": "2026-11-27T03:45:34.203859+00:00"
+    },
+    {
+      "case": "Math-9",
+      "project": "Math",
+      "bug_id": "9",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "3d0cfa4f573a2f48829c9f5b1be1f8af95a8cd573c3c8da4bdd6c58dd3be0a6d",
+      "revision_buggy": "43a6f15a1af977d6bf950dca17ab248e72ad8e95",
+      "revision_fixed": "73605560b9f0205ac641ec602145756305a41f79",
+      "modified_classes": [
+        "org.apache.commons.math3.geometry.euclidean.threed.Line"
+      ],
+      "started_utc": "2026-11-27T03:45:34.216919+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math3.geometry.euclidean.threed.Line",
+      "source_relative": "src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+      "context_chars": 7619,
+      "source_sha256": "2f8cbc637627c2e2252e59be43891450d56a8b74be2a57a7b0fde9fd11b3416e",
+      "package": "org.apache.commons.math3.geometry.euclidean.threed",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9f/target/classes",
+        "tests.trigger": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9b/target/classes",
+        "tests.trigger": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9b"
+      },
+      "finished_utc": "2026-11-27T03:46:04.043084+00:00"
+    },
+    {
+      "case": "Math-40",
+      "project": "Math",
+      "bug_id": "40",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "3f733c6ada76abf27113a3ac48e687f025a313425457ddac871f8083c4676841",
+      "revision_buggy": "b241c3962faa9b71726ce47d9315c2af0d5c8ad7",
+      "revision_fixed": "faa7785779c79578e38336853cb9de5abfae4813",
+      "modified_classes": [
+        "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver"
+      ],
+      "started_utc": "2026-11-27T03:46:04.050959+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver",
+      "source_relative": "src/main/java/org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.java",
+      "context_chars": 14511,
+      "source_sha256": "824a92b3640d849b49702e29c9e7e15f3b5d75898561c16c58c15a484d7c7221",
+      "package": "org.apache.commons.math.analysis.solvers",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f/target/classes",
+        "tests.trigger": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b/target/classes",
+        "tests.trigger": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b"
+      },
+      "finished_utc": "2026-11-27T03:46:30.814985+00:00"
+    },
+    {
+      "case": "Math-104",
+      "project": "Math",
+      "bug_id": "104",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "434c61285d33885035208cf0cf07ac72d2a66f587ae7f43453c4df88466f8f96",
+      "revision_buggy": "5bc120c5dff3cdc44f9168800a9d0a1fa538e44d",
+      "revision_fixed": "35414bc4f4ef03ef12e99c027398e5dc84682a9e",
+      "modified_classes": [
+        "org.apache.commons.math.special.Gamma"
+      ],
+      "started_utc": "2026-11-27T03:46:30.828208+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.math.special.Gamma",
+      "source_relative": "src/java/org/apache/commons/math/special/Gamma.java",
+      "context_chars": 8526,
+      "source_sha256": "caf27af2589742e8b2f2bc8c483928c1499245dce4f781f9a83b04cbfdd810e4",
+      "package": "org.apache.commons.math.special",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+        "tests.trigger": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104b"
+      },
+      "finished_utc": "2026-11-27T03:46:55.596341+00:00"
+    }
+  ],
+  "screening": [
+    {
+      "case": "Math-102",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "026bb863b4c8b32c9832e20d9400c890e30f6b2975a5df08d895a620bae532bf"
+    },
+    {
+      "case": "Math-4",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "0a4d5367a7b7ab7978650fc0dd33220fe3a4799826dc6577e60b6a42f61eca86"
+    },
+    {
+      "case": "Math-33",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "0c2518c1e09d47692755ca645e9e9d42f1d5e04578012bb81fe43a8f979ff2e0"
+    },
+    {
+      "case": "Math-1",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "0c3a1e8c7fae8e5a27a0feddd8553201911ef7b412fb7e102ea9ea3c125a07c4"
+    },
+    {
+      "case": "Math-98",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "0eff33cfce6f4634356c27db66e18985a8f40edfd5fa751e178ed0cd59545c03"
+    },
+    {
+      "case": "Math-86",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "147720e16c57ee31c77d9a3d2bfe86cb82f583ecd88190c07540ce5c0e86f4a9"
+    },
+    {
+      "case": "Math-58",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "14efad37d666574d071af4820225fcb6ba92978303c0015f63b6979142f37aae"
+    },
+    {
+      "case": "Math-70",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "19e85163625c1671455fd3ba04360cbadacf51eb41a3da4e0ed9060b5360683c"
+    },
+    {
+      "case": "Math-42",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "1de6891001cd7b307d984a0f8b9d701e15b4a96a60a5a0c4076dab3093ee1c90"
+    },
+    {
+      "case": "Math-92",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "1e03e77da3b0bdc3e3628e06e5dd86a1c4d8bccad48eda6b5391f01c4a12cbdd"
+    },
+    {
+      "case": "Math-36",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "1e2dc204f69e38835dff4801f74a6b5ed51938713b31ed96094631285acc8294"
+    },
+    {
+      "case": "Math-90",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "20f3e09b483d3a097d9911bea1d2f9aaf003ee9f14f7a5bbd4782af83f0f9074"
+    },
+    {
+      "case": "Math-74",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "21af9783cb4c4fa80aa0785f6b47f5fda8db38c718fe647eb99cc6110a3b28ac"
+    },
+    {
+      "case": "Math-5",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "22a891d56aee1d65e897cd65ba64d9bd4fda70adb409b7be98e4cbde506188f0"
+    },
+    {
+      "case": "Math-63",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "25e7e30a9ce8b6d57f13f13c3001837062f07e39f8fe67461828fa531c1ac2db"
+    },
+    {
+      "case": "Math-44",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "266af8036c354d11aa6c07c2a231eaeda7f1ecd6419583ecb720daf80c599fbd"
+    },
+    {
+      "case": "Math-16",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "274cde1d46b1fbe4d99eb8da265861ff33e41c4df173782a7b9f959fa491b2c0"
+    },
+    {
+      "case": "Math-88",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "2997d5816505e93a866c9e3bc5e02fb3a7ac0b99fa80b93d7035bd9878cdd77b"
+    },
+    {
+      "case": "Math-85",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "2bc4748e75a665e9985d962c89f2688850c101b495cd464584457fb0540dea05"
+    },
+    {
+      "case": "Math-37",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "2c4dfe01fd98095aefdc2508869d5b263405fc054e63fe75fb15d4cd9a552347"
+    },
+    {
+      "case": "Math-97",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "2fd5b531e5d45a24f423a5fadaa26c806f47105d804c1e2ca8d4d0ce45dde3ed"
+    },
+    {
+      "case": "Math-56",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "3145d67e2bdba94d5b0fe564ac64d3314beee605f8cdd73ebe5cd49327337d49"
+    },
+    {
+      "case": "Math-3",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "3355cc2a3670181bfa1625218f9355d7a71c53d4999908b32fab562035e1a232"
+    },
+    {
+      "case": "Math-78",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "38b14601393438956c4e5deb238a0bb6b6a3190c45fd5a0a3f212c728477feee"
+    },
+    {
+      "case": "Math-27",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "3a02662ef15cf97e6e71af5059a8e514b9e0f441fd743e5098e12d65e1445f40"
+    },
+    {
+      "case": "Math-6",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "3c6f932d58e278412b2c5a7752db6c939fc584e992c4a073287c408a484a6484"
+    },
+    {
+      "case": "Math-9",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "3d0cfa4f573a2f48829c9f5b1be1f8af95a8cd573c3c8da4bdd6c58dd3be0a6d"
+    },
+    {
+      "case": "Math-40",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "3f733c6ada76abf27113a3ac48e687f025a313425457ddac871f8083c4676841"
+    },
+    {
+      "case": "Math-71",
+      "status": "excluded",
+      "reason": "not_exactly_one_modified_class",
+      "selection_key": "42d6204ed4c2ec66103fade85e8f0bbe17bb64a9309a1ed44987692e78cf9b61"
+    },
+    {
+      "case": "Math-104",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "434c61285d33885035208cf0cf07ac72d2a66f587ae7f43453c4df88466f8f96"
+    }
+  ],
+  "finished": true,
+  "updated_utc": "2026-11-27T03:51:27.389126+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-42-r1-I",
+  "case": "Math-42",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:54:05.594730+00:00",
+  "status": "ok",
+  "charged_units": 23049,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:54:18.541776+00:00",
+  "source_sha256": "f4beb00571b63548dbccb316d88c13c7d7933d1d5d49a378a887b87c69e3bd04",
+  "evaluation_classification": "fixed_failing"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 357,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:01:32.031417+00:00",
+  "input_token_estimate": 1192,
+  "max_output_tokens": 9758,
+  "reserved_cost_units": 59996,
+  "request_sha256": "e489b09ce5dfaca09131c2855d37ac4a33a21448aa661e7acba618f7a19506c1",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; import java.io.File; import java.net.URL; public class GeneratedRegressionTest { @Test public void testCreateValueString() throws ParseException { Assert.assertEquals(\\\"test\\\", TypeHandler.createValue(\\\"test\\\", PatternOptionBuilder.STRING_VALUE)); } @Test public void testCreateNumberLong() throws ParseException { Assert.assertEquals(123L, TypeHandler.createNumber(\\\"123\\\")); } @Test public void testCreateNumberDouble() throws ParseException { Assert.assertEquals(12.3, TypeHandler.createNumber(\\\"12.3\\\")); } @Test public void testCreateClass() throws ParseException { Assert.assertEquals(String.class, TypeHandler.createClass(\\\"java.lang.String\\\")); } @Test public void testCreateURL() throws ParseException { URL url = TypeHandler.createURL(\\\"http://apache.org\\\"); Assert.assertEquals(\\\"http\\\", url.getProtocol()); } @Test public void testCreateFile() { File file = TypeHandler.createFile(\\\"test.txt\\\"); Assert.assertEquals(\\\"test.txt\\\", file.getName()); } @Test(expected = ParseException.class) public void testCreateNumberInvalid() throws ParseException { TypeHandler.createNumber(\\\"abc\\\"); } @Test(expected = ParseException.class) public void testCreateClassInvalid() throws ParseException { TypeHandler.createClass(\\\"non.existent.Class\\\"); } @Test(expected = ParseException.class) public void testCreateURLInvalid() throws ParseException { TypeHandler.createURL(\\\"://invalid\\\"); } @Test(expected = ParseException.class) public void testCreateObjectInvalid() throws ParseException { TypeHandler.createObject(\\\"non.existent.Class\\\"); } @Test(expected = UnsupportedOperationException.class) public void testCreateDateNotImplemented() { TypeHandler.createDate(\\\"2023-01-01\\\"); } @Test(expected = UnsupportedOperationException.class) public void testCreateFilesNotImplemented() { TypeHandler.createFiles(\\\"file1,file2\\\"); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tbfgLLsnxn2kcOd9ICq+sqWuBm6zaMGdNj7QSP42QpzojAtfXlwG3yJnrAb+yPIb1Ud6rGeTcriQU9wN/NMyvB0xzyAWT2iO6TDLOF4thr69gHRfb3KwbNbC/Kd3kx+Z4o8R7NQwne9i40d1rVuWipsDVPkF1oxg20oBR9Y6oJ7OjEQgekbx5JmtNunKd5YTE9tquJyc8PFmZgXsWpBAtQ2Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1192,
+        "candidatesTokenCount": 491,
+        "totalTokenCount": 1683,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1192
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "rA4Ja__hH5n-1e8PpI69oAo"
+    }
+  },
+  "latency_seconds": 2.6711874580000767,
+  "finished_utc": "2026-11-27T05:01:34.706523+00:00",
+  "usage": {
+    "promptTokenCount": 1192,
+    "candidatesTokenCount": 491,
+    "totalTokenCount": 1683,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1192
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4138,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

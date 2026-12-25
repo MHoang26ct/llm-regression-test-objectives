@@ -1,0 +1,123 @@
+{
+  "call": 279,
+  "job_id": "job-000222",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R08_AccountLockout: An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:55:40.424700+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R08_DTT_01\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Transition from ACTIVE to ACTIVE upon LOGIN_SUCCESS\\\",\\n      \\\"expected_outcome\\\": \\\"State remains ACTIVE and failed attempts reset to 0\\\",\\n      \\\"evidence\\\": \\\"LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R08_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Transition from ACTIVE to LOCKED_FAILED_LOGINS at 3rd failed login\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to LOCKED_FAILED_LOGINS\\\",\\n      \\\"evidence\\\": \\\"at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R08_DTT_02\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Transition from ACTIVE to PASSWORD_RESET_REQUIRED upon REQUIRE_RESET\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to PASSWORD_RESET_REQUIRED\\\",\\n      \\\"evidence\\\": \\\"REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R08_DTT_03\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Transition from ACTIVE to SUSPENDED upon ADMIN_SUSPEND\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to SUSPENDED\\\",\\n      \\\"evidence\\\": \\\"ADMIN_SUSPEND transitions to SUSPENDED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R08_DTT_04\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Unlock account from LOCKED_FAILED_LOGINS to ACTIVE\\\",\\n      \\\"expected_outcome\\\": \\\"Counter resets and state transitions to ACTIVE\\\",\\n      \\\"evidence\\\": \\\"ADMIN_UNLOCK resets counter and transitions to ACTIVE\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R08_DTT_05\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Transition from PASSWORD_RESET_REQUIRED to ACTIVE upon RESET_SUCCESS\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to ACTIVE\\\",\\n      \\\"evidence\\\": \\\"RESET_SUCCESS transitions to ACTIVE\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRPS10da7yYb+qTWt7AgbO02AnWzJu0KW+8Di+nwAYK7ipVb5/TXn8I/un6rbJpmJ5kXQCm0b2S4Zt5Mk8X2et8VPfs8+oYy01wza7oWpZX0miXvzyZJePwb2jjIoDtKUWqAhEaPSsGRG6kaWrcyGrnBYNyTZedywJiu38j7cGbl/75y6B5B0vg=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 400,\n    \"candidatesTokenCount\": 524,\n    \"totalTokenCount\": 924,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 400\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"v8T_arOUH9qh0-kPms7o8Qc\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 6.601146665999977,
+  "usage": {
+    "promptTokenCount": 400,
+    "candidatesTokenCount": 524,
+    "totalTokenCount": 924,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 400
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R08_DTT_01",
+        "technique": "DTT",
+        "description": "Transition from ACTIVE to ACTIVE upon LOGIN_SUCCESS",
+        "expected_outcome": "State remains ACTIVE and failed attempts reset to 0",
+        "evidence": "LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0"
+      },
+      {
+        "id": "R08_BVA_01",
+        "technique": "BVA",
+        "description": "Transition from ACTIVE to LOCKED_FAILED_LOGINS at 3rd failed login",
+        "expected_outcome": "State transitions to LOCKED_FAILED_LOGINS",
+        "evidence": "at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS"
+      },
+      {
+        "id": "R08_DTT_02",
+        "technique": "DTT",
+        "description": "Transition from ACTIVE to PASSWORD_RESET_REQUIRED upon REQUIRE_RESET",
+        "expected_outcome": "State transitions to PASSWORD_RESET_REQUIRED",
+        "evidence": "REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED"
+      },
+      {
+        "id": "R08_DTT_03",
+        "technique": "DTT",
+        "description": "Transition from ACTIVE to SUSPENDED upon ADMIN_SUSPEND",
+        "expected_outcome": "State transitions to SUSPENDED",
+        "evidence": "ADMIN_SUSPEND transitions to SUSPENDED"
+      },
+      {
+        "id": "R08_DTT_04",
+        "technique": "DTT",
+        "description": "Unlock account from LOCKED_FAILED_LOGINS to ACTIVE",
+        "expected_outcome": "Counter resets and state transitions to ACTIVE",
+        "evidence": "ADMIN_UNLOCK resets counter and transitions to ACTIVE"
+      },
+      {
+        "id": "R08_DTT_05",
+        "technique": "DTT",
+        "description": "Transition from PASSWORD_RESET_REQUIRED to ACTIVE upon RESET_SUCCESS",
+        "expected_outcome": "State transitions to ACTIVE",
+        "evidence": "RESET_SUCCESS transitions to ACTIVE"
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

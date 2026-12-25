@@ -1,0 +1,54 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000008",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R04_1",
+          "technique": "EP",
+          "description": "creditScore >= 720 and DTI <= 0.35 results in APPROVED_TIER_1 (4.5% rate)",
+          "expected_outcome": "APPROVED_TIER_1",
+          "evidence": "(1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)"
+        },
+        {
+          "id": "R04_2",
+          "technique": "EP",
+          "description": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 results in APPROVED_TIER_2 (6.5% rate)",
+          "expected_outcome": "APPROVED_TIER_2",
+          "evidence": "(2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)"
+        },
+        {
+          "id": "R04_3",
+          "technique": "EP",
+          "description": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 results in MANUAL_REVIEW",
+          "expected_outcome": "MANUAL_REVIEW",
+          "evidence": "(3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW"
+        },
+        {
+          "id": "R04_4",
+          "technique": "EP",
+          "description": "creditScore < 650 or DTI > 0.45 results in REJECTED",
+          "expected_outcome": "REJECTED",
+          "evidence": "(4) creditScore < 650 or DTI > 0.45 -> REJECTED"
+        },
+        {
+          "id": "R04_5",
+          "technique": "EP",
+          "description": "otherwise results in REJECTED",
+          "expected_outcome": "REJECTED",
+          "evidence": "(5) otherwise REJECTED."
+        }
+      ]
+    },
+    "last_attempt": "attempt-000008.json"
+  },
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000009.json"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify logGamma returns NaN for non-positive input",
+      "inputs": "x = -1.0",
+      "oracle": "result should be Double.NaN"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify logGamma returns NaN for NaN input",
+      "inputs": "x = Double.NaN",
+      "oracle": "result should be Double.NaN"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify regularizedGammaP returns 0.0 for x = 0.0",
+      "inputs": "a = 1.0, x = 0.0",
+      "oracle": "result should be 0.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify regularizedGammaP returns NaN for invalid parameters",
+      "inputs": "a = -1.0, x = 1.0",
+      "oracle": "result should be Double.NaN"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify regularizedGammaQ returns 1.0 for x = 0.0",
+      "inputs": "a = 1.0, x = 0.0",
+      "oracle": "result should be 1.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify regularizedGammaQ returns NaN for invalid parameters",
+      "inputs": "a = 1.0, x = -1.0",
+      "oracle": "result should be Double.NaN"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify consistency between P and Q for specific inputs",
+      "inputs": "a = 2.0, x = 1.0",
+      "oracle": "regularizedGammaP(2.0, 1.0) + regularizedGammaQ(2.0, 1.0) should be approximately 1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify exception for MaxIterationsExceeded in regularizedGammaP",
+      "inputs": "a = 1.0, x = 1.0, epsilon = 1e-20, maxIterations = 1",
+      "oracle": "should throw MaxIterationsExceededException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify logGamma for a known positive value",
+      "inputs": "x = 1.0",
+      "oracle": "result should be 0.0 (since Gamma(1) = 1, log(1) = 0)"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify regularizedGammaP with a > 1 and x > a",
+      "inputs": "a = 1.5, x = 2.5",
+      "oracle": "result should be calculated using 1 - Q(a, x)"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify boundary condition for regularizedGammaQ where x < a",
+      "inputs": "a = 5.0, x = 1.0",
+      "oracle": "result should be 1 - P(a, x)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify regularizedGammaP for small x",
+      "inputs": "a = 1.0, x = 0.1",
+      "oracle": "result should be 1 - exp(-0.1) approximately 0.09516"
+    }
+  ]
+}

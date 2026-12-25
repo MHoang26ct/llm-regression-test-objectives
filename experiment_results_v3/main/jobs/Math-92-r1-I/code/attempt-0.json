@@ -1,0 +1,62 @@
+{
+  "attempt": 192,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:32:37.652124+00:00",
+  "input_token_estimate": 5992,
+  "max_output_tokens": 7349,
+  "reserved_cost_units": 50342,
+  "request_sha256": "555200c765b2400dc083ee4b1ecce334be4cd5904be7d138247ddcf46e06577a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.util; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testAddAndCheckIntegerOverflow() { try { MathUtils.addAndCheck(Integer.MAX_VALUE, 1); Assert.fail(); } catch (ArithmeticException e) { } } @Test public void testBinomialCoefficientStandard() { Assert.assertEquals(10L, MathUtils.binomialCoefficient(5, 2)); } @Test public void testBinomialCoefficientInvalidNLessThanK() { try { MathUtils.binomialCoefficient(2, 3); Assert.fail(); } catch (IllegalArgumentException e) { } } @Test public void testEqualsDoubleArray() { double[] x = {1.0, Double.NaN}; double[] y = {1.0, Double.NaN}; Assert.assertTrue(MathUtils.equals(x, y)); } @Test public void testFactorialInvalidInput() { try { MathUtils.factorial(-1); Assert.fail(); } catch (IllegalArgumentException e) { } } @Test public void testGcdZeroInputs() { Assert.assertEquals(5, MathUtils.gcd(0, 5)); } @Test public void testIndicatorNegativeDouble() { Assert.assertEquals(-1.0, MathUtils.indicator(-5.5), 0.0); } @Test public void testLcmStandard() { Assert.assertEquals(12, MathUtils.lcm(4, 6)); } @Test public void testMulAndCheckOverflow() { try { MathUtils.mulAndCheck(2000000000, 2); Assert.fail(); } catch (ArithmeticException e) { } } @Test public void testNormalizeAngle() { double a = Math.PI + 0.1; double center = 0; double expected = -Math.PI + 0.1; Assert.assertEquals(expected, MathUtils.normalizeAngle(a, center), 1e-15); } @Test public void testSignZeroFloat() { Assert.assertEquals(0.0F, MathUtils.sign(0.0F), 0.0F); } @Test public void testSubAndCheckLongOverflow() { try { MathUtils.subAndCheck(Long.MIN_VALUE, 1); Assert.fail(); } catch (ArithmeticException e) { } } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3szMP6Zuo+rhCvjy2zpPRXzdGxeuLLBs++GcYp2gmNVefzoUFHBgoDE2vKAFJvn/+i/Dc8vRm0zvNgk9rdk8SeHqhWfP0Odce0t1yTqOKHMuMAIL0GNvpvLm89CHpIj9kna0I3LcL8dxkMqDigQ/E46/9Or/9FMmndvwQuRISTMgOn0pKIWe0FEm1cFU3lg9kDOM6xr5J+qNdzzuz45QJTq9Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5992,
+        "candidatesTokenCount": 525,
+        "totalTokenCount": 6517,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5992
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "5gcJa--CCvvb9tMP_OnAkQg"
+    }
+  },
+  "latency_seconds": 2.243773582999893,
+  "finished_utc": "2026-11-27T04:32:39.897851+00:00",
+  "usage": {
+    "promptTokenCount": 5992,
+    "candidatesTokenCount": 525,
+    "totalTokenCount": 6517,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5992
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9142,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

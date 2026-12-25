@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test flattening of long options with equals sign",
+      "inputs": "Options options = new Options(); String[] args = {\"--file=test.txt\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 2 && result[0].equals(\"--file\") && result[1].equals(\"test.txt\")"
+    },
+    {
+      "id": "R2",
+      "goal": "Test flattening of single dash argument",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 1 && result[0].equals(\"-\")"
+    },
+    {
+      "id": "R3",
+      "goal": "Test splitting of clustered short options",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"\"); options.addOption(\"b\", false, \"\"); String[] args = {\"-ab\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 2 && result[0].equals(\"-a\") && result[1].equals(\"-b\")"
+    },
+    {
+      "id": "R4",
+      "goal": "Test stopAtNonOption behavior when encountering unknown option",
+      "inputs": "Options options = new Options(); String[] args = {\"-z\", \"arg\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 3 && result[0].equals(\"--\") && result[1].equals(\"-z\") && result[2].equals(\"arg\")"
+    },
+    {
+      "id": "R5",
+      "goal": "Test burstToken with option requiring argument",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", true, \"\"); String[] args = {\"-fvalue\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 2 && result[0].equals(\"-f\") && result[1].equals(\"value\")"
+    },
+    {
+      "id": "R6",
+      "goal": "Test long option without equals sign",
+      "inputs": "Options options = new Options(); String[] args = {\"--long\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result.length == 1 && result[0].equals(\"--long\")"
+    },
+    {
+      "id": "R7",
+      "goal": "Test stopAtNonOption false allows non-option tokens",
+      "inputs": "Options options = new Options(); String[] args = {\"non-opt\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result.length == 1 && result[0].equals(\"non-opt\")"
+    },
+    {
+      "id": "R8",
+      "goal": "Test processOptionToken registers currentOption",
+      "inputs": "Options options = new Options(); options.addOption(\"v\", false, \"\"); String[] args = {\"-v\", \"extra\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result.length == 2 && result[0].equals(\"-v\") && result[1].equals(\"extra\")"
+    }
+  ]
+}

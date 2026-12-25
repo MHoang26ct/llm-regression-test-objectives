@@ -1,0 +1,49 @@
+{
+  "case": "Lang-64",
+  "project": "Lang",
+  "bug_id": "64",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "10d21d1baa7374f712639f00a6534e42c73a99a8f0dc10b0a49bf36a6d42fb24",
+  "revision_buggy": "d9c6932a6e2b27d56ebb665c152f9f7dca759a8a",
+  "revision_fixed": "07b7795b336b301def8a7dc6059c8e616ce5582e",
+  "modified_classes": [
+    "org.apache.commons.lang.enums.ValuedEnum"
+  ],
+  "started_utc": "2026-11-27T03:24:50.822659+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.enums.ValuedEnum",
+  "source_relative": "src/java/org/apache/commons/lang/enums/ValuedEnum.java",
+  "context_chars": 7416,
+  "source_sha256": "c141c77e3e11dba2ca426482e79144232394fb82732818b1830bfac6289e8602",
+  "package": "org.apache.commons.lang.enums",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64b"
+  },
+  "finished_utc": "2026-11-27T03:25:11.485952+00:00"
+}

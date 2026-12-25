@@ -1,0 +1,6 @@
+{
+  "returncode": 0,
+  "stdout": "patching file '/Users/mhoang26ct/My Project/Testing Paper/experiment_results_v3/main/audit_sources/Math-97/buggy.java'\n",
+  "stderr": "",
+  "restored_utc": "2026-12-01T13:54:28.032453+00:00"
+}

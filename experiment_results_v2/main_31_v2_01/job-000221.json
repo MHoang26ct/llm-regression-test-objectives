@@ -1,0 +1,226 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 4,
+  "condition": "B0",
+  "job_id": "job-000221",
+  "quality": {
+    "unit_id": "R01_Pagination",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 7,
+    "covered_rule_ids": [
+      "G-R01-DEF",
+      "G-R01-P-LOW",
+      "G-R01-S-HIGH",
+      "G-R01-S-LOW"
+    ],
+    "uncovered_rule_ids": [
+      "G-R01-P-MIN",
+      "G-R01-S-MAX",
+      "G-R01-S-MIN"
+    ],
+    "coverage": 0.5714285714285714,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_Valid_Defaults",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-DEF"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_Valid_Custom",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 2,
+        "id": "T03_Invalid_Page_Negative",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-LOW"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_Invalid_Size_TooSmall",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-LOW"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_Invalid_Size_TooLarge",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-HIGH"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R01_Pagination",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 7,
+      "covered_rule_ids": [
+        "G-R01-DEF",
+        "G-R01-P-LOW",
+        "G-R01-S-HIGH",
+        "G-R01-S-LOW"
+      ],
+      "uncovered_rule_ids": [
+        "G-R01-P-MIN",
+        "G-R01-S-MAX",
+        "G-R01-S-MIN"
+      ],
+      "coverage": 0.5714285714285714,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_Valid_Defaults",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-DEF"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_Valid_Custom",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 2,
+          "id": "T03_Invalid_Page_Negative",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-LOW"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_Invalid_Size_TooSmall",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-LOW"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_Invalid_Size_TooLarge",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-HIGH"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 4,
+        "denominator": 7
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_Valid_Defaults",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "page": null,
+          "size": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02_Valid_Custom",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "page": 2,
+          "size": 50
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T03_Invalid_Page_Negative",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04_Invalid_Size_TooSmall",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "page": 0,
+          "size": 0
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05_Invalid_Size_TooLarge",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "page": 0,
+          "size": 101
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000278.json"
+}

@@ -1,0 +1,632 @@
+{
+  "indexed": {
+    "date-parts": [
+      [
+        2026,
+        11,
+        27
+      ]
+    ],
+    "date-time": "2026-11-27T01:52:54Z",
+    "timestamp": 1795744374390,
+    "version": "4.11.3"
+  },
+  "reference-count": 140,
+  "publisher": "University of California Press",
+  "issue": "1",
+  "license": [
+    {
+      "start": {
+        "date-parts": [
+          [
+            2022,
+            1,
+            1
+          ]
+        ],
+        "date-time": "2022-01-01T00:00:00Z",
+        "timestamp": 1640995200000
+      },
+      "content-version": "vor",
+      "delay-in-days": 0,
+      "URL": "http://creativecommons.org/licenses/by/4.0"
+    }
+  ],
+  "content-domain": {
+    "domain": [],
+    "crossmark-restriction": false
+  },
+  "short-container-title": [],
+  "published-print": {
+    "date-parts": [
+      [
+        2022,
+        3,
+        22
+      ]
+    ]
+  },
+  "abstract": "<jats:p>An important step when designing an empirical study is to justify the sample size that will be collected. The key aim of a sample size justification for such studies is to explain how the collected data is expected to provide valuable information given the inferential goals of the researcher. In this overview article six approaches are discussed to justify the sample size in a quantitative empirical study: 1) collecting data from (almost) the entire population, 2) choosing a sample size based on resource constraints, 3) performing an a-priori power analysis, 4) planning for a desired accuracy, 5) using heuristics, or 6) explicitly acknowledging the absence of a justification. An important question to consider when justifying sample sizes is which effect sizes are deemed interesting, and the extent to which the data that is collected informs inferences about these effect sizes. Depending on the sample size justification chosen, researchers could consider 1) what the smallest effect size of interest is, 2) which minimal effect size will be statistically significant, 3) which effect sizes they expect (and what they base these expectations on), 4) which effect sizes would be rejected based on a confidence interval around the effect size, 5) which ranges of effects a study has sufficient power to detect based on a sensitivity power analysis, and 6) which effect sizes are expected in a specific research area. Researchers can use the guidelines presented in this article, for example by using the interactive form in the accompanying online Shiny app, to improve their sample size justification, and hopefully, align the informational value of a study with their inferential goals.</jats:p>",
+  "DOI": "10.1525/collabra.33267",
+  "type": "journal-article",
+  "created": {
+    "date-parts": [
+      [
+        2022,
+        3,
+        22
+      ]
+    ],
+    "date-time": "2022-03-22T12:16:13Z",
+    "timestamp": 1647951373000
+  },
+  "source": "Crossref",
+  "is-referenced-by-count": 1696,
+  "title": [
+    "Sample Size Justification"
+  ],
+  "prefix": "10.1525",
+  "volume": "8",
+  "author": [
+    {
+      "ORCID": "https://orcid.org/0000-0002-0247-239X",
+      "authenticated-orcid": false,
+      "given": "Daniël",
+      "family": "Lakens",
+      "sequence": "first",
+      "affiliation": [
+        {
+          "name": "Human-Technology Interaction 1 ,"
+        },
+        {
+          "name": "Eindhoven University of Technology, Eindhoven, Netherlands 1 ,"
+        }
+      ],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "author"
+        }
+      ]
+    }
+  ],
+  "member": "408",
+  "published-online": {
+    "date-parts": [
+      [
+        2022,
+        3,
+        22
+      ]
+    ]
+  },
+  "reference": [
+    {
+      "key": "2022032216155062900_ref-110677"
+    },
+    {
+      "key": "2022032216155062900_ref-110678"
+    },
+    {
+      "key": "2022032216155062900_ref-110679"
+    },
+    {
+      "key": "2022032216155062900_ref-110680"
+    },
+    {
+      "key": "2022032216155062900_ref-110681"
+    },
+    {
+      "key": "2022032216155062900_ref-110682"
+    },
+    {
+      "key": "2022032216155062900_ref-110683"
+    },
+    {
+      "key": "2022032216155062900_ref-110684"
+    },
+    {
+      "key": "2022032216155062900_ref-110685"
+    },
+    {
+      "key": "2022032216155062900_ref-110686"
+    },
+    {
+      "key": "2022032216155062900_ref-110687"
+    },
+    {
+      "key": "2022032216155062900_ref-110688"
+    },
+    {
+      "key": "2022032216155062900_ref-110689"
+    },
+    {
+      "key": "2022032216155062900_ref-110690"
+    },
+    {
+      "key": "2022032216155062900_ref-110691"
+    },
+    {
+      "key": "2022032216155062900_ref-110692"
+    },
+    {
+      "key": "2022032216155062900_ref-110693"
+    },
+    {
+      "key": "2022032216155062900_ref-110694"
+    },
+    {
+      "key": "2022032216155062900_ref-110695"
+    },
+    {
+      "key": "2022032216155062900_ref-110696"
+    },
+    {
+      "key": "2022032216155062900_ref-110697"
+    },
+    {
+      "key": "2022032216155062900_ref-110698"
+    },
+    {
+      "key": "2022032216155062900_ref-110699"
+    },
+    {
+      "key": "2022032216155062900_ref-110700"
+    },
+    {
+      "key": "2022032216155062900_ref-110701"
+    },
+    {
+      "key": "2022032216155062900_ref-110702"
+    },
+    {
+      "key": "2022032216155062900_ref-110703"
+    },
+    {
+      "key": "2022032216155062900_ref-110704"
+    },
+    {
+      "key": "2022032216155062900_ref-110705"
+    },
+    {
+      "key": "2022032216155062900_ref-110706"
+    },
+    {
+      "key": "2022032216155062900_ref-110707"
+    },
+    {
+      "key": "2022032216155062900_ref-110708"
+    },
+    {
+      "key": "2022032216155062900_ref-110709"
+    },
+    {
+      "key": "2022032216155062900_ref-110710"
+    },
+    {
+      "key": "2022032216155062900_ref-110711"
+    },
+    {
+      "key": "2022032216155062900_ref-110712"
+    },
+    {
+      "key": "2022032216155062900_ref-110713"
+    },
+    {
+      "key": "2022032216155062900_ref-110714"
+    },
+    {
+      "key": "2022032216155062900_ref-110715"
+    },
+    {
+      "key": "2022032216155062900_ref-110716"
+    },
+    {
+      "key": "2022032216155062900_ref-110717"
+    },
+    {
+      "key": "2022032216155062900_ref-110718"
+    },
+    {
+      "key": "2022032216155062900_ref-110719"
+    },
+    {
+      "key": "2022032216155062900_ref-110720"
+    },
+    {
+      "key": "2022032216155062900_ref-110721"
+    },
+    {
+      "key": "2022032216155062900_ref-110722"
+    },
+    {
+      "key": "2022032216155062900_ref-110723"
+    },
+    {
+      "key": "2022032216155062900_ref-110724"
+    },
+    {
+      "key": "2022032216155062900_ref-110725"
+    },
+    {
+      "key": "2022032216155062900_ref-110726"
+    },
+    {
+      "key": "2022032216155062900_ref-110727"
+    },
+    {
+      "key": "2022032216155062900_ref-110728"
+    },
+    {
+      "key": "2022032216155062900_ref-110729"
+    },
+    {
+      "key": "2022032216155062900_ref-110730"
+    },
+    {
+      "key": "2022032216155062900_ref-110731"
+    },
+    {
+      "key": "2022032216155062900_ref-110732"
+    },
+    {
+      "key": "2022032216155062900_ref-110733"
+    },
+    {
+      "key": "2022032216155062900_ref-110734"
+    },
+    {
+      "key": "2022032216155062900_ref-110735"
+    },
+    {
+      "key": "2022032216155062900_ref-110736"
+    },
+    {
+      "key": "2022032216155062900_ref-110737"
+    },
+    {
+      "key": "2022032216155062900_ref-110738"
+    },
+    {
+      "key": "2022032216155062900_ref-110739"
+    },
+    {
+      "key": "2022032216155062900_ref-110740"
+    },
+    {
+      "key": "2022032216155062900_ref-110741"
+    },
+    {
+      "key": "2022032216155062900_ref-110742"
+    },
+    {
+      "key": "2022032216155062900_ref-110743"
+    },
+    {
+      "key": "2022032216155062900_ref-110744"
+    },
+    {
+      "key": "2022032216155062900_ref-110745"
+    },
+    {
+      "key": "2022032216155062900_ref-110746"
+    },
+    {
+      "key": "2022032216155062900_ref-110747"
+    },
+    {
+      "key": "2022032216155062900_ref-110748"
+    },
+    {
+      "key": "2022032216155062900_ref-110749"
+    },
+    {
+      "key": "2022032216155062900_ref-110750"
+    },
+    {
+      "key": "2022032216155062900_ref-110751"
+    },
+    {
+      "key": "2022032216155062900_ref-110752"
+    },
+    {
+      "key": "2022032216155062900_ref-110753"
+    },
+    {
+      "key": "2022032216155062900_ref-110754"
+    },
+    {
+      "key": "2022032216155062900_ref-110755"
+    },
+    {
+      "key": "2022032216155062900_ref-110756"
+    },
+    {
+      "key": "2022032216155062900_ref-110757"
+    },
+    {
+      "key": "2022032216155062900_ref-110758"
+    },
+    {
+      "key": "2022032216155062900_ref-110759"
+    },
+    {
+      "key": "2022032216155062900_ref-110760"
+    },
+    {
+      "key": "2022032216155062900_ref-110761"
+    },
+    {
+      "key": "2022032216155062900_ref-110762"
+    },
+    {
+      "key": "2022032216155062900_ref-110763"
+    },
+    {
+      "key": "2022032216155062900_ref-110764"
+    },
+    {
+      "key": "2022032216155062900_ref-110765"
+    },
+    {
+      "key": "2022032216155062900_ref-110766"
+    },
+    {
+      "key": "2022032216155062900_ref-110767"
+    },
+    {
+      "key": "2022032216155062900_ref-110768"
+    },
+    {
+      "key": "2022032216155062900_ref-110769"
+    },
+    {
+      "key": "2022032216155062900_ref-110770"
+    },
+    {
+      "key": "2022032216155062900_ref-110771"
+    },
+    {
+      "key": "2022032216155062900_ref-110772"
+    },
+    {
+      "key": "2022032216155062900_ref-110773"
+    },
+    {
+      "key": "2022032216155062900_ref-110774"
+    },
+    {
+      "key": "2022032216155062900_ref-110775"
+    },
+    {
+      "key": "2022032216155062900_ref-110776"
+    },
+    {
+      "key": "2022032216155062900_ref-110777"
+    },
+    {
+      "key": "2022032216155062900_ref-110778"
+    },
+    {
+      "key": "2022032216155062900_ref-110779"
+    },
+    {
+      "key": "2022032216155062900_ref-110780"
+    },
+    {
+      "key": "2022032216155062900_ref-110781"
+    },
+    {
+      "key": "2022032216155062900_ref-110782"
+    },
+    {
+      "key": "2022032216155062900_ref-110783"
+    },
+    {
+      "key": "2022032216155062900_ref-110784"
+    },
+    {
+      "key": "2022032216155062900_ref-110785"
+    },
+    {
+      "key": "2022032216155062900_ref-110786"
+    },
+    {
+      "key": "2022032216155062900_ref-110788"
+    },
+    {
+      "key": "2022032216155062900_ref-110789"
+    },
+    {
+      "key": "2022032216155062900_ref-110790"
+    },
+    {
+      "key": "2022032216155062900_ref-110791"
+    },
+    {
+      "key": "2022032216155062900_ref-110792"
+    },
+    {
+      "key": "2022032216155062900_ref-110793"
+    },
+    {
+      "key": "2022032216155062900_ref-110794"
+    },
+    {
+      "key": "2022032216155062900_ref-110795"
+    },
+    {
+      "key": "2022032216155062900_ref-110796"
+    },
+    {
+      "key": "2022032216155062900_ref-110797"
+    },
+    {
+      "key": "2022032216155062900_ref-110798"
+    },
+    {
+      "key": "2022032216155062900_ref-110799"
+    },
+    {
+      "key": "2022032216155062900_ref-110800"
+    },
+    {
+      "key": "2022032216155062900_ref-110801"
+    },
+    {
+      "key": "2022032216155062900_ref-110802"
+    },
+    {
+      "key": "2022032216155062900_ref-110803"
+    },
+    {
+      "key": "2022032216155062900_ref-110804"
+    },
+    {
+      "key": "2022032216155062900_ref-110787"
+    },
+    {
+      "key": "2022032216155062900_ref-110805"
+    },
+    {
+      "key": "2022032216155062900_ref-110806"
+    },
+    {
+      "key": "2022032216155062900_ref-110807"
+    },
+    {
+      "key": "2022032216155062900_ref-110808"
+    },
+    {
+      "key": "2022032216155062900_ref-110809"
+    },
+    {
+      "key": "2022032216155062900_ref-110810"
+    },
+    {
+      "key": "2022032216155062900_ref-110811"
+    },
+    {
+      "key": "2022032216155062900_ref-110812"
+    },
+    {
+      "key": "2022032216155062900_ref-110813"
+    },
+    {
+      "key": "2022032216155062900_ref-110814"
+    },
+    {
+      "key": "2022032216155062900_ref-110815"
+    },
+    {
+      "key": "2022032216155062900_ref-110816"
+    }
+  ],
+  "container-title": [
+    "Collabra: Psychology"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+    {
+      "URL": "https://online.ucpress.edu/collabra/article-pdf/doi/10.1525/collabra.33267/832388/collabra_2022_8_1_33267.pdf",
+      "content-type": "application/pdf",
+      "content-version": "vor",
+      "intended-application": "syndication"
+    },
+    {
+      "URL": "https://online.ucpress.edu/collabra/article-pdf/doi/10.1525/collabra.33267/832388/collabra_2022_8_1_33267.pdf",
+      "content-type": "unspecified",
+      "content-version": "vor",
+      "intended-application": "similarity-checking"
+    }
+  ],
+  "deposited": {
+    "date-parts": [
+      [
+        2024,
+        8,
+        16
+      ]
+    ],
+    "date-time": "2024-08-16T19:53:58Z",
+    "timestamp": 1723838038000
+  },
+  "score": 1,
+  "resource": {
+    "primary": {
+      "URL": "https://online.ucpress.edu/collabra/article/8/1/33267/120491/Sample-Size-Justification"
+    }
+  },
+  "subtitle": [],
+  "editor": [
+    {
+      "given": "Don van",
+      "family": "Ravenzwaaij",
+      "sequence": "additional",
+      "affiliation": [],
+      "role": [
+        {
+          "vocabulary": "crossref",
+          "role": "editor"
+        }
+      ]
+    }
+  ],
+  "short-title": [],
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "references-count": 140,
+  "journal-issue": {
+    "issue": "1",
+    "published-print": {
+      "date-parts": [
+        [
+          2022,
+          3,
+          22
+        ]
+      ]
+    }
+  },
+  "URL": "https://doi.org/10.1525/collabra.33267",
+  "relation": {
+    "has-preprint": [
+      {
+        "id-type": "doi",
+        "id": "10.31234/osf.io/9d3yf",
+        "asserted-by": "object"
+      }
+    ]
+  },
+  "ISSN": [
+    "2474-7394"
+  ],
+  "issn-type": [
+    {
+      "value": "2474-7394",
+      "type": "electronic"
+    }
+  ],
+  "subject": [],
+  "published-other": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "published": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "article-number": "33267"
+}

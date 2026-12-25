@@ -1,0 +1,62 @@
+{
+  "attempt": 287,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:51:10.382627+00:00",
+  "input_token_estimate": 1204,
+  "max_output_tokens": 9756,
+  "reserved_cost_units": 59996,
+  "request_sha256": "96a4ac39cc6b90b7da73f72782db570db9e3915ae80d3e0cbc159314b22c259e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testCreateWithChar() { Option opt = OptionBuilder.withDescription(\\\"test\\\").create('a'); Assert.assertEquals(\\\"a\\\", opt.getOpt()); Assert.assertEquals(\\\"test\\\", opt.getDescription()); } @Test public void testCreateWithString() { Option opt = OptionBuilder.withLongOpt(\\\"long\\\").create(\\\"s\\\"); Assert.assertEquals(\\\"s\\\", opt.getOpt()); Assert.assertEquals(\\\"long\\\", opt.getLongOpt()); } @Test public void testRequired() { Option opt = OptionBuilder.isRequired().create('r'); Assert.assertTrue(opt.isRequired()); } @Test public void testHasArg() { Option opt = OptionBuilder.hasArg().create('a'); Assert.assertEquals(1, opt.getArgs()); } @Test public void testHasArgs() { Option opt = OptionBuilder.hasArgs(5).create('a'); Assert.assertEquals(5, opt.getArgs()); } @Test public void testHasOptionalArg() { Option opt = OptionBuilder.hasOptionalArg().create('a'); Assert.assertTrue(opt.hasOptionalArg()); Assert.assertEquals(1, opt.getArgs()); } @Test public void testWithValueSeparator() { Option opt = OptionBuilder.withValueSeparator(':').create('a'); Assert.assertEquals(':', opt.getValueSeparator()); } @Test public void testWithArgName() { Option opt = OptionBuilder.withArgName(\\\"name\\\").create('a'); Assert.assertEquals(\\\"name\\\", opt.getArgName()); } @Test(expected = IllegalArgumentException.class) public void testCreateWithoutLongOptThrowsException() { OptionBuilder.create(); } @Test public void testWithUnlimitedArgs() { Option opt = OptionBuilder.hasArgs().create('a'); Assert.assertEquals(Option.UNLIMITED_VALUES, opt.getArgs()); } @Test public void testWithType() { Option opt = OptionBuilder.withType(Integer.class).create('a'); Assert.assertEquals(Integer.class, opt.getType()); } @Test public void testResetAfterCreate() { OptionBuilder.hasArg().create('a'); Option opt = OptionBuilder.create('b'); Assert.assertEquals(Option.UNINITIALIZED, opt.getArgs()); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3s67H5a4uSNQYoQMegiOaPuJyUKO7Q8/WzGgXNBQj0K9j1gAhXU7jm4UPfmZkFnfnInCR3Lf/NeGTdMK9uFsUdI+CRUXoLDaenJ0TERR4ERgfAqKdGA40jyIwOS7grdX82Fo8hUKGOK1IZ1d63A5dftPEa0TRKHoM66Y1SLQ3+uTX+cR9QTeGHlS7/I86836sBuZTSbqfoGFEklLQ01y9drfA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1204,
+        "candidatesTokenCount": 515,
+        "totalTokenCount": 1719,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1204
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "PgwJa8TtKc3n2roP3NWT8AI"
+    }
+  },
+  "latency_seconds": 5.159899084000244,
+  "finished_utc": "2026-11-27T04:51:15.543441+00:00",
+  "usage": {
+    "promptTokenCount": 1204,
+    "candidatesTokenCount": 515,
+    "totalTokenCount": 1719,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1204
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4294,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

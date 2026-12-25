@@ -1,0 +1,62 @@
+{
+  "attempt": 89,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:14:03.356952+00:00",
+  "input_token_estimate": 3282,
+  "max_output_tokens": 8081,
+  "reserved_cost_units": 52024,
+  "request_sha256": "fcdc8d92dabc6da0b36600d81a3d1432b231b4c71873f4d1d4e51cf38da2b14c",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.ode; import org.apache.commons.math.ode.events.EventHandler; import org.apache.commons.math.ode.sampling.StepHandler; import org.apache.commons.math.ode.sampling.StepInterpolator; import org.apache.commons.math.exception.DimensionMismatchException; import org.apache.commons.math.exception.NumberIsTooSmallException; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { private static class MockIntegrator extends AbstractIntegrator { public MockIntegrator(String name) { super(name); } public void integrate(ExpandableStatefulODE equations, double t) {} } private static class MockStepHandler implements StepHandler { public void handleStep(StepInterpolator interpolator, boolean isLast) {} } private static class MockEventHandler implements EventHandler { public void init(double t0, double[] y0, double t) {} public double g(double t, double[] y) { return 0; } public Action eventOccurred(double t, double[] y, boolean increasing) { return Action.CONTINUE; } public void resetState(double t, double[] y) {} } @Test public void testGetName() { MockIntegrator integrator = new MockIntegrator(\\\"TestIntegrator\\\"); Assert.assertEquals(\\\"TestIntegrator\\\", integrator.getName()); } @Test public void testStepHandlers() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.addStepHandler(new MockStepHandler()); integrator.addStepHandler(new MockStepHandler()); Assert.assertEquals(2, integrator.getStepHandlers().size()); } @Test public void testClearStepHandlers() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.addStepHandler(new MockStepHandler()); integrator.clearStepHandlers(); Assert.assertTrue(integrator.getStepHandlers().isEmpty()); } @Test public void testSetMaxEvaluations() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.setMaxEvaluations(100); Assert.assertEquals(100, integrator.getMaxEvaluations()); } @Test public void testSetMaxEvaluationsNegative() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.setMaxEvaluations(-1); Assert.assertEquals(Integer.MAX_VALUE, integrator.getMaxEvaluations()); } @Test(expected = DimensionMismatchException.class) public void testDimensionMismatch() throws Exception { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); FirstOrderDifferentialEquations eqs = new FirstOrderDifferentialEquations() { public int getDimension() { return 2; } public void computeDerivatives(double t, double[] y, double[] yDot) {} }; integrator.integrate(eqs, 0.0, new double[2], 1.0, new double[3]); } @Test public void testEventHandlers() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.addEventHandler(new MockEventHandler(), 1.0, 0.1, 10); Assert.assertEquals(1, integrator.getEventHandlers().size()); } @Test public void testClearEventHandlers() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.addEventHandler(new MockEventHandler(), 1.0, 0.1, 10); integrator.clearEventHandlers(); Assert.assertTrue(integrator.getEventHandlers().isEmpty()); } @Test public void testInitialEvaluationCount() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); Assert.assertEquals(0, integrator.getEvaluations()); } @Test public void testResetEvaluations() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); integrator.resetEvaluations(); Assert.assertEquals(0, integrator.getEvaluations()); } @Test(expected = NumberIsTooSmallException.class) public void testSanityChecks() { MockIntegrator integrator = new MockIntegrator(\\\"Test\\\"); ExpandableStatefulODE ode = new ExpandableStatefulODE(new FirstOrderDifferentialEquations() { public int getDimension() { return 1; } public void computeDerivatives(double t, double[] y, double[] yDot) {} }); ode.setTime(0.0); integrator.sanityChecks(ode, 1e-20); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uG+1USX6V/wb4FLSpm4VqhTdt1y8lJ0d/QwQU4dAwvRWd2+6j6QXypjg/E3h6v2x54hp/90LT7uCT697bpOqGq9M6yZWrQSPjjOXZlxJT2eDqPILm5bpsayy8RH1z9iuwnBhYbGjesXO9YH5KB7veCMckfVWICiI1GffgaQhlNuczb2Vf9vKYS1+NzyV7fpzQuHVpRX5/m9vU8fMJlCVM65g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3282,
+        "candidatesTokenCount": 943,
+        "totalTokenCount": 4225,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3282
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "jAMJa-HeO-uM1e8PkM7S4QQ"
+    }
+  },
+  "latency_seconds": 6.122971415999928,
+  "finished_utc": "2026-11-27T04:14:09.481663+00:00",
+  "usage": {
+    "promptTokenCount": 3282,
+    "candidatesTokenCount": 943,
+    "totalTokenCount": 4225,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3282
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8940,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

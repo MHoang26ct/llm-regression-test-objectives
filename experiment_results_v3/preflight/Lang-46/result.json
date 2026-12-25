@@ -1,0 +1,49 @@
+{
+  "case": "Lang-46",
+  "project": "Lang",
+  "bug_id": "46",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "67d8c627fd9bec18e035aec06ca828eb6edec3085b4d1de12889fd1ab8f24c07",
+  "revision_buggy": "65b5dc69db3bfd08b4392dcee16fa0542b097812",
+  "revision_fixed": "dd0deed066e728d7b09e5fd69855c5ad7bf6bdb4",
+  "modified_classes": [
+    "org.apache.commons.lang.StringEscapeUtils"
+  ],
+  "started_utc": "2026-11-27T03:40:58.796630+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.StringEscapeUtils",
+  "source_relative": "src/java/org/apache/commons/lang/StringEscapeUtils.java",
+  "context_chars": 32699,
+  "source_sha256": "271ad4495b5a52d3b9bc7c3eb58c9de0e4952556b6dd59192245f56ee8a657b6",
+  "package": "org.apache.commons.lang",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46b"
+  },
+  "finished_utc": "2026-11-27T03:41:21.059524+00:00"
+}

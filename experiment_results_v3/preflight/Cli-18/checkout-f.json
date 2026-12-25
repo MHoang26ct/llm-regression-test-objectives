@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Cli",
+    "-v",
+    "18f",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-18f"
+  ],
+  "cwd": "/Users/mhoang26ct/My Project/Testing Paper",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.12361175,
+  "stdout": "",
+  "stderr": "Check out program version: Cli-18f......................................... OK\n",
+  "finished_utc": "2026-11-27T03:38:45.131388+00:00"
+}

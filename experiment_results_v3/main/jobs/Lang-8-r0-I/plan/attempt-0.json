@@ -1,0 +1,62 @@
+{
+  "attempt": 36,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:00:26.504149+00:00",
+  "input_token_estimate": 5956,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 13412,
+  "request_sha256": "0692f50b76270c30bd3d60d50cfdb8604932629134f69e6b3919ea8d5c4d0a27",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify formatting of a date with a simple pattern\",\n      \"inputs\": \"Pattern: 'yyyy-MM-dd', Date: 2023-10-27 10:00:00 UTC\",\n      \"oracle\": \"Expect string: '2023-10-27'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify formatting with two-digit year field\",\n      \"inputs\": \"Pattern: 'yy', Date: 2023-01-01\",\n      \"oracle\": \"Expect string: '23'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify formatting of unpadded month field\",\n      \"inputs\": \"Pattern: 'M', Date: 2023-05-01\",\n      \"oracle\": \"Expect string: '5'\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify formatting of padded month field\",\n      \"inputs\": \"Pattern: 'MM', Date: 2023-05-01\",\n      \"oracle\": \"Expect string: '05'\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify full month name using pattern\",\n      \"inputs\": \"Pattern: 'MMMM', Date: 2023-01-01, Locale: US\",\n      \"oracle\": \"Expect string: 'January'\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify formatting of 12-hour clock with AM/PM\",\n      \"inputs\": \"Pattern: 'hh a', Date: 2023-01-01 13:00:00\",\n      \"oracle\": \"Expect string: '01 PM'\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify formatting of 24-hour clock\",\n      \"inputs\": \"Pattern: 'HH', Date: 2023-01-01 13:00:00\",\n      \"oracle\": \"Expect string: '13'\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify time zone formatting with colon\",\n      \"inputs\": \"Pattern: 'Z', TimeZone: GMT+05:30\",\n      \"oracle\": \"Expect string: '+05:30'\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify literal character escaping in pattern\",\n      \"inputs\": \"Pattern: \\\"'Date:' yyyy\\\", Date: 2023-01-01\",\n      \"oracle\": \"Expect string: 'Date: 2023'\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify formatting with milliseconds\",\n      \"inputs\": \"Pattern: 'SSS', Date: 2023-01-01 00:00:00.123\",\n      \"oracle\": \"Expect string: '123'\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify behavior with invalid input class\",\n      \"inputs\": \"format(new Object(), ...)\",\n      \"oracle\": \"Expect IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify equality of two identical printers\",\n      \"inputs\": \"Printer1: pattern 'yyyy', Printer2: pattern 'yyyy'\",\n      \"oracle\": \"Expect true\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNgZIvSgfR8a+QqK+QM78G8ySGhDnSxzk5RVU4xl6FTe/sMyMs0FDiyH6IZcgoatOutbqz5BjDRa355W4a9oLdDEpVe1xgqjnp7tOjnt3Qc2uY3t8WpKoHHYL2SJ4HleRemCSrzHq03UbBXZN1RYyEsZiCQSmDtM/fBuhZVG36AZvpDU95XnzXTMgR4qZ1jY6wbjVtJigd/nuODJRDZ8GO/Fw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5956,
+        "candidatesTokenCount": 866,
+        "totalTokenCount": 6822,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5956
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "XAAJa5i-A-LT2roPmIOv4Aw"
+    }
+  },
+  "latency_seconds": 5.732542292000005,
+  "finished_utc": "2026-11-27T04:00:32.237985+00:00",
+  "usage": {
+    "promptTokenCount": 5956,
+    "candidatesTokenCount": 866,
+    "totalTokenCount": 6822,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5956
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11152,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

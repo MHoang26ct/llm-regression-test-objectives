@@ -1,0 +1,52 @@
+{
+  "unit": "R06_InsurancePremium",
+  "repeat": 3,
+  "condition": "I",
+  "job_id": "job-000120",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R06_01",
+          "technique": "EP",
+          "description": "If licenseSuspended is true, the insurance policy is declined.",
+          "expected_outcome": "DECLINED",
+          "evidence": "licenseSuspended is true -> DECLINED"
+        },
+        {
+          "id": "R06_02",
+          "technique": "BVA",
+          "description": "If driverAge is 24 and horsepower is 200, it is a high risk.",
+          "expected_outcome": "HIGH risk (50% surcharge)",
+          "evidence": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)"
+        },
+        {
+          "id": "R06_03",
+          "technique": "BVA",
+          "description": "If driverAge is 24 and horsepower is 199, it is a moderate risk.",
+          "expected_outcome": "MODERATE risk (20% surcharge)",
+          "evidence": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)"
+        },
+        {
+          "id": "R06_04",
+          "technique": "DTT",
+          "description": "If driverAge is 25 and hasAtFaultAccidents is true, it is a moderate risk.",
+          "expected_outcome": "MODERATE risk (25% surcharge)",
+          "evidence": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)"
+        },
+        {
+          "id": "R06_05",
+          "technique": "STT",
+          "description": "If driverAge is 25, no accidents, and not suspended, it is a standard risk.",
+          "expected_outcome": "STANDARD risk (0% surcharge)",
+          "evidence": "driverAge >= 25, no accidents, and not suspended -> STANDARD risk (0% surcharge)"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000157.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

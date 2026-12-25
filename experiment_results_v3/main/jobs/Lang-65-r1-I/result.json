@@ -1,0 +1,11 @@
+{
+  "job_id": "Lang-65-r1-I",
+  "case": "Lang-65",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:22:39.897278+00:00",
+  "status": "parse_or_structure_failure",
+  "charged_units": 11435,
+  "failed_stage": "plan",
+  "finished_utc": "2026-11-27T04:22:46.568785+00:00"
+}

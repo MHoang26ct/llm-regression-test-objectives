@@ -1,0 +1,422 @@
+[
+  {
+    "case": "Lang-46",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.StringEscapeUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-85",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.analysis.solvers.UnivariateRealSolverUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-90",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.stat.Frequency",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-3",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.TypeHandler",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-55",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.StopWatch",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-8",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.FastDatePrinter",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-88",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-1",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.CommandLine",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-7",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli2.builder.PatternBuilder",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-37",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.DefaultParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-23",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.text.ExtendedMessageFormat",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-32",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.builder.HashCodeBuilder",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-63",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.DurationFormatUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-19",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.text.translate.NumericEntityUnescaper",
+    "difference": -1,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-9",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.FastDateParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-78",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.ode.events.EventState",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-39",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.TypeHandler",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-24",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.HelpFormatter",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-18",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.PosixParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-9",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.geometry.euclidean.threed.Line",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-49",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.math.Fraction",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-44",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.ode.AbstractIntegrator",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-15",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli2.commandline.WriteableCommandLineImpl",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-22",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.PosixParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-19",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.PosixParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-36",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.fraction.BigFraction",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-86",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.linear.CholeskyDecompositionImpl",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-104",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.special.Gamma",
+    "difference": -0.5,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-42",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-8",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.HelpFormatter",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-44",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.NumberUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-65",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.DateUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-38",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.DefaultParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-13",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.SerializationUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-56",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.util.MultidimensionalCounter",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-27",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.fraction.Fraction",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-28",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.Parser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-20",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.PosixParser",
+    "difference": 0.5,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-35",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.Options",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-28",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.text.translate.NumericEntityUnescaper",
+    "difference": -0.5,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-102",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.stat.inference.ChiSquareTestImpl",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-40",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-10",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.FastDateParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-92",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.util.MathUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-4",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.Parser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-97",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.analysis.BrentSolver",
+    "difference": -1,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-33",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-22",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.math.Fraction",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-62",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.Entities",
+    "difference": 0.5,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-43",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.text.ExtendedMessageFormat",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-70",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.analysis.solvers.BisectionSolver",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-5",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.Util",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-58",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.optimization.fitting.GaussianFitter",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-52",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.StringEscapeUtils",
+    "difference": -0.5,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-26",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.OptionBuilder",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-2",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.PosixParser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-53",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.time.DateUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-4",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.text.translate.LookupTranslator",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Cli-9",
+    "project": "Cli",
+    "focal_class": "org.apache.commons.cli.Parser",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Math-74",
+    "project": "Math",
+    "focal_class": "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator",
+    "difference": 0,
+    "repetitions": 2
+  }
+]

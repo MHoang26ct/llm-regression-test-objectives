@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f",
+  "returncode": 1,
+  "timeout": false,
+  "duration_seconds": 0.3142322090000107,
+  "stdout": "",
+  "stderr": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/352b16b2c898ff15c9c7/f/GeneratedRegressionTest.java:1: error: reached end of file while parsing\npackage org.apache.commons.lang.enums; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { private static final class ConcreteValuedEnum extends ValuedEnum { public static final ConcreteValuedEnum INSTANCE_100 = new ConcreteValuedEnum(\"Test1\", 100); public static final ConcreteValuedEnum INSTANCE_200 = new ConcreteValuedEnum(\"Test2\", 200); private ConcreteValuedEnum(String name, int value) { super(name, value); } } @Test public void testGetValue() { // R1 ConcreteValuedEnum e = ConcreteValuedEnum.INSTANCE_100; Assert.assertEquals(100, e.getValue()); } @Test(expected = IllegalArgumentException.class) public void testGetEnumNullClass() { // R2 ValuedEnum.getEnum(null, 100); } @Test public void testGetEnumNonExistent() { // R3 Assert.assertNull(ValuedEnum.getEnum(ConcreteValuedEnum.class, 999)); } @Test public void testCompareToSameObject() { // R4 Assert.assertEquals(0, ConcreteValuedEnum.INSTANCE_100.compareTo(ConcreteValuedEnum.INSTANCE_100)); } @Test(expected = ClassCastException.class) public void testCompareToIncompatibleClass() { // R5 ConcreteValuedEnum.INSTANCE_100.compareTo(new Object()); } @Test public void testCompareToSmaller() { // R6 Assert.assertTrue(ConcreteValuedEnum.INSTANCE_100.compareTo(ConcreteValuedEnum.INSTANCE_200) < 0); } @Test public void testCompareToLarger() { // R7 Assert.assertTrue(ConcreteValuedEnum.INSTANCE_200.compareTo(ConcreteValuedEnum.INSTANCE_100) > 0); } @Test public void testToString() { // R8 String str = ConcreteValuedEnum.INSTANCE_100.toString(); Assert.assertEquals(\"GeneratedRegressionTest$ConcreteValuedEnum[Test1=100]\", str); } @Test public void testGetEnumFound() { // R9 ValuedEnum e = ValuedEnum.getEnum(ConcreteValuedEnum.class, 100); Assert.assertEquals(ConcreteValuedEnum.INSTANCE_100, e); } }\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^\n1 error\n",
+  "finished_utc": "2026-11-27T03:40:45.839244+00:00"
+}

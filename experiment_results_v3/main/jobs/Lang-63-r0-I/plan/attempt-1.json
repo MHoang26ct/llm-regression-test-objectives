@@ -1,0 +1,62 @@
+{
+  "attempt": 61,
+  "stage": "plan",
+  "retry": 1,
+  "started_utc": "2026-11-27T04:04:36.796356+00:00",
+  "input_token_estimate": 3832,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11288,
+  "request_sha256": "bacddae145c00d8547ad61d969e16f9ba47507e3b820866faadd59e9a3c7c191",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify basic duration formatting for hours, minutes, and seconds.\",\n      \"inputs\": \"formatDurationHMS(3661000L)\",\n      \"oracle\": \"1:01:01.000\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify duration formatting with padding enabled (default).\",\n      \"inputs\": \"formatDuration(65000L, \\\"m:s\\\")\",\n      \"oracle\": \"1:05\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify duration formatting with padding disabled.\",\n      \"inputs\": \"formatDuration(65000L, \\\"m:s\\\", false)\",\n      \"oracle\": \"1:5\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify ISO duration format for standard duration.\",\n      \"inputs\": \"formatDurationISO(3661000L)\",\n      \"oracle\": \"P0Y0M0DT1H1M1.000S\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify formatDurationWords with suppressed leading zeros.\",\n      \"inputs\": \"formatDurationWords(65000L, true, false)\",\n      \"oracle\": \"1 minute 5 seconds\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify formatDurationWords with singular unit output.\",\n      \"inputs\": \"formatDurationWords(61000L, false, false)\",\n      \"oracle\": \"0 days 0 hours 1 minute 1 second\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify period formatting over a short duration (less than 28 days).\",\n      \"inputs\": \"formatPeriod(0L, 86400000L, \\\"d\\\")\",\n      \"oracle\": \"1\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify period formatting with years.\",\n      \"inputs\": \"formatPeriod(0L, 31536000000L, \\\"y\\\")\",\n      \"oracle\": \"1\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify handling of literal strings in format tokens.\",\n      \"inputs\": \"formatDuration(1000L, \\\"'seconds:'s\\\")\",\n      \"oracle\": \"seconds:1\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify milliseconds formatting when following seconds.\",\n      \"inputs\": \"formatDuration(1234L, \\\"s.S\\\")\",\n      \"oracle\": \"1.234\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify period formatting with months.\",\n      \"inputs\": \"formatPeriod(0L, 2592000000L, \\\"M\\\")\",\n      \"oracle\": \"1\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify duration formatting with zero duration.\",\n      \"inputs\": \"formatDuration(0L, \\\"H:m:s\\\")\",\n      \"oracle\": \"0:0:0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRN4V8//Bk50DiWYPlR2k/D4nF1GIZQCpVFiI0B6dK/h82LTX2PQm4BfpAkr7hHcwyWJmNUdJ8lCO0I89uD8ISK1DWvx1gFPqDfhZFn/5Uf6tlclPcn7l7LjzHn44Qbnbptd5BOUWwtT3WqEzFyKmc/QdR71qNlqWTD64P/Ce2gERXwDbM9SK5uX+lHN5pecSRJhXPdq8ocv5LvWR2UDTEw8tA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3832,
+        "candidatesTokenCount": 798,
+        "totalTokenCount": 4630,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3832
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "VgEJa_X9JbLD0-kP8vLhuQg"
+    }
+  },
+  "latency_seconds": 6.488863750000007,
+  "finished_utc": "2026-11-27T04:04:43.286668+00:00",
+  "usage": {
+    "promptTokenCount": 3832,
+    "candidatesTokenCount": 798,
+    "totalTokenCount": 4630,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3832
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8620,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

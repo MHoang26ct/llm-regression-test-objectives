@@ -1,0 +1,49 @@
+{
+  "case": "Math-27",
+  "project": "Math",
+  "bug_id": "27",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3a02662ef15cf97e6e71af5059a8e514b9e0f441fd743e5098e12d65e1445f40",
+  "revision_buggy": "a49e443c44766df45d254e13bea377d4133f5ee6",
+  "revision_fixed": "63a48705a496bf2506121dcddbd8cac2a78f877c",
+  "modified_classes": [
+    "org.apache.commons.math3.fraction.Fraction"
+  ],
+  "started_utc": "2026-11-27T03:45:06.138341+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math3.fraction.Fraction",
+  "source_relative": "src/main/java/org/apache/commons/math3/fraction/Fraction.java",
+  "context_chars": 22570,
+  "source_sha256": "aa43f80c6d4c81fa6c6f0becbbb9d3b30120c3db787ce438859d2a9804654ddf",
+  "package": "org.apache.commons.math3.fraction",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27f/target/classes",
+    "tests.trigger": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27b/target/classes",
+    "tests.trigger": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math3.fraction.FractionTest::testMath835",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-27b"
+  },
+  "finished_utc": "2026-11-27T03:45:34.203859+00:00"
+}

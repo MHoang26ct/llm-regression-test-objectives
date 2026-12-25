@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/dcb8e2e9bd330a5b6eff/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-jar",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/jacoco/cli.jar",
+    "report",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/dcb8e2e9bd330a5b6eff/f/coverage.exec",
+    "--xml",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/dcb8e2e9bd330a5b6eff/f/coverage.xml",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9f/target/classes/org/apache/commons/math3/geometry/euclidean/threed/Line.class"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/dcb8e2e9bd330a5b6eff/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.15552949999982957,
+  "stdout": "[INFO] Loading execution data file /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/dcb8e2e9bd330a5b6eff/f/coverage.exec.\n[INFO] Analyzing 1 classes.\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T04:22:09.167549+00:00"
+}

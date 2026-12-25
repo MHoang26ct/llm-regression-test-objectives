@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "parsed": {
+    "java_source": "probe"
+  },
+  "charged_units": 93,
+  "usage": {
+    "promptTokenCount": 15,
+    "candidatesTokenCount": 13,
+    "totalTokenCount": 28,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 15
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite"
+}

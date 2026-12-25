@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test stringToInt with valid input",
+      "inputs": "stringToInt(\"123\")",
+      "oracle": "123"
+    },
+    {
+      "id": "R2",
+      "goal": "Test stringToInt with non-numeric input and default value",
+      "inputs": "stringToInt(\"abc\", 5)",
+      "oracle": "5"
+    },
+    {
+      "id": "R3",
+      "goal": "Test createNumber with valid Integer",
+      "inputs": "createNumber(\"100\")",
+      "oracle": "100"
+    },
+    {
+      "id": "R4",
+      "goal": "Test createNumber with null input",
+      "inputs": "createNumber(null)",
+      "oracle": "null"
+    },
+    {
+      "id": "R5",
+      "goal": "Test createNumber with empty string throwing NumberFormatException",
+      "inputs": "createNumber(\"\")",
+      "oracle": "NumberFormatException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test minimum with three positive integers",
+      "inputs": "minimum(10, 20, 5)",
+      "oracle": "5"
+    },
+    {
+      "id": "R7",
+      "goal": "Test maximum with three negative integers",
+      "inputs": "maximum(-10, -20, -5)",
+      "oracle": "-5"
+    },
+    {
+      "id": "R8",
+      "goal": "Test isDigits with valid digits",
+      "inputs": "isDigits(\"12345\")",
+      "oracle": "true"
+    },
+    {
+      "id": "R9",
+      "goal": "Test isDigits with non-digit characters",
+      "inputs": "isDigits(\"12a45\")",
+      "oracle": "false"
+    },
+    {
+      "id": "R10",
+      "goal": "Test compare with two identical double values",
+      "inputs": "compare(1.5, 1.5)",
+      "oracle": "0"
+    },
+    {
+      "id": "R11",
+      "goal": "Test createBigDecimal with valid string",
+      "inputs": "createBigDecimal(\"123.456\")",
+      "oracle": "123.456"
+    },
+    {
+      "id": "R12",
+      "goal": "Test isNumber with hexadecimal input",
+      "inputs": "isNumber(\"0x1A\")",
+      "oracle": "true"
+    }
+  ]
+}

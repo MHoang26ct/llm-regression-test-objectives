@@ -1,0 +1,57 @@
+{
+  "case": "Cli-39",
+  "project": "Cli",
+  "bug_id": "39",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "36018218108176dd2affc0b3126cba69383d10f3b1a88c65d264e9382b7ab01c",
+  "revision_buggy": "70a392756c713f404fed0e3ddd48aa18ce20485f",
+  "revision_fixed": "0b453953fa5f55cf2e8fd034d4d55972deb7647a",
+  "modified_classes": [
+    "org.apache.commons.cli.TypeHandler"
+  ],
+  "started_utc": "2026-11-27T03:37:03.248065+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.TypeHandler",
+  "source_relative": "src/main/java/org/apache/commons/cli/TypeHandler.java",
+  "context_chars": 7217,
+  "source_sha256": "171468661f757506a9211de5c90f44fb7b032a4b3a8c49e7530844c630f001a9",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern\norg.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern\norg.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePattern",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testExistingFilePatternFileNotExist",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39b"
+  },
+  "finished_utc": "2026-11-27T03:37:18.273318+00:00"
+}

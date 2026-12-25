@@ -1,0 +1,129 @@
+{
+  "call": 1,
+  "job_id": "job-000001",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nDesign tests using exclusively STT (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R07_OrderLifecycle",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "CANCEL",
+                      "FULFILL"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "CREATED",
+                      "PAID",
+                      "FULFILLED",
+                      "CANCELLED",
+                      "REFUNDED"
+                    ],
+                    "type": "string"
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-19T16:44:02.999819+00:00",
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 9.73935475,
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

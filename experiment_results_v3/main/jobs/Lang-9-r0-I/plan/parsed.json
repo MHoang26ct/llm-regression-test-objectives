@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic date parsing with standard format",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"2023-10-27\"",
+      "oracle": "Verify the returned Date object represents Oct 27, 2023"
+    },
+    {
+      "id": "R2",
+      "goal": "Test parsing with abbreviated year (two-digit year)",
+      "inputs": "pattern: \"yy\", input: \"23\"",
+      "oracle": "Verify it parses to a year within a reasonable window (e.g., 2023)"
+    },
+    {
+      "id": "R3",
+      "goal": "Test month parsing with full text names",
+      "inputs": "pattern: \"MMMM\", input: \"January\", locale: Locale.US",
+      "oracle": "Verify it parses to Month 0 (January)"
+    },
+    {
+      "id": "R4",
+      "goal": "Test parsing of AM/PM field",
+      "inputs": "pattern: \"a\", input: \"PM\", locale: Locale.US",
+      "oracle": "Verify it sets the calendar field to Calendar.PM"
+    },
+    {
+      "id": "R5",
+      "goal": "Test parsing with invalid pattern format",
+      "inputs": "pattern: \"invalid_pattern_xyz\"",
+      "oracle": "Expect IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test parsing with unparseable date string",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"2023/10/27\"",
+      "oracle": "Expect ParseException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test parsing with time zone offset",
+      "inputs": "pattern: \"Z\", input: \"+0500\"",
+      "oracle": "Verify the calendar timezone is correctly set to GMT+05:00"
+    },
+    {
+      "id": "R8",
+      "goal": "Test equality of two FastDateParser instances",
+      "inputs": "p1: new FastDateParser(\"yyyy\", TZ, LOCALE), p2: new FastDateParser(\"yyyy\", TZ, LOCALE)",
+      "oracle": "p1.equals(p2) should return true"
+    },
+    {
+      "id": "R9",
+      "goal": "Test parsing of day of week using short names",
+      "inputs": "pattern: \"E\", input: \"Mon\", locale: Locale.US",
+      "oracle": "Verify it parses to Calendar.MONDAY"
+    },
+    {
+      "id": "R10",
+      "goal": "Test parsing of month using numeric format",
+      "inputs": "pattern: \"MM\", input: \"12\"",
+      "oracle": "Verify it parses to Calendar.DECEMBER"
+    },
+    {
+      "id": "R11",
+      "goal": "Test parsing with literal characters in pattern",
+      "inputs": "pattern: \"'Date:' yyyy-MM-dd\", input: \"Date: 2023-01-01\"",
+      "oracle": "Verify it correctly skips 'Date:' and parses the date"
+    },
+    {
+      "id": "R12",
+      "goal": "Test hashCode consistency",
+      "inputs": "p1 = new FastDateParser(\"yyyy\", TZ, LOCALE), p2 = new FastDateParser(\"yyyy\", TZ, LOCALE)",
+      "oracle": "p1.hashCode() should equal p2.hashCode()"
+    }
+  ]
+}

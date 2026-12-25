@@ -1,0 +1,73 @@
+{
+  "unit": "R07_OrderLifecycle",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000003",
+  "quality": null,
+  "stage1": {
+    "status": "evaluation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R07_STT_01",
+          "technique": "STT",
+          "description": "Transition from CREATED to PAID on PAY event",
+          "expected_outcome": "Order transitions to PAID state",
+          "evidence": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID"
+        },
+        {
+          "id": "R07_STT_02",
+          "technique": "STT",
+          "description": "Transition from CREATED to CANCELLED on CANCEL event",
+          "expected_outcome": "Order transitions to CANCELLED state",
+          "evidence": "An order starts in CREATED state. Transitions: (2) From CREATED, CANCEL transitions to CANCELLED"
+        },
+        {
+          "id": "R07_STT_03",
+          "technique": "STT",
+          "description": "Transition from PAID to FULFILLED on FULFILL event",
+          "expected_outcome": "Order transitions to FULFILLED state",
+          "evidence": "(3) From PAID, FULFILL transitions to FULFILLED"
+        },
+        {
+          "id": "R07_STT_04",
+          "technique": "STT",
+          "description": "Transition from PAID to REFUNDED on CANCEL event",
+          "expected_outcome": "Order transitions to REFUNDED state",
+          "evidence": "(4) From PAID, CANCEL transitions to REFUNDED"
+        },
+        {
+          "id": "R07_STT_05",
+          "technique": "STT",
+          "description": "Attempting any event while in FULFILLED terminal state",
+          "expected_outcome": "Throws IllegalStateException",
+          "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+        },
+        {
+          "id": "R07_STT_06",
+          "technique": "STT",
+          "description": "Attempting any event while in CANCELLED terminal state",
+          "expected_outcome": "Throws IllegalStateException",
+          "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+        },
+        {
+          "id": "R07_STT_07",
+          "technique": "STT",
+          "description": "Attempting any event while in REFUNDED terminal state",
+          "expected_outcome": "Throws IllegalStateException",
+          "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+        },
+        {
+          "id": "R07_STT_08",
+          "technique": "STT",
+          "description": "Attempting illegal event FULFILL from CREATED state",
+          "expected_outcome": "Throws IllegalStateException",
+          "evidence": "any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+        }
+      ]
+    },
+    "last_attempt": "attempt-000007.json"
+  },
+  "status": "stage1_evaluation_error"
+}

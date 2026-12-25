@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/547cb6de43c9600df3bf/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-jar",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/jacoco/cli.jar",
+    "report",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/547cb6de43c9600df3bf/f/coverage.exec",
+    "--xml",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/547cb6de43c9600df3bf/f/coverage.xml",
+    "--classfiles",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f/target/classes/org/apache/commons/lang/enums/ValuedEnum.class"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/547cb6de43c9600df3bf/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.1681870829999923,
+  "stdout": "[INFO] Loading execution data file /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/547cb6de43c9600df3bf/f/coverage.exec.\n[INFO] Analyzing 1 classes.\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T03:41:05.375233+00:00"
+}

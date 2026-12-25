@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-01T14:17:14.911652+00:00",
+  "unit_test_command": "python3 -m unittest -v test_v3 test_stats_v3",
+  "observed_unit_test_result": {
+    "tests": 22,
+    "failures": 0,
+    "errors": 0,
+    "status": "PASS"
+  },
+  "unit_test_note": "Executed once during the December1 continuation; no generated-suite rerun.",
+  "unit_test_source_hashes": {
+    "test_v3.py": "adad53f2bd20d829d8b6a2fd44bbe7b093f11cc31e83739fe950a25cf9160184",
+    "test_stats_v3.py": "18c200957060365c6f196fa3908fb892502db2891821275d2ec8a7a718422e58"
+  },
+  "git_diff_check": "PASS",
+  "final_manuscript_checks_pass": 33,
+  "final_manuscript_checks_total": 33,
+  "visual_inspection": {
+    "manuscript_pages": 5,
+    "supplement_pages": 5,
+    "record": "QA_V3.md",
+    "reviewer": "Implementation assistant; no independent human review"
+  },
+  "frozen_experiment_changed": false,
+  "paid_generation_requests_in_continuation": 0
+}

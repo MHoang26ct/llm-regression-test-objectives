@@ -1,0 +1,224 @@
+Focal production class: org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.analysis.solvers;
+import org.apache.commons.math.analysis.UnivariateFunction;
+import org.apache.commons.math.exception.MathInternalError;
+import org.apache.commons.math.exception.NoBracketingException;
+import org.apache.commons.math.exception.NumberIsTooSmallException;
+import org.apache.commons.math.util.FastMath;
+import org.apache.commons.math.util.Precision;
+public class BracketingNthOrderBrentSolver
+    extends AbstractUnivariateRealSolver
+    implements BracketedUnivariateRealSolver<UnivariateFunction> {
+    private static final double DEFAULT_ABSOLUTE_ACCURACY = 1e-6;
+    private static final int DEFAULT_MAXIMAL_ORDER = 5;
+    private static final int MAXIMAL_AGING = 2;
+    private static final double REDUCTION_FACTOR = 1.0 / 16.0;
+    private final int maximalOrder;
+    private AllowedSolution allowed;
+    public BracketingNthOrderBrentSolver() {
+        this(DEFAULT_ABSOLUTE_ACCURACY, DEFAULT_MAXIMAL_ORDER);
+    }
+    public BracketingNthOrderBrentSolver(final double absoluteAccuracy,
+                                         final int maximalOrder)
+        throws NumberIsTooSmallException {
+        super(absoluteAccuracy);
+        if (maximalOrder < 2) {
+            throw new NumberIsTooSmallException(maximalOrder, 2, true);
+        }
+        this.maximalOrder = maximalOrder;
+        this.allowed = AllowedSolution.ANY_SIDE;
+    }
+    public BracketingNthOrderBrentSolver(final double relativeAccuracy,
+                                         final double absoluteAccuracy,
+                                         final int maximalOrder)
+        throws NumberIsTooSmallException {
+        super(relativeAccuracy, absoluteAccuracy);
+        if (maximalOrder < 2) {
+            throw new NumberIsTooSmallException(maximalOrder, 2, true);
+        }
+        this.maximalOrder = maximalOrder;
+        this.allowed = AllowedSolution.ANY_SIDE;
+    }
+    public BracketingNthOrderBrentSolver(final double relativeAccuracy,
+                                         final double absoluteAccuracy,
+                                         final double functionValueAccuracy,
+                                         final int maximalOrder)
+        throws NumberIsTooSmallException {
+        super(relativeAccuracy, absoluteAccuracy, functionValueAccuracy);
+        if (maximalOrder < 2) {
+            throw new NumberIsTooSmallException(maximalOrder, 2, true);
+        }
+        this.maximalOrder = maximalOrder;
+        this.allowed = AllowedSolution.ANY_SIDE;
+    }
+    public int getMaximalOrder() {
+        return maximalOrder;
+    }
+    @Override
+    protected double doSolve() {
+        final double[] x = new double[maximalOrder + 1];
+        final double[] y = new double[maximalOrder + 1];
+        x[0] = getMin();
+        x[1] = getStartValue();
+        x[2] = getMax();
+        verifySequence(x[0], x[1], x[2]);
+        y[1] = computeObjectiveValue(x[1]);
+        if (Precision.equals(y[1], 0.0, 1)) {
+            return x[1];
+        }
+        y[0] = computeObjectiveValue(x[0]);
+        if (Precision.equals(y[0], 0.0, 1)) {
+            return x[0];
+        }
+        int nbPoints;
+        int signChangeIndex;
+        if (y[0] * y[1] < 0) {
+            nbPoints        = 2;
+            signChangeIndex = 1;
+        } else {
+            y[2] = computeObjectiveValue(x[2]);
+            if (Precision.equals(y[2], 0.0, 1)) {
+                return x[2];
+            }
+            if (y[1] * y[2] < 0) {
+                nbPoints        = 3;
+                signChangeIndex = 2;
+            } else {
+                throw new NoBracketingException(x[0], x[2], y[0], y[2]);
+            }
+        }
+        final double[] tmpX = new double[x.length];
+        double xA    = x[signChangeIndex - 1];
+        double yA    = y[signChangeIndex - 1];
+        double absYA = FastMath.abs(yA);
+        int agingA   = 0;
+        double xB    = x[signChangeIndex];
+        double yB    = y[signChangeIndex];
+        double absYB = FastMath.abs(yB);
+        int agingB   = 0;
+        while (true) {
+            final double xTol = getAbsoluteAccuracy() +
+                                getRelativeAccuracy() * FastMath.max(FastMath.abs(xA), FastMath.abs(xB));
+            if (((xB - xA) <= xTol) || (FastMath.max(absYA, absYB) < getFunctionValueAccuracy())) {
+                switch (allowed) {
+                case ANY_SIDE :
+                    return absYA < absYB ? xA : xB;
+                case LEFT_SIDE :
+                    return xA;
+                case RIGHT_SIDE :
+                    return xB;
+                case BELOW_SIDE :
+                    return (yA <= 0) ? xA : xB;
+                case ABOVE_SIDE :
+                    return (yA <  0) ? xB : xA;
+                default :
+                    throw new MathInternalError(null);
+                }
+            }
+            double targetY;
+            if (agingA >= MAXIMAL_AGING) {
+                final int p = agingA - MAXIMAL_AGING;
+                final double weightA = (1 << p) - 1;
+                final double weightB = p + 1;
+                targetY = (weightA * yA - weightB * REDUCTION_FACTOR * yB) / (weightA + weightB);
+            } else if (agingB >= MAXIMAL_AGING) {
+                final int p = agingB - MAXIMAL_AGING;
+                final double weightA = p + 1;
+                final double weightB = (1 << p) - 1;
+                targetY = (weightB * yB - weightA * REDUCTION_FACTOR * yA) / (weightA + weightB);
+            } else {
+                targetY = 0;
+            }
+            double nextX;
+            int start = 0;
+            int end   = nbPoints;
+            do {
+                System.arraycopy(x, start, tmpX, start, end - start);
+                nextX = guessX(targetY, tmpX, y, start, end);
+                if (!((nextX > xA) && (nextX < xB))) {
+                    if (signChangeIndex - start >= end - signChangeIndex) {
+                        ++start;
+                    } else {
+                        --end;
+                    }
+                    nextX = Double.NaN;
+                }
+            } while (Double.isNaN(nextX) && (end - start > 1));
+            if (Double.isNaN(nextX)) {
+                nextX = xA + 0.5 * (xB - xA);
+                start = signChangeIndex - 1;
+                end   = signChangeIndex;
+            }
+            final double nextY = computeObjectiveValue(nextX);
+            if (Precision.equals(nextY, 0.0, 1)) {
+                return nextX;
+            }
+            if ((nbPoints > 2) && (end - start != nbPoints)) {
+                nbPoints = end - start;
+                System.arraycopy(x, start, x, 0, nbPoints);
+                System.arraycopy(y, start, y, 0, nbPoints);
+                signChangeIndex -= start;
+            } else  if (nbPoints == x.length) {
+                nbPoints--;
+                if (signChangeIndex >= (x.length + 1) / 2) {
+                    System.arraycopy(x, 1, x, 0, nbPoints);
+                    System.arraycopy(y, 1, y, 0, nbPoints);
+                    --signChangeIndex;
+                }
+            }
+            System.arraycopy(x, signChangeIndex, x, signChangeIndex + 1, nbPoints - signChangeIndex);
+            x[signChangeIndex] = nextX;
+            System.arraycopy(y, signChangeIndex, y, signChangeIndex + 1, nbPoints - signChangeIndex);
+            y[signChangeIndex] = nextY;
+            ++nbPoints;
+            if (nextY * yA <= 0) {
+                xB = nextX;
+                yB = nextY;
+                absYB = FastMath.abs(yB);
+                ++agingA;
+                agingB = 0;
+            } else {
+                xA = nextX;
+                yA = nextY;
+                absYA = FastMath.abs(yA);
+                agingA = 0;
+                ++agingB;
+                signChangeIndex++;
+            }
+        }
+    }
+    private double guessX(final double targetY, final double[] x, final double[] y,
+                          final int start, final int end) {
+        for (int i = start; i < end - 1; ++i) {
+            final int delta = i + 1 - start;
+            for (int j = end - 1; j > i; --j) {
+                x[j] = (x[j] - x[j-1]) / (y[j] - y[j - delta]);
+            }
+        }
+        double x0 = 0;
+        for (int j = end - 1; j >= start; --j) {
+            x0 = x[j] + x0 * (targetY - y[j]);
+        }
+        return x0;
+    }
+    public double solve(int maxEval, UnivariateFunction f, double min,
+                        double max, AllowedSolution allowedSolution) {
+        this.allowed = allowedSolution;
+        return super.solve(maxEval, f, min, max);
+    }
+    public double solve(int maxEval, UnivariateFunction f, double min,
+                        double max, double startValue,
+                        AllowedSolution allowedSolution) {
+        this.allowed = allowedSolution;
+        return super.solve(maxEval, f, min, max, startValue);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.analysis.solvers; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify solving a simple linear function with ANY_SIDE solution", "inputs": "f(x) = x - 2, min = 0, max = 5, startValue = 2.5, allowed = ANY_SIDE", "oracle": "result is approximately 2.0"}, {"id": "R2", "goal": "Verify solving a function where the root is exactly at the startValue", "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ANY_SIDE", "oracle": "result is 1.0"}, {"id": "R3", "goal": "Verify handling of LEFT_SIDE restriction for a function with a positive root", "inputs": "f(x) = x - 1.5, min = 0, max = 3, startValue = 1.0, allowed = LEFT_SIDE", "oracle": "result is less than or equal to 1.5 within accuracy"}, {"id": "R4", "goal": "Verify handling of RIGHT_SIDE restriction for a function with a positive root", "inputs": "f(x) = x - 1.5, min = 0, max = 3, startValue = 2.0, allowed = RIGHT_SIDE", "oracle": "result is greater than or equal to 1.5 within accuracy"}, {"id": "R5", "goal": "Verify exception when no bracketing is found in the interval", "inputs": "f(x) = x^2 + 1 (always positive), min = 0, max = 1, startValue = 0.5", "oracle": "throws NoBracketingException"}, {"id": "R6", "goal": "Verify constructor throws NumberIsTooSmallException for invalid maximalOrder", "inputs": "absoluteAccuracy = 1e-6, maximalOrder = 1", "oracle": "throws NumberIsTooSmallException"}, {"id": "R7", "goal": "Verify solving a cubic function with multiple roots", "inputs": "f(x) = (x-1)(x-2)(x-3), min = 0, max = 1.5, startValue = 1.2, allowed = ANY_SIDE", "oracle": "result is approximately 1.0"}, {"id": "R8", "goal": "Verify BELOW_SIDE restriction with a function crossing zero", "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = BELOW_SIDE", "oracle": "result corresponds to f(x) <= 0"}, {"id": "R9", "goal": "Verify ABOVE_SIDE restriction with a function crossing zero", "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ABOVE_SIDE", "oracle": "result corresponds to f(x) >= 0"}, {"id": "R10", "goal": "Verify behavior with high maximalOrder setting", "inputs": "f(x) = sin(x), min = 3, max = 4, startValue = 3.14, maximalOrder = 10", "oracle": "result is approximately PI (3.14159...)"}, {"id": "R11", "goal": "Verify behavior when min equals startValue", "inputs": "f(x) = x - 2, min = 2, max = 4, startValue = 2, allowed = ANY_SIDE", "oracle": "result is 2.0"}, {"id": "R12", "goal": "Verify precision handling for a very small interval", "inputs": "f(x) = x - 1, min = 0.999999, max = 1.000001, startValue = 1.0", "oracle": "result is 1.0 within absolute accuracy"}]}

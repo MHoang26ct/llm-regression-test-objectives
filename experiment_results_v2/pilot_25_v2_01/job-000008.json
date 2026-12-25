@@ -1,0 +1,14 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000008",
+  "quality": null,
+  "stage1": {
+    "status": "http_error",
+    "quality": null,
+    "parsed": null,
+    "last_attempt": "attempt-000008.json"
+  },
+  "status": "stage1_http_error"
+}

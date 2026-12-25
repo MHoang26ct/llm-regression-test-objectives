@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "test",
+    "-t",
+    "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 2.6327357919999983,
+  "stdout": "Failing tests: 1\n  - org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59\n",
+  "stderr": "Running ant (compile.tests)................................................ OK\nRunning ant (run.dev.tests)................................................ OK\n",
+  "finished_utc": "2026-11-27T03:36:22.982965+00:00"
+}

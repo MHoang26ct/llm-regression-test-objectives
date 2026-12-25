@@ -1,0 +1,183 @@
+Focal production class: org.apache.commons.math.optimization.fitting.GaussianFitter
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.optimization.fitting;
+import java.util.Arrays;
+import java.util.Comparator;
+import org.apache.commons.math.analysis.function.Gaussian;
+import org.apache.commons.math.analysis.ParametricUnivariateRealFunction;
+import org.apache.commons.math.exception.NullArgumentException;
+import org.apache.commons.math.exception.NumberIsTooSmallException;
+import org.apache.commons.math.exception.OutOfRangeException;
+import org.apache.commons.math.exception.ZeroException;
+import org.apache.commons.math.exception.NotStrictlyPositiveException;
+import org.apache.commons.math.exception.util.LocalizedFormats;
+import org.apache.commons.math.optimization.DifferentiableMultivariateVectorialOptimizer;
+import org.apache.commons.math.optimization.fitting.CurveFitter;
+import org.apache.commons.math.optimization.fitting.WeightedObservedPoint;
+public class GaussianFitter extends CurveFitter {
+    public GaussianFitter(DifferentiableMultivariateVectorialOptimizer optimizer) {
+        super(optimizer);
+    }
+    public double[] fit(double[] initialGuess) {
+        final ParametricUnivariateRealFunction f = new ParametricUnivariateRealFunction() {
+                private final ParametricUnivariateRealFunction g = new Gaussian.Parametric();
+                public double value(double x, double[] p) {
+                    double v = Double.POSITIVE_INFINITY;
+                    try {
+                        v = g.value(x, p);
+                    } catch (NotStrictlyPositiveException e) {
+                    }
+                    return v;
+                }
+                public double[] gradient(double x, double[] p) {
+                    double[] v = { Double.POSITIVE_INFINITY,
+                                   Double.POSITIVE_INFINITY,
+                                   Double.POSITIVE_INFINITY };
+                    try {
+                        v = g.gradient(x, p);
+                    } catch (NotStrictlyPositiveException e) {
+                    }
+                    return v;
+                }
+            };
+        return fit(f, initialGuess);
+    }
+    public double[] fit() {
+        final double[] guess = (new ParameterGuesser(getObservations())).guess();
+        return fit(guess);
+    }
+    public static class ParameterGuesser {
+        private final WeightedObservedPoint[] observations;
+        private double[] parameters;
+        public ParameterGuesser(WeightedObservedPoint[] observations) {
+            if (observations == null) {
+                throw new NullArgumentException(LocalizedFormats.INPUT_ARRAY);
+            }
+            if (observations.length < 3) {
+                throw new NumberIsTooSmallException(observations.length, 3, true);
+            }
+            this.observations = observations.clone();
+        }
+        public double[] guess() {
+            if (parameters == null) {
+                parameters = basicGuess(observations);
+            }
+            return parameters.clone();
+        }
+        private double[] basicGuess(WeightedObservedPoint[] points) {
+            Arrays.sort(points, createWeightedObservedPointComparator());
+            double[] params = new double[3];
+            int maxYIdx = findMaxY(points);
+            params[0] = points[maxYIdx].getY();
+            params[1] = points[maxYIdx].getX();
+            double fwhmApprox;
+            try {
+                double halfY = params[0] + ((params[1] - params[0]) / 2.0);
+                double fwhmX1 = interpolateXAtY(points, maxYIdx, -1, halfY);
+                double fwhmX2 = interpolateXAtY(points, maxYIdx, +1, halfY);
+                fwhmApprox = fwhmX2 - fwhmX1;
+            } catch (OutOfRangeException e) {
+                fwhmApprox = points[points.length - 1].getX() - points[0].getX();
+            }
+            params[2] = fwhmApprox / (2.0 * Math.sqrt(2.0 * Math.log(2.0)));
+            return params;
+        }
+        private int findMaxY(WeightedObservedPoint[] points) {
+            int maxYIdx = 0;
+            for (int i = 1; i < points.length; i++) {
+                if (points[i].getY() > points[maxYIdx].getY()) {
+                    maxYIdx = i;
+                }
+            }
+            return maxYIdx;
+        }
+        private double interpolateXAtY(WeightedObservedPoint[] points,
+                                       int startIdx, int idxStep, double y)
+            throws OutOfRangeException {
+            if (idxStep == 0) {
+                throw new ZeroException();
+            }
+            WeightedObservedPoint[] twoPoints = getInterpolationPointsForY(points, startIdx, idxStep, y);
+            WeightedObservedPoint pointA = twoPoints[0];
+            WeightedObservedPoint pointB = twoPoints[1];
+            if (pointA.getY() == y) {
+                return pointA.getX();
+            }
+            if (pointB.getY() == y) {
+                return pointB.getX();
+            }
+            return pointA.getX() +
+                   (((y - pointA.getY()) * (pointB.getX() - pointA.getX())) /
+                    (pointB.getY() - pointA.getY()));
+        }
+        private WeightedObservedPoint[] getInterpolationPointsForY(WeightedObservedPoint[] points,
+                                                                   int startIdx, int idxStep, double y)
+            throws OutOfRangeException {
+            if (idxStep == 0) {
+                throw new ZeroException();
+            }
+            for (int i = startIdx;
+                 (idxStep < 0) ? (i + idxStep >= 0) : (i + idxStep < points.length);
+                 i += idxStep) {
+                if (isBetween(y, points[i].getY(), points[i + idxStep].getY())) {
+                    return (idxStep < 0) ?
+                           new WeightedObservedPoint[] { points[i + idxStep], points[i] } :
+                           new WeightedObservedPoint[] { points[i], points[i + idxStep] };
+                }
+            }
+            double minY = Double.POSITIVE_INFINITY;
+            double maxY = Double.NEGATIVE_INFINITY;
+            for (final WeightedObservedPoint point : points) {
+                minY = Math.min(minY, point.getY());
+                maxY = Math.max(maxY, point.getY());
+            }
+            throw new OutOfRangeException(y, minY, maxY);
+        }
+        private boolean isBetween(double value, double boundary1, double boundary2) {
+            return (value >= boundary1 && value <= boundary2) ||
+                   (value >= boundary2 && value <= boundary1);
+        }
+        private Comparator<WeightedObservedPoint> createWeightedObservedPointComparator() {
+            return new Comparator<WeightedObservedPoint>() {
+                public int compare(WeightedObservedPoint p1, WeightedObservedPoint p2) {
+                    if (p1 == null && p2 == null) {
+                        return 0;
+                    }
+                    if (p1 == null) {
+                        return -1;
+                    }
+                    if (p2 == null) {
+                        return 1;
+                    }
+                    if (p1.getX() < p2.getX()) {
+                        return -1;
+                    }
+                    if (p1.getX() > p2.getX()) {
+                        return 1;
+                    }
+                    if (p1.getY() < p2.getY()) {
+                        return -1;
+                    }
+                    if (p1.getY() > p2.getY()) {
+                        return 1;
+                    }
+                    if (p1.getWeight() < p2.getWeight()) {
+                        return -1;
+                    }
+                    if (p1.getWeight() > p2.getWeight()) {
+                        return 1;
+                    }
+                    return 0;
+                }
+            };
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.optimization.fitting; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify ParameterGuesser throws NullArgumentException for null input", "inputs": "new GaussianFitter.ParameterGuesser(null)", "oracle": "Throws NullArgumentException"}, {"id": "R2", "goal": "Verify ParameterGuesser throws NumberIsTooSmallException for less than 3 points", "inputs": "new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 2) })", "oracle": "Throws NumberIsTooSmallException"}, {"id": "R3", "goal": "Verify basicGuess correctly identifies peak parameters for a simple bell curve", "inputs": "new WeightedObservedPoint[] { new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, 1, 0.5) }", "oracle": "Guess returns amplitude ~1.0, mean ~0.0, sigma > 0"}, {"id": "R4", "goal": "Verify findMaxY correctly identifies the index of the highest Y value", "inputs": "new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 5), new WeightedObservedPoint(1, 2, 2) }", "oracle": "Returns index 1"}, {"id": "R5", "goal": "Verify interpolation logic throws OutOfRangeException when target Y is outside range", "inputs": "Points at Y=1 and Y=2, attempt to interpolate at Y=5", "oracle": "Throws OutOfRangeException"}, {"id": "R6", "goal": "Verify isBetween returns true for points within bounds", "inputs": "value=2.0, boundary1=1.0, boundary2=3.0", "oracle": "Returns true"}, {"id": "R7", "goal": "Verify isBetween returns false for points outside bounds", "inputs": "value=4.0, boundary1=1.0, boundary2=3.0", "oracle": "Returns false"}, {"id": "R8", "goal": "Verify WeightedObservedPointComparator sorts by X coordinate primarily", "inputs": "p1=(x=1, y=0), p2=(x=2, y=0)", "oracle": "Returns negative value"}, {"id": "R9", "goal": "Verify WeightedObservedPointComparator handles nulls in array", "inputs": "p1=null, p2=new WeightedObservedPoint(1, 0, 0)", "oracle": "Returns -1"}, {"id": "R10", "goal": "Verify GaussianFitter fit(double[]) handles invalid parameters via try-catch blocks", "inputs": "initialGuess = {0.0, 0.0, -1.0} (negative sigma)", "oracle": "Returns infinity or NaN due to internal catch blocks in ParametricUnivariateRealFunction"}, {"id": "R11", "goal": "Verify basicGuess handles points not sorted by X", "inputs": "new WeightedObservedPoint[] { new WeightedObservedPoint(1, 5, 0.1), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, -5, 0.1) }", "oracle": "Guess returns mean near 0.0 despite input order"}, {"id": "R12", "goal": "Verify interpolation correctly calculates X for a specific Y", "inputs": "Points at (0, 0) and (2, 2), interpolate Y=1", "oracle": "Returns 1.0"}]}

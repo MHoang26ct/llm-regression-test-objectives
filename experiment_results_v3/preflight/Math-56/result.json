@@ -1,0 +1,49 @@
+{
+  "case": "Math-56",
+  "project": "Math",
+  "bug_id": "56",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3145d67e2bdba94d5b0fe564ac64d3314beee605f8cdd73ebe5cd49327337d49",
+  "revision_buggy": "3f53445d1173ae53cf07d056f8b6cbf5dc5afff0",
+  "revision_fixed": "368f17d194d3d03c73cc459f1af6fcc1a1b7d598",
+  "modified_classes": [
+    "org.apache.commons.math.util.MultidimensionalCounter"
+  ],
+  "started_utc": "2026-11-27T03:44:07.447326+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.util.MultidimensionalCounter",
+  "source_relative": "src/main/java/org/apache/commons/math/util/MultidimensionalCounter.java",
+  "context_chars": 7969,
+  "source_sha256": "991db737e1fbad4d2030080b939b38e4c3d3e30e3c11593ceb3758320cfa3ec2",
+  "package": "org.apache.commons.math.util",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56f/target/classes",
+    "tests.trigger": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56b/target/classes",
+    "tests.trigger": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.util.MultidimensionalCounterTest::testIterationConsistency",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-56b"
+  },
+  "finished_utc": "2026-11-27T03:44:33.821283+00:00"
+}

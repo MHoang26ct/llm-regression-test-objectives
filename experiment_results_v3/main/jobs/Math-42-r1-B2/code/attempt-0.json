@@ -1,0 +1,62 @@
+{
+  "attempt": 313,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:54:21.659371+00:00",
+  "input_token_estimate": 3834,
+  "max_output_tokens": 9318,
+  "reserved_cost_units": 59998,
+  "request_sha256": "809f38bef58ef28c5db183c8b1bd693685ce0cd94c49f8e30997fa473bfb4866",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.optimization.linear;import org.junit.Assert;import org.junit.Test;import java.util.ArrayList;import java.util.Collection;import org.apache.commons.math.linear.ArrayRealVector;import org.apache.commons.math.optimization.GoalType;public class GeneratedRegressionTest {@Test public void testSimplexTableauInitialization() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1, 1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.LEQ, 2));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(1, tableau.getNumObjectiveFunctions());Assert.assertEquals(2, tableau.getNumDecisionVariables());Assert.assertEquals(1, tableau.getNumSlackVariables());Assert.assertEquals(0, tableau.getNumArtificialVariables());}@Test public void testNormalizeConstraints() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1}, Relationship.GEQ, -1));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);LinearConstraint normalized = tableau.normalizeConstraints(constraints).get(0);Assert.assertEquals(1.0, normalized.getValue(), 1e-6);Assert.assertEquals(Relationship.LEQ, normalized.getRelationship());}@Test public void testGetInvertedCoefficientSum() {double[] coeffs = new double[]{1.0, -2.0, 3.0};Assert.assertEquals(-2.0, SimplexTableau.getInvertedCoefficientSum(new ArrayRealVector(coeffs)), 1e-6);}@Test public void testBasicRowDetection() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1}, Relationship.EQ, 1));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertNotNull(tableau.getBasicRow(2));}@Test public void testOptimalDetection() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1}, Relationship.LEQ, 1));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertTrue(tableau.isOptimal());}@Test public void testArtificialVariablesIncrement() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1}, Relationship.GEQ, 1));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);Assert.assertEquals(2, tableau.getNumObjectiveFunctions());Assert.assertEquals(1, tableau.getNumArtificialVariables());}@Test public void testRowOperations() {LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0);Collection<LinearConstraint> constraints = new ArrayList<LinearConstraint>();constraints.add(new LinearConstraint(new double[]{1}, Relationship.LEQ, 2));SimplexTableau tableau = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6);tableau.divideRow(0, 2.0);Assert.assertEquals(0.5, tableau.getEntry(0, 1), 1e-6);tableau.subtractRow(0, 0, 0.5);Assert.assertEquals(0.25, tableau.getEntry(0, 1), 1e-6);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vZGHePj41JVCyH2IDCt9fDlklvN6xyydVFp8F8kaEZnbDfOq7hk9AglgUwHuhdy2eDEpNGIUDlCva1NoMYYHGNKzr0Z9brvtLg6/TIwYRfJYp3QKEEc8RWr2UUK9JcgAz0s/rWr6fgkQt7vXg5Eb3hK56a3AzQTx1RJ4uGo4AKatWS6BlNCLbIkvQjBUZh8p1esQS5hH128+UGYQ65Lwpgtw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3834,
+        "candidatesTokenCount": 931,
+        "totalTokenCount": 4765,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3834
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "_wwJa6X4Dd-w0-kPqsCbqAc"
+    }
+  },
+  "latency_seconds": 5.564958707999722,
+  "finished_utc": "2026-11-27T04:54:27.226509+00:00",
+  "usage": {
+    "promptTokenCount": 3834,
+    "candidatesTokenCount": 931,
+    "totalTokenCount": 4765,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3834
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9420,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

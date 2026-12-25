@@ -1,0 +1,15 @@
+{
+  "case": "Math-58",
+  "project": "Math",
+  "bug_id": "58",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "14efad37d666574d071af4820225fcb6ba92978303c0015f63b6979142f37aae",
+  "revision_buggy": "73a227619d6671f69f9dcfb614f1b6abd83e2d62",
+  "revision_fixed": "26a610776cefacb898994e8e4ea493b6b1263022",
+  "modified_classes": [
+    "org.apache.commons.math.optimization.fitting.GaussianFitter"
+  ],
+  "started_utc": "2026-11-27T03:37:23.939858+00:00",
+  "status": "started",
+  "max_context_chars": 40000
+}

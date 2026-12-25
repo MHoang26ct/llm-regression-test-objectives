@@ -1,0 +1,13 @@
+{
+  "job_id": "Cli-39-r0-I",
+  "case": "Cli-39",
+  "repetition": 0,
+  "condition": "I",
+  "started_utc": "2026-11-27T05:01:36.529970+00:00",
+  "status": "ok",
+  "charged_units": 8811,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T05:01:47.137708+00:00",
+  "source_sha256": "28ba63cc85ffa26f8d68963ca4e1f3d9f994cdcf12bc651f99954d4254660b42",
+  "evaluation_classification": "compile_failure_buggy"
+}

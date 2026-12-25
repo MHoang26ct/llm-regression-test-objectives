@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct tableau dimensions for a simple LP problem",
+      "inputs": "Objective: 2x1 + 3x2 (Maximize), Constraints: 1x1 + 1x2 <= 10 (LEQ), restrictToNonNegative: true",
+      "oracle": "Height should be 2, Width should be 5 (1 objective row + 1 constraint row, 2 decision vars + 1 slack var + 1 objective function + 1 RHS)"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify normalization of constraints with negative RHS",
+      "inputs": "Constraint: 2x1 + 3x2 >= -5",
+      "oracle": "Constraint should be normalized to -2x1 - 3x2 <= 5 with opposite relationship (LEQ)"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify objective function coefficient mapping for Maximization",
+      "inputs": "Maximize 2x1 + 3x2",
+      "oracle": "Tableau objective row should contain -2 and -3"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify artificial variables count for EQ constraints",
+      "inputs": "Constraints: 1x1 + 1x2 = 10",
+      "oracle": "numArtificialVariables should be 1"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify column labels initialization",
+      "inputs": "Objective: 1x1, Constraints: none, restrictToNonNegative: true",
+      "oracle": "columnLabels should contain Z, x0, RHS"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getBasicRow returns null when column is not basic",
+      "inputs": "Tableau with column values [0.5, 0.5]",
+      "oracle": "getBasicRow should return null"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify dropPhase1Objective removes artificial variable columns",
+      "inputs": "Tableau with 2 objective functions (W and Z)",
+      "oracle": "After calling dropPhase1Objective, numArtificialVariables should be 0 and W row should be removed"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify isOptimal logic for non-negative entry check",
+      "inputs": "Tableau objective row values [0, 0.1, 0.2]",
+      "oracle": "isOptimal() should return true"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify isOptimal returns false when negative entry exists in objective row",
+      "inputs": "Tableau objective row values [0, -0.1, 0.2]",
+      "oracle": "isOptimal() should return false"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify divideRow performs correct scalar division across the row",
+      "inputs": "Row [2, 4, 6], divisor 2",
+      "oracle": "Row values should become [1, 2, 3]"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify subtractRow performs correct row vector subtraction",
+      "inputs": "Minuend [2, 4], Subtrahend [1, 2], multiple 1",
+      "oracle": "Resulting row should be [1, 2]"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify equality check between two identical SimplexTableau instances",
+      "inputs": "Two instances initialized with same objective and constraints",
+      "oracle": "equals() should return true"
+    }
+  ]
+}

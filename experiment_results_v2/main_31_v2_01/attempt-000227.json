@@ -1,0 +1,116 @@
+{
+  "call": 227,
+  "job_id": "job-000179",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R01_Pagination: GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:51:19.532037+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R01_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Verify page parameter boundary at -1\\\",\\n      \\\"expected_outcome\\\": \\\"400 Bad Request\\\",\\n      \\\"evidence\\\": \\\"page \\u003c 0\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R01_BVA_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Verify size parameter boundary at 0\\\",\\n      \\\"expected_outcome\\\": \\\"400 Bad Request\\\",\\n      \\\"evidence\\\": \\\"size \\u003c 1\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R01_BVA_03\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Verify size parameter boundary at 101\\\",\\n      \\\"expected_outcome\\\": \\\"400 Bad Request\\\",\\n      \\\"evidence\\\": \\\"size \\u003e 100\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R01_EP_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Verify valid page parameter input\\\",\\n      \\\"expected_outcome\\\": \\\"200 with a page of pets\\\",\\n      \\\"evidence\\\": \\\"zero-based integer parameter 'page' (minimum: 0, default: 0)\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R01_EP_02\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Verify valid size parameter input\\\",\\n      \\\"expected_outcome\\\": \\\"200 with a page of pets\\\",\\n      \\\"evidence\\\": \\\"integer parameter 'size' (minimum: 1, maximum: 100, default: 20)\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRMvXwGl/5dU4WDlMTgWQej9X8jEPV8V+y0Qwufl8ACZQD7/3TAr8YE1gF3HK6J9ACIH+ZaNbRyYkJ93GjRttPYgmf7aGX18UWZ7MZanSUqHGk21OqchNC1jvw1cSkfFksakFkjtfgKwyDPZ1pEDgus4SJ+UaBReMLHbWdh57iPLTxQhYMMjFNE=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 345,\n    \"candidatesTokenCount\": 402,\n    \"totalTokenCount\": 747,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 345\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"ucP_asjKK4Oh1e8P0qrG4Qg\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 3.916640040999937,
+  "usage": {
+    "promptTokenCount": 345,
+    "candidatesTokenCount": 402,
+    "totalTokenCount": 747,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 345
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R01_BVA_01",
+        "technique": "BVA",
+        "description": "Verify page parameter boundary at -1",
+        "expected_outcome": "400 Bad Request",
+        "evidence": "page < 0"
+      },
+      {
+        "id": "R01_BVA_02",
+        "technique": "BVA",
+        "description": "Verify size parameter boundary at 0",
+        "expected_outcome": "400 Bad Request",
+        "evidence": "size < 1"
+      },
+      {
+        "id": "R01_BVA_03",
+        "technique": "BVA",
+        "description": "Verify size parameter boundary at 101",
+        "expected_outcome": "400 Bad Request",
+        "evidence": "size > 100"
+      },
+      {
+        "id": "R01_EP_01",
+        "technique": "EP",
+        "description": "Verify valid page parameter input",
+        "expected_outcome": "200 with a page of pets",
+        "evidence": "zero-based integer parameter 'page' (minimum: 0, default: 0)"
+      },
+      {
+        "id": "R01_EP_02",
+        "technique": "EP",
+        "description": "Verify valid size parameter input",
+        "expected_outcome": "200 with a page of pets",
+        "evidence": "integer parameter 'size' (minimum: 1, maximum: 100, default: 20)"
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

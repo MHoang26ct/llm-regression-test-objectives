@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic decimal numeric entity unescaping",
+      "inputs": "input=\"&#65;\", index=0",
+      "oracle": "out.write('A'), returns 4"
+    },
+    {
+      "id": "R2",
+      "goal": "Test hex numeric entity unescaping",
+      "inputs": "input=\"&#x41;\", index=0",
+      "oracle": "out.write('A'), returns 5"
+    },
+    {
+      "id": "R3",
+      "goal": "Test unescaping with supplementary characters (> 0xFFFF)",
+      "inputs": "input=\"&#x1D11E;\", index=0",
+      "oracle": "out.write(0xD834), out.write(0xDD1E), returns 8"
+    },
+    {
+      "id": "R4",
+      "goal": "Test input without semicolon terminator",
+      "inputs": "input=\"&#65\", index=0",
+      "oracle": "out.write('A'), returns 3"
+    },
+    {
+      "id": "R5",
+      "goal": "Test invalid input format (no digits after &#)",
+      "inputs": "input=\"&#;\", index=0",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test invalid hex format (x without digits)",
+      "inputs": "input=\"&#x;\", index=0",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R7",
+      "goal": "Test out of bounds index handling",
+      "inputs": "input=\"&\", index=0",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test non-numeric character immediately after &#",
+      "inputs": "input=\"&#A;\", index=0",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R9",
+      "goal": "Test case sensitivity of hex prefix",
+      "inputs": "input=\"&#X41;\", index=0",
+      "oracle": "out.write('A'), returns 5"
+    },
+    {
+      "id": "R10",
+      "goal": "Test mixed case hex digits",
+      "inputs": "input=\"&#xAb;\", index=0",
+      "oracle": "out.write(171), returns 5"
+    },
+    {
+      "id": "R11",
+      "goal": "Test parsing failure due to integer overflow",
+      "inputs": "input=\"&#9999999999999999999;\", index=0",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R12",
+      "goal": "Test input not starting with &",
+      "inputs": "input=\"A&#65;\", index=1",
+      "oracle": "returns 0"
+    }
+  ]
+}

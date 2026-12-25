@@ -1,0 +1,62 @@
+{
+  "attempt": 97,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:15:37.642988+00:00",
+  "input_token_estimate": 1341,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8797,
+  "request_sha256": "b141ba32b3cf6e6f1c3f775309f6962f06c379f290200affd5e5a5f63db89fe6",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify pattern with a single simple option creates a single option group\",\n      \"inputs\": \"pattern = 'a'\",\n      \"oracle\": \"create() returns an instance of DefaultOption with short name 'a' and no argument\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify pattern with multiple simple options creates a group with multiple options\",\n      \"inputs\": \"pattern = 'ab'\",\n      \"oracle\": \"create() returns a Group containing two DefaultOptions with names 'a' and 'b'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify required flag '!' correctly sets the option as required\",\n      \"inputs\": \"pattern = '!a'\",\n      \"oracle\": \"create() returns an option where isRequired() is true\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify NumberValidator is correctly assigned for '%' type\",\n      \"inputs\": \"pattern = 'a%'\",\n      \"oracle\": \"create() returns an option with an argument that uses NumberValidator\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify DateValidator is correctly assigned for '#' type\",\n      \"inputs\": \"pattern = 'a#'\",\n      \"oracle\": \"create() returns an option with an argument that uses DateValidator\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify UrlValidator is correctly assigned for '/' type\",\n      \"inputs\": \"pattern = 'a/'\",\n      \"oracle\": \"create() returns an option with an argument that uses UrlValidator\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify ClassValidator is correctly assigned for '@' type\",\n      \"inputs\": \"pattern = 'a@'\",\n      \"oracle\": \"create() returns an option with an argument using ClassValidator with instance set to true\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify FileValidator is correctly assigned for '<' type (existing file)\",\n      \"inputs\": \"pattern = 'a<'\",\n      \"oracle\": \"create() returns an option with an argument using FileValidator with existing set to true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify argument maximum cardinality is 1 when type is not '*'\",\n      \"inputs\": \"pattern = 'a%'\",\n      \"oracle\": \"create() returns an option with an argument having maximum cardinality 1\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify argument maximum cardinality is infinite (default) when type is '*'\",\n      \"inputs\": \"pattern = 'a*'\",\n      \"oracle\": \"create() returns an option with an argument where maximum cardinality is not restricted to 1\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify required flag on argument is set when '!' is combined with a type\",\n      \"inputs\": \"pattern = '!a%'\",\n      \"oracle\": \"create() returns an option where option is required and argument minimum is 1\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify reset() clears the builder state\",\n      \"inputs\": \"withPattern('a'); reset(); create()\",\n      \"oracle\": \"create() throws an exception or returns null/empty group because state was cleared\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROvfKMdOeuIQ0f7BLL3N1diMJNGG0kxQkVl3ttv8EwQnPCBzEGRPAeVn8lYaKRuDvIg/WDQLUI53SvzBjEXpjMgEtvRt+EqnjPkzuazplSzcf/uVUz3NYc4WtUds2IuT3uz4tlMtf3mRATKkp7ED1FVX99U/JYpM5tF68ETEQDnYW3SmNhtFTisX2qBhy+puHwR71ZBcSb3rZzC1c0sXTYRIQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1341,
+        "candidatesTokenCount": 813,
+        "totalTokenCount": 2154,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1341
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "6gMJa6aHComMvr0P-8fNsAk"
+    }
+  },
+  "latency_seconds": 6.612358083000117,
+  "finished_utc": "2026-11-27T04:15:44.259909+00:00",
+  "usage": {
+    "promptTokenCount": 1341,
+    "candidatesTokenCount": 813,
+    "totalTokenCount": 2154,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1341
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6219,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-11-27T03:32:27.290523+00:00",
+  "scope": "fresh V3 only; excludes historical V2 ledger",
+  "authorization": "User requested running the V3 experiments; numeric limits are conservative operator-selected caps, not a user-quoted amount.",
+  "max_generation_attempts": 450,
+  "max_reserved_cost_units": 20000000,
+  "generation_attempts": 381,
+  "reserved_cost_units": 15275575
+}

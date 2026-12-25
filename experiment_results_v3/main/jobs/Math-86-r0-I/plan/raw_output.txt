@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor throws NonSquareMatrixException for non-square input",
+      "inputs": "Matrix with dimensions 2x3",
+      "oracle": "Throws NonSquareMatrixException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify constructor throws NotSymmetricMatrixException for asymmetric input",
+      "inputs": "2x2 Matrix where matrix[0][1] != matrix[1][0]",
+      "oracle": "Throws NotSymmetricMatrixException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify constructor throws NotPositiveDefiniteMatrixException for non-positive definite input",
+      "inputs": "2x2 Identity matrix with a negative diagonal element",
+      "oracle": "Throws NotPositiveDefiniteMatrixException"
+    },
+    {
+      "id": "R4",
+      "goal": "Test getDeterminant for a valid positive definite matrix",
+      "inputs": "2x2 Identity matrix",
+      "oracle": "Returns 1.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Test solver solve(double[]) for a basic system",
+      "inputs": "Cholesky decomposition of [[4, 12], [12, 37]] and vector [1, 1]",
+      "oracle": "Returns solution vector [0.25, 0.0]"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify solver throws IllegalArgumentException if vector length mismatches",
+      "inputs": "Cholesky of 2x2 matrix, input vector length 3",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test getL() returns the lower triangular matrix",
+      "inputs": "2x2 Identity matrix",
+      "oracle": "Returns identity matrix"
+    },
+    {
+      "id": "R8",
+      "goal": "Test getLT() returns the transpose of the lower triangular matrix",
+      "inputs": "2x2 Identity matrix",
+      "oracle": "Returns identity matrix"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getInverse() for a simple matrix",
+      "inputs": "2x2 matrix [[4, 0], [0, 4]]",
+      "oracle": "Returns inverse matrix [[0.25, 0], [0, 0.25]]"
+    },
+    {
+      "id": "R10",
+      "goal": "Test solve(RealMatrix) with valid inputs",
+      "inputs": "2x2 matrix [[4, 0], [0, 4]] and identity matrix",
+      "oracle": "Returns inverse matrix [[0.25, 0], [0, 0.25]]"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify solve(RealMatrix) throws IllegalArgumentException on dimension mismatch",
+      "inputs": "Cholesky of 2x2 matrix, input matrix is 3x3",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Test determinant of a 3x3 matrix",
+      "inputs": "3x3 matrix [[1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+      "oracle": "Returns 1.0"
+    }
+  ]
+}

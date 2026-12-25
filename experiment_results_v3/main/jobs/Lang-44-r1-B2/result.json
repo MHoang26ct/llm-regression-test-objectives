@@ -1,0 +1,13 @@
+{
+  "job_id": "Lang-44-r1-B2",
+  "case": "Lang-44",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:52:27.487370+00:00",
+  "status": "ok",
+  "charged_units": 7757,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:52:32.332905+00:00",
+  "source_sha256": "67dd7a5b17d6c366c05f3ec3a818b2e1075e01f2cd36280bb39043b3f71b48be",
+  "evaluation_classification": "fixed_failing"
+}

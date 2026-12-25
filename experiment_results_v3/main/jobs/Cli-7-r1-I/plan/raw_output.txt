@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify creation of a single simple option from a pattern",
+      "inputs": "pattern = \"a\"",
+      "oracle": "create() returns an Option with shortName \"a\" and no arguments"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify creation of multiple options from a pattern",
+      "inputs": "pattern = \"ab\"",
+      "oracle": "create() returns a Group containing options \"a\" and \"b\""
+    },
+    {
+      "id": "R3",
+      "goal": "Verify required flag handling for an option",
+      "inputs": "pattern = \"!a\"",
+      "oracle": "create() returns an option with shortName \"a\" that is required"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify NumberValidator assignment via pattern",
+      "inputs": "pattern = \"a%\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by NumberValidator"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify DateValidator assignment via pattern",
+      "inputs": "pattern = \"a#\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by DateValidator"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify UrlValidator assignment via pattern",
+      "inputs": "pattern = \"a/\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by UrlValidator"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify ClassValidator assignment via pattern",
+      "inputs": "pattern = \"a+\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by ClassValidator"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify FileValidator assignment via pattern",
+      "inputs": "pattern = \"a>\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by FileValidator"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify reset functionality clears internal state",
+      "inputs": "pattern = \"a\"; reset(); create()",
+      "oracle": "Throws exception or returns null/empty group because options set is cleared"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify FileValidator existing flag via pattern",
+      "inputs": "pattern = \"a<\"",
+      "oracle": "create() returns an option \"a\" with an argument validated by FileValidator with existing=true"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify multiple required attributes on one option",
+      "inputs": "pattern = \"!a%\"",
+      "oracle": "create() returns an option \"a\" that is required and has a number argument"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify multi-cardinality argument via pattern",
+      "inputs": "pattern = \"a*\"",
+      "oracle": "create() returns an option \"a\" with an argument that has no maximum cardinality"
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "unit": "R03_PhoneValidation",
+  "repeat": 2,
+  "condition": "B0",
+  "job_id": "job-000058",
+  "quality": {
+    "unit_id": "R03_PhoneValidation",
+    "total_tests": 7,
+    "valid_tests": 7,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R03-BLANK",
+      "G-R03-LEN10",
+      "G-R03-LEN11",
+      "G-R03-LEN12",
+      "G-R03-LEN9",
+      "G-R03-NONNUM"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_Valid_10_Digits",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN10"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_Valid_11_Digits",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN11"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_Invalid_Too_Short",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN9"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_Invalid_Too_Long",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN12"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_Invalid_Non_Numeric",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-NONNUM"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06_Invalid_Empty_String",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-BLANK"
+        ]
+      },
+      {
+        "index": 6,
+        "id": "T07_Invalid_Null",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-BLANK"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R03_PhoneValidation",
+      "total_tests": 7,
+      "valid_tests": 7,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R03-BLANK",
+        "G-R03-LEN10",
+        "G-R03-LEN11",
+        "G-R03-LEN12",
+        "G-R03-LEN9",
+        "G-R03-NONNUM"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_Valid_10_Digits",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN10"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_Valid_11_Digits",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN11"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_Invalid_Too_Short",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN9"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_Invalid_Too_Long",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN12"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_Invalid_Non_Numeric",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-NONNUM"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06_Invalid_Empty_String",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-BLANK"
+          ]
+        },
+        {
+          "index": 6,
+          "id": "T07_Invalid_Null",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-BLANK"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "strict_artifact_validity": {
+        "numerator": 7,
+        "denominator": 7
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_Valid_10_Digits",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": "1234567890"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02_Valid_11_Digits",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": "12345678901"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T03_Invalid_Too_Short",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": "123456789"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04_Invalid_Too_Long",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": "123456789012"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05_Invalid_Non_Numeric",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": "12345abcde"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T06_Invalid_Empty_String",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": ""
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T07_Invalid_Null",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "telephone": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000082.json"
+}

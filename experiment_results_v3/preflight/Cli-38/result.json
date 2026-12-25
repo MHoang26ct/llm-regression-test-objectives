@@ -1,0 +1,49 @@
+{
+  "case": "Cli-38",
+  "project": "Cli",
+  "bug_id": "38",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "482af1eaa37f0e936a4c4afe27ec4982b38628f62dff20a3259133b1fb7f4366",
+  "revision_buggy": "5764b6270287a74d31cb83f70ab38bdd916e619e",
+  "revision_fixed": "ac2a1c85616f0140418de9190389fe7b80296c39",
+  "modified_classes": [
+    "org.apache.commons.cli.DefaultParser"
+  ],
+  "started_utc": "2026-11-27T03:37:18.279211+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.DefaultParser",
+  "source_relative": "src/main/java/org/apache/commons/cli/DefaultParser.java",
+  "context_chars": 19924,
+  "source_sha256": "a1bbff02c759305574828d03a771923a54662468b9848208a989772d97e44262",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseConcatenatedShortOptions",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-38b"
+  },
+  "finished_utc": "2026-11-27T03:37:30.580074+00:00"
+}

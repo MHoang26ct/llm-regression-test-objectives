@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test decimal numeric entity unescaping",
+      "inputs": "&#65;",
+      "oracle": "translate returns 4 and output is A"
+    },
+    {
+      "id": "R2",
+      "goal": "Test hexadecimal numeric entity unescaping with lowercase x",
+      "inputs": "&#x41;",
+      "oracle": "translate returns 5 and output is A"
+    },
+    {
+      "id": "R3",
+      "goal": "Test hexadecimal numeric entity unescaping with uppercase X",
+      "inputs": "&#X41;",
+      "oracle": "translate returns 5 and output is A"
+    },
+    {
+      "id": "R4",
+      "goal": "Test supplementary character (Unicode > 0xFFFF) unescaping",
+      "inputs": "&#x1F600;",
+      "oracle": "translate returns 9 and output is Unicode emoji U+1F600"
+    },
+    {
+      "id": "R5",
+      "goal": "Test non-numeric entity (no ampersand prefix)",
+      "inputs": "A",
+      "oracle": "translate returns 0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test malformed entity (missing semicolon)",
+      "inputs": "&#65",
+      "oracle": "Throws StringIndexOutOfBoundsException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test invalid number format in entity",
+      "inputs": "&#abc;",
+      "oracle": "translate returns 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test index pointer at end of string",
+      "inputs": "&",
+      "oracle": "Throws StringIndexOutOfBoundsException"
+    },
+    {
+      "id": "R9",
+      "goal": "Test entity with leading zeros in decimal",
+      "inputs": "&#0065;",
+      "oracle": "translate returns 6 and output is A"
+    },
+    {
+      "id": "R10",
+      "goal": "Test entity with leading zeros in hex",
+      "inputs": "&#x0041;",
+      "oracle": "translate returns 7 and output is A"
+    }
+  ]
+}

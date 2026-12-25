@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "export",
+    "-p",
+    "cp.compile",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 1.036814249999992,
+  "stdout": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/lib/junit-3.8.1.jar",
+  "stderr": "Running ant (export.cp.compile)............................................ OK\n\n",
+  "finished_utc": "2026-11-27T03:41:09.559095+00:00"
+}

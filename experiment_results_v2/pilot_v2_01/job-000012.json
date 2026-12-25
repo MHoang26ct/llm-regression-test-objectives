@@ -1,0 +1,226 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000012",
+  "quality": {
+    "unit_id": "R04_CreditApproval",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R04-R1-PRIME",
+      "G-R04-R2-STD",
+      "G-R04-R3-MANUAL",
+      "G-R04-R4-LOWSCORE",
+      "G-R04-R6-LOWEMP"
+    ],
+    "uncovered_rule_ids": [
+      "G-R04-R5-HIGHDTI"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_R04_1",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R1-PRIME"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_R04_2",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R2-STD"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_R04_3",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R3-MANUAL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_R04_4",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R4-LOWSCORE"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_R04_5",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R6-LOWEMP"
+        ]
+      }
+    ],
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "structural_traceability": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R04_1",
+          "technique": "EP",
+          "description": "creditScore >= 720 and DTI <= 0.35",
+          "expected_outcome": "APPROVED_TIER_1 (4.5% rate)",
+          "evidence": "(1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)"
+        },
+        {
+          "id": "R04_2",
+          "technique": "EP",
+          "description": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2",
+          "expected_outcome": "APPROVED_TIER_2 (6.5% rate)",
+          "evidence": "(2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)"
+        },
+        {
+          "id": "R04_3",
+          "technique": "EP",
+          "description": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3",
+          "expected_outcome": "MANUAL_REVIEW",
+          "evidence": "(3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW"
+        },
+        {
+          "id": "R04_4",
+          "technique": "EP",
+          "description": "creditScore < 650 or DTI > 0.45",
+          "expected_outcome": "REJECTED",
+          "evidence": "(4) creditScore < 650 or DTI > 0.45 -> REJECTED"
+        },
+        {
+          "id": "R04_5",
+          "technique": "EP",
+          "description": "otherwise",
+          "expected_outcome": "REJECTED",
+          "evidence": "(5) otherwise REJECTED."
+        }
+      ]
+    },
+    "last_attempt": "attempt-000026.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_R04_1",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_1"
+        ],
+        "rule_basis": "creditScore >= 720 and DTI <= 0.35",
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.3,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_1",
+          "interestRate": 4.5
+        }
+      },
+      {
+        "id": "T02_R04_2",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_2"
+        ],
+        "rule_basis": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2",
+        "inputs": {
+          "creditScore": 680,
+          "debtToIncome": 0.3,
+          "employmentYears": 3
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_2",
+          "interestRate": 6.5
+        }
+      },
+      {
+        "id": "T03_R04_3",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_3"
+        ],
+        "rule_basis": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3",
+        "inputs": {
+          "creditScore": 680,
+          "debtToIncome": 0.4,
+          "employmentYears": 4
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "MANUAL_REVIEW",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T04_R04_4",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_4"
+        ],
+        "rule_basis": "creditScore < 650 or DTI > 0.45",
+        "inputs": {
+          "creditScore": 600,
+          "debtToIncome": 0.3,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T05_R04_5",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_5"
+        ],
+        "rule_basis": "otherwise",
+        "inputs": {
+          "creditScore": 680,
+          "debtToIncome": 0.3,
+          "employmentYears": 1
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000027.json"
+}

@@ -1,7 +1,8 @@
-"""Export manuscript Markdown as self-contained IEEEtran LaTeX (Overleaf)."""
+"""Render manuscript content, never substitute scientific data. Requires pandoc."""
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 SOURCE = Path("manuscript_draft.md")
@@ -10,107 +11,94 @@ TARGET = Path("manuscript_draft.tex")
 
 def latex(markdown):
     return subprocess.run(
-        ["pandoc", "-f", "markdown", "-t", "latex", "--wrap=none", "--no-highlight"],
+        ["pandoc", "-f", "markdown+raw_tex", "-t", "latex", "--wrap=none", "--listings"],
         input=markdown, text=True, capture_output=True, check=True,
     ).stdout.strip()
 
 
-def main():
-    source = SOURCE.read_text()
+def table(match):
+    lines, number, caption = match.groups()
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in lines.strip().splitlines()]
+    header, separator, *data = rows
+    if not all(re.fullmatch(r":?-+:?", cell) for cell in separator):
+        raise ValueError("Invalid Markdown table separator")
+    if any(len(row) != len(header) for row in data):
+        raise ValueError("Ragged Markdown table")
+    # Simple pipe tables only; use Pandoc's AST if cells need escaped pipes.
+    wide = len(header) > 4 or any("Bootstrap" in cell for cell in header)
+    env, width = ("table*", r"\textwidth") if wide else ("table", r"\columnwidth")
+    spec = "@{}" + " >{\\raggedright\\arraybackslash}X" * len(header) + " @{}"
+    rendered = [" & ".join(latex(cell) for cell in row) + r" \\" for row in [header, *data]]
+    return "\n".join([
+        rf"\begin{{{env}}}[t]", r"\centering\footnotesize",
+        rf"\caption{{{latex(caption)}}}\label{{tab:{number}}}",
+        rf"\begin{{tabularx}}{{{width}}}{{{spec}}}", r"\toprule",
+        rendered[0], r"\midrule", *rendered[1:], r"\bottomrule",
+        r"\end{tabularx}", rf"\end{{{env}}}", "",
+    ])
+
+
+def pipeline(match):
+    content, number, caption = match.groups()
+    labels = [line.strip() for line in content.splitlines() if line.strip()]
+    if not labels:
+        raise ValueError("Empty pipeline")
+    nodes = []
+    for i, label in enumerate(labels):
+        position = f", below=5mm of n{i-1}" if i else ""
+        nodes.append(rf"\node[box{position}] (n{i}) {{{latex(label)}}};")
+        if i:
+            nodes.append(rf"\draw[-{{Stealth}}] (n{i-1}) -- (n{i});")
+    return "\n".join([
+        r"\begin{figure}[t]\centering",
+        r"\begin{tikzpicture}[box/.style={draw, rounded corners=2pt,",
+        r"text width=0.86\columnwidth, align=center, inner sep=4pt, font=\small}]",
+        *nodes, r"\end{tikzpicture}",
+        rf"\caption{{{latex(caption)}}}\label{{fig:{number}}}",
+        r"\end{figure}", "",
+    ])
+
+
+def render(source):
     title = source.splitlines()[0].removeprefix("# ")
     abstract = source.split("## Abstract\n", 1)[1].split("**Keywords:**", 1)[0].strip()
     keywords = source.split("**Keywords:**", 1)[1].split("\n", 1)[0].strip().rstrip(".")
-    body = source.split("## 1. Introduction", 1)[1].split("## References", 1)[0]
-    # Main-text table stays legible in two columns; per-unit token data remain in CSV.
-    lines = body.splitlines()
-    start = next(i for i, line in enumerate(lines) if line.startswith("| Requirement Unit | Category | Gold Rules |"))
-    end = next(i for i in range(start, len(lines)) if lines[i].startswith("*Table 3:"))
-    compact = []
-    for index, line in enumerate(lines[start:end]):
-        if not line.strip():
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")][:6]
-        if index == 0:
-            cells = ["Unit", "Type", "Gold", "B0", "B1", "I"]
-        elif index > 1 and cells[0].startswith("`R"):
-            cells[0] = cells[0][1:4]  # Full ID remains in benchmark manifest.
-        compact.append("| " + " | ".join(cells) + " |")
-    lines[start:end] = compact + [""]
-    body = "# Introduction" + "\n".join(lines)
-    body = body.replace(
-        "*Table 3: Comprehensive rule coverage and token consumption across all 12 MTD-12 benchmark units.*",
-        "*Table 3: Rule coverage across 12 units; per-unit token counts appear in the replication CSV.*",
-    )
-    body = body.replace("Unhandled `ConstraintViolationException` mapped to 400 by patch.", "Validation error mapped to 400.")
-    body = body.replace("Unhandled `MethodArgumentTypeMismatchException` mapped to 400 by patch.", "Type conversion error mapped to 400.")
-    body = body.replace(
-        "an explicit `@ExceptionHandler({ConstraintViolationException.class, MethodArgumentTypeMismatchException.class})` returning HTTP 400 `ProblemDetail`",
-        "handlers for both exceptions returning HTTP 400 `ProblemDetail`",
-    )
+    body = "## 1. Introduction" + source.split("## 1. Introduction", 1)[1].split("## References", 1)[0]
     body = re.sub(r"(?m)^---\s*$", "", body)
     body = re.sub(
         r"(?m)^(#{2,4}) (.*)$",
         lambda m: "#" * (len(m[1]) - 1) + " " + re.sub(r"^\d+(?:\.\d+)*\.?\s+", "", m[2]),
         body,
     )
-    body = re.sub(r"(?m)([^\n])\n([ \t]*[-*] |[1-9]\. )", r"\1\n\n\2", body)
-    body = re.sub(r"(?m)([^\n])\n(> )", r"\1\n\n\2", body)
+    body = re.sub(r"(?m)((?:^\|[^\n]+\|\n)+)\s*\*Table (\d+): ([^\n]+)\*", table, body)
+    body = re.sub(r"```pipeline\n(.*?)```\s*\*Figure (\d+): ([^\n]+)\*", pipeline, body, flags=re.S)
     body = latex(body)
+    body = re.sub(r"\\passthrough\{\\lstinline!([^!\n]{24,})!\}",
+                  lambda m: r"\nolinkurl{" + m[1].replace(r"\_", "_") + "}", body)
+    # A full commit hash must remain exact but may wrap within an IEEE column.
+    body = re.sub(r"\\passthrough\{\\lstinline!([0-9a-f]{40})!\}",
+                  lambda m: r"\nolinkurl{" + m[1] + "}", body)
     body = re.sub(r"\{\[\}(\d+)\{\]\}", lambda m: rf"\cite{{ref{m[1]}}}", body)
-
-    table_pattern = re.compile(
-        r"\{\\def\\LTcaptype\{none\}[^\n]*\n"
-        r"\\begin\{longtable\}\[\]\{(?P<spec>@\{\}.*?@\{\})\}\n"
-        r"(?P<content>.*?)\\end\{longtable\}\n\}\s*"
-        r"\\emph\{Table (?P<number>\d+): (?P<caption>[^}]*)\}",
-        re.S,
-    )
-
-    def table(match):
-        contents = match["content"]
-        contents = contents.replace("\\endhead", "").replace("\\endlastfoot", "")
-        contents = contents.replace("\\bottomrule\\noalign{}", "")
-        columns = match["spec"].count("\\arraybackslash")
-        size = "\\tiny" if columns > 6 else "\\scriptsize"
-        return (
-            "\\begin{table*}[t]\n\\centering\n"
-            rf"\caption{{{match['caption']}}}\label{{tab:{match['number']}}}" "\n"
-            rf"{size}\setlength{{\tabcolsep}}{{2pt}}" "\n"
-            rf"\begin{{tabular}}{{{match['spec']}}}" "\n"
-            f"{contents.rstrip()}\n\\bottomrule\n\\end{{tabular}}\n\\end{{table*}}"
-        )
-
-    body, converted = table_pattern.subn(table, body)
-    if converted != 4 or "\\begin{longtable}" in body:
-        raise ValueError(f"Expected 4 converted tables; found {converted}")
-
-    figure_pattern = re.compile(
-        r"\\begin\{verbatim\}\n(?P<drawing>\+[-+]+\+.*?\\end\{verbatim\})\s*"
-        r"\\emph\{Figure 1: (?P<caption>[^}]*)\}", re.S,
-    )
-    # Diagram is wider than one IEEE column: place it across both columns.
-    body = figure_pattern.sub(
-        lambda m: "\\begin{figure*}[t]\n\\centering\n\\scriptsize\n\\begin{verbatim}\n"
-        + m["drawing"] + "\n" + rf"\caption{{{m['caption']}}}\label{{fig:pipeline}}" + "\n\\end{figure*}",
-        body,
-    )
-
-    references = source.split("## References", 1)[1]
-    entries = re.findall(r"(?m)^- \[(\d+)\] (.+)$", references)
-    if len(entries) != 16:
-        raise ValueError(f"Expected 16 references, found {len(entries)}")
-    bibliography = "\n".join(rf"\bibitem{{ref{number}}} {latex(entry)}" for number, entry in entries)
-    body = body.replace(r"\begin{verbatim}", r"\begin{lstlisting}").replace(
-        r"\end{verbatim}", r"\end{lstlisting}"
-    )
-
-    document = rf"""\documentclass[conference]{{IEEEtran}}
+    if r"\begin{longtable}" in body:
+        raise ValueError("Table lacks supported caption or pipe format")
+    entries = re.findall(r"(?m)^- \[(\d+)\] (.+)$", source.split("## References", 1)[1])
+    if not entries or len({n for n, _ in entries}) != len(entries):
+        raise ValueError("Missing or duplicate references")
+    if not set(re.findall(r"\\cite\{ref(\d+)\}", body)) <= {n for n, _ in entries}:
+        raise ValueError("Citation has no reference")
+    bibliography = "\n".join(rf"\bibitem{{ref{n}}} {latex(entry)}" for n, entry in entries)
+    return rf"""\documentclass[conference]{{IEEEtran}}
 \usepackage[T1]{{fontenc}}
 \usepackage[utf8]{{inputenc}}
-\usepackage{{amsmath,amssymb,booktabs,array,calc,graphicx,url,listings}}
-\lstset{{basicstyle=\ttfamily\scriptsize,breaklines=true,breakatwhitespace=false,columns=fullflexible}}
+\usepackage{{amsmath,amssymb,booktabs,array,tabularx,tikz,pgfplots,listings,xurl}}
+\pgfplotsset{{compat=1.18}}
+\usetikzlibrary{{arrows.meta,positioning}}
 \usepackage[hidelinks]{{hyperref}}
+\lstset{{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false}}
+\providecommand{{\passthrough}}[1]{{#1}}
 \providecommand{{\tightlist}}{{\setlength{{\itemsep}}{{0pt}}\setlength{{\parskip}}{{0pt}}}}
+\setlength{{\emergencystretch}}{{1em}}
 \title{{{latex(title)}}}
 \author{{Anonymous Author(s)}}
 \begin{{document}}
@@ -122,16 +110,37 @@ def main():
 {latex(keywords)}
 \end{{IEEEkeywords}}
 {body}
-\begin{{thebibliography}}{{16}}
+\begin{{thebibliography}}{{{len(entries)}}}
 {bibliography}
 \end{{thebibliography}}
 \end{{document}}
 """
-    TARGET.write_text(document)
-    assert document.count(r"\begin{table*}") == document.count(r"\end{table*}") == 4
-    assert document.count(r"\begin{thebibliography}") == 1
-    print(f"Wrote {TARGET} ({converted} two-column tables, {len(entries)} references)")
+
+
+def selfcheck():
+    source = SOURCE.read_text()
+    result = render(source)
+    assert r"\begin{tabularx}{\textwidth}" in result
+    assert r"\begin{lstlisting}" in result
+    assert r"\begin{tikzpicture}" in result
+    assert "100\\% test strength" not in result
+    number = re.search(r"\| (\d[\d,.]*) \|", source)
+    assert number, "Selfcheck needs a numeric table cell"
+    modified = source[:number.start(1)] + "987654" + source[number.end(1):]
+    label = re.search(r"```pipeline\n([^\n]+)", modified)
+    assert label, "Selfcheck needs a source pipeline"
+    modified = modified[:label.start(1)] + "SOURCE FIGURE SENTINEL" + modified[label.end(1):]
+    changed = render(modified)
+    assert "987654" in changed and "987654" not in result
+    assert "SOURCE FIGURE SENTINEL" in changed and "SOURCE FIGURE SENTINEL" not in result
+    print("Exporter selfcheck passed: source table and figure changes propagate.")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--selfcheck"]:
+        selfcheck()
+    elif sys.argv[1:]:
+        raise SystemExit("Usage: python3 export_ieee.py [--selfcheck]")
+    else:
+        TARGET.write_text(render(SOURCE.read_text()))
+        print(f"Generated {TARGET}")

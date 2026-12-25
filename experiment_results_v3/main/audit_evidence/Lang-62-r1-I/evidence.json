@@ -1,0 +1,21 @@
+{
+  "job_id": "Lang-62-r1-I",
+  "case": "Lang-62",
+  "repetition": 1,
+  "condition": "I",
+  "focal_class": "org.apache.commons.lang.Entities",
+  "suite_sha256": "18806e3dfc58c68aca1db668b5a7927353b2474197c6ba6376144c6a1a805b4e",
+  "fixed_source_sha256": "ed5c4d143e4dd4a9c2e0db116c03c7b017d57fcca093ca94493c5086f9764688",
+  "buggy_source_sha256": "d01f490ae08bb87d00f5f3ce242634811715122497e2ddb1e2f112ad4d92df41",
+  "repair_sha256": "b82ce94f297ee8f3c364ee3fe55a83505125944b15127c40ea4f98e6b3c77f99",
+  "failures": [
+    {
+      "test": "testLargeNumericValueUnescape(org.apache.commons.lang.GeneratedRegressionTest)",
+      "exception": "org.junit.ComparisonFailure",
+      "message": "expected:<[&#65536;]> but was:<[\u0000]>",
+      "trace": "org.junit.ComparisonFailure: expected:<[&#65536;]> but was:<[\u0000]>\n\tat org.junit.Assert.assertEquals(Assert.java:115)\n\tat org.junit.Assert.assertEquals(Assert.java:144)\n\tat org.apache.commons.lang.GeneratedRegressionTest.testLargeNumericValueUnescape(GeneratedRegressionTest.java:1)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)\n\tat java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:566)\n\tat org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:50)\n\tat org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)\n\tat org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:47)\n\tat org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)\n\tat org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:325)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:78)\n\tat org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:57)\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\n\tat org.junit.runners.Suite.runChild(Suite.java:128)\n\tat org.junit.runners.Suite.runChild(Suite.java:27)\n\tat org.junit.runners.ParentRunner$3.run(ParentRunner.java:290)\n\tat org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:71)\n\tat org.junit.runners.ParentRunner.runChildren(ParentRunner.java:288)\n\tat org.junit.runners.ParentRunner.access$000(ParentRunner.java:58)\n\tat org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:268)\n\tat org.junit.runners.ParentRunner.run(ParentRunner.java:363)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:137)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:115)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:105)\n\tat org.junit.runner.JUnitCore.run(JUnitCore.java:94)\n\tat V3JUnitRunner.main(v3_junit_runner.java:21)\n"
+    }
+  ],
+  "fixed_pass_repeats": 3,
+  "buggy_fail_repeats": 3
+}

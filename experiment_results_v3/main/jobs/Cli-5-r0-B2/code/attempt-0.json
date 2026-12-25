@@ -1,0 +1,62 @@
+{
+  "attempt": 293,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:51:50.266466+00:00",
+  "input_token_estimate": 447,
+  "max_output_tokens": 9882,
+  "reserved_cost_units": 59995,
+  "request_sha256": "ca59bb15001e7c0656e0776235b6356369469513fd1e95e11a740c3f5e5ce99e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testStripLeadingHyphensNull() { Assert.assertNull(Util.stripLeadingHyphens(null)); } @Test public void testStripLeadingHyphensNone() { Assert.assertEquals(\\\"abc\\\", Util.stripLeadingHyphens(\\\"abc\\\")); } @Test public void testStripLeadingHyphensSingle() { Assert.assertEquals(\\\"abc\\\", Util.stripLeadingHyphens(\\\"-abc\\\")); } @Test public void testStripLeadingHyphensDouble() { Assert.assertEquals(\\\"abc\\\", Util.stripLeadingHyphens(\\\"--abc\\\")); } @Test public void testStripLeadingHyphensEmpty() { Assert.assertEquals(\\\"\\\", Util.stripLeadingHyphens(\\\"\\\")); } @Test public void testStripLeadingAndTrailingQuotesNone() { Assert.assertEquals(\\\"abc\\\", Util.stripLeadingAndTrailingQuotes(\\\"abc\\\")); } @Test public void testStripLeadingAndTrailingQuotesBoth() { Assert.assertEquals(\\\"abc\\\", Util.stripLeadingAndTrailingQuotes(\\\"\\\\\\\"abc\\\\\\\"\\\")); } @Test public void testStripLeadingAndTrailingQuotesOnlyLeading() { Assert.assertEquals(\\\"abc\\\\\\\"\\\", Util.stripLeadingAndTrailingQuotes(\\\"\\\\\\\"abc\\\\\\\"\\\".substring(0, 4))); } @Test public void testStripLeadingAndTrailingQuotesOnlyTrailing() { Assert.assertEquals(\\\"\\\\\\\"abc\\\", Util.stripLeadingAndTrailingQuotes(\\\"\\\\\\\"abc\\\\\\\"\\\".substring(1, 5))); } @Test public void testStripLeadingAndTrailingQuotesEmpty() { Assert.assertEquals(\\\"\\\", Util.stripLeadingAndTrailingQuotes(\\\"\\\")); } @Test public void testStripLeadingAndTrailingQuotesSingleQuote() { Assert.assertEquals(\\\"\\\", Util.stripLeadingAndTrailingQuotes(\\\"\\\\\\\"\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sAASKU93U+Q5YY1wL0S5k5w2RnydHwnLYkLMrM9i3UZEVNz2SQyPRAG78jg3na20FlWpKB6DQ+AQx9RLMVLePnFCIDoBfsfsapBipyhDoSCAziNGi4zBglZQ8wmm7K5qPS69hms1EKC01+GWWliYBH6ygc4RW3RV7cETJuTh46xrahmUwozGoQRBCdhSGXk/njx0Xx1ZJKfVEF680qsr+vkQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 447,
+        "candidatesTokenCount": 413,
+        "totalTokenCount": 860,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 447
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ZgwJa7KnJs3n2roPsaCIuAU"
+    }
+  },
+  "latency_seconds": 2.652609499999926,
+  "finished_utc": "2026-11-27T04:51:52.921788+00:00",
+  "usage": {
+    "promptTokenCount": 447,
+    "candidatesTokenCount": 413,
+    "totalTokenCount": 860,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 447
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 2925,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

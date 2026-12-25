@@ -1,0 +1,62 @@
+{
+  "attempt": 166,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:29:14.103312+00:00",
+  "input_token_estimate": 2791,
+  "max_output_tokens": 8136,
+  "reserved_cost_units": 51863,
+  "request_sha256": "c8c7939c7238fa5944017511c3197217eeded7142250580d230ffbe31c9d4c36",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.stat; import org.junit.Test; import org.junit.Assert; import java.util.Iterator; public class GeneratedRegressionTest { @Test public void testAddAndGetCount() { Frequency f = new Frequency(); f.addValue(1); f.addValue(1); f.addValue(2); Assert.assertEquals(2L, f.getCount(1)); Assert.assertEquals(1L, f.getCount(2)); Assert.assertEquals(0L, f.getCount(3)); } @Test public void testGetSumFreq() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(3); Assert.assertEquals(3L, f.getSumFreq()); } @Test public void testGetPct() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); Assert.assertEquals(0.5, f.getPct(1), 0.0001); Assert.assertEquals(0.5, f.getPct(2), 0.0001); } @Test public void testGetPctEmpty() { Frequency f = new Frequency(); Assert.assertTrue(Double.isNaN(f.getPct(1))); } @Test public void testGetCumFreq() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(3); Assert.assertEquals(1L, f.getCumFreq(1)); Assert.assertEquals(2L, f.getCumFreq(2)); Assert.assertEquals(3L, f.getCumFreq(3)); } @Test public void testGetCumPct() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); Assert.assertEquals(0.5, f.getCumPct(1), 0.0001); Assert.assertEquals(1.0, f.getCumPct(2), 0.0001); } @Test public void testAddValueChar() { Frequency f = new Frequency(); f.addValue('a'); f.addValue('a'); Assert.assertEquals(2L, f.getCount('a')); } @Test public void testClear() { Frequency f = new Frequency(); f.addValue(1); f.clear(); Assert.assertEquals(0L, f.getSumFreq()); Assert.assertEquals(0L, f.getCount(1)); } @Test public void testGetCumFreqSmall() { Frequency f = new Frequency(); f.addValue(10); Assert.assertEquals(0L, f.getCumFreq(5)); } @Test public void testGetCumFreqLarge() { Frequency f = new Frequency(); f.addValue(1); Assert.assertEquals(1L, f.getCumFreq(5)); } @Test public void testAddValueIncompatible() { Frequency f = new Frequency(); f.addValue(1); try { f.addValue((Comparable) \\\"string\\\"); Assert.fail(\\\"Expected IllegalArgumentException\\\"); } catch (IllegalArgumentException e) { } } @Test public void testValuesIterator() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); Iterator it = f.valuesIterator(); int count = 0; while(it.hasNext()) { it.next(); count++; } Assert.assertEquals(2, count); } }\"}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNj5SdgIt2l5a+EGxezx2aCYOlHjplcrkBqJtrzV2MO6hMNLn/aPSHcVEiWDN5wByjjzL6IVoqlpDD+mEwgxBj4y/94PGSpeXfG10DsY0CN5UVWAYObeqDpU1EgmThom89kypLuSoD8ZmF1EtpXTEZGTs9r00UlWd9F4P98UGBmPPZZ/A+qJSYlbutOIsog9mNJFE/uLEPnaS8KsiCEIrKB/Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2791,
+        "candidatesTokenCount": 745,
+        "totalTokenCount": 3536,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2791
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "GgcJa7XIItPB1e8PueKL0Ak"
+    }
+  },
+  "latency_seconds": 2.485290500000019,
+  "finished_utc": "2026-11-27T04:29:16.590126+00:00",
+  "usage": {
+    "promptTokenCount": 2791,
+    "candidatesTokenCount": 745,
+    "totalTokenCount": 3536,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2791
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7261,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

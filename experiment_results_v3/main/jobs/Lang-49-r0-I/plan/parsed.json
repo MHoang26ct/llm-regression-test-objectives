@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test fraction reduction when common divisor exists",
+      "inputs": "Fraction.getReducedFraction(2, 4)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R2",
+      "goal": "Test fraction creation with negative denominator",
+      "inputs": "Fraction.getFraction(1, -2)",
+      "oracle": "result.getNumerator() == -1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R3",
+      "goal": "Test addition of two fractions with different denominators",
+      "inputs": "Fraction.getFraction(1, 2).add(Fraction.getFraction(1, 3))",
+      "oracle": "result.getNumerator() == 5 && result.getDenominator() == 6"
+    },
+    {
+      "id": "R4",
+      "goal": "Test multiplication of two fractions",
+      "inputs": "Fraction.getFraction(1, 2).multiplyBy(Fraction.getFraction(2, 3))",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 3"
+    },
+    {
+      "id": "R5",
+      "goal": "Test fraction inversion",
+      "inputs": "Fraction.getFraction(2, 3).invert()",
+      "oracle": "result.getNumerator() == 3 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R6",
+      "goal": "Test parsing a string fraction in X Y/Z format",
+      "inputs": "Fraction.getFraction(\"1 1/2\")",
+      "oracle": "result.getNumerator() == 3 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R7",
+      "goal": "Test power function with positive exponent",
+      "inputs": "Fraction.getFraction(1, 2).pow(3)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 8"
+    },
+    {
+      "id": "R8",
+      "goal": "Test arithmetic exception on division by zero",
+      "inputs": "Fraction.getFraction(1, 2).divideBy(Fraction.ZERO)",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R9",
+      "goal": "Test absolute value of negative fraction",
+      "inputs": "Fraction.getFraction(-1, 2).abs()",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R10",
+      "goal": "Test equality of two identical fractions",
+      "inputs": "Fraction.getFraction(1, 2).equals(Fraction.getFraction(2, 4))",
+      "oracle": "false (due to current implementation comparing raw numerator/denominator)"
+    },
+    {
+      "id": "R11",
+      "goal": "Test proper string representation of mixed fraction",
+      "inputs": "Fraction.getFraction(3, 2).toProperString()",
+      "oracle": "result.equals(\"1 1/2\")"
+    },
+    {
+      "id": "R12",
+      "goal": "Test comparison of two fractions",
+      "inputs": "Fraction.getFraction(1, 3).compareTo(Fraction.getFraction(1, 2))",
+      "oracle": "result == -1"
+    }
+  ]
+}

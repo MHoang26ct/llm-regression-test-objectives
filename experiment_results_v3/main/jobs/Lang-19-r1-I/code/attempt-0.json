@@ -1,0 +1,62 @@
+{
+  "attempt": 65,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:06:02.812707+00:00",
+  "input_token_estimate": 1467,
+  "max_output_tokens": 8776,
+  "reserved_cost_units": 54379,
+  "request_sha256": "8d7c950e53c64086a32a586333239afe1e97596e71f060737a219425b5f5957a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate; import org.junit.Test; import org.junit.Assert; import java.io.StringWriter; import java.io.IOException; public class GeneratedRegressionTest { @Test public void testDecimalEntity() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#65;\\\", 0, out); Assert.assertEquals(5, result); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testHexEntity() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#x41;\\\", 0, out); Assert.assertEquals(6, result); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testSupplementaryCharacter() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#x1D306;\\\", 0, out); Assert.assertEquals(8, result); Assert.assertEquals(\\\"\\\\uD834\\\\uDF06\\\", out.toString()); } @Test public void testNoSemicolon() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#65\\\", 0, out); Assert.assertEquals(4, result); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testInvalidHexChar() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#xG;\\\", 0, out); Assert.assertEquals(0, result); Assert.assertEquals(\\\"\\\", out.toString()); } @Test public void testNonEntityIndex() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"abc\\\", 0, out); Assert.assertEquals(0, result); Assert.assertEquals(\\\"\\\", out.toString()); } @Test public void testShortSequence() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#\\\", 0, out); Assert.assertEquals(0, result); Assert.assertEquals(\\\"\\\", out.toString()); } @Test public void testHexMissingDigits() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#x;\\\", 0, out); Assert.assertEquals(0, result); Assert.assertEquals(\\\"\\\", out.toString()); } @Test public void testUppercaseHexPrefix() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#X41;\\\", 0, out); Assert.assertEquals(6, result); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testNonZeroIndex() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"test&#65;\\\", 4, out); Assert.assertEquals(5, result); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testMixedCaseHex() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#x1aF;\\\", 0, out); Assert.assertEquals(7, result); Assert.assertEquals(\\\"\\\\u01AF\\\", out.toString()); } @Test public void testTrailingNonSemicolon() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int result = unescaper.translate(\\\"&#65a\\\", 0, out); Assert.assertEquals(4, result); Assert.assertEquals(\\\"A\\\", out.toString()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMTSUf1P0cCXN34WoBu+eo/4T9Er9dP8Pw3yZ9qTOkl94h3WXyc2JqLd5mE2Fo8qYy60AyjSWHPsUYMhblYWmtkkCrVNfjTa7o8ZEBA2xGqz8xFBevzbrwvgeOJFs/Ic5NSiSC51Wz4PEieLLWmF7xAItV0nIlPk+YCNmUfAn0sDGszwGovJgjQQtKJz/PtSkGVg50SRMrr8dxHAdhrosac3A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1467,
+        "candidatesTokenCount": 983,
+        "totalTokenCount": 2450,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1467
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "rAEJa_n8EMGx2roPvMDo8Qk"
+    }
+  },
+  "latency_seconds": 4.49427025,
+  "finished_utc": "2026-11-27T04:06:07.308765+00:00",
+  "usage": {
+    "promptTokenCount": 1467,
+    "candidatesTokenCount": 983,
+    "totalTokenCount": 2450,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1467
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7365,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

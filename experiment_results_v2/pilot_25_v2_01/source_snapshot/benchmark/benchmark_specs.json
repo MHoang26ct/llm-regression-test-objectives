@@ -1,0 +1,194 @@
+{
+  "benchmark_name": "Multi-Technique Functional Test Design Benchmark (MTD-12)",
+  "version": "1.0.0",
+  "units": [
+    {
+      "id": "R01_Pagination",
+      "category": "EP_BVA",
+      "title": "Query Pagination Boundaries",
+      "requirement_text": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "applicable_techniques": ["BVA", "EP"],
+      "gold_rules": [
+        {"id": "G-R01-P-MIN", "technique": "BVA", "type": "boundary_valid", "input": {"page": 0, "size": 20}, "expected": 200},
+        {"id": "G-R01-P-LOW", "technique": "BVA", "type": "boundary_invalid", "input": {"page": -1, "size": 20}, "expected": 400},
+        {"id": "G-R01-S-MIN", "technique": "BVA", "type": "boundary_valid", "input": {"page": 0, "size": 1}, "expected": 200},
+        {"id": "G-R01-S-LOW", "technique": "BVA", "type": "boundary_invalid", "input": {"page": 0, "size": 0}, "expected": 400},
+        {"id": "G-R01-S-MAX", "technique": "BVA", "type": "boundary_valid", "input": {"page": 0, "size": 100}, "expected": 200},
+        {"id": "G-R01-S-HIGH", "technique": "BVA", "type": "boundary_invalid", "input": {"page": 0, "size": 101}, "expected": 400},
+        {"id": "G-R01-DEF", "technique": "EP", "type": "default", "input": {}, "expected": 200}
+      ]
+    },
+    {
+      "id": "R02_PetAgeValidation",
+      "category": "EP_BVA",
+      "title": "Birth Date and Lifespan Validation",
+      "requirement_text": "Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).",
+      "applicable_techniques": ["BVA", "EP"],
+      "gold_rules": [
+        {"id": "G-R02-NULL", "technique": "EP", "type": "invalid_null", "input": {"birthDate": null}, "expected": 400},
+        {"id": "G-R02-TODAY", "technique": "BVA", "type": "boundary_valid", "input": {"relative": "today"}, "expected": 200},
+        {"id": "G-R02-FUT", "technique": "BVA", "type": "boundary_invalid", "input": {"relative": "+1_day"}, "expected": 400},
+        {"id": "G-R02-MAX30", "technique": "BVA", "type": "boundary_valid", "input": {"relative": "-30_years"}, "expected": 200},
+        {"id": "G-R02-OVER30", "technique": "BVA", "type": "boundary_invalid", "input": {"relative": "-31_years"}, "expected": 400}
+      ]
+    },
+    {
+      "id": "R03_PhoneValidation",
+      "category": "EP_BVA",
+      "title": "Telephone Format and Digit Length Validation",
+      "requirement_text": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).",
+      "applicable_techniques": ["BVA", "EP"],
+      "gold_rules": [
+        {"id": "G-R03-BLANK", "technique": "EP", "type": "invalid_format", "input": {"telephone": ""}, "expected": 400},
+        {"id": "G-R03-NONNUM", "technique": "EP", "type": "invalid_format", "input": {"telephone": "098765432A"}, "expected": 400},
+        {"id": "G-R03-LEN9", "technique": "BVA", "type": "boundary_invalid", "input": {"length": 9}, "expected": 400},
+        {"id": "G-R03-LEN10", "technique": "BVA", "type": "boundary_valid", "input": {"length": 10}, "expected": 200},
+        {"id": "G-R03-LEN11", "technique": "BVA", "type": "boundary_valid", "input": {"length": 11}, "expected": 200},
+        {"id": "G-R03-LEN12", "technique": "BVA", "type": "boundary_invalid", "input": {"length": 12}, "expected": 400}
+      ]
+    },
+    {
+      "id": "R04_CreditApproval",
+      "category": "DTT",
+      "title": "Loan Credit Approval Combinatorial Logic",
+      "requirement_text": "Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.",
+      "applicable_techniques": ["DTT"],
+      "gold_rules": [
+        {"id": "G-R04-R1-PRIME", "technique": "DTT", "type": "rule", "condition": "score>=720, DTI<=0.35", "expected": "APPROVED_TIER_1"},
+        {"id": "G-R04-R2-STD", "technique": "DTT", "type": "rule", "condition": "score 650-719, DTI<=0.35, emp>=2", "expected": "APPROVED_TIER_2"},
+        {"id": "G-R04-R3-MANUAL", "technique": "DTT", "type": "rule", "condition": "score 650-719, DTI 0.36-0.45, emp>=3", "expected": "MANUAL_REVIEW"},
+        {"id": "G-R04-R4-LOWSCORE", "technique": "DTT", "type": "rule", "condition": "score<650", "expected": "REJECTED"},
+        {"id": "G-R04-R5-HIGHDTI", "technique": "DTT", "type": "rule", "condition": "DTI>0.45", "expected": "REJECTED"},
+        {"id": "G-R04-R6-LOWEMP", "technique": "DTT", "type": "rule", "condition": "score 650-719, DTI<=0.35, emp<2", "expected": "REJECTED"}
+      ]
+    },
+    {
+      "id": "R05_DiscountShipping",
+      "category": "DTT",
+      "title": "Tiered Discount and Free Shipping Policy",
+      "requirement_text": "E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.",
+      "applicable_techniques": ["DTT"],
+      "gold_rules": [
+        {"id": "G-R05-R1-GOLD-HIGH", "technique": "DTT", "type": "rule", "condition": "GOLD, >=50", "expected": "20% + FREE"},
+        {"id": "G-R05-R2-GOLD-LOW", "technique": "DTT", "type": "rule", "condition": "GOLD, <50", "expected": "15% + STANDARD"},
+        {"id": "G-R05-R3-SILVER-HIGH", "technique": "DTT", "type": "rule", "condition": "SILVER, >=75", "expected": "10% + FREE"},
+        {"id": "G-R05-R4-SILVER-COUPON", "technique": "DTT", "type": "rule", "condition": "SILVER, <75, SAVE5", "expected": "5% + STANDARD"},
+        {"id": "G-R05-R5-BRONZE-HIGH", "technique": "DTT", "type": "rule", "condition": "BRONZE, >=100", "expected": "0% + FREE"},
+        {"id": "G-R05-R6-DEFAULT", "technique": "DTT", "type": "rule", "condition": "BRONZE/SILVER other", "expected": "0% + STANDARD"}
+      ]
+    },
+    {
+      "id": "R06_InsurancePremium",
+      "category": "DTT",
+      "title": "Insurance Underwriting Risk Classification",
+      "requirement_text": "Auto policy pricing evaluates driverAge (16-100), horsepower (> 0), hasAtFaultAccidents (boolean), and licenseSuspended (boolean). Rules: (1) If licenseSuspended is true -> DECLINED; (2) driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge); (3) driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge); (4) driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge); (5) driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge).",
+      "applicable_techniques": ["DTT"],
+      "gold_rules": [
+        {"id": "G-R06-SUSPENDED", "technique": "DTT", "type": "rule", "condition": "licenseSuspended=true", "expected": "DECLINED"},
+        {"id": "G-R06-YOUNG-FAST", "technique": "DTT", "type": "rule", "condition": "age<25, hp>=200", "expected": "HIGH +50%"},
+        {"id": "G-R06-YOUNG-STD", "technique": "DTT", "type": "rule", "condition": "age<25, hp<200", "expected": "MODERATE +20%"},
+        {"id": "G-R06-ADULT-ACC", "technique": "DTT", "type": "rule", "condition": "age>=25, accidents=true", "expected": "MODERATE +25%"},
+        {"id": "G-R06-ADULT-CLEAN", "technique": "DTT", "type": "rule", "condition": "age>=25, accidents=false", "expected": "STANDARD 0%"}
+      ]
+    },
+    {
+      "id": "R07_OrderLifecycle",
+      "category": "STT",
+      "title": "Order Fulfillment State Machine",
+      "requirement_text": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "applicable_techniques": ["STT"],
+      "gold_rules": [
+        {"id": "G-R07-T1-PAY", "technique": "STT", "from": "CREATED", "event": "PAY", "to": "PAID", "expected": "valid"},
+        {"id": "G-R07-T2-CANCEL", "technique": "STT", "from": "CREATED", "event": "CANCEL", "to": "CANCELLED", "expected": "valid"},
+        {"id": "G-R07-T3-FULFILL", "technique": "STT", "from": "PAID", "event": "FULFILL", "to": "FULFILLED", "expected": "valid"},
+        {"id": "G-R07-T4-REFUND", "technique": "STT", "from": "PAID", "event": "CANCEL", "to": "REFUNDED", "expected": "valid"},
+        {"id": "G-R07-INV-CREATE-FULFILL", "technique": "STT", "from": "CREATED", "event": "FULFILL", "expected": "IllegalStateException"},
+        {"id": "G-R07-INV-TERM", "technique": "STT", "from": "FULFILLED", "event": "CANCEL", "expected": "IllegalStateException"}
+      ]
+    },
+    {
+      "id": "R08_AccountLockout",
+      "category": "STT",
+      "title": "User Security Lockout State Machine",
+      "requirement_text": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "applicable_techniques": ["STT"],
+      "gold_rules": [
+        {"id": "G-R08-T1-SUCCESS", "technique": "STT", "from": "ACTIVE", "event": "LOGIN_SUCCESS", "to": "ACTIVE", "expected": "counter=0"},
+        {"id": "G-R08-T2-FAIL12", "technique": "STT", "from": "ACTIVE", "event": "LOGIN_FAILURE (<3)", "to": "ACTIVE", "expected": "counter incremented"},
+        {"id": "G-R08-T3-LOCK3", "technique": "STT", "from": "ACTIVE", "event": "LOGIN_FAILURE (=3)", "to": "LOCKED_FAILED_LOGINS", "expected": "locked"},
+        {"id": "G-R08-T4-UNLOCK", "technique": "STT", "from": "LOCKED_FAILED_LOGINS", "event": "ADMIN_UNLOCK", "to": "ACTIVE", "expected": "counter=0"},
+        {"id": "G-R08-T5-RESET", "technique": "STT", "from": "ACTIVE", "event": "REQUIRE_RESET", "to": "PASSWORD_RESET_REQUIRED", "expected": "reset required"},
+        {"id": "G-R08-T6-RESETSUCC", "technique": "STT", "from": "PASSWORD_RESET_REQUIRED", "event": "RESET_SUCCESS", "to": "ACTIVE", "expected": "active"},
+        {"id": "G-R08-INV-LOCKED-LOGIN", "technique": "STT", "from": "LOCKED_FAILED_LOGINS", "event": "LOGIN_FAILURE", "expected": "IllegalStateException"}
+      ]
+    },
+    {
+      "id": "R09_SubscriptionLifecycle",
+      "category": "STT",
+      "title": "SaaS Subscription Lifecycle State Machine",
+      "requirement_text": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "applicable_techniques": ["STT"],
+      "gold_rules": [
+        {"id": "G-R09-T1-UPGRADE", "technique": "STT", "from": "TRIAL", "event": "UPGRADE", "to": "ACTIVE", "expected": "valid"},
+        {"id": "G-R09-T2-TRIAL-EXP", "technique": "STT", "from": "TRIAL", "event": "CYCLE_END", "to": "EXPIRED", "expected": "valid"},
+        {"id": "G-R09-T3-PAST-DUE", "technique": "STT", "from": "ACTIVE", "event": "PAYMENT_FAILS", "to": "PAST_DUE", "expected": "valid"},
+        {"id": "G-R09-T4-RECOVER", "technique": "STT", "from": "PAST_DUE", "event": "PAYMENT_RECOVERS", "to": "ACTIVE", "expected": "valid"},
+        {"id": "G-R09-T5-CANCEL", "technique": "STT", "from": "ACTIVE", "event": "USER_CANCEL", "to": "CANCELED", "expected": "valid"},
+        {"id": "G-R09-T6-REACTIVATE", "technique": "STT", "from": "CANCELED", "event": "REACTIVATE", "to": "ACTIVE", "expected": "valid"},
+        {"id": "G-R09-T7-GRACE-EXP", "technique": "STT", "from": "PAST_DUE", "event": "GRACE_EXCEEDED", "to": "EXPIRED", "expected": "valid"}
+      ]
+    },
+    {
+      "id": "R10_ATMWithdrawal",
+      "category": "HYBRID",
+      "title": "ATM Cash Withdrawal Workflow",
+      "requirement_text": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "applicable_techniques": ["BVA", "DTT", "STT"],
+      "gold_rules": [
+        {"id": "G-R10-STT-PIN-SUCC", "technique": "STT", "type": "transition", "condition": "INSERTED + valid pin -> PIN_VERIFIED", "expected": "PIN_VERIFIED"},
+        {"id": "G-R10-STT-PIN-BLOCK", "technique": "STT", "type": "transition", "condition": "3 failed pin attempts -> PIN_BLOCKED", "expected": "PIN_BLOCKED"},
+        {"id": "G-R10-BVA-MIN", "technique": "BVA", "type": "boundary", "condition": "amount=20", "expected": "SUCCESS"},
+        {"id": "G-R10-BVA-BELOW-MIN", "technique": "BVA", "type": "boundary", "condition": "amount=10", "expected": "INVALID_AMOUNT"},
+        {"id": "G-R10-BVA-MAX", "technique": "BVA", "type": "boundary", "condition": "amount=500", "expected": "SUCCESS"},
+        {"id": "G-R10-BVA-ABOVE-MAX", "technique": "BVA", "type": "boundary", "condition": "amount=510", "expected": "INVALID_AMOUNT"},
+        {"id": "G-R10-BVA-MULTIPLE", "technique": "BVA", "type": "boundary", "condition": "amount=25 (non-multiple of 10)", "expected": "INVALID_AMOUNT"},
+        {"id": "G-R10-DTT-FUNDS", "technique": "DTT", "type": "rule", "condition": "amount > balance", "expected": "INSUFFICIENT_FUNDS"},
+        {"id": "G-R10-DTT-LIMIT", "technique": "DTT", "type": "rule", "condition": "amount <= balance, amount > dailyLimit", "expected": "DAILY_LIMIT_EXCEEDED"}
+      ]
+    },
+    {
+      "id": "R11_EcommerceCheckout",
+      "category": "HYBRID",
+      "title": "Inventory Stock, Pricing, and Checkout Transition",
+      "requirement_text": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "applicable_techniques": ["BVA", "DTT", "STT"],
+      "gold_rules": [
+        {"id": "G-R11-BVA-QMIN", "technique": "BVA", "type": "boundary", "condition": "quantity=1", "expected": "SUCCESS"},
+        {"id": "G-R11-BVA-QZERO", "technique": "BVA", "type": "boundary", "condition": "quantity=0", "expected": "INVALID_QUANTITY"},
+        {"id": "G-R11-BVA-QMAX", "technique": "BVA", "type": "boundary", "condition": "quantity=50", "expected": "SUCCESS"},
+        {"id": "G-R11-BVA-QOVER", "technique": "BVA", "type": "boundary", "condition": "quantity=51", "expected": "INVALID_QUANTITY"},
+        {"id": "G-R11-DTT-STOCK", "technique": "DTT", "type": "rule", "condition": "quantity > stock", "expected": "OUT_OF_STOCK"},
+        {"id": "G-R11-DTT-DISCOUNT-COMBO", "technique": "DTT", "type": "rule", "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount", "expected": "finalPrice=70% subtotal"},
+        {"id": "G-R11-STT-PAY-OK", "technique": "STT", "type": "transition", "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED", "expected": "COMPLETED"},
+        {"id": "G-R11-STT-PAY-FAIL", "technique": "STT", "type": "transition", "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED", "expected": "ABANDONED"}
+      ]
+    },
+    {
+      "id": "R12_FlightReservation",
+      "category": "HYBRID",
+      "title": "Flight Booking Seat Limit, Fare Rules, and Booking Status",
+      "requirement_text": "Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.",
+      "applicable_techniques": ["BVA", "DTT", "STT"],
+      "gold_rules": [
+        {"id": "G-R12-BVA-SEAT1", "technique": "BVA", "type": "boundary", "condition": "seats=1", "expected": "SUCCESS"},
+        {"id": "G-R12-BVA-SEAT0", "technique": "BVA", "type": "boundary", "condition": "seats=0", "expected": "INVALID_SEAT_COUNT"},
+        {"id": "G-R12-BVA-SEAT9", "technique": "BVA", "type": "boundary", "condition": "seats=9", "expected": "SUCCESS"},
+        {"id": "G-R12-BVA-SEAT10", "technique": "BVA", "type": "boundary", "condition": "seats=10", "expected": "INVALID_SEAT_COUNT"},
+        {"id": "G-R12-DTT-FARE-DISCOUNT", "technique": "DTT", "type": "rule", "condition": "BUSINESS, Elite=true, days>=14 -> 30% discount", "expected": "$840 for 2 seats"},
+        {"id": "G-R12-STT-CONFIRM-CHECKIN", "technique": "STT", "type": "transition", "condition": "CONFIRMED + checkIn() -> CHECKED_IN", "expected": "CHECKED_IN"},
+        {"id": "G-R12-DTT-REFUND-YES", "technique": "DTT", "type": "rule", "condition": "CONFIRMED + cancel with days>=7 -> CANCELLED_WITH_REFUND", "expected": "REFUND"},
+        {"id": "G-R12-DTT-REFUND-NO", "technique": "DTT", "type": "rule", "condition": "CONFIRMED + cancel with days<7 -> CANCELLED_NO_REFUND", "expected": "NO_REFUND"}
+      ]
+    }
+  ]
+}

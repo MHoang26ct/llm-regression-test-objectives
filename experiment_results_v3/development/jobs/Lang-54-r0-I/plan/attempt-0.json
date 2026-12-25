@@ -1,0 +1,62 @@
+{
+  "attempt": 8,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:38:45.760921+00:00",
+  "input_token_estimate": 3013,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10469,
+  "request_sha256": "cece09188e768b83248b0f1fe61b45e06a669d28ef74383acfb05475b55c302e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test toLocale with valid language code\",\n      \"inputs\": \"\\\"en\\\"\",\n      \"oracle\": \"result.getLanguage() == \\\"en\\\" && result.getCountry() == \\\"\\\"\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test toLocale with valid language and country code\",\n      \"inputs\": \"\\\"en_GB\\\"\",\n      \"oracle\": \"result.getLanguage() == \\\"en\\\" && result.getCountry() == \\\"GB\\\"\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test toLocale with valid language, country, and variant code\",\n      \"inputs\": \"\\\"en_GB_xxx\\\"\",\n      \"oracle\": \"result.getLanguage() == \\\"en\\\" && result.getCountry() == \\\"GB\\\" && result.getVariant() == \\\"xxx\\\"\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test toLocale with invalid format (too short)\",\n      \"inputs\": \"\\\"e\\\"\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test localeLookupList with standard locale\",\n      \"inputs\": \"new Locale(\\\"fr\\\", \\\"CA\\\")\",\n      \"oracle\": \"result.size() == 2 && result.get(0).equals(new Locale(\\\"fr\\\", \\\"CA\\\")) && result.get(1).equals(new Locale(\\\"fr\\\", \\\"\\\"))\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test localeLookupList with full locale and default\",\n      \"inputs\": \"new Locale(\\\"fr\\\", \\\"CA\\\", \\\"xxx\\\"), new Locale(\\\"en\\\")\",\n      \"oracle\": \"result.size() == 4 && result.get(0).getVariant().equals(\\\"xxx\\\") && result.get(3).getLanguage().equals(\\\"en\\\")\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test availableLocaleList returns non-empty list\",\n      \"inputs\": \"no arguments\",\n      \"oracle\": \"result.size() > 0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test isAvailableLocale with standard system locale\",\n      \"inputs\": \"Locale.US\",\n      \"oracle\": \"result == true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test languagesByCountry with valid country code\",\n      \"inputs\": \"\\\"US\\\"\",\n      \"oracle\": \"result.size() > 0 && result.get(0).getCountry() == \\\"US\\\"\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test countriesByLanguage with valid language code\",\n      \"inputs\": \"\\\"en\\\"\",\n      \"oracle\": \"result.size() > 0 && result.get(0).getLanguage() == \\\"en\\\"\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test toLocale with null input\",\n      \"inputs\": \"null\",\n      \"oracle\": \"result == null\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test languagesByCountry with null country code\",\n      \"inputs\": \"null\",\n      \"oracle\": \"result.isEmpty() == true\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPe10MoYFopNZZOWFKmlKZ+XOopRKdbUcJxpj1uXRQDOS+eoXhxhoePgTe3aW9gG1cvRsV3LS9UkXCDAKBB3/1XdjngVtq/Ertl6qAlLYQntIyVMvPvr0lPLKNC8MbFWoDAbhLiecV7Ipu0WojNy4ol8nM1byzukFoAwgaowXPWgktzK2jQiPbh0UtWcg5xKOaQXU3mtzLFMbMkP7ock1hG/Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3013,
+        "candidatesTokenCount": 805,
+        "totalTokenCount": 3818,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3013
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "R_sIa6LdC_Wz1e8P5Mil8Ag"
+    }
+  },
+  "latency_seconds": 5.004742040999999,
+  "finished_utc": "2026-11-27T03:38:50.766902+00:00",
+  "usage": {
+    "promptTokenCount": 3013,
+    "candidatesTokenCount": 805,
+    "totalTokenCount": 3818,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3013
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7843,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

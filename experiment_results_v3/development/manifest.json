@@ -1,0 +1,203 @@
+{
+  "phase": "development",
+  "created_utc": "2026-11-27T03:25:52.022166+00:00",
+  "selection_seed": "v3-defects4j-selection-20261127",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "requested_per_project": 3,
+  "projects": [
+    "Lang"
+  ],
+  "cases": [
+    {
+      "case": "Lang-64",
+      "project": "Lang",
+      "bug_id": "64",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "10d21d1baa7374f712639f00a6534e42c73a99a8f0dc10b0a49bf36a6d42fb24",
+      "revision_buggy": "d9c6932a6e2b27d56ebb665c152f9f7dca759a8a",
+      "revision_fixed": "07b7795b336b301def8a7dc6059c8e616ce5582e",
+      "modified_classes": [
+        "org.apache.commons.lang.enums.ValuedEnum"
+      ],
+      "started_utc": "2026-11-27T03:24:50.822659+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.enums.ValuedEnum",
+      "source_relative": "src/java/org/apache/commons/lang/enums/ValuedEnum.java",
+      "context_chars": 7416,
+      "source_sha256": "c141c77e3e11dba2ca426482e79144232394fb82732818b1830bfac6289e8602",
+      "package": "org.apache.commons.lang.enums",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.enums.ValuedEnumTest::testCompareTo_otherEnumType",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-64b"
+      },
+      "finished_utc": "2026-11-27T03:25:11.485952+00:00"
+    },
+    {
+      "case": "Lang-17",
+      "project": "Lang",
+      "bug_id": "17",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "1af5466e24751bcc13c3a67bf2723e2b9d15c53ce99e70fa45ccf1eae52548fc",
+      "revision_buggy": "8a3e8603455c6dbfc595ab7a7e4a32f171a8b245",
+      "revision_fixed": "2c1b5be146585dc8b27aedebca959f92da19094e",
+      "modified_classes": [
+        "org.apache.commons.lang3.text.translate.CharSequenceTranslator"
+      ],
+      "started_utc": "2026-11-27T03:25:11.489780+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslator",
+      "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/CharSequenceTranslator.java",
+      "context_chars": 4143,
+      "source_sha256": "dcded5e1093e79e376c3967b4e9b28f81b0787d9840e9dc9c882fb5406b1dcd5",
+      "package": "org.apache.commons.lang3.text.translate",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.StringEscapeUtilsTest::testLang720",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17b"
+      },
+      "finished_utc": "2026-11-27T03:25:31.954760+00:00"
+    },
+    {
+      "case": "Lang-54",
+      "project": "Lang",
+      "bug_id": "54",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "1e4d25c673cb7bbad68db18694d68aa86b62be1cf8741ca58966f9cc6a0ad812",
+      "revision_buggy": "77a3c20bc0f30ca44f30aadad7f8ef0bc2528d0b",
+      "revision_fixed": "75d931a3264b73caa9cdd7d3373375cc33008ddf",
+      "modified_classes": [
+        "org.apache.commons.lang.LocaleUtils"
+      ],
+      "started_utc": "2026-11-27T03:25:31.960606+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.LocaleUtils",
+      "source_relative": "src/java/org/apache/commons/lang/LocaleUtils.java",
+      "context_chars": 10871,
+      "source_sha256": "86d2b3595f15fbd7ab947268dfa0073c5fa8e2b4380886a0b934122ed81611a1",
+      "package": "org.apache.commons.lang",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.LocaleUtilsTest::testLang328",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54b"
+      },
+      "finished_utc": "2026-11-27T03:25:52.021753+00:00"
+    }
+  ],
+  "screening": [
+    {
+      "case": "Lang-30",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "038f4925a8a0ccc37f6047181984a5bee0eb6083f37090e5cbef1ab3cf1f55fa"
+    },
+    {
+      "case": "Lang-7",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "05710fd026e12eb0bcd9a9ba36376908aeb66a064df75967860394b8041b3cf3"
+    },
+    {
+      "case": "Lang-21",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "090dffe0dfccb60e860e6609876e797f6e7bb0f930948e23d4bfcb5f390f74d9"
+    },
+    {
+      "case": "Lang-64",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "10d21d1baa7374f712639f00a6534e42c73a99a8f0dc10b0a49bf36a6d42fb24"
+    },
+    {
+      "case": "Lang-17",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "1af5466e24751bcc13c3a67bf2723e2b9d15c53ce99e70fa45ccf1eae52548fc"
+    },
+    {
+      "case": "Lang-54",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "1e4d25c673cb7bbad68db18694d68aa86b62be1cf8741ca58966f9cc6a0ad812"
+    }
+  ],
+  "environment": {
+    "defects4j_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+    "java": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)",
+    "timezone": "America/Los_Angeles",
+    "checked_utc": "2026-11-27T03:25:52.079826+00:00"
+  }
+}

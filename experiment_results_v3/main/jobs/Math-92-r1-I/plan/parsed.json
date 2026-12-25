@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify addAndCheck for integer overflow",
+      "inputs": "x = Integer.MAX_VALUE, y = 1",
+      "oracle": "Throws ArithmeticException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify binomialCoefficient for standard case",
+      "inputs": "n = 5, k = 2",
+      "oracle": "Returns 10"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify binomialCoefficient for n < k boundary",
+      "inputs": "n = 2, k = 3",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify equals for double array comparison",
+      "inputs": "x = {1.0, Double.NaN}, y = {1.0, Double.NaN}",
+      "oracle": "Returns true"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify factorial for invalid input",
+      "inputs": "n = -1",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify gcd for zero inputs",
+      "inputs": "u = 0, v = 5",
+      "oracle": "Returns 5"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify indicator for negative double",
+      "inputs": "x = -5.5",
+      "oracle": "Returns -1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify lcm for standard inputs",
+      "inputs": "a = 4, b = 6",
+      "oracle": "Returns 12"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify mulAndCheck for overflow",
+      "inputs": "x = 2000000000, y = 2",
+      "oracle": "Throws ArithmeticException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify normalizeAngle within range",
+      "inputs": "a = Math.PI + 0.1, center = 0",
+      "oracle": "Returns approximately -Math.PI + 0.1"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify sign for zero float",
+      "inputs": "x = 0.0F",
+      "oracle": "Returns 0.0F"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify subAndCheck for long overflow",
+      "inputs": "a = Long.MIN_VALUE, b = 1",
+      "oracle": "Throws ArithmeticException"
+    }
+  ]
+}

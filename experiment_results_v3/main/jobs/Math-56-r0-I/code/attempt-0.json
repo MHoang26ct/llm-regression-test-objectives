@@ -1,0 +1,62 @@
+{
+  "attempt": 142,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:24:26.789823+00:00",
+  "input_token_estimate": 1985,
+  "max_output_tokens": 8585,
+  "reserved_cost_units": 53751,
+  "request_sha256": "1fd472d68a47059cecc34aa928b323c8c739e9dbeb9dfa41c137e7b5093d4932",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.util; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.exception.DimensionMismatchException; import org.apache.commons.math.exception.OutOfRangeException; import org.apache.commons.math.exception.NotStrictlyPositiveException; public class GeneratedRegressionTest { @Test public void testTotalSize() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); Assert.assertEquals(6, mc.getSize()); } @Test public void testGetCountConversion() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); Assert.assertEquals(4, mc.getCount(1, 1)); } @Test public void testGetCountsConversion() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); int[] expected = {1, 1}; Assert.assertArrayEquals(expected, mc.getCounts(4)); } @Test(expected = OutOfRangeException.class) public void testNegativeIndexException() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); mc.getCounts(-1); } @Test(expected = OutOfRangeException.class) public void testIndexOutOfBoundsException() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); mc.getCounts(6); } @Test(expected = DimensionMismatchException.class) public void testDimensionMismatchException() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); mc.getCount(1); } @Test(expected = OutOfRangeException.class) public void testCoordinateOutOfBoundsException() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 3); mc.getCount(0, 5); } @Test public void testIteratorTraversal() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 2); MultidimensionalCounter.Iterator it = mc.iterator(); it.next(); it.next(); Assert.assertEquals(1, it.getCount()); Assert.assertArrayEquals(new int[]{0, 1}, it.getCounts()); } @Test(expected = NotStrictlyPositiveException.class) public void testNonPositiveDimensionSize() { new MultidimensionalCounter(2, 0); } @Test public void testGetDimension() { MultidimensionalCounter mc = new MultidimensionalCounter(5, 4, 3); Assert.assertEquals(3, mc.getDimension()); } @Test public void testGetSizesImmutability() { int[] s = {2, 3}; MultidimensionalCounter mc = new MultidimensionalCounter(s); s[0] = 99; Assert.assertArrayEquals(new int[]{2, 3}, mc.getSizes()); } @Test public void testToString() { MultidimensionalCounter mc = new MultidimensionalCounter(2, 2); Assert.assertEquals(\\\"[0][0]\\\", mc.toString()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNQBIfmvH1AFquSyDKW2Opae59jbvnQCw/G8v30DMHSUgCplIUcaxDCPhZ62A7km4AH1Q8sD22TGM2oVJl67BbIRixbtvRZeEHhfu1hdDiw+HrWQQvKUY4xNPqDv68NJ7mvgTRqRPClVIAKyuc5xCiq1tB+lehQqu1ySXLE1e5aVXU6zBjiWAzd4i1XIRIkUSiHyLNBSIyKhhWhBohkUY+k7w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1985,
+        "candidatesTokenCount": 631,
+        "totalTokenCount": 2616,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1985
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "-wUJa-qoEtjY9tMPl5nY-QU"
+    }
+  },
+  "latency_seconds": 2.5793570830001045,
+  "finished_utc": "2026-11-27T04:24:29.372795+00:00",
+  "usage": {
+    "promptTokenCount": 1985,
+    "candidatesTokenCount": 631,
+    "totalTokenCount": 2616,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1985
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5771,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

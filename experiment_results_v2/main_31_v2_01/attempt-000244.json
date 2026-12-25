@@ -1,0 +1,109 @@
+{
+  "call": 244,
+  "job_id": "job-000193",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R02_PetAgeValidation: Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:52:45.240592+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R02_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Verify that a valid birth date in the past is accepted.\\\",\\n      \\\"expected_outcome\\\": \\\"200\\\",\\n      \\\"evidence\\\": \\\"Valid dates are accepted (200)\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R02_02\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Verify that a null birth date is rejected.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"null, future, or age \\u003e 30 years are rejected (400)\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R02_03\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Verify that a birth date in the future is rejected.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"cannot be in the future relative to today\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R02_04\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Verify that a pet age exceeding 30 years is rejected.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"pet age cannot exceed 30 years\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRMmMGrktUWP0gHln7woUXtBuENfPCRobBZpxz8RK4h1S5PoQjbTsmfB84IPA0vG8+NlurF4MMPgYM730zwMFUe9HcqGINlQ075fAE6ISqoieJyCnuq0qIzlsRZf7YsPiexsUnKOI0VICis5dZMluJ2g9EURBUGwyazSgddJivRYmEfGcQ/3EHQ=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 324,\n    \"candidatesTokenCount\": 312,\n    \"totalTokenCount\": 636,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 324\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"EMT_apDeDIes0-kP9oiziA4\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.1254266250000455,
+  "usage": {
+    "promptTokenCount": 324,
+    "candidatesTokenCount": 312,
+    "totalTokenCount": 636,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 324
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R02_01",
+        "technique": "EP",
+        "description": "Verify that a valid birth date in the past is accepted.",
+        "expected_outcome": "200",
+        "evidence": "Valid dates are accepted (200)"
+      },
+      {
+        "id": "R02_02",
+        "technique": "EP",
+        "description": "Verify that a null birth date is rejected.",
+        "expected_outcome": "400",
+        "evidence": "null, future, or age > 30 years are rejected (400)"
+      },
+      {
+        "id": "R02_03",
+        "technique": "BVA",
+        "description": "Verify that a birth date in the future is rejected.",
+        "expected_outcome": "400",
+        "evidence": "cannot be in the future relative to today"
+      },
+      {
+        "id": "R02_04",
+        "technique": "BVA",
+        "description": "Verify that a pet age exceeding 30 years is rejected.",
+        "expected_outcome": "400",
+        "evidence": "pet age cannot exceed 30 years"
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

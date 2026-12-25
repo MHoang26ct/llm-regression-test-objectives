@@ -1,0 +1,62 @@
+{
+  "attempt": 40,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:01:02.481747+00:00",
+  "input_token_estimate": 3960,
+  "max_output_tokens": 7820,
+  "reserved_cost_units": 51136,
+  "request_sha256": "a4a962f7b7746216d8fbb61ece05ebd67d1d8fafb7be6986b38e86834ea774fc",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.optimization.linear; import org.apache.commons.math.linear.ArrayRealVector; import org.apache.commons.math.optimization.GoalType; import org.junit.Assert; import org.junit.Test; import java.util.ArrayList; import java.util.Collection; import java.util.List; public class GeneratedRegressionTest { @Test public void testTableauDimensions() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{2, 3}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.LEQ, 5)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertEquals(5, st.getWidth()); Assert.assertEquals(2, st.getHeight()); } @Test public void testUnrestrictedVariablesTableau() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1}, Relationship.LEQ, 1)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, false, 1e-6); Assert.assertTrue(st.getWidth() > 4); } @Test public void testNormalization() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.GEQ, -5)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); List<LinearConstraint> normalized = st.getNormalizedConstraints(); Assert.assertEquals(Relationship.LEQ, normalized.get(0).getRelationship()); Assert.assertEquals(5, normalized.get(0).getValue(), 1e-6); } @Test public void testArtificialVariablesCount() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1, 1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.EQ, 2)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertEquals(1, st.getNumArtificialVariables()); } @Test public void testTwoPhaseInitialization() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1, 1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.EQ, 1)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertEquals(2, st.getNumObjectiveFunctions()); } @Test public void testEquals() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); SimplexTableau st1 = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); SimplexTableau st2 = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertEquals(st1, st2); } @Test public void testSubtractRow() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); st.setEntry(0, 0, 1); st.setEntry(0, 1, 2); st.setEntry(1, 0, 1); st.setEntry(1, 1, 1); st.subtractRow(0, 1, 1.0); Assert.assertEquals(0, st.getEntry(0, 0), 1e-6); Assert.assertEquals(1, st.getEntry(0, 1), 1e-6); } @Test public void testDivideRow() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); st.setEntry(0, 0, 2); st.divideRow(0, 2.0); Assert.assertEquals(1, st.getEntry(0, 0), 1e-6); } @Test public void testOriginalNumDecisionVariables() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, false, 1e-6); Assert.assertEquals(1, st.getOriginalNumDecisionVariables()); } @Test public void testDiscardArtificialVariables() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1, 1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 1}, Relationship.EQ, 1)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); int oldWidth = st.getWidth(); st.discardArtificialVariables(); Assert.assertEquals(0, st.getNumArtificialVariables()); Assert.assertTrue(st.getWidth() < oldWidth); } @Test public void testBasicRowMultipleEntries() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1, 1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); constraints.add(new LinearConstraint(new double[]{1, 0}, Relationship.LEQ, 1)); constraints.add(new LinearConstraint(new double[]{1, 0}, Relationship.LEQ, 1)); SimplexTableau st = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertNull(st.getClass().getDeclaredMethod(\\\"getBasicRow\\\", int.class).invoke(st, st.getNumObjectiveFunctions())); } @Test public void testHashCode() { LinearObjectiveFunction f = new LinearObjectiveFunction(new double[]{1}, 0); Collection<LinearConstraint> constraints = new ArrayList<>(); SimplexTableau st1 = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); SimplexTableau st2 = new SimplexTableau(f, constraints, GoalType.MAXIMIZE, true, 1e-6); Assert.assertEquals(st1.hashCode(), st2.hashCode()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNj/uuetylJ8CXFjX2IuOPe7tBNj9VD+vL9J4XsHXKa3tQbicTy9kil1AZt4U3Ha547a8lNoncFXSElmGHc6Ox6pdpN9OZ2pZEhz1xMDK5YFiPRZwc/+fmRAoqlB+xveV0jeXIzpX/JBK3bI2vF1TUTDljpDn2BkXtL1OJwWblNno1TPQ4nFtPGLvxKajMWQoV9ZTo9l6FVaYESZZCs55eDnA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3960,
+        "candidatesTokenCount": 1570,
+        "totalTokenCount": 5530,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3960
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "gAAJa4P3AorZ9tMPodrJmQY"
+    }
+  },
+  "latency_seconds": 6.96999329099998,
+  "finished_utc": "2026-11-27T04:01:09.453559+00:00",
+  "usage": {
+    "promptTokenCount": 3960,
+    "candidatesTokenCount": 1570,
+    "totalTokenCount": 5530,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3960
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 13380,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

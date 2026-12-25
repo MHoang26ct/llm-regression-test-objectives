@@ -1,0 +1,62 @@
+{
+  "attempt": 372,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:05:58.387388+00:00",
+  "input_token_estimate": 2123,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9579,
+  "request_sha256": "b3ef76cd94394faf720914603a3bb3ea41d96e16d5a54b89541c97613448a593",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test ParameterGuesser with less than 3 observations\",\n      \"inputs\": \"new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1)}\",\n      \"oracle\": \"Expect NumberIsTooSmallException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test ParameterGuesser with null input array\",\n      \"inputs\": \"null\",\n      \"oracle\": \"Expect NullArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test ParameterGuesser basicGuess logic with simple Gaussian data\",\n      \"inputs\": \"new WeightedObservedPoint[]{new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 0.5)}\",\n      \"oracle\": \"Verify returned parameters array has 3 elements, index 1 (mean) is close to 0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test findMaxY logic on points with distinct peaks\",\n      \"inputs\": \"points with Y values: {1.0, 5.0, 2.0}\",\n      \"oracle\": \"Verify index returned is 1\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test interpolateXAtY functionality for linear interpolation\",\n      \"inputs\": \"points: {(0,0), (2,2)}, target Y = 1\",\n      \"oracle\": \"Verify X returned is 1.0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test isBetween logic for values within boundary\",\n      \"inputs\": \"value=0.5, boundary1=0.0, boundary2=1.0\",\n      \"oracle\": \"Verify returns true\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test isBetween logic for values outside boundary\",\n      \"inputs\": \"value=2.0, boundary1=0.0, boundary2=1.0\",\n      \"oracle\": \"Verify returns false\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test ParameterGuesser sort order (comparator)\",\n      \"inputs\": \"points in unsorted order: {(2,0), (1,0), (0,0)}\",\n      \"oracle\": \"Verify sorted order is {(0,0), (1,0), (2,0)}\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test GaussianFitter fit() execution triggers ParameterGuesser\",\n      \"inputs\": \"GaussianFitter instance with valid observations\",\n      \"oracle\": \"Verify fit() returns a double array of size 3 without throwing exception\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test getInterpolationPointsForY with Y out of range\",\n      \"inputs\": \"points with Y in [0, 1], request Y=5\",\n      \"oracle\": \"Expect OutOfRangeException\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test interpolateXAtY with exact Y match\",\n      \"inputs\": \"points: {(0,0), (2,2)}, target Y = 2\",\n      \"oracle\": \"Verify returned X is 2.0\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test ParameterGuesser clone consistency\",\n      \"inputs\": \"observations array\",\n      \"oracle\": \"Verify guess() returns a different array instance than internal parameters\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3utwupXjD7tH3ODm4LPBhuc8cJpsSEaKz69BMqPi8EM3I019Gaii7FG9Pi5iktWEfwL7lpJRNKmq2vbTmqML0va+su0oeOig6k7fkoXOuY2natOHoEsnfVMPlG7smGShp1alIwFaHFhRCslKoxdIV3c8JmJ3xAbIf8FHINMIMHoJWH6z6iYhFRoU4e0wP1NgnJsgZye/mDbV3P5yrD/MQKMGA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2123,
+        "candidatesTokenCount": 885,
+        "totalTokenCount": 3008,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2123
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "tw8Ja4irL5n-1e8P94SbMA"
+    }
+  },
+  "latency_seconds": 4.640529125000285,
+  "finished_utc": "2026-11-27T05:06:03.028511+00:00",
+  "usage": {
+    "promptTokenCount": 2123,
+    "candidatesTokenCount": 885,
+    "totalTokenCount": 3008,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2123
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7433,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

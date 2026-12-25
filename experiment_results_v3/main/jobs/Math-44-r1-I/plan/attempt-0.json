@@ -1,0 +1,62 @@
+{
+  "attempt": 326,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:37.153333+00:00",
+  "input_token_estimate": 2547,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10003,
+  "request_sha256": "d01f1f43ea6b957ad36d6a1a123b9cad357b44c62afea7f74da3eeca39875a6f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getName returns the name passed to the constructor\",\n      \"inputs\": \"new MockIntegrator('TestIntegrator')\",\n      \"oracle\": \"getName() equals 'TestIntegrator'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify clearStepHandlers removes all registered handlers\",\n      \"inputs\": \"addStepHandler(mockHandler); clearStepHandlers();\",\n      \"oracle\": \"getStepHandlers() is empty\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify max evaluations are set correctly\",\n      \"inputs\": \"setMaxEvaluations(100)\",\n      \"oracle\": \"getMaxEvaluations() returns 100\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify evaluations count is reset\",\n      \"inputs\": \"computeDerivatives() called once; resetEvaluations();\",\n      \"oracle\": \"getEvaluations() returns 0\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify integration throws DimensionMismatchException for invalid y0 length\",\n      \"inputs\": \"integrate(equations, t0, y0_invalid, t, y)\",\n      \"oracle\": \"throws DimensionMismatchException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify integration throws DimensionMismatchException for invalid result y length\",\n      \"inputs\": \"integrate(equations, t0, y0, t, y_invalid)\",\n      \"oracle\": \"throws DimensionMismatchException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify clearEventHandlers removes all registered event states\",\n      \"inputs\": \"addEventHandler(mockHandler, 1.0, 1e-6, 100); clearEventHandlers();\",\n      \"oracle\": \"getEventHandlers() is empty\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify sanityChecks throws NumberIsTooSmallException for very small interval\",\n      \"inputs\": \"sanityChecks(equations, t_very_close_to_t0)\",\n      \"oracle\": \"throws NumberIsTooSmallException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify event handlers are retrieved correctly\",\n      \"inputs\": \"addEventHandler(handler1, ...); addEventHandler(handler2, ...);\",\n      \"oracle\": \"getEventHandlers() contains handler1 and handler2\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify step handlers are retrieved correctly\",\n      \"inputs\": \"addStepHandler(handler1); addStepHandler(handler2);\",\n      \"oracle\": \"getStepHandlers() contains handler1 and handler2\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify negative max evaluations sets count to Integer.MAX_VALUE\",\n      \"inputs\": \"setMaxEvaluations(-1)\",\n      \"oracle\": \"getMaxEvaluations() returns Integer.MAX_VALUE\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify computeDerivatives increments evaluation count\",\n      \"inputs\": \"setEquations(exp); computeDerivatives(0, y, yDot);\",\n      \"oracle\": \"getEvaluations() returns 1\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3t4vmj/7Z72Dp8PPrjfbQ8tcj5hMBXSt4EcHAV6VzAHqGQFKoQJzkZI7IRFapNE7ddrbWVICR/3lcuLXGhjVI1MHlC7AhXsbVyxRFClRw0Pzmo7SkpZk0a7Q4kheMCYcwkTrx40yOaSHoIdKIl+MaqcfNQuBSiujGn9+BK96uAkQjEYZ9DfF2IhJclwzTYEFHDxprg3FvlmKPBXZN6x/k/G1g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2547,
+        "candidatesTokenCount": 796,
+        "totalTokenCount": 3343,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2547
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "wQ0Ja43zKcL81e8P4Je24QI"
+    }
+  },
+  "latency_seconds": 6.182756125000196,
+  "finished_utc": "2026-11-27T04:57:43.340928+00:00",
+  "usage": {
+    "promptTokenCount": 2547,
+    "candidatesTokenCount": 796,
+    "totalTokenCount": 3343,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2547
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7323,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

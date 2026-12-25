@@ -1,0 +1,14 @@
+{
+  "case": "Math-44",
+  "suite_sha256": "8e8cac6fd7c150bb20d05a90e384e9f2007366a96a4d1dadbe5ee0e846b14330",
+  "started_utc": "2026-11-27T04:57:55.232522+00:00",
+  "stability_repeats": 3,
+  "classification": "compile_failure_fixed",
+  "fixed": [],
+  "buggy": [],
+  "fixed_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44f/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "finished_utc": "2026-11-27T04:57:55.607779+00:00"
+}

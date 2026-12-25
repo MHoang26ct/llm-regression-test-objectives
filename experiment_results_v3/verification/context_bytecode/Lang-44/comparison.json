@@ -1,0 +1,18 @@
+{
+  "case": "Lang-44",
+  "raw_sha256": "272996004527abf30fd13fa3556728956bac7542db8201e8792b713fd4cb29e1",
+  "sanitized_sha256": "b91b4ad06c6199aa25463b8f2b58ea0962b524614f93483c2476346886ca9575",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang/NumberUtils.class": "ef6b7862b4140e10cbe4a6794159ac4c7b31fc95c7bac4abac424ab5ff58a128"
+    },
+    "sanitized": {
+      "org/apache/commons/lang/NumberUtils.class": "7bf7ff2386ef0d6a8cb90340f58ab0d1ebafa655164348c31bfd42eb162b33a7"
+    }
+  },
+  "identical_bytecode": false
+}

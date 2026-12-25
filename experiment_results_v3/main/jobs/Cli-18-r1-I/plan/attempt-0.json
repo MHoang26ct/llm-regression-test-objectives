@@ -1,0 +1,62 @@
+{
+  "attempt": 208,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:35:17.890200+00:00",
+  "input_token_estimate": 1212,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8668,
+  "request_sha256": "872381dabee8b860462000934057addc8bdc52ee29607eaf97bbe79b117f31e3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test flattening of long options with equals sign\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"--file=test.txt\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"--file\\\", \\\"test.txt\\\"]\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test flattening of single dash argument\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"-\\\"]\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test flattening of short option known to the parser\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"desc\\\"); String[] args = {\\\"-a\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"-a\\\"]\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test burstToken with combined short options without arguments\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", false, \\\"b\\\"); String[] args = {\\\"-ab\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"-a\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test burstToken with argument attached to last short option\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", true, \\\"b\\\"); String[] args = {\\\"-abvalue\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"-a\\\", \\\"-b\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test stopAtNonOption behavior when encountering non-option\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"non-option\\\", \\\"-a\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"--\\\", \\\"non-option\\\", \\\"-a\\\"]\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test flattening of unrecognized short option with stopAtNonOption enabled\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-z\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"--\\\", \\\"-z\\\"]\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test flattening of long option without equals sign\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"--long\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"--long\\\"]\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test that stopAtNonOption false allows processing of non-options as tokens\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"arg1\\\", \\\"arg2\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The output array should contain [\\\"arg1\\\", \\\"arg2\\\"]\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test burstToken behavior for unknown short option when stopAtNonOption is true\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-x\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The output array should contain [\\\"--\\\", \\\"-x\\\"]\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROpNFhJZQx1FXwlF1N9jOC1AxNZwBXybhoJxe+4VVLg1s3TnjOWVPxVwIHykW5yf1zMgd/hG3UyOlpmXSBJzDhHDqjxdIeEC6esOqYYy/Bs9o/vJbC+WvAEhrlRDdg9zNeKm8+gudlPEmqYQhFON8iYoTJug1X1c9zuHNZUdF6BWZYs+LuXecoOWHipOGQzy5txeXrIsY9w8yudfYAKn7d4LQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1212,
+        "candidatesTokenCount": 1044,
+        "totalTokenCount": 2256,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1212
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "hggJa6TaDOnZ9tMPg_X5gAo"
+    }
+  },
+  "latency_seconds": 3.060308499999792,
+  "finished_utc": "2026-11-27T04:35:20.960764+00:00",
+  "usage": {
+    "promptTokenCount": 1212,
+    "candidatesTokenCount": 1044,
+    "totalTokenCount": 2256,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1212
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7476,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

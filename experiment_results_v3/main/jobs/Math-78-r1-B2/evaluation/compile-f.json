@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f",
+  "returncode": 1,
+  "timeout": false,
+  "duration_seconds": 0.4040999579999607,
+  "stdout": "",
+  "stderr": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/e40f1063d20ead0289b2/f/GeneratedRegressionTest.java:1: error: MockInterpolator is not abstract and does not override abstract method copy() in StepInterpolator\npackage org.apache.commons.math.ode.events;import org.junit.Assert;import org.junit.Test;import org.apache.commons.math.ode.DerivativeException;import org.apache.commons.math.ode.sampling.StepInterpolator;public class GeneratedRegressionTest {private static class DummyHandler implements EventHandler {public double g(double t, double[] y) {return t - 2.0;}public int eventOccurred(double t, double[] y, boolean increasing) {return CONTINUE;}public void resetState(double t, double[] y) {}public void resetDerivates(double t, double[] y) {}}private static class MockInterpolator implements StepInterpolator {private double currentTime;private boolean forward;public MockInterpolator(double currentTime, boolean forward) {this.currentTime = currentTime;this.forward = forward;}public double getCurrentTime() {return currentTime;}public double getPreviousTime() {return 0.0;}public double getInterpolatedTime() {return 0.0;}public void setInterpolatedTime(double time) {}public double[] getInterpolatedState() {return new double[]{0.0};}public boolean isForward() {return forward;}public boolean isInterpolatedTimePastAndForward() {return false;}}@Test public void testConstructor() {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);Assert.assertEquals(1.0, state.getMaxCheckInterval(), 0.0);Assert.assertEquals(1e-6, state.getConvergence(), 0.0);Assert.assertEquals(100, state.getMaxIterationCount());}@Test public void testReinitializeBegin() throws EventException {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);state.reinitializeBegin(0.0, new double[]{0.0});Assert.assertEquals(Double.NaN, state.getEventTime(), 0.0);}@Test public void testEvaluateStepNoEvent() throws Exception {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);state.reinitializeBegin(0.0, new double[]{0.0});boolean found = state.evaluateStep(new MockInterpolator(1.0, true));Assert.assertFalse(found);}@Test public void testStopState() {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);Assert.assertFalse(state.stop());}@Test public void testResetStateNoEvent() throws EventException {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);Assert.assertFalse(state.reset(0.0, new double[]{0.0}));}@Test public void testStepAccepted() throws EventException {EventState state = new EventState(new DummyHandler(), 1.0, 1e-6, 100);state.stepAccepted(1.0, new double[]{0.0});Assert.assertFalse(state.stop());}}\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ^\n1 error\n",
+  "finished_utc": "2026-11-27T04:07:42.160099+00:00"
+}

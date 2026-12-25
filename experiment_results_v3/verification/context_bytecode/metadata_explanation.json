@@ -1,0 +1,73 @@
+{
+  "checked_utc": "2026-11-27T04:31:44.582008+00:00",
+  "exact_byte_identical_cases": 53,
+  "total_cases": 60,
+  "nonidentical_classfiles_inspected": 7,
+  "all_nonidentical_explained_by_diagnostics": true,
+  "normalization": [
+    "paths/timestamp/size/checksum headers",
+    "constant-pool reference indices",
+    "Deprecated attribute markers and Utf8 name",
+    "attribute counts",
+    "javap column padding"
+  ],
+  "limits": "Code/constants view retains whitespace except CP indices. Verbose padding is normalized separately. Diagnostic compiler-output agreement is not formal semantic equivalence.",
+  "records": [
+    {
+      "case": "Lang-65",
+      "classfile": "org/apache/commons/lang/time/DateUtils.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 4,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Lang-53",
+      "classfile": "org/apache/commons/lang/time/DateUtils.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 4,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Lang-44",
+      "classfile": "org/apache/commons/lang/NumberUtils.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 1,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Math-102",
+      "classfile": "org/apache/commons/math/stat/inference/ChiSquareTestImpl.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 1,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Cli-24",
+      "classfile": "org/apache/commons/cli/HelpFormatter.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 8,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Cli-28",
+      "classfile": "org/apache/commons/cli/Parser.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 1,
+      "sanitized_Deprecated_attribute_count": 0
+    },
+    {
+      "case": "Cli-8",
+      "classfile": "org/apache/commons/cli/HelpFormatter.class",
+      "declarations_instructions_and_constants_equal": true,
+      "verbose_equal_after_declared_normalization": true,
+      "raw_Deprecated_attribute_count": 8,
+      "sanitized_Deprecated_attribute_count": 0
+    }
+  ]
+}

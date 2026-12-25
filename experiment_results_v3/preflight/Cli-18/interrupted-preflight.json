@@ -1,0 +1,15 @@
+{
+  "case": "Cli-18",
+  "project": "Cli",
+  "bug_id": "18",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "4e071793859adf87882d804b391aa57bba00c840d8d598f0a71292f73b7e4bc3",
+  "revision_buggy": "9c5ce3501938cff01d78b7a1fff10a60abe9e0cf",
+  "revision_fixed": "c8606251c904dfaf5303f71b788e12f7fff15fab",
+  "modified_classes": [
+    "org.apache.commons.cli.PosixParser"
+  ],
+  "started_utc": "2026-11-27T03:37:30.584005+00:00",
+  "status": "started",
+  "max_context_chars": 40000
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor handles zero denominator by throwing ZeroException",
+      "inputs": "BigFraction(1, 0)",
+      "oracle": "Throws ZeroException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify constructor reduces fractions automatically",
+      "inputs": "BigFraction(2, 4)",
+      "oracle": "numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify add method for BigFraction",
+      "inputs": "BigFraction.ONE_THIRD.add(BigFraction.ONE_THIRD)",
+      "oracle": "result numerator is 2, denominator is 3"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify subtract method for BigFraction",
+      "inputs": "BigFraction.THREE_QUARTERS.subtract(BigFraction.ONE_QUARTER)",
+      "oracle": "result numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify multiply method for BigFraction",
+      "inputs": "BigFraction.ONE_HALF.multiply(BigFraction.ONE_THIRD)",
+      "oracle": "result numerator is 1, denominator is 6"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify divide method by another BigFraction",
+      "inputs": "BigFraction.ONE_HALF.divide(BigFraction.ONE_QUARTER)",
+      "oracle": "result numerator is 2, denominator is 1"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify absolute value for negative fraction",
+      "inputs": "new BigFraction(-1, 2).abs()",
+      "oracle": "numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify reciprocal method",
+      "inputs": "new BigFraction(2, 3).reciprocal()",
+      "oracle": "numerator is 3, denominator is 2"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify pow method with positive exponent",
+      "inputs": "new BigFraction(2, 3).pow(2)",
+      "oracle": "numerator is 4, denominator is 9"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify pow method with negative exponent",
+      "inputs": "new BigFraction(2, 3).pow(-1)",
+      "oracle": "numerator is 3, denominator is 2"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify equals method with different representations of same value",
+      "inputs": "new BigFraction(1, 2).equals(new BigFraction(2, 4))",
+      "oracle": "returns true"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify toString formatting",
+      "inputs": "new BigFraction(3, 4).toString()",
+      "oracle": "returns '3 / 4'"
+    }
+  ]
+}

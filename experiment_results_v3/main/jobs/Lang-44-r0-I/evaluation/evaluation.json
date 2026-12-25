@@ -1,0 +1,120 @@
+{
+  "case": "Lang-44",
+  "suite_sha256": "07eea7afdbcda46d875b925bdb6f4c956c77535ee5c8b5e6c5371fe456e80962",
+  "started_utc": "2026-11-27T04:22:38.045356+00:00",
+  "stability_repeats": 3,
+  "classification": "stable_no_detection",
+  "fixed": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11350504199981515,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11246037499995509,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11127629199995681,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "buggy": [
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11790237499985778,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.11396562499999163,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    },
+    {
+      "returncode": 0,
+      "timeout": false,
+      "duration_seconds": 0.1124319169998671,
+      "junit": {
+        "run_count": 12,
+        "failure_count": 0,
+        "ignore_count": 0,
+        "failures": []
+      }
+    }
+  ],
+  "fixed_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44f/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "buggy_classpath": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44b/target/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar"
+  ],
+  "coverage": {
+    "status": "ok",
+    "tool": "JaCoCo 0.8.13",
+    "scope": "focal class and nested classes",
+    "counters": {
+      "INSTRUCTION": {
+        "missed": 570,
+        "covered": 237
+      },
+      "BRANCH": {
+        "missed": 179,
+        "covered": 41
+      },
+      "LINE": {
+        "missed": 132,
+        "covered": 60
+      },
+      "COMPLEXITY": {
+        "missed": 114,
+        "covered": 16
+      },
+      "METHOD": {
+        "missed": 9,
+        "covered": 10
+      },
+      "CLASS": {
+        "missed": 0,
+        "covered": 1
+      }
+    },
+    "classfiles": [
+      "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44f/target/classes/org/apache/commons/lang/NumberUtils.class"
+    ]
+  },
+  "finished_utc": "2026-11-27T04:22:39.896535+00:00"
+}

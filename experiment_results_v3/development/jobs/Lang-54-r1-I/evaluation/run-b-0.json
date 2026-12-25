@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/7e549e3175226d073609/b/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+    "-Xmx512m",
+    "-Djava.awt.headless=true",
+    "-Duser.timezone=America/Los_Angeles",
+    "-Djava.io.tmpdir=/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/7e549e3175226d073609/b",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/7e549e3175226d073609/b/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-54b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "V3JUnitRunner",
+    "org.apache.commons.lang.GeneratedRegressionTest"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/7e549e3175226d073609/b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.14824712500000103,
+  "stdout": "V3_RESULT={\"run_count\":12,\"failure_count\":0,\"ignore_count\":0,\"failures\":[]}\n",
+  "stderr": "",
+  "finished_utc": "2026-11-27T03:35:35.679953+00:00"
+}

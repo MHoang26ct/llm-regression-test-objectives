@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "test",
+    "-t",
+    "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 3.7412523330000056,
+  "stdout": "Failing tests: 1\n  - org.apache.commons.math.stat.FrequencyTest::testAddNonComparable\n",
+  "stderr": "Running ant (compile.tests)................................................ OK\nRunning ant (run.dev.tests)................................................ OK\n",
+  "finished_utc": "2026-11-27T03:41:33.103392+00:00"
+}

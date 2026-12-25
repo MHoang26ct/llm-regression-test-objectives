@@ -1,0 +1,40 @@
+{
+  "case": "Lang-9",
+  "raw_sha256": "2953b483f14ebc42026ccdf99d69457fabfb9ce1e7b20fb3a6270cd2551d904c",
+  "sanitized_sha256": "99209cfcb39d0f34921c1d3d212ba88cafec52891c9b49700bc7120b39f40ffe",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+      "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+      "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+      "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+      "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+      "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+      "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+      "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+      "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+      "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+      "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+      "org/apache/commons/lang3/time/FastDateParser.class": "970e644127ffb8e9e0587dad2f2f85db4ced0308063db8aede33aa23bda56205"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/time/FastDateParser$1.class": "483daa346f0db773b99c4062a97cfd02c6b56f7201ca9d8c507c467909f1f8a9",
+      "org/apache/commons/lang3/time/FastDateParser$2.class": "26541e1772a80101899195f89d25323165d9b6f017260c990c4c242da7bba780",
+      "org/apache/commons/lang3/time/FastDateParser$3.class": "ba9c116cd876a55b99233e0eced6c2a0cff2d9894bfb784d5d4a8e9226776f23",
+      "org/apache/commons/lang3/time/FastDateParser$4.class": "c167b96e61c206f455ae0862e27c84cdb854a1e05cac89501a9360e0da1fe7b3",
+      "org/apache/commons/lang3/time/FastDateParser$5.class": "60f061c6c21c17e0b452d6316659535fb0cb4566c67683c6e07b024f5e713761",
+      "org/apache/commons/lang3/time/FastDateParser$CopyQuotedStrategy.class": "76e5e0c8eddb84940efe56c2be8bd57687aa307a8ee8278f035d1a1b5bb1e0bc",
+      "org/apache/commons/lang3/time/FastDateParser$KeyValue.class": "7d6dc6625a7617c06e7fcd0beb522e3dedcd5ac45d4d29d6f98d20d538a65cc2",
+      "org/apache/commons/lang3/time/FastDateParser$NumberStrategy.class": "a3a0a87cce1d0be78c6f2e4f4f3e6ee4c9aac3561776fb62473f240f9a73a295",
+      "org/apache/commons/lang3/time/FastDateParser$Strategy.class": "ad24a4059b8f4a9ffe1c88333ae7bab8d540dc03fd6296022c349471cbe5a69e",
+      "org/apache/commons/lang3/time/FastDateParser$TextStrategy.class": "a61cf5f4dc3859639eca3ea3f6fee9e3492c0d0323d0b154a2f24230fa62fa1c",
+      "org/apache/commons/lang3/time/FastDateParser$TimeZoneStrategy.class": "738f745cb064442843bb5cb4478f41d4aa69e4d76313fb39cae84e7afc672da5",
+      "org/apache/commons/lang3/time/FastDateParser.class": "970e644127ffb8e9e0587dad2f2f85db4ced0308063db8aede33aa23bda56205"
+    }
+  },
+  "identical_bytecode": true
+}

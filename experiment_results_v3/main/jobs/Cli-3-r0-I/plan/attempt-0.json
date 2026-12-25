@@ -1,0 +1,62 @@
+{
+  "attempt": 314,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:54:30.061043+00:00",
+  "input_token_estimate": 1205,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8661,
+  "request_sha256": "6c57d5a904f6a24fec3357fd4917f23f6c812905c58ebc0af9ecd64e89414e41",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify createValue returns the same string for PatternOptionBuilder.STRING_VALUE\",\n      \"inputs\": \"str='test', clazz=PatternOptionBuilder.STRING_VALUE\",\n      \"oracle\": \"result equals 'test'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify createNumber handles integer strings correctly\",\n      \"inputs\": \"str='123'\",\n      \"oracle\": \"result is Long with value 123\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify createNumber handles floating point strings correctly\",\n      \"inputs\": \"str='12.3'\",\n      \"oracle\": \"result is Double with value 12.3\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify createNumber returns null for invalid input\",\n      \"inputs\": \"str='abc'\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify createClass returns the correct class object\",\n      \"inputs\": \"str='java.lang.String'\",\n      \"oracle\": \"result equals String.class\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify createClass returns null for non-existent class\",\n      \"inputs\": \"str='NonExistentClass'\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify createURL creates a valid URL object\",\n      \"inputs\": \"str='http://example.com'\",\n      \"oracle\": \"result is instance of URL and matches 'http://example.com'\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify createURL returns null for malformed URL\",\n      \"inputs\": \"str='not-a-url'\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify createFile returns a File object\",\n      \"inputs\": \"str='test.txt'\",\n      \"oracle\": \"result is instance of File and path is 'test.txt'\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify createDate always returns null as implemented\",\n      \"inputs\": \"str='2023-01-01'\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify createFiles returns null as implemented\",\n      \"inputs\": \"str='file1.txt,file2.txt'\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify createValue returns null for unsupported class type\",\n      \"inputs\": \"str='test', clazz=Object.class\",\n      \"oracle\": \"result is null\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tzCVADoIoGO78d/EwMW1hBjt/z9MHJNjhweDKhRI+gmVtrS4PxM50QEtCet4lfQQolXms4vIGl+jsvJ9KeQCU5VL7toQ9/udNPGytnh6sB5A9HGsssrgiZJfCxGMjXPrwvGzg+0tAy546j8UgSxZGO1N1eD5kiaLE4ZXmShvV5o2iOrGVevYsPWOStId8mqBnooHgI+BVShkX8hAvmFQEgNg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1205,
+        "candidatesTokenCount": 712,
+        "totalTokenCount": 1917,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1205
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Bg0Ja8uGH72-1e8PpL-K-Q0"
+    }
+  },
+  "latency_seconds": 2.7146022080000876,
+  "finished_utc": "2026-11-27T04:54:32.777402+00:00",
+  "usage": {
+    "promptTokenCount": 1205,
+    "candidatesTokenCount": 712,
+    "totalTokenCount": 1917,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1205
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5477,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,49 @@
+{
+  "case": "Lang-49",
+  "project": "Lang",
+  "bug_id": "49",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "cbf9c45a005ddb04251b6351bb462a7d4fdc76775b027bd58b7070547f185c92",
+  "revision_buggy": "dab1bdfc0fec1d45def7d4e4870dc207bd954686",
+  "revision_fixed": "673385b43d0d5783039242460ba1c12b3f1f4e92",
+  "modified_classes": [
+    "org.apache.commons.lang.math.Fraction"
+  ],
+  "started_utc": "2026-11-27T03:51:37.015486+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.math.Fraction",
+  "source_relative": "src/java/org/apache/commons/lang/math/Fraction.java",
+  "context_chars": 33927,
+  "source_sha256": "a7a9d23aec9d5ee6b4fcc064b95d29b79206e2503f4e0c8a8a191e0801836d90",
+  "package": "org.apache.commons.lang.math",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.math.FractionTest::testReduce",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.math.FractionTest::testReduce",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.math.FractionTest::testReduce",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.math.FractionTest::testReduce",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49b"
+  },
+  "finished_utc": "2026-11-27T03:51:56.944511+00:00"
+}

@@ -1,0 +1,61 @@
+{
+  "unit": "R03_PhoneValidation",
+  "repeat": 2,
+  "condition": "I",
+  "job_id": "job-000048",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R03_BVA_01",
+          "technique": "BVA",
+          "description": "Verify telephone number with exactly 10 digits",
+          "expected_outcome": "Accepted (200)",
+          "evidence": "between 10 and 11 digits"
+        },
+        {
+          "id": "R03_BVA_02",
+          "technique": "BVA",
+          "description": "Verify telephone number with exactly 11 digits",
+          "expected_outcome": "Accepted (200)",
+          "evidence": "between 10 and 11 digits"
+        },
+        {
+          "id": "R03_BVA_03",
+          "technique": "BVA",
+          "description": "Verify telephone number with 9 digits",
+          "expected_outcome": "Rejected with 400",
+          "evidence": "shorter than 10"
+        },
+        {
+          "id": "R03_BVA_04",
+          "technique": "BVA",
+          "description": "Verify telephone number with 12 digits",
+          "expected_outcome": "Rejected with 400",
+          "evidence": "longer than 11 digits"
+        },
+        {
+          "id": "R03_EP_01",
+          "technique": "EP",
+          "description": "Verify telephone number with non-digit characters",
+          "expected_outcome": "Rejected with 400",
+          "evidence": "Non-digits"
+        },
+        {
+          "id": "R03_EP_02",
+          "technique": "EP",
+          "description": "Verify empty or null telephone string",
+          "expected_outcome": "Rejected with 400",
+          "evidence": "null/blank strings"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000066.json"
+  },
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000068.json"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test HashCodeBuilder constructor with invalid even initial value",
+      "inputs": "initialValue=2, multiplierValue=3",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R2",
+      "goal": "Test HashCodeBuilder constructor with invalid zero multiplier",
+      "inputs": "initialValue=3, multiplierValue=0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify HashCodeBuilder appends basic primitive types correctly",
+      "inputs": "int val1=5, int val2=10, initial=17, multiplier=37",
+      "oracle": "toHashCode() returns 17*37+5, then (17*37+5)*37+10"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify HashCodeBuilder handles null array append",
+      "inputs": "int[] array=null, initial=17, multiplier=37",
+      "oracle": "toHashCode() returns 17*37"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify HashCodeBuilder handles int array append",
+      "inputs": "int[] array={1, 2}, initial=17, multiplier=37",
+      "oracle": "toHashCode() returns ((17*37+1)*37+2)"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify HashCodeBuilder appends boolean correctly",
+      "inputs": "boolean val=true, initial=17, multiplier=37",
+      "oracle": "toHashCode() returns 17*37+0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify reflectionHashCode throws exception on null input",
+      "inputs": "Object obj=null",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify reflectionHashCode processes fields of an object",
+      "inputs": "class Test { int a = 5; }",
+      "oracle": "reflectionHashCode(new Test()) returns 17*37+5"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify reflectionHashCode excludes specified fields",
+      "inputs": "class Test { int a = 5; int b = 10; }, excludeFields={\"a\"}",
+      "oracle": "reflectionHashCode(new Test(), excludeFields) returns 17*37+10"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify HashCodeBuilder handles double array correctly",
+      "inputs": "double[] array={1.0}, initial=17, multiplier=37",
+      "oracle": "toHashCode() returns 17*37 + (int)Double.doubleToLongBits(1.0) ^ ((int)Double.doubleToLongBits(1.0) >> 32)"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify append(Object) handles nested array correctly",
+      "inputs": "Object[] arr = {new int[]{1}}",
+      "oracle": "toHashCode() results in correct hash of nested array"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify appendSuper behaves correctly",
+      "inputs": "initial=17, multiplier=37, superHash=100",
+      "oracle": "toHashCode() returns 17*37+100"
+    }
+  ]
+}

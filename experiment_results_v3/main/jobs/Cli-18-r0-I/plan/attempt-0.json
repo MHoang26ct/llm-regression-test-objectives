@@ -1,0 +1,62 @@
+{
+  "attempt": 78,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:11:30.286948+00:00",
+  "input_token_estimate": 1212,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8668,
+  "request_sha256": "872381dabee8b860462000934057addc8bdc52ee29607eaf97bbe79b117f31e3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test flattening of long options with equals sign\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"--foo=bar\\\"}\",\n      \"oracle\": \"result should be [\\\"--foo\\\", \\\"bar\\\"]\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test flattening of long options without equals sign\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"--foo\\\"}\",\n      \"oracle\": \"result should be [\\\"--foo\\\"]\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test flattening of single dash argument\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"-\\\"}\",\n      \"oracle\": \"result should be [\\\"-\\\"]\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test simple option token processing\",\n      \"inputs\": \"options = new Options().addOption(\\\"a\\\", false, \\\"\\\"), args = new String[]{\\\"-a\\\"}\",\n      \"oracle\": \"result should be [\\\"-a\\\"]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test bursting of short options\",\n      \"inputs\": \"options = new Options().addOption(\\\"a\\\", false, \\\"\\\").addOption(\\\"b\\\", false, \\\"\\\"), args = new String[]{\\\"-ab\\\"}\",\n      \"oracle\": \"result should be [\\\"-a\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test stopAtNonOption with unknown option\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"-x\\\"}, stopAtNonOption = true\",\n      \"oracle\": \"result should be [\\\"-x\\\"] and eatTheRest should be true\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test processing of argument for an option\",\n      \"inputs\": \"options = new Options().addOption(\\\"a\\\", true, \\\"\\\"), args = new String[]{\\\"-a\\\", \\\"value\\\"}\",\n      \"oracle\": \"result should be [\\\"-a\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test stopAtNonOption prevents further parsing of positional arguments\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"arg1\\\", \\\"arg2\\\"}, stopAtNonOption = true\",\n      \"oracle\": \"result should be [\\\"--\\\", \\\"arg1\\\", \\\"--\\\", \\\"arg2\\\"]\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test that unknown long options are treated as tokens\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"--unknown\\\"}\",\n      \"oracle\": \"result should be [\\\"--unknown\\\"]\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test burst token behavior when option requires argument\",\n      \"inputs\": \"options = new Options().addOption(\\\"a\\\", true, \\\"\\\"), args = new String[]{\\\"-avalue\\\"}\",\n      \"oracle\": \"result should be [\\\"-a\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test empty arguments array\",\n      \"inputs\": \"options = new Options(), args = new String[]{}\",\n      \"oracle\": \"result should be []\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test that stopAtNonOption false allows mixed arguments\",\n      \"inputs\": \"options = new Options(), args = new String[]{\\\"arg1\\\", \\\"-a\\\"}, stopAtNonOption = false\",\n      \"oracle\": \"result should be [\\\"arg1\\\", \\\"-a\\\"]\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPuG1/u0WENTi8yQvLIKsb2xO206uAYYSJ2GeKtx6YY20H+9LP/ecxKlsAmBsEbP5kPO2x7V4XgwQ9PGa5WV5TUVRKAJ/BG4uBXP8whDpIcyyc9+H2AF7vYu/W6KWJlDmGZaTnZ7ywxYHrjzocD37QK5SbVSgGZCZwumvhTIbSsoNb85+XSAk3lT3IZ6wqQdFmIVa0kur4gAj7TNyKcRnKGHw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1212,
+        "candidatesTokenCount": 914,
+        "totalTokenCount": 2126,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1212
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "8wIJa5L1MdjY9tMP-IrVwQ0"
+    }
+  },
+  "latency_seconds": 9.510355957999991,
+  "finished_utc": "2026-11-27T04:11:39.805545+00:00",
+  "usage": {
+    "promptTokenCount": 1212,
+    "candidatesTokenCount": 914,
+    "totalTokenCount": 2126,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1212
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6696,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

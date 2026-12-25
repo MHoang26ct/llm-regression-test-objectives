@@ -1,0 +1,50 @@
+{
+  "created_utc": "2026-12-01T14:02:40.004651+00:00",
+  "source_summary_sha256": "e4f61254587d3c2722a74cb61436b0e9aefe01dc58be7c47b19a2b1ad26fe800",
+  "source_supplement_sha256": "3e4c71076f8beddfd44bbd57372e09c06eacbfb14cdfb550aa9f8e4cdb5b9ec2",
+  "manuscript_sha256": "53908b5780e89732174b68ff8f6ab1da2ad214f8a7cc2b67d174bff11556cf81",
+  "scheduled_jobs": 240,
+  "B2_detections": 12,
+  "I_detections": 7,
+  "effect_percentage_points": -4.166666666666666,
+  "ci95_percentage_points": "[-11.11, +1.46]",
+  "conservative95_percentage_points": "[-51.65, +43.31]",
+  "decision": "insufficient_precision",
+  "audit_candidates": 19,
+  "audit_accepted": 19,
+  "audit_uncertain": 0,
+  "I_catalog_comment_issues": 111,
+  "required_numeric_fragments": [
+    [
+      "| Overall | 12/120 | 7/120 | 45/120 | 49/120 | -4.17 |",
+      "| Lang | 5/40 | 2/40 | 19/40 | 16/40 | -7.50 |",
+      "| Math | 4/40 | 1/40 | 14/40 | 16/40 | -7.50 |",
+      "| Cli | 3/40 | 4/40 | 12/40 | 17/40 | +2.50 |"
+    ],
+    [
+      "| Stable candidate | 12 | 7 |",
+      "| Compile failure, buggy | 1 | 2 |",
+      "| Compile failure, fixed | 18 | 25 |",
+      "| Fixed failing | 53 | 40 |",
+      "| Job budget/deadline | 4 | 3 |",
+      "| Parse/structure failure | 0 | 3 |",
+      "| Stable, no detection | 32 | 40 |"
+    ],
+    [
+      "| Lang | 47 | 20 | 14 |",
+      "| Math | 30 | 20 | 18 |",
+      "| Cli | 21 | 20 | 11 |"
+    ]
+  ],
+  "section_word_counts": {
+    "Abstract": 157,
+    "1. Introduction": 333,
+    "2. Related Work": 275,
+    "3. Study Design": 1160,
+    "4. Results": 940,
+    "5. Discussion and Threats to Validity": 397,
+    "6. Conclusion": 93,
+    "7. Artifact Availability and AI Disclosure": 132,
+    "References": 282
+  }
+}

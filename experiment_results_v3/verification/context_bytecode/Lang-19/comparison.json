@@ -1,0 +1,18 @@
+{
+  "case": "Lang-19",
+  "raw_sha256": "3748a4a7d3ebe7690a2fc25c9f0eb7afe953c7c02b9f3729596528dd0e9a3c24",
+  "sanitized_sha256": "0542ab969d3094aa36eff3bae8f85f4fba0d925da80dfdb886109e6a32171b6a",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "f5c74aa8a1c12351d18c3c961a90dcf249a49e0186b93199514e5fc3aca8350c"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/text/translate/NumericEntityUnescaper.class": "f5c74aa8a1c12351d18c3c961a90dcf249a49e0186b93199514e5fc3aca8350c"
+    }
+  },
+  "identical_bytecode": true
+}

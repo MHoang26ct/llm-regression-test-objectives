@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test flattening of long options with equals sign",
+      "inputs": "options = new Options(), args = new String[]{\"--foo=bar\"}",
+      "oracle": "result should be [\"--foo\", \"bar\"]"
+    },
+    {
+      "id": "R2",
+      "goal": "Test flattening of long options without equals sign",
+      "inputs": "options = new Options(), args = new String[]{\"--foo\"}",
+      "oracle": "result should be [\"--foo\"]"
+    },
+    {
+      "id": "R3",
+      "goal": "Test flattening of single dash argument",
+      "inputs": "options = new Options(), args = new String[]{\"-\"}",
+      "oracle": "result should be [\"-\"]"
+    },
+    {
+      "id": "R4",
+      "goal": "Test simple option token processing",
+      "inputs": "options = new Options().addOption(\"a\", false, \"\"), args = new String[]{\"-a\"}",
+      "oracle": "result should be [\"-a\"]"
+    },
+    {
+      "id": "R5",
+      "goal": "Test bursting of short options",
+      "inputs": "options = new Options().addOption(\"a\", false, \"\").addOption(\"b\", false, \"\"), args = new String[]{\"-ab\"}",
+      "oracle": "result should be [\"-a\", \"-b\"]"
+    },
+    {
+      "id": "R6",
+      "goal": "Test stopAtNonOption with unknown option",
+      "inputs": "options = new Options(), args = new String[]{\"-x\"}, stopAtNonOption = true",
+      "oracle": "result should be [\"-x\"] and eatTheRest should be true"
+    },
+    {
+      "id": "R7",
+      "goal": "Test processing of argument for an option",
+      "inputs": "options = new Options().addOption(\"a\", true, \"\"), args = new String[]{\"-a\", \"value\"}",
+      "oracle": "result should be [\"-a\", \"value\"]"
+    },
+    {
+      "id": "R8",
+      "goal": "Test stopAtNonOption prevents further parsing of positional arguments",
+      "inputs": "options = new Options(), args = new String[]{\"arg1\", \"arg2\"}, stopAtNonOption = true",
+      "oracle": "result should be [\"--\", \"arg1\", \"--\", \"arg2\"]"
+    },
+    {
+      "id": "R9",
+      "goal": "Test that unknown long options are treated as tokens",
+      "inputs": "options = new Options(), args = new String[]{\"--unknown\"}",
+      "oracle": "result should be [\"--unknown\"]"
+    },
+    {
+      "id": "R10",
+      "goal": "Test burst token behavior when option requires argument",
+      "inputs": "options = new Options().addOption(\"a\", true, \"\"), args = new String[]{\"-avalue\"}",
+      "oracle": "result should be [\"-a\", \"value\"]"
+    },
+    {
+      "id": "R11",
+      "goal": "Test empty arguments array",
+      "inputs": "options = new Options(), args = new String[]{}",
+      "oracle": "result should be []"
+    },
+    {
+      "id": "R12",
+      "goal": "Test that stopAtNonOption false allows mixed arguments",
+      "inputs": "options = new Options(), args = new String[]{\"arg1\", \"-a\"}, stopAtNonOption = false",
+      "oracle": "result should be [\"arg1\", \"-a\"]"
+    }
+  ]
+}

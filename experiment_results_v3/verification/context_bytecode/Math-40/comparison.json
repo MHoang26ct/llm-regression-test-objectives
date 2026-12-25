@@ -1,0 +1,20 @@
+{
+  "case": "Math-40",
+  "raw_sha256": "824a92b3640d849b49702e29c9e7e15f3b5d75898561c16c58c15a484d7c7221",
+  "sanitized_sha256": "5a56cd59c276804681abd3adc2d846b44c340775e3ecb330c7465d09b5471c8e",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver$1.class": "5897a9251b40c734ed825fee21302fc344f2d9e50f75e9144c998eb1097e7b81",
+      "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.class": "549d3adcaec12e37d5ca0488f5a2c2122af931575afe73c6a3ba97be288841cb"
+    },
+    "sanitized": {
+      "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver$1.class": "5897a9251b40c734ed825fee21302fc344f2d9e50f75e9144c998eb1097e7b81",
+      "org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.class": "549d3adcaec12e37d5ca0488f5a2c2122af931575afe73c6a3ba97be288841cb"
+    }
+  },
+  "identical_bytecode": true
+}

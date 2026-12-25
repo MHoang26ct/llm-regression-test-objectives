@@ -1,0 +1,62 @@
+{
+  "attempt": 62,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:04:44.702101+00:00",
+  "input_token_estimate": 4459,
+  "max_output_tokens": 5896,
+  "reserved_cost_units": 40091,
+  "request_sha256": "421e838645c691e1ce4b196ef39eec6e51324e0e83554fb61654bad619ac8690",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.time; import org.junit.Test; import org.junit.Assert; import java.util.TimeZone; public class GeneratedRegressionTest { @Test public void testFormatDurationHMS() { Assert.assertEquals(\\\"1:01:01.000\\\", DurationFormatUtils.formatDurationHMS(3661000L)); } @Test public void testFormatDurationPaddingEnabled() { Assert.assertEquals(\\\"1:05\\\", DurationFormatUtils.formatDuration(65000L, \\\"m:s\\\")); } @Test public void testFormatDurationPaddingDisabled() { Assert.assertEquals(\\\"1:5\\\", DurationFormatUtils.formatDuration(65000L, \\\"m:s\\\", false)); } @Test public void testFormatDurationISO() { Assert.assertEquals(\\\"P0Y0M0DT1H1M1.000S\\\", DurationFormatUtils.formatDurationISO(3661000L)); } @Test public void testFormatDurationWordsLeadingZeros() { Assert.assertEquals(\\\"1 minute 5 seconds\\\", DurationFormatUtils.formatDurationWords(65000L, true, false)); } @Test public void testFormatDurationWordsSingular() { Assert.assertEquals(\\\"0 days 0 hours 1 minute 1 second\\\", DurationFormatUtils.formatDurationWords(61000L, false, false)); } @Test public void testFormatPeriodShort() { Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatPeriod(0L, 86400000L, \\\"d\\\")); } @Test public void testFormatPeriodYears() { Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatPeriod(0L, 31536000000L, \\\"y\\\")); } @Test public void testFormatDurationLiterals() { Assert.assertEquals(\\\"seconds:1\\\", DurationFormatUtils.formatDuration(1000L, \\\"'seconds:'s\\\")); } @Test public void testFormatDurationMillisecondsAfterSeconds() { Assert.assertEquals(\\\"1.234\\\", DurationFormatUtils.formatDuration(1234L, \\\"s.S\\\")); } @Test public void testFormatPeriodMonths() { Assert.assertEquals(\\\"1\\\", DurationFormatUtils.formatPeriod(0L, 2592000000L, \\\"M\\\")); } @Test public void testFormatDurationZero() { Assert.assertEquals(\\\"0:0:0\\\", DurationFormatUtils.formatDuration(0L, \\\"H:m:s\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPSvLwSDtbwAOWX98sHFI+3AHq+Ls+GThrxWmDDppq1XdP3ALBJkg+TJvxUMEivAKQM94av2TPXNerKqUazVq2QguSWDH/1U6AtAcyS7DjSwIZ6EFgtrEfqaWkXcf3+RQG8pWWSN5Df/KY3w64mtC1KFbCmWnm/nn+tkg40qfQrLgTJYhWBFFgFHZOxRXIXFaXx/IYzs2sS9UjTzeeRo2HO/g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4459,
+        "candidatesTokenCount": 580,
+        "totalTokenCount": 5039,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4459
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "XgEJa77mFYyD2roP7KWU6AM"
+    }
+  },
+  "latency_seconds": 3.8991232500000024,
+  "finished_utc": "2026-11-27T04:04:48.602966+00:00",
+  "usage": {
+    "promptTokenCount": 4459,
+    "candidatesTokenCount": 580,
+    "totalTokenCount": 5039,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4459
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7939,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

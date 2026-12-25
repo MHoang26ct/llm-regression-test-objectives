@@ -1,0 +1,12 @@
+{
+  "http_status": 200,
+  "body": {
+    "totalTokens": 1964,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1964
+      }
+    ]
+  }
+}

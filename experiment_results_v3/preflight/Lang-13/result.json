@@ -1,0 +1,49 @@
+{
+  "case": "Lang-13",
+  "project": "Lang",
+  "bug_id": "13",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "862a3a429dab5c86e915faad8ab9d8170712bf5d1fee27be6048e95f41981a39",
+  "revision_buggy": "81797ed4402a982f90bd903c7437aeea4e3933f5",
+  "revision_fixed": "e9429c05e1a4797383fb405928088d2f8563ff97",
+  "modified_classes": [
+    "org.apache.commons.lang3.SerializationUtils"
+  ],
+  "started_utc": "2026-11-27T03:42:57.170208+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.SerializationUtils",
+  "source_relative": "src/main/java/org/apache/commons/lang3/SerializationUtils.java",
+  "context_chars": 10915,
+  "source_sha256": "4d8bfe8036574c59b75154f47e216345062eeff361d04421e7164c467440a85f",
+  "package": "org.apache.commons.lang3",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13b"
+  },
+  "finished_utc": "2026-11-27T03:43:18.513673+00:00"
+}

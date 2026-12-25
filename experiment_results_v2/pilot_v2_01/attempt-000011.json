@@ -1,0 +1,123 @@
+{
+  "call": 11,
+  "job_id": "job-000006",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R04_CreditApproval: Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.\nGenerate a comprehensive functional test suite. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"decision\": {\"enum\": [\"APPROVED_TIER_1\", \"APPROVED_TIER_2\", \"MANUAL_REVIEW\", \"REJECTED\"]}, \"interestRate\": {\"enum\": [0, 4.5, 6.5]}}, \"required\": [\"decision\", \"interestRate\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"creditScore\": {\"maximum\": 850, \"minimum\": 300, \"type\": \"integer\"}, \"debtToIncome\": {\"maximum\": 1, \"minimum\": 0, \"type\": \"number\"}, \"employmentYears\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"creditScore\", \"debtToIncome\", \"employmentYears\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R04_CreditApproval\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R04_CreditApproval"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "creditScore": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 850
+                },
+                "debtToIncome": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "employmentYears": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "creditScore",
+                "debtToIncome",
+                "employmentYears"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "APPROVED_TIER_1",
+                    "APPROVED_TIER_2",
+                    "MANUAL_REVIEW",
+                    "REJECTED"
+                  ]
+                },
+                "interestRate": {
+                  "enum": [
+                    0,
+                    4.5,
+                    6.5
+                  ]
+                }
+              },
+              "required": [
+                "decision",
+                "interestRate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 11.442650666999995,
+  "will_retry": true,
+  "retry_delay_seconds": 1
+}

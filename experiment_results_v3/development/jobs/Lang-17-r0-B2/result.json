@@ -1,0 +1,21 @@
+{
+  "job_id": "Lang-17-r0-B2",
+  "case": "Lang-17",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T03:35:48.836187+00:00",
+  "status": "harness_interrupted",
+  "charged_units": 59995,
+  "finished_utc": "2026-11-27T03:38:33.209768+00:00",
+  "recovery": {
+    "policy": "no regeneration; unknown requests consume their full reservation",
+    "cause": "outer background process lifetime was 120 seconds",
+    "attempts": [
+      {
+        "path": "jobs/Lang-17-r0-B2/code/attempt-0.json",
+        "status": "started",
+        "charged_or_conservatively_reserved_units": 59995
+      }
+    ]
+  }
+}

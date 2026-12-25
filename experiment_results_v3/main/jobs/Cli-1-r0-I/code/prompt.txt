@@ -1,0 +1,123 @@
+Focal production class: org.apache.commons.cli.CommandLine
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
+public class CommandLine {
+    private List args = new LinkedList();
+    private Set options = new HashSet();
+    CommandLine()
+    {
+    }
+    public boolean hasOption(String opt)
+    {
+        return options.contains( resolveOption(opt));
+    }
+    public boolean hasOption(char opt)
+    {
+        return hasOption(String.valueOf(opt));
+    }
+    public Object getOptionObject(String opt)
+    {
+        String res = getOptionValue(opt);
+        Option option = resolveOption(opt);
+        if (option == null)
+        {
+            return null;
+        }
+        Object type = option.getType();
+        return (res == null)        ? null : TypeHandler.createValue(res, type);
+    }
+    public Object getOptionObject(char opt)
+    {
+        return getOptionObject(String.valueOf(opt));
+    }
+    public String getOptionValue(String opt)
+    {
+        String[] values = getOptionValues(opt);
+        return (values == null) ? null : values[0];
+    }
+    public String getOptionValue(char opt)
+    {
+        return getOptionValue(String.valueOf(opt));
+    }
+    public String[] getOptionValues(String opt)
+    {
+        Option key = resolveOption( opt );
+        if (options.contains(key))
+        {
+            return key.getValues();
+        }
+        return null;
+        }
+    private Option resolveOption( String opt )
+    {
+        opt = Util.stripLeadingHyphens(opt);
+        for ( Iterator it = options.iterator(); it.hasNext(); )
+        {
+            Option option = (Option) it.next();
+            if (opt.equals(option.getOpt()))
+            {
+                return option;
+            }
+            if (opt.equals( option.getLongOpt()))
+            {
+                return option;
+        }
+        }
+        return null;
+    }
+    public String[] getOptionValues(char opt)
+    {
+        return getOptionValues(String.valueOf(opt));
+    }
+    public String getOptionValue(String opt, String defaultValue)
+    {
+        String answer = getOptionValue(opt);
+        return (answer != null) ? answer : defaultValue;
+    }
+    public String getOptionValue(char opt, String defaultValue)
+    {
+        return getOptionValue(String.valueOf(opt), defaultValue);
+    }
+    public String[] getArgs()
+    {
+        String[] answer = new String[args.size()];
+        args.toArray(answer);
+        return answer;
+    }
+    public List getArgList()
+    {
+        return args;
+    }
+    void addArg(String arg)
+    {
+        args.add(arg);
+    }
+    void addOption(Option opt)
+    {
+        options.add(opt);
+    }
+    public Iterator iterator()
+    {
+        return options.iterator();
+    }
+    public Option[] getOptions()
+    {
+        Collection processed = options;
+        Option[] optionsArray = new Option[processed.size()];
+        return (Option[]) processed.toArray(optionsArray);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify hasOption returns true for an existing option", "inputs": "Create CommandLine instance, add an Option 'a', call hasOption('a')", "oracle": "return true"}, {"id": "R2", "goal": "Verify hasOption returns false for a non-existent option", "inputs": "Create CommandLine instance, call hasOption('b')", "oracle": "return false"}, {"id": "R3", "goal": "Verify getOptionValue returns the first value of an option with multiple values", "inputs": "Create Option 'a' with values ['val1', 'val2'], add to CommandLine, call getOptionValue('a')", "oracle": "return 'val1'"}, {"id": "R4", "goal": "Verify getOptionValue returns the default value when option is not present", "inputs": "Create CommandLine instance, call getOptionValue('a', 'default')", "oracle": "return 'default'"}, {"id": "R5", "goal": "Verify getOptionValues returns all values for an option", "inputs": "Create Option 'a' with values ['v1', 'v2'], add to CommandLine, call getOptionValues('a')", "oracle": "return ['v1', 'v2']"}, {"id": "R6", "goal": "Verify getArgs returns the list of added arguments", "inputs": "Create CommandLine, add 'arg1', 'arg2' via addArg, call getArgs()", "oracle": "return ['arg1', 'arg2']"}, {"id": "R7", "goal": "Verify getOptionObject returns null for non-existent option", "inputs": "Create CommandLine, call getOptionObject('a')", "oracle": "return null"}, {"id": "R8", "goal": "Verify getOptionObject returns null when option exists but has no value", "inputs": "Create Option 'a' with no value, add to CommandLine, call getOptionObject('a')", "oracle": "return null"}, {"id": "R9", "goal": "Verify resolveOption handles stripped hyphens", "inputs": "Create Option with opt 'a', add to CommandLine, call hasOption('--a')", "oracle": "return true"}, {"id": "R10", "goal": "Verify getOptions returns all added options", "inputs": "Create CommandLine, add Option 'a' and 'b', call getOptions()", "oracle": "return array containing both Option objects"}, {"id": "R11", "goal": "Verify getOptionValue with char input", "inputs": "Create Option 'a' with value 'v1', add to CommandLine, call getOptionValue('a')", "oracle": "return 'v1'"}, {"id": "R12", "goal": "Verify getArgList returns the underlying list", "inputs": "Create CommandLine, add 'a', check getArgList() size", "oracle": "return list of size 1 containing 'a'"}]}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test chiSquare calculation with valid input arrays",
+      "inputs": "expected = {10.0, 10.0}, observed = {10L, 10L}",
+      "oracle": "0.0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify IllegalArgumentException when input arrays have different lengths",
+      "inputs": "expected = {10.0, 10.0}, observed = {10L}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify IllegalArgumentException for non-positive expected counts",
+      "inputs": "expected = {0.0, 10.0}, observed = {10L, 10L}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R4",
+      "goal": "Test chiSquareTest for contingency table (2x2)",
+      "inputs": "counts = {{10L, 20L}, {30L, 40L}}",
+      "oracle": "Value in range [0, 1]"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify IllegalArgumentException for non-rectangular contingency table",
+      "inputs": "counts = {{10L, 20L}, {30L}}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test chiSquareDataSetsComparison with equal total counts",
+      "inputs": "observed1 = {10L, 20L}, observed2 = {10L, 20L}",
+      "oracle": "0.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify IllegalArgumentException for zero total counts in comparison",
+      "inputs": "observed1 = {0L, 0L}, observed2 = {0L, 0L}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify chiSquareTest rejection when p-value < alpha",
+      "inputs": "expected = {10.0, 10.0}, observed = {1L, 19L}, alpha = 0.05",
+      "oracle": "true"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify IllegalArgumentException for bad alpha value",
+      "inputs": "expected = {10.0, 10.0}, observed = {10L, 10L}, alpha = 0.6",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R10",
+      "goal": "Test chiSquareDataSetsComparison with unequal total counts",
+      "inputs": "observed1 = {10L, 20L}, observed2 = {20L, 40L}",
+      "oracle": "0.0"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify IllegalArgumentException when both observed counts are zero at same index",
+      "inputs": "observed1 = {0L, 10L}, observed2 = {0L, 10L}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify contingency table validation for at least two rows",
+      "inputs": "counts = {{10L, 20L}}",
+      "oracle": "IllegalArgumentException"
+    }
+  ]
+}

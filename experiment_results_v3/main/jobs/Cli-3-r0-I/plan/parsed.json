@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify createValue returns the same string for PatternOptionBuilder.STRING_VALUE",
+      "inputs": "str='test', clazz=PatternOptionBuilder.STRING_VALUE",
+      "oracle": "result equals 'test'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify createNumber handles integer strings correctly",
+      "inputs": "str='123'",
+      "oracle": "result is Long with value 123"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify createNumber handles floating point strings correctly",
+      "inputs": "str='12.3'",
+      "oracle": "result is Double with value 12.3"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify createNumber returns null for invalid input",
+      "inputs": "str='abc'",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify createClass returns the correct class object",
+      "inputs": "str='java.lang.String'",
+      "oracle": "result equals String.class"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify createClass returns null for non-existent class",
+      "inputs": "str='NonExistentClass'",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify createURL creates a valid URL object",
+      "inputs": "str='http://example.com'",
+      "oracle": "result is instance of URL and matches 'http://example.com'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify createURL returns null for malformed URL",
+      "inputs": "str='not-a-url'",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify createFile returns a File object",
+      "inputs": "str='test.txt'",
+      "oracle": "result is instance of File and path is 'test.txt'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify createDate always returns null as implemented",
+      "inputs": "str='2023-01-01'",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify createFiles returns null as implemented",
+      "inputs": "str='file1.txt,file2.txt'",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify createValue returns null for unsupported class type",
+      "inputs": "str='test', clazz=Object.class",
+      "oracle": "result is null"
+    }
+  ]
+}

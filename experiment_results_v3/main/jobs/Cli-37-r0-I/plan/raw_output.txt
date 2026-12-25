@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of basic long options without arguments",
+      "inputs": "Options: --foo (no arg); Arguments: ['--foo']",
+      "oracle": "CommandLine contains option 'foo'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify parsing of long options with '='",
+      "inputs": "Options: --file (has arg); Arguments: ['--file=data.txt']",
+      "oracle": "CommandLine contains option 'file' with value 'data.txt'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify parsing of short options with concatenation",
+      "inputs": "Options: -a (no arg), -b (no arg); Arguments: ['-ab']",
+      "oracle": "CommandLine contains options 'a' and 'b'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify handling of '--' to stop option parsing",
+      "inputs": "Arguments: ['-a', '--', '-b']; Options: -a",
+      "oracle": "CommandLine contains option 'a' and argument '-b'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify error when a required option is missing",
+      "inputs": "Options: -r (required); Arguments: []",
+      "oracle": "Throw MissingOptionException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify parsing of short option with argument attached",
+      "inputs": "Options: -f (has arg); Arguments: ['-fdata']",
+      "oracle": "CommandLine contains option 'f' with value 'data'"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify that stopAtNonOption stops processing at first non-option",
+      "inputs": "Options: -a; Arguments: ['-a', 'arg1', '-b']; stopAtNonOption: true",
+      "oracle": "CommandLine contains option 'a', and arguments ['arg1', '-b']"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify behavior when an unknown option is encountered without stopAtNonOption",
+      "inputs": "Options: -a; Arguments: ['-z']",
+      "oracle": "Throw UnrecognizedOptionException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify parsing of Java-style properties",
+      "inputs": "Options: -D (args >= 2); Arguments: ['-Dkey=value']",
+      "oracle": "CommandLine contains option 'D' with values ['key', 'value']"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior for ambiguous long options",
+      "inputs": "Options: --foo, --foobar; Arguments: ['--fo']",
+      "oracle": "Throw AmbiguousOptionException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify that missing argument for an option throws exception",
+      "inputs": "Options: -f (has arg); Arguments: ['-f']",
+      "oracle": "Throw MissingArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify property-based option handling",
+      "inputs": "Options: -v (no arg); Properties: {v=true}",
+      "oracle": "CommandLine contains option 'v'"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify basic date parsing with a standard pattern.",
+      "inputs": "pattern: 'yyyy-MM-dd', source: '2023-10-25', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object represents 2023-10-25 00:00:00 UTC."
+    },
+    {
+      "id": "R2",
+      "goal": "Test parsing of abbreviated years with the sliding window logic.",
+      "inputs": "pattern: 'yy', source: '20', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object year should be 2020 based on adjustYear logic."
+    },
+    {
+      "id": "R3",
+      "goal": "Verify behavior when parsing an invalid date string.",
+      "inputs": "pattern: 'yyyy-MM-dd', source: 'invalid', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "Throws ParseException."
+    },
+    {
+      "id": "R4",
+      "goal": "Verify that text-based month names are parsed correctly.",
+      "inputs": "pattern: 'MMMM', source: 'January', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object month is 0 (January)."
+    },
+    {
+      "id": "R5",
+      "goal": "Verify parsing with literal quoted strings.",
+      "inputs": "pattern: \"'Date:' yyyy-MM-dd\", source: 'Date: 2023-01-01', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object represents 2023-01-01 00:00:00 UTC."
+    },
+    {
+      "id": "R6",
+      "goal": "Verify that TimeZone parsing is handled correctly.",
+      "inputs": "pattern: 'yyyy-MM-dd z', source: '2023-01-01 PST', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object reflects the time in PST."
+    },
+    {
+      "id": "R7",
+      "goal": "Verify AM/PM parsing.",
+      "inputs": "pattern: 'hh a', source: '05 PM', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object represents 17:00:00 UTC."
+    },
+    {
+      "id": "R8",
+      "goal": "Test equality of two FastDateParser instances.",
+      "inputs": "p1 = new FastDateParser('yyyy', UTC, US), p2 = new FastDateParser('yyyy', UTC, US)",
+      "oracle": "p1.equals(p2) is true."
+    },
+    {
+      "id": "R9",
+      "goal": "Verify parsing failure for non-matching patterns.",
+      "inputs": "pattern: 'dd/MM/yyyy', source: '2023-01-01', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "Throws ParseException."
+    },
+    {
+      "id": "R10",
+      "goal": "Verify that day of week parsing is case-insensitive.",
+      "inputs": "pattern: 'EEEE', source: 'monday', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "The returned Date object represents a Monday."
+    },
+    {
+      "id": "R11",
+      "goal": "Verify handling of Japanese Imperial locale limitations.",
+      "inputs": "pattern: 'yyyy', source: '1800', locale: FastDateParser.JAPANESE_IMPERIAL, timeZone: TimeZone.getTimeZone('UTC')",
+      "oracle": "Throws ParseException with specific error message about date support."
+    },
+    {
+      "id": "R12",
+      "goal": "Verify that parseObject(String, ParsePosition) updates the position correctly.",
+      "inputs": "pattern: 'yyyyMMdd', source: '20230101extra', pos: new ParsePosition(0)",
+      "oracle": "The ParsePosition index is updated to 8."
+    }
+  ]
+}

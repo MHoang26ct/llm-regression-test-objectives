@@ -1,0 +1,20 @@
+{
+  "case": "Cli-8",
+  "raw_sha256": "008c8417fc6c5bb83aae5f10d165f96fa312d41c02bf4d1789e5311cbd527cf9",
+  "sanitized_sha256": "728d5a694f8d624e24316eb50b1a5109b741cf52fca64dee0cb2ba60678fbd51",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+      "org/apache/commons/cli/HelpFormatter.class": "c92d5d79c8bb8691d058526dddc3ae5d7ab00edd832e64f55db5a247e3233620"
+    },
+    "sanitized": {
+      "org/apache/commons/cli/HelpFormatter$OptionComparator.class": "26e83a9997e99794a0507aaf46b16eb2ccc7c07508e57e5f55f5eeeb9ccdd08e",
+      "org/apache/commons/cli/HelpFormatter.class": "7d56d242c70c0e4271a16699865ba07017359bcecaa22144bcee4e90452541aa"
+    }
+  },
+  "identical_bytecode": false
+}

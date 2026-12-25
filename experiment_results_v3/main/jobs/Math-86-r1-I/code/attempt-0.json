@@ -1,0 +1,62 @@
+{
+  "attempt": 106,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:19:05.176383+00:00",
+  "input_token_estimate": 3216,
+  "max_output_tokens": 8024,
+  "reserved_cost_units": 51616,
+  "request_sha256": "812279678f759a4930dccd51694daf75efd3f4eccc658555245e44273db670c5",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.linear; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test(expected = NonSquareMatrixException.class) public void testNonSquareMatrix() { new CholeskyDecompositionImpl(new RealMatrixImpl(new double[][]{{1, 2}, {3, 4}, {5, 6}})); } @Test(expected = NotSymmetricMatrixException.class) public void testNotSymmetricMatrix() { new CholeskyDecompositionImpl(new RealMatrixImpl(new double[][]{{1, 2}, {3, 1}})); } @Test(expected = NotPositiveDefiniteMatrixException.class) public void testNotPositiveDefiniteMatrix() { new CholeskyDecompositionImpl(new RealMatrixImpl(new double[][]{{1, 2}, {2, 1}})); } @Test public void testDeterminant() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); Assert.assertEquals(3600.0, cd.getDeterminant(), 1.0e-10); } @Test public void testSolverSolveVector() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}); DecompositionSolver solver = new CholeskyDecompositionImpl(matrix).getSolver(); double[] b = {1, 2, 3}; double[] x = solver.solve(b); double[] expected = {-1.0, 1.0, 0.0}; for (int i = 0; i < x.length; i++) Assert.assertEquals(expected[i], x[i], 1.0e-10); } @Test(expected = IllegalArgumentException.class) public void testSolverVectorSizeMismatch() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{1, 0}, {0, 1}}); DecompositionSolver solver = new CholeskyDecompositionImpl(matrix).getSolver(); solver.solve(new double[]{1, 2, 3}); } @Test public void testGetL() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); RealMatrix l = cd.getL(); RealMatrix lT = cd.getLT(); RealMatrix result = l.multiply(lT); for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) Assert.assertEquals(matrix.getEntry(i, j), result.getEntry(i, j), 1.0e-10); } @Test public void testGetInverse() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}); DecompositionSolver solver = new CholeskyDecompositionImpl(matrix).getSolver(); RealMatrix inverse = solver.getInverse(); RealMatrix identity = matrix.multiply(inverse); for (int i = 0; i < 3; i++) { for (int j = 0; j < 3; j++) { Assert.assertEquals(i == j ? 1.0 : 0.0, identity.getEntry(i, j), 1.0e-10); } } } @Test public void testSolverSolveMatrix() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12}, {12, 37}}); DecompositionSolver solver = new CholeskyDecompositionImpl(matrix).getSolver(); RealMatrix b = new RealMatrixImpl(new double[][]{{1, 0}, {0, 1}}); RealMatrix x = solver.solve(b); RealMatrix expected = new RealMatrixImpl(new double[][]{{37.0, -12.0}, {-12.0, 4.0}}); for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) Assert.assertEquals(expected.getEntry(i, j), x.getEntry(i, j), 1.0e-10); } @Test public void testSolverIdentity() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{1, 0}, {0, 1}}); DecompositionSolver solver = new CholeskyDecompositionImpl(matrix).getSolver(); double[] b = {5, 5}; double[] x = solver.solve(b); Assert.assertEquals(5.0, x[0], 1.0e-10); Assert.assertEquals(5.0, x[1], 1.0e-10); } @Test public void testGetLT() { RealMatrix matrix = new RealMatrixImpl(new double[][]{{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); Assert.assertEquals(cd.getL().transpose().getData()[0][1], cd.getLT().getData()[0][1], 1.0e-10); } }\"}",
+                "thoughtSignature": "EqkBCqYBAWkUfRN2Lr8tCxCG7/P9jZE/4nUyU4zB8JJKmQMje1h/t/IYwKnrUFmRlpKZRx8VD/eQaSJ24L/JEXnolGpPSPvLevmggocevt34CmqajVNDfk9ZVWAnAya7FEu+I6lgd7C1872+yyiB5MkWYjgLcQd0OcDqjU4ZTgaroVKjMEdyzBhBLxlW/ReL2B3FfBYqtcpcfXBasSiVrMRTNKDW0NrAqVjZrQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3216,
+        "candidatesTokenCount": 1281,
+        "totalTokenCount": 4497,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3216
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "uQQJa_e3KoPRosUPk8C7iAc"
+    }
+  },
+  "latency_seconds": 3.7264409590000014,
+  "finished_utc": "2026-11-27T04:19:08.906533+00:00",
+  "usage": {
+    "promptTokenCount": 3216,
+    "candidatesTokenCount": 1281,
+    "totalTokenCount": 4497,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3216
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10902,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

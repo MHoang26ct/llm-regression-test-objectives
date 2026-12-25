@@ -1,0 +1,15 @@
+{
+  "finished_utc": "2026-11-20T03:57:38.114286+00:00",
+  "request_reservations": 301,
+  "planned_jobs": 240,
+  "job_statuses": {
+    "ok": 219,
+    "http_error": 7,
+    "stage1_http_error": 2,
+    "network_error": 1,
+    "interrupted": 1,
+    "stage1_artifact_validation_error": 10
+  },
+  "all_jobs_successful": false,
+  "recovery_record": "recovery-20261120T033818199577Z.json"
+}

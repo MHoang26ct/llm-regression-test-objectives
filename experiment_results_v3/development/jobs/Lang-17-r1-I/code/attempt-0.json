@@ -1,0 +1,62 @@
+{
+  "attempt": 15,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:39:34.648067+00:00",
+  "input_token_estimate": 1621,
+  "max_output_tokens": 9016,
+  "reserved_cost_units": 55973,
+  "request_sha256": "595d532f6db7f17d6fbb3ac92fd7f34711d24fb9024d399d840d648f5c6d6c15",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate; import org.junit.Test; import org.junit.Assert; import java.io.IOException; import java.io.StringWriter; public class GeneratedRegressionTest { @Test public void testTranslateNullInput() { Assert.assertNull(new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }.translate(null)); } @Test(expected = IllegalArgumentException.class) public void testTranslateNullWriter() throws IOException { new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }.translate(\\\"test\\\", null); } @Test public void testTranslateNullInputWithWriter() throws IOException { StringWriter writer = new StringWriter(); new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }.translate(null, writer); Assert.assertEquals(\\\"\\\", writer.toString()); } @Test public void testHexConversion() { Assert.assertEquals(\\\"FF\\\", CharSequenceTranslator.hex(255)); } @Test public void testHexZero() { Assert.assertEquals(\\\"0\\\", CharSequenceTranslator.hex(0)); } @Test public void testTranslateEmptyString() { Assert.assertEquals(\\\"\\\", new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }.translate(\\\"\\\")); } @Test public void testWithReturnsAggregateTranslator() { CharSequenceTranslator translator = new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }; CharSequenceTranslator result = translator.with(); Assert.assertNotNull(result); Assert.assertTrue(result instanceof AggregateTranslator); } @Test public void testTranslateNoTranslation() { Assert.assertEquals(\\\"abc\\\", new CharSequenceTranslator() { @Override public int translate(CharSequence input, int index, java.io.Writer out) { return 0; } }.translate(\\\"abc\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMUyXPClAuZ2fdOHLe6BN8RRrKtU90EX/r2msiQEZPqR2g/EuFt+sJ3bszJnuxiqimPGnl3GpYcrSBZ+dKachiRazphLLkvH7iN9WzLXdog+rbtOrkiI9DHOwSC/BgWCI+HfeG9WdoYBdTxsTrCeLm9RZwbvffZ8PVqVhzsHfT0U5WKWwW0ZVjpAVzr/P5Nqpkcb2uq0w52mhc1Dsdt3m/Uvg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1621,
+        "candidatesTokenCount": 479,
+        "totalTokenCount": 2100,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1621
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "d_sIa8f9EaGM1e8PkLku"
+    }
+  },
+  "latency_seconds": 49.987612166999995,
+  "finished_utc": "2026-11-27T03:40:24.655256+00:00",
+  "usage": {
+    "promptTokenCount": 1621,
+    "candidatesTokenCount": 479,
+    "totalTokenCount": 2100,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1621
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4495,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

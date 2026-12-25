@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify isSameDay with same date objects",
+      "inputs": "new Date(2023, 0, 1), new Date(2023, 0, 1)",
+      "oracle": "true"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify isSameDay with different days",
+      "inputs": "new Date(2023, 0, 1), new Date(2023, 0, 2)",
+      "oracle": "false"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify addDays functionality",
+      "inputs": "new Date(2023, 0, 1), 5",
+      "oracle": "Date representing 2023-01-06"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify truncate to month",
+      "inputs": "Date representing 2023-05-15, Calendar.MONTH",
+      "oracle": "Date representing 2023-05-01"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify round to nearest day (half-up logic)",
+      "inputs": "Date representing 2023-05-15 12:00:00, Calendar.DATE",
+      "oracle": "Date representing 2023-05-16 00:00:00"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify parseDate with valid pattern",
+      "inputs": "'2023-01-01', new String[]{'yyyy-MM-dd'}",
+      "oracle": "Date object representing 2023-01-01"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify isSameInstant with identical times",
+      "inputs": "new Date(1000), new Date(1000)",
+      "oracle": "true"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify isSameInstant with different times",
+      "inputs": "new Date(1000), new Date(2000)",
+      "oracle": "false"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify exception for null inputs in isSameDay",
+      "inputs": "null, new Date()",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify iterator range for a single week",
+      "inputs": "Date representing 2023-01-01, DateUtils.RANGE_WEEK_SUNDAY",
+      "oracle": "Iterator containing 7 days starting from Sunday"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify addYears on leap year day",
+      "inputs": "new Date(120, 1, 29), 1",
+      "oracle": "Date representing 2021-02-28 (or 03-01 depending on Calendar implementation)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify truncate to hour",
+      "inputs": "Date representing 2023-05-15 10:45:00, Calendar.HOUR_OF_DAY",
+      "oracle": "Date representing 2023-05-15 10:00:00"
+    }
+  ]
+}

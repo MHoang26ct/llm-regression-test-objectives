@@ -1,0 +1,10 @@
+{
+  "unit": "R06_InsurancePremium",
+  "repeat": 5,
+  "condition": "B1",
+  "job_id": "job-000050",
+  "quality": null,
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000073.json"
+}

@@ -1,0 +1,235 @@
+\RequirePackage[T1]{fontenc}
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,array,tabularx,tikz,pgfplots,listings,xurl}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=false,columns=fullflexible,keepspaces=true,showstringspaces=false}
+\providecommand{\passthrough}[1]{#1}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{1em}
+\title{Explicit Test-Objective Catalogs Under a Fixed Budget: A Paired Study of LLM-Generated Regression Tests}
+\author{Anonymous Author(s)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Explicit test objectives can organize generated tests, but producing a catalog also consumes the budget available for code generation. We compared direct JUnit generation (B2) with an objective-catalog-then-code workflow (I) under the same aggregate cap. A prospectively locked, resource-limited experiment used sixty historical Defects4J bugs from three fixed projects, two repetitions and 240 scheduled jobs. Both workflows received the complete comment-stripped fixed focal class and used the same model, without test repair or execution feedback. Historical detection required stable fixed-pass/buggy-fail behavior and a disclosed automated repair audit. I delivered 7/120 detections and B2 12/120; the paired equal-project difference was -4.17 percentage points (source-family bootstrap 95\% interval {[}-11.11, +1.46{]}). The independent-family conservative bound was {[}-51.65, +43.31{]} percentage points. The prespecified practical decision remained inconclusive. This experiment quantifies delivery and budget trade-offs for the selected workflow, while leaving a decisive benefit of explicit catalogs unresolved.
+\end{abstract}
+\begin{IEEEkeywords}
+large language models; unit test generation; test objectives; regression testing; Defects4J; fixed budget
+\end{IEEEkeywords}
+\section{Introduction}\label{introduction}
+
+An executable test must do more than resemble a plausible example: its assertions must hold on the intended implementation and distinguish relevant faulty behavior. Source-conditioned large language models (LLMs) can generate unit tests, while execution feedback can help identify unusable outputs \cite{ref1}. For historical regression testing, a controlled buggy/fixed pair makes that distinction directly measurable \cite{ref2}, \cite{ref3}. The resulting task differs from finding an unknown defect in a repository whose faulty location is not supplied.
+
+An explicit intermediate catalog offers one way to organize test generation. It can specify concrete inputs, expected results and boundary conditions before code is written. However, planning consumes tokens and usually repeats source context in a second request. Under a fixed total budget, any benefit must compensate for that resource use and for failures introduced by the extra stage. The relevant question is whether the complete workflow delivers more detections, rather than whether its best usable suites look more systematic.
+
+Prior work already represents test intentions and assigns planning roles to agents. IntUT explicitly uses test intentions to guide unit-test generation \cite{ref4}, and TestAgent combines requirement planning, generation and review with repository tools and feedback \cite{ref5}. Yang et al.~evaluate prompting strategies and historical bug detection on Defects4J \cite{ref2}. These precedents motivate a narrower empirical comparison: whether a concrete objective catalog improves delivered historical detection when both workflows share an enforced aggregate generation cap and receive no repair feedback. We make no claim to introduce planning, test intentions or the fixed-pass/buggy-fail criterion.
+
+We compare one-stage direct generation with a two-stage catalog workflow on sixty eligible bugs from Lang, Math and Cli. All 240 scheduled jobs contribute to the operational denominator, including unsuccessful deliveries. The study contributes a locally frozen paired comparison, a retained execution/relevance record, and explicit accounting of resource use and uncertainty. Its interpretation is restricted to a known focal class, fixed-source input, one model/configuration and three selected projects. The design is a resource-limited estimation study; its prospective simulations did not meet the original 90\% power target.
+
+\section{Related Work}\label{related-work}
+
+\subsection{Source context and executable tests}\label{source-context-and-executable-tests}
+
+TestPilot constructs prompts from implementation, documentation and examples, executes candidate JavaScript tests, and re-prompts using failures; its generation procedure also applies small syntactic fixes \cite{ref1}. Yang et al.~compare LLM and prompt configurations for Java unit tests, target patched methods for bug detection, and use preprocessing such as common-import insertion and removal of uncompilable methods in their evaluation pipeline \cite{ref2}. Our comparison retains entire generated suites without such repair. Consequently, its all-scheduled delivery rates should not be compared numerically with coverage among repaired or surviving tests in those studies.
+
+\subsection{Intentions and planning workflows}\label{intentions-and-planning-workflows}
+
+IntUT describes intentions containing inputs, mock behavior and expected results \cite{ref4}. We verified its publisher abstract and metadata, but did not obtain its complete text; we therefore make no detailed claim about its budget policy. TestAgent's planner, generator and reviewer can use repository information and execution feedback, and its reported setup does not impose an output-token limit \cite{ref5}. Our static catalog has no retrieval, tools or reviewer loop, and its two stages share a cap. This controlled restriction distinguishes the experimental question without establishing a broader gap in the existence of planning approaches.
+
+\subsection{Benchmark and inference boundaries}\label{benchmark-and-inference-boundaries}
+
+Defects4J provides reproducible historical faults and corresponding revisions \cite{ref3}. Passing fixed and failing buggy is useful evidence, but a stable difference still requires review for relevance and transfer artifacts. We preserve that distinction. We also distinguish absence of evidence from practical equivalence \cite{ref6}. Sample justification can depend on available resources, provided that precision and assumptions are explicit \cite{ref7}; the present study adopts that limited justification rather than claiming adequate power from a zero-event pilot.
+
+\section{Study Design}\label{study-design}
+
+\subsection{Question, sample and holdout}\label{question-sample-and-holdout}
+
+The research question is whether I increases the probability that a scheduled job delivers an audited historical detection relative to B2 under the same generation cap. A job is one bug × repetition × condition. The content unit is a historical bug, repetitions are repeated measurements, and related focal classes form source-family clusters within fixed projects.
+
+We pinned Defects4J to commit \nolinkurl{8c16da8230843cdc918eaf4ddb449637f02b83c6}, used Java 11.0.33.1 and set timezone America/Los\_Angeles. Within each project, active bugs were ordered by a saved SHA256 selection seed. Eligibility required one modified production class, complete raw focal source at most 40,000 characters after opening-license removal, and reproduction of every official trigger on fixed and buggy. We selected the first twenty eligible bugs per project (Table 1). The three development focal families were excluded, including package migrations. Selection did not use generated-test outcomes.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Main selection, including explicit holdout exclusions. The 98 considered candidates yielded sixty bugs in 43 source families. The projects are fixed strata, not a random sample of Java projects.}\label{tab:1}
+\begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+Project & Considered & Selected bugs & Source families \\
+\midrule
+Lang & 47 & 20 & 14 \\
+Math & 30 & 20 & 18 \\
+Cli & 21 & 20 & 11 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The model received the entire fixed focal class after uniform removal of all comments and empty lines. This pre-main amendment removed tracker IDs and explicit repair markers embedded in comments. Both workflows received the same transformed context and scaffold, with no separate dependency source or API documentation. No buggy code, patch, trigger, maintainer test, issue text, bug ID or history entered generation. Source/context hashes and all selection exclusions are retained. These controls do not rule out memorization of public benchmark material.
+
+A post-freeze compiler diagnostic found matching declarations, instructions and constants across the sixty input pairs. Seven pairs differed in Javadoc-derived Deprecated metadata, as detailed in Supplementary Methods S1. This check did not alter the original production classes or provide generation feedback.
+
+\subsection{Conditions and common cap}\label{conditions-and-common-cap}
+
+B2 generates one JUnit suite directly. I first generates one to twelve objective records, each with an ID, goal, concrete inputs and oracle, then generates one suite from that catalog. Both prompts request applicable partitions, boundaries, decision combinations and state transitions. Both use \passthrough{\lstinline!gemini-3.1-flash-lite!}, temperature 0.7, minimal thinking, JSON output, Java 11/JUnit 4.12/Hamcrest 1.3 and a requested maximum of twelve test methods. There is no semantic repair, test deletion, coverage feedback, quality retry, model fallback or existing-test retrieval.
+
+The aggregate job cap is 60,000 weighted units: input tokens plus six times output and thinking tokens. At the locked standard rates of USD 0.25/1.50 per million tokens \cite{ref9}, this is USD 0.015 equivalent per job, including both I stages and repeated source context. Full-request token counting precedes each stage, with a 256-token framing reserve. Planning output is limited to 1,200 tokens; code output uses the remaining cap. We retain observed usage separately from conservative charges for unknown consumption.
+
+At most two transient transport retries are allowed per stage, with serial generation calls at least 6.5 seconds apart. Stage timeout is 120 seconds and the generation deadline is 360 seconds per job. The fresh overall cap, including development and probing, is 450 generation attempts and twenty million reserved units. It is an operator-selected execution ceiling, not an observed provider quota. Configuration/service circuits and all undelivered jobs remain recorded. The exact schedule and hashes were locally frozen before main generation; no public preregistration is claimed.
+
+\subsection{Stable execution and relevance}\label{stable-execution-and-relevance}
+
+We compile each unchanged suite separately against both revisions using a 60-second compiler limit, then run three fresh JVMs per revision with 30-second/512 MiB limits. The runtime contains production classes and libraries, the suite and the measurement runner; maintainer tests are absent. Native macOS process confinement denies network and unrelated user-data access. It is not complete VM isolation. Five positive/negative/environment controls and twenty-two endpoint/statistical tests passed before main.
+
+A candidate must pass every fixed run, fail every buggy run with identical failure signatures, execute a stable nonzero test count, and avoid transfer/environment errors. Compilation failures, fixed failures, timeouts, empty suites and unstable outcomes never count as detections. Each candidate is then checked against its failing behavior and focal repair. The implementation assistant records accept/reject/uncertain with source, repair and suite hashes. This audit is automated and unblinded; it is not independent human adjudication. Uncertain cases are excluded from accepted detections and retained in two arm-favouring sensitivity assignments.
+
+Branch coverage is a secondary descriptive measure from a separate fixed JVM using JaCoCo 0.8.13 over the focal and nested classes. We report successful measurement denominators and conditional means. Instrumentation does not affect primary classification. Maintainer triggers validate eligibility and are a descriptive reference, not a fair human-versus-LLM comparator.
+
+\subsection{Estimator, uncertainty and sample justification}\label{estimator-uncertainty-and-sample-justification}
+
+For bug b, average the paired I\ensuremath{-}B2 binary detection difference across its two repetitions. Let Y denote delivery of an audited detection and n\_p the number of bugs in project p.~The primary estimate is the mean of the three within-project bug means:
+
+\[
+\begin{aligned}
+d_b &= \frac{1}{2}\sum_{r=1}^{2}(Y_{brI}-Y_{brB2}),\\
+\widehat{\Delta} &= \frac{1}{3}\sum_{p=1}^{3}\frac{1}{n_p}\sum_{b\in p}d_b.
+\end{aligned}
+\]
+
+The saved-outcome analysis used Python 3.9.6 and the standard library. All scheduled non-deliveries remain zero delivered detections; we do not impute the latent quality of an absent suite. The bootstrap resamples complete source families within each fixed project, retaining all constituent bugs and repetitions, for 20,000 draws with seed 20261127. It reports percentile 95\% and 90\% intervals without treating repetitions or projects as an independent project population.
+
+Sparse-event bootstrap intervals can collapse or under-cover. We therefore require corroboration by an independent-family Hoeffding bound \cite{ref8}. For a family g containing n\_pg bugs in project p, the family weight and 95\% half-width are:
+
+\[
+\begin{aligned}
+w_{pg} &= \frac{n_{pg}}{3n_p},\\
+h_{.95} &= \sqrt{2\log(40)\sum_{p,g}w_{pg}^{2}}.
+\end{aligned}
+\]
+
+The estimate plus/minus this half-width is clipped to the feasible difference range. This guard assumes independent families; it does not eliminate residual dependence between classes in one library.
+
+The analyst-selected practical margin is five percentage points, corresponding to one additional delivered detection per twenty jobs at a USD 0.30 cap. It is not validated stakeholder utility. Practical superiority/inferiority requires both 95\% intervals beyond the respective margin. Equivalence requires the bootstrap 90\% interval and conservative 95\% bound inside both margins; otherwise the outcome is insufficient precision. This is one primary contrast; other analyses are descriptive.
+
+The twelve-job pilot had zero candidates and cannot estimate event variance or cluster dependence reliably. Prospective sensitivity simulations explored baselines, effects, cluster dependence and larger hypothetical samples. At sixty bugs with a +15-point effect, baseline 0.3 and the stated scenarios, power to exceed a five-point margin was 0.570--0.661 under a normal approximation, while the conservative main rule succeeded in zero of 1,000 simulated studies. The original 90\% target was not met. We therefore fixed a feasible sixty-bug study before observing main outcomes and did not extend it to seek a favorable result. Full assumptions and exclusions are in Supplementary Methods S1--S5.
+
+\section{Results}\label{results}
+
+\subsection{Delivered historical detections}\label{delivered-historical-detections}
+
+I delivered 7 audited detections in 120 scheduled jobs (5.8\%), compared with 12/120 (10.0\%) for B2. The equal-project paired I\ensuremath{-}B2 estimate was -4.17 percentage points, with a source-family bootstrap 95\% interval of {[}-11.11, +1.46{]}. The conservative independent-family 95\% bound was {[}-51.65, +43.31{]} percentage points. The prespecified decision was insufficient precision: these data do not establish practical superiority, practical inferiority or equivalence at the five-percentage-point margin. The bootstrap 90\% interval, full family counts and guard calculation are retained in the companion numerical record.
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Accepted detections and stable fixed-pass suites per scheduled job. Each project has twenty bugs and two repetitions per condition. Fixed pass requires all three fixed JVMs to pass and can include a later buggy-transfer failure. The overall contrast gives each project equal weight.}\label{tab:2}
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+Project & B2 detections & I detections & B2 fixed pass & I fixed pass & I\ensuremath{-}B2 (pp) \\
+\midrule
+Overall & 12/120 & 7/120 & 45/120 & 49/120 & -4.17 \\
+Lang & 5/40 & 2/40 & 19/40 & 16/40 & -7.50 \\
+Math & 4/40 & 1/40 & 14/40 & 16/40 & -7.50 \\
+Cli & 3/40 & 4/40 & 12/40 & 17/40 & +2.50 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+The two-repetition descriptive union covered 8/60 distinct bugs for B2 and 6/60 for I. This union spends two job budgets per bug and is not a replacement for the per-job primary endpoint. Figure 1 retains the paired bug-level differences without counting repetitions as independent bugs.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures_v3/paired_outcomes.pdf}
+\caption{Observed paired detection counts over two repetitions per bug. A label such as I +1 means I delivered one more accepted detection than B2 across the two repetitions; B2 labels reverse that direction. All twenty bugs in each project are included. A tie can include two unsuccessful workflows and does not establish equivalence. These are descriptive observed counts; primary uncertainty is reported in the text.}
+\label{fig:paired}
+\end{figure}
+
+\subsection{Relevance and delivery failures}\label{relevance-and-delivery-failures}
+
+The execution rule identified 19 stable candidates; the automated repair audit accepted 19, rejected 0 and left 0 uncertain. No candidate remained uncertain, so the prespecified audit-assignment sensitivity endpoints equal the primary point estimate. The audit was unblinded and was performed by the implementation assistant, so it is evidence of explicit repair linkage rather than independent human confirmation. Every candidate has a suite hash, repair hash, trace and written rationale.
+
+For example, both workflows produced an accepted candidate for Cli-3 in repetition 1. Its repair replaced a generic numeric parser with explicit Long and Double returns. The I suite asserted the return types directly; the B2 suite exercised the same behavior through createValue. Both passed all fixed runs and failed consistently on buggy because the old code returned Integer or Float. This example illustrates attribution to changed behavior; it is not an additional independent bug or a ranking of the workflows.
+
+Non-delivery remained visible in the denominator. B2 produced 116 code artifacts and 45 stable fixed-pass suites; I produced 114 and 49, respectively. Table 3 separates the observed failure stages. A compile or fixed-oracle failure was never repaired, removed or relabelled as a historical detection.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{All scheduled jobs by final execution category. Stable candidate is the pre-audit execution label; accepted detections are reported in Table 2. Categories sum to 120 jobs per condition.}\label{tab:3}
+\begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+Final execution category & B2 jobs & I jobs \\
+\midrule
+Stable candidate & 12 & 7 \\
+Compile failure, buggy & 1 & 2 \\
+Compile failure, fixed & 18 & 25 \\
+Fixed failing & 53 & 40 \\
+Job budget/deadline & 4 & 3 \\
+Parse/structure failure & 0 & 3 \\
+Stable, no detection & 32 & 40 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The post-run lexical adherence check found 111 of 114 I code artifacts without any recognizable catalog ID or with an ID outside the supplied catalog. The frozen evaluator did not enforce comment-level traceability. These suites were retained without repair or post-hoc exclusion. Therefore, I denotes delivery of code after a catalog stage, not verified implementation of every catalog objective.
+
+Lexical test-annotation counts were 2--12 for B2 and 7--12 for I; 0 artifacts exceeded the requested twelve-method limit by this check. This descriptive check does not replace Java/JUnit execution or establish complete objective coverage.
+
+\subsection{Resource use and conditional coverage}\label{resource-use-and-conditional-coverage}
+
+Table 4 reports the generation resources actually observed. I's accounting includes both stages and repeated source context. Observed standard-price equivalents use returned token counts; conservative equivalents additionally include unknown-consumption charges. Neither value is an invoice or a measurement of cached/free-tier billing. Generation API time excludes token counting, compilation and JVM execution.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Descriptive resources and focal-class coverage. Output includes thinking tokens. Conditional coverage uses only stable suites with a successful separate JaCoCo measurement and a nonzero branch denominator; missing coverage is not assigned zero.}\label{tab:4}
+\begin{tabularx}{\columnwidth}{@{} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+Metric & B2 & I \\
+\midrule
+Generation attempts & 120 & 242 \\
+Input tokens & 292,180 & 677,281 \\
+Output + thinking tokens & 96,951 & 195,168 \\
+Observed USD equivalent, total & 0.2185 & 0.4621 \\
+Conservative USD equivalent, total & 0.2785 & 0.5145 \\
+Mean API seconds / scheduled job & 8.93 & 17.70 \\
+Coverage-observed suites & 44 & 47 \\
+Conditional mean branch coverage & 60.9\% & 52.1\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Coverage and usability describe different selected subsets and are not interchangeable with fault detection. The conditional coverage means do not estimate the quality of suites that were never delivered or could not execute. Mutation and human-suite-union measurements were not performed and are not substituted with coverage or maintainer-trigger outcomes.
+
+\section{Discussion and Threats to Validity}\label{discussion-and-threats-to-validity}
+
+The study measures whether adding an objective catalog pays for itself within a constrained delivery workflow. Its observed contrast is a workflow-level quantity. A second call, repeated context, catalog instructions and code allocation change together, so the comparison cannot identify a planning mechanism in isolation. A same-budget two-call non-catalog control would be needed to distinguish those explanations. Likewise, this experiment does not establish the behavior of TestAgent or IntUT under their own richer settings \cite{ref4}, \cite{ref5}.
+
+The combination of the delivery table and resource record is more informative than coverage among successful suites alone. A workflow can devote more of its cap to elaborating objectives yet fail later at compilation or assertions. Conversely, a low conditional coverage mean need not imply fewer historical detections. The retained failure stages make these possibilities observable, but do not by themselves show why a particular catalog succeeded or failed. Missing ID comments further limit claims about objective-to-code traceability.
+
+The inferential boundary is substantial. Forty-three source families from three selected libraries provide limited independent information, and distinct families may still share behavior or dependencies. The conservative guard intentionally prevents sparse observations or collapsed bootstrap intervals from establishing equivalence. Its width also makes practical classification unlikely at this sample size. That is a precision limitation, not evidence that the workflows are equally effective. The five-point margin remains an explicit operational choice whose relevance should be evaluated with developers before a deployment decision.
+
+External validity is restricted by one model/configuration, a small whole-class size limit, three related Java libraries and only two repetitions. Larger classes, repository retrieval, repair loops, alternative caps and other models may change the trade-off. Fixed-code input and known-class selection make this retrospective regression testing, not unknown-bug discovery. Assertions derived from fixed implementation can detect historical changes without validating an independent specification. Public benchmark contamination remains possible despite hiding bug metadata and stripping comments.
+
+Endpoint attribution also has limits. Three fresh JVMs reduce observed instability but cannot prove the absence of flakiness. The assistant that implemented the pipeline performed the relevance audit with labels potentially visible; explicit hashes and rationales support inspection but do not supply independent adjudication. A follow-up should independently review the preserved candidates and use additional source families selected prospectively for the required precision. It should also compare a two-call control under multiple caps to test whether any catalog-specific benefit persists after separating call structure and budget allocation.
+
+\section{Conclusion}\label{conclusion}
+
+We evaluated direct and objective-catalog test generation under one aggregate cap using sixty historical buggy/fixed pairs, a paired schedule and unchanged generated suites. The main record retains detection, failure and resource outcomes for all 240 jobs. The uncertainty does not support a practical ranking or equivalence claim. The resulting evidence supports a bounded account of workflow delivery and resource use, rather than a general recommendation to add or remove planning. Independent candidate review and a prospectively powered comparison across additional source families would be needed to resolve the practical effect beyond this setting.
+
+\section{Artifact Availability and AI Disclosure}\label{artifact-availability-and-ai-disclosure}
+
+The local companion artifact contains the frozen protocol/code, manifest, all scheduled jobs, prompts, raw responses, unchanged suites, execution logs, relevance decisions and analyses. \nolinkurl{README_REPRODUCE_V3.md} documents deterministic reanalysis and distinguishes it from a new paid stochastic run. The main artifact has not been deposited publicly and has no claimed archival DOI. V2 and the development pilot are preserved separately and are not pooled with main.
+
+An AI assistant implemented and checked the pipeline, assisted source verification, performed the disclosed automated audit and drafted the text. Gemini generated the experimental test artifacts. Independent human verification of the final scientific interpretation and candidate audit has not been recorded. Human authors remain responsible for reviewing the complete record and supplying author, affiliation, funding and competing-interest information before submission. The anonymous author label is a drafting convention.
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Schäfer, S. Nadi, A. Eghbali, and F. Tip, ``An Empirical Evaluation of Using Large Language Models for Automated Unit Test Generation,'' IEEE Transactions on Software Engineering, vol.~50, no. 1, pp.~85--105, 2024. DOI: 10.1109/TSE.2023.3334955.
+\bibitem{ref2} L. Yang et al., ``On the Evaluation of Large Language Models in Unit Test Generation,'' in Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering, pp.~1607--1619, 2024. DOI: 10.1145/3691620.3695529. Author version: arXiv:2406.18181v2.
+\bibitem{ref3} R. Just, D. Jalali, and M. D. Ernst, ``Defects4J: A Database of Existing Faults to Enable Controlled Testing Studies for Java Programs,'' in Proceedings of the International Symposium on Software Testing and Analysis, pp.~437--440, 2014. DOI: 10.1145/2610384.2628055.
+\bibitem{ref4} Z. Nan, Z. Guo, K. Liu, and X. Xia, ``Test Intention Guided LLM-Based Unit Test Generation,'' in Proceedings of the IEEE/ACM International Conference on Software Engineering, pp.~1026--1038, 2025. DOI: 10.1109/ICSE55347.2025.00243.
+\bibitem{ref5} Q. Zhang, Y. Shang, S. Gu, J. Zhou, C. Fang, Z. Chen, and L. Xiao, ``Multi-Agent LLM Collaboration for Unit Test Generation via Human-Testing-Inspired Workflows,'' arXiv:2607.09101v1, 2026. DOI: 10.48550/arXiv.2607.09101.
+\bibitem{ref6} D. Lakens, ``Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses,'' Social Psychological and Personality Science, vol.~8, no. 4, pp.~355--362, 2017. DOI: 10.1177/1948550617697177.
+\bibitem{ref7} D. Lakens, ``Sample Size Justification,'' Collabra: Psychology, vol.~8, no. 1, article 33267, 2022. DOI: 10.1525/collabra.33267.
+\bibitem{ref8} W. Hoeffding, ``Probability Inequalities for Sums of Bounded Random Variables,'' Journal of the American Statistical Association, vol.~58, no. 301, pp.~13--30, 1963. DOI: 10.1080/01621459.1963.10500830.
+\bibitem{ref9} Google, ``Gemini API pricing,'' Gemini 3.1 Flash-Lite, Standard text input/output rates, https://ai.google.dev/gemini-api/docs/pricing, accessed November 27, 2026. Official page snapshot and hash are retained in the companion artifact.
+\end{thebibliography}
+\end{document}

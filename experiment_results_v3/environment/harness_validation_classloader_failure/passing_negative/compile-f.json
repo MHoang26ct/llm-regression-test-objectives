@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/6083e8ee5a414bb351ee/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-17f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/6083e8ee5a414bb351ee/f/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/6083e8ee5a414bb351ee/f/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/6083e8ee5a414bb351ee/f/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/6083e8ee5a414bb351ee/f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.36479812499999986,
+  "stdout": "",
+  "stderr": "An exception has occurred in the compiler (11.0.33.1). Please file a bug against the Java compiler via the Java bug reporting page (https://bugreport.java.com) after checking the Bug Database (https://bugs.java.com) for duplicates. Include your program and the following diagnostic in your report. Thank you.\njava.nio.file.FileSystemException: /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar: Operation not permitted\n\tat java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:100)\n\tat java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)\n\tat java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:116)\n\tat java.base/sun.nio.fs.UnixPath.toRealPath(UnixPath.java:860)\n\tat jdk.zipfs/jdk.nio.zipfs.ZipFileSystemProvider.removeFileSystem(ZipFileSystemProvider.java:320)\n\tat jdk.zipfs/jdk.nio.zipfs.ZipFileSystem.close(ZipFileSystem.java:340)\n\tat jdk.compiler/com.sun.tools.javac.file.JavacFileManager$ArchiveContainer.close(JavacFileManager.java:608)\n\tat jdk.compiler/com.sun.tools.javac.file.JavacFileManager.close(JavacFileManager.java:674)\n\tat jdk.compiler/com.sun.tools.javac.main.Main.compile(Main.java:174)\n\tat jdk.compiler/com.sun.tools.javac.Main.compile(Main.java:57)\n\tat jdk.compiler/com.sun.tools.javac.Main.main(Main.java:43)\n",
+  "finished_utc": "2026-11-27T03:31:27.772567+00:00"
+}

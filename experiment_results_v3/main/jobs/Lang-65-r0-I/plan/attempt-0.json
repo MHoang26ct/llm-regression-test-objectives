@@ -1,0 +1,63 @@
+{
+  "attempt": 206,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:35:04.871133+00:00",
+  "input_token_estimate": 4331,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11787,
+  "request_sha256": "a98d3512d16003b01b95ae109572f7f8a42cd87cab9d6878d3fac7f5b2a47e90",
+  "status": "parse_or_structure_failure",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify isSameDay returns true for two dates on the same calendar day\",\n      \"inputs\": \"Date date1 = new GregorianCalendar(2023, 0, 1, 10, 0).getTime(); Date date2 = new GregorianCalendar(2023, 0, 1, 15, 0).getTime();\",\n      \"oracle\": \"assertTrue(DateUtils.isSameDay(date1, date2))\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify isSameDay returns false for two dates on different days\",\n      \"inputs\": \"Date date1 = new GregorianCalendar(2023, 0, 1).getTime(); Date date2 = new GregorianCalendar(2023, 0, 2).getTime();\",\n      \"oracle\": \"assertFalse(DateUtils.isSameDay(date1, date2))\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify isSameInstant returns false for different timestamps on the same day\",\n      \"inputs\": \"Date date1 = new Date(1000L); Date date2 = new Date(2000L);\",\n      \"oracle\": \"assertFalse(DateUtils.isSameInstant(date1, date2))\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify addDays adds the correct amount of time\",\n      \"inputs\": \"Date date = new GregorianCalendar(2023, 0, 1).getTime(); int amount = 5;\",\n      \"oracle\": \"assertEquals(new GregorianCalendar(2023, 0, 6).getTime(), DateUtils.addDays(date, amount))\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify truncate to Calendar.MONTH sets date to the first of the month\",\n      \"inputs\": \"Date date = new GregorianCalendar(2023, 5, 15).getTime();\",\n      \"oracle\": \"assertEquals(new GregorianCalendar(2023, 5, 1).getTime(), DateUtils.truncate(date, Calendar.MONTH))\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify round to Calendar.HOUR_OF_DAY rounds down for minutes < 30\",\n      \"inputs\": \"Date date = new GregorianCalendar(2023, 0, 1, 10, 20).getTime();\",\n      \"oracle\": \"assertEquals(new GregorianCalendar(2023, 0, 1, 10, 0).getTime(), DateUtils.round(date, Calendar.HOUR_OF_DAY))\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify round to Calendar.HOUR_OF_DAY rounds up for minutes >= 30\",\n      \"inputs\": \"Date date = new GregorianCalendar(2023, 0, 1, 10, 40).getTime();\",\n      \"oracle\": \"assertEquals(new GregorianCalendar(2023, 0, 1, 11, 0).getTime(), DateUtils.round(date, Calendar.HOUR_OF_DAY))\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify parseDate throws ParseException for invalid date string format\",\n      \"inputs\": \"String str = \\\"invalid\\\"; String[] patterns = {\\\"yyyy-MM-dd\\\"};\",\n      \"oracle\": \"assertThrows(ParseException.class, () -> DateUtils.parseDate(str, patterns))\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify isSameDay throws IllegalArgumentException for null inputs\",\n      \"inputs\": \"Date d = null;\",\n      \"oracle\": \"assertThrows(IllegalArgumentException.class, () -> DateUtils.isSameDay(d, new Date()))\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify addYears handles leap year transition correctly\",\n      \"inputs\": \"Date date = new GregorianCalendar(2020, 1, 29).getTime();\",\n      \"oracle\": \"assertEquals(new GregorianCalendar(2021, 1, 28).getTime(), DateUtils.addYears(date, 1))\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify iterator produces correct sequence of days for RANGE_WEEK_SUNDAY\",\n      \"inputs\": \"Calendar cal = new GregorianCalendar(2023, 0, 4); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY);\",\n      \"oracle\": \"int count = 0; while(it.hasNext()) { it.next(); count++; } assertEquals(7, count);\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify truncate throws ClassCastException for invalid object type\",\n      \"inputs\": \"Object obj = \\\"not a date\\\";\",\n      ",
+                "thoughtSignature": "EqkBCqYBAVjVB3tAXAcAKzx0CQYPdhnQvfcoj6Q2riF7DSbxADpzdaml6I78eb4XPE7hjcc1E1JWTR912FOBHHhqZdYjy3QG4lxmBCtAvxc9wJOJu/NgG8ZkrI5kgacBQy/U+hD8GVGoJiPLi0pXOftx0C9swbGAbxIxzMYZOjLrVWjOXg69G7UnzFEjPhWrZ/aZwpXlrkeqiG1eXh8g0aYjAuNBXdNnywAPQA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "MAX_TOKENS",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4331,
+        "candidatesTokenCount": 1186,
+        "totalTokenCount": 5517,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4331
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "eQgJa6b5GML92roPnovpoAY"
+    }
+  },
+  "latency_seconds": 3.8071440839999013,
+  "finished_utc": "2026-11-27T04:35:08.680493+00:00",
+  "usage": {
+    "promptTokenCount": 4331,
+    "candidatesTokenCount": 1186,
+    "totalTokenCount": 5517,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4331
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11447,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "MAX_TOKENS",
+  "error": "Expecting property name enclosed in double quotes: line 73 column 7 (char 3544)"
+}

@@ -1,0 +1,130 @@
+{
+  "call": 118,
+  "job_id": "job-000088",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R03_PhoneValidation: Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:42:00.358114+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R03_EP_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Validation of numeric telephone string with length between 10 and 11 digits.\\\",\\n      \\\"expected_outcome\\\": \\\"200\\\",\\n      \\\"evidence\\\": \\\"Valid telephone numbers are accepted (200).\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_EP_02\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Validation of non-numeric telephone string.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_EP_03\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Validation of null or blank telephone string.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Validation of telephone string length exactly 10 digits.\\\",\\n      \\\"expected_outcome\\\": \\\"200\\\",\\n      \\\"evidence\\\": \\\"between 10 and 11 digits.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_BVA_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Validation of telephone string length exactly 11 digits.\\\",\\n      \\\"expected_outcome\\\": \\\"200\\\",\\n      \\\"evidence\\\": \\\"between 10 and 11 digits.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_BVA_03\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Validation of telephone string length 9 digits.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"strings shorter than 10 or longer than 11 digits are rejected with 400.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R03_BVA_04\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Validation of telephone string length 12 digits.\\\",\\n      \\\"expected_outcome\\\": \\\"400\\\",\\n      \\\"evidence\\\": \\\"strings shorter than 10 or longer than 11 digits are rejected with 400.\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRPtyHZNVcExOSFvmamLBhB5lCYtv0dRxV9i4X31MaRnpMArmIHRu7d1ZTNCepE5rYRE3PJHtkOYBhmaL12ZMoXekD61V69qKbPsjlELuak1Ig3xmqffDv0/14Sqpv2Pe6oYX+ZIdrnNDS7aUsJxb4V9SvI7E0V1+LUDf1Q8uAIaZgzdHe9cu2w=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 321,\n    \"candidatesTokenCount\": 606,\n    \"totalTokenCount\": 927,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 321\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"i8H_avWHCYza2roPwIn2iQo\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.660300957999993,
+  "usage": {
+    "promptTokenCount": 321,
+    "candidatesTokenCount": 606,
+    "totalTokenCount": 927,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 321
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R03_EP_01",
+        "technique": "EP",
+        "description": "Validation of numeric telephone string with length between 10 and 11 digits.",
+        "expected_outcome": "200",
+        "evidence": "Valid telephone numbers are accepted (200)."
+      },
+      {
+        "id": "R03_EP_02",
+        "technique": "EP",
+        "description": "Validation of non-numeric telephone string.",
+        "expected_outcome": "400",
+        "evidence": "Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400."
+      },
+      {
+        "id": "R03_EP_03",
+        "technique": "EP",
+        "description": "Validation of null or blank telephone string.",
+        "expected_outcome": "400",
+        "evidence": "Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400."
+      },
+      {
+        "id": "R03_BVA_01",
+        "technique": "BVA",
+        "description": "Validation of telephone string length exactly 10 digits.",
+        "expected_outcome": "200",
+        "evidence": "between 10 and 11 digits."
+      },
+      {
+        "id": "R03_BVA_02",
+        "technique": "BVA",
+        "description": "Validation of telephone string length exactly 11 digits.",
+        "expected_outcome": "200",
+        "evidence": "between 10 and 11 digits."
+      },
+      {
+        "id": "R03_BVA_03",
+        "technique": "BVA",
+        "description": "Validation of telephone string length 9 digits.",
+        "expected_outcome": "400",
+        "evidence": "strings shorter than 10 or longer than 11 digits are rejected with 400."
+      },
+      {
+        "id": "R03_BVA_04",
+        "technique": "BVA",
+        "description": "Validation of telephone string length 12 digits.",
+        "expected_outcome": "400",
+        "evidence": "strings shorter than 10 or longer than 11 digits are rejected with 400."
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

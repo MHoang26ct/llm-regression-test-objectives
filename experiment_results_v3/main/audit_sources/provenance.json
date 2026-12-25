@@ -1,0 +1,116 @@
+{
+  "restored_utc": "2026-12-01T13:54:31.476297+00:00",
+  "purpose": "Post-run review only; no generation, evaluation or eligibility changes",
+  "records": [
+    {
+      "case": "Lang-52",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-lang/c22d9d59e5b86c33f91d7fa93d71cdc514c2edd9/src/java/org/apache/commons/lang/StringEscapeUtils.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/52.src.patch",
+      "fixed_source_sha256": "255ea6b7ff86e714ebe7de3d306aa2547c7026d6fa7954828d3f981e330d39c5",
+      "buggy_source_sha256": "e779b2761cbf6a4fe678709fdb65ff511f2a06507b4396249a627321085e3784",
+      "raw_source_sha256": "255ea6b7ff86e714ebe7de3d306aa2547c7026d6fa7954828d3f981e330d39c5",
+      "patch_sha256": "b27688e7adfb77db737d0c69c3a8b5463ca2e9af64fb8f69a15aa294c2121273",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Lang-62",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-lang/d8b6f5b5c6b92adff8965ab634b672e7b333f583/src/java/org/apache/commons/lang/Entities.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/62.src.patch",
+      "fixed_source_sha256": "ed5c4d143e4dd4a9c2e0db116c03c7b017d57fcca093ca94493c5086f9764688",
+      "buggy_source_sha256": "d01f490ae08bb87d00f5f3ce242634811715122497e2ddb1e2f112ad4d92df41",
+      "raw_source_sha256": "efa5ae5a2d3a6003ac5f7383a79703d2c08000eac5b1b5ea1c23f8bef4a5a16b",
+      "patch_sha256": "f50bda338d35a880ae769277301ff324bf2a82531645fa41948fb03427c61d3c",
+      "source_decoding": "ISO-8859-1, matching the recorded preflight hash",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Lang-28",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-lang/bef3eb6ed060d5ae14da6ce5a1909675b8cf5650/src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/28.src.patch",
+      "fixed_source_sha256": "734065b03765baadd13057a4157c9691505e9dace973f8481e0d207b021b5ebb",
+      "buggy_source_sha256": "1c7a76b8a54ee3a080c6ef0de18606c7b01ffaff23be30be13c05f0433e0d704",
+      "raw_source_sha256": "734065b03765baadd13057a4157c9691505e9dace973f8481e0d207b021b5ebb",
+      "patch_sha256": "5109ae30bb4efcaa98181615870515ed5598f714f26c7c173630abea5f60f455",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Lang-19",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-lang/8914d7f617f78aae8c85405856283c98d4e43990/src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Lang/patches/19.src.patch",
+      "fixed_source_sha256": "c276bf0d04149001b880da39f74e03909e9e3d420545b20a96d293d90b55513b",
+      "buggy_source_sha256": "292e22815948d1f729ec73020affd81b9ad11e0a101c70bbf4ec2c55ca6822b1",
+      "raw_source_sha256": "c276bf0d04149001b880da39f74e03909e9e3d420545b20a96d293d90b55513b",
+      "patch_sha256": "3bc705f8aefc922ddb2314b6a5cef5cb1cffa7a0d11853a0e1a00cc14c899c59",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Math-70",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-math/f4a4464beea8118386b84bace4b08e6c16443dab/src/main/java/org/apache/commons/math/analysis/solvers/BisectionSolver.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/70.src.patch",
+      "fixed_source_sha256": "1dd07af77e0b8631490d4630ffa918e297951fc99debea050b7c908ebf1ee444",
+      "buggy_source_sha256": "eb14bb62aa158863177f36c2ddfbc94b73eebc89cc23408168ef714a332450e5",
+      "raw_source_sha256": "1dd07af77e0b8631490d4630ffa918e297951fc99debea050b7c908ebf1ee444",
+      "patch_sha256": "db8ec4e5fa8b23d3647f85545b560717fc8cba70f34742e4470b315d714f8a25",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Math-97",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-math/f11d7217fd977897eb3ef6c443770795f947599c/src/java/org/apache/commons/math/analysis/BrentSolver.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/97.src.patch",
+      "fixed_source_sha256": "28381cd9d745f280af2fbb67d15d0731b5169d974b71bacb7361380e7d3de5b6",
+      "buggy_source_sha256": "873025de8027dc168c14928e498d9cb4559725c633d30aca5fe032d33220815e",
+      "raw_source_sha256": "28381cd9d745f280af2fbb67d15d0731b5169d974b71bacb7361380e7d3de5b6",
+      "patch_sha256": "9f702fc23360c4d720578f26e30c49a7c6977985721b5440c79c2c4128a155e4",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Math-104",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-math/35414bc4f4ef03ef12e99c027398e5dc84682a9e/src/java/org/apache/commons/math/special/Gamma.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Math/patches/104.src.patch",
+      "fixed_source_sha256": "5232aa9d4d122912e043060916247dab1b72c79934afef3f19d78d9c50569205",
+      "buggy_source_sha256": "66c56b661cbde5983a37d394dd1e474ca4752ad0b223c55e58747e1e4aad53b9",
+      "raw_source_sha256": "5232aa9d4d122912e043060916247dab1b72c79934afef3f19d78d9c50569205",
+      "patch_sha256": "ef3ea766b429f3e2ded3994b9f11cb6c9081ca8ddebbc8ce026cb31f5f851885",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Cli-20",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-cli/99aa05af2bfef3980ad8f94230cd077e8d30c5ea/src/java/org/apache/commons/cli/PosixParser.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/20.src.patch",
+      "fixed_source_sha256": "d195d51f0b80c7e6c79ae43a581e41a973637059bfc7ffc420cc38862a19278e",
+      "buggy_source_sha256": "74074b614e866643a327299b6b3bab75c5f1c4026d4de4c1dfcb8337d67bf424",
+      "raw_source_sha256": "d195d51f0b80c7e6c79ae43a581e41a973637059bfc7ffc420cc38862a19278e",
+      "patch_sha256": "4c81e7f81ad6bcf91f0b8a436b27d2989b20e252d0ccd7cfa102e912701df232",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Cli-3",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-cli/d35f2fa7a06457469a617677eeb4c1dc21484006/src/java/org/apache/commons/cli/TypeHandler.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/3.src.patch",
+      "fixed_source_sha256": "d90edb5c914b4103075852bf6d8b4e28b1d3311346a967b3cecc436876319ab7",
+      "buggy_source_sha256": "c2d8c0205346b97e707190290d3ffab2faf1c67f556cb56cbf339e734031c86c",
+      "raw_source_sha256": "d90edb5c914b4103075852bf6d8b4e28b1d3311346a967b3cecc436876319ab7",
+      "patch_sha256": "c3530512279c985331acbbdd78a9279e1baf4328d586fe0cc177b3866e83828e",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    },
+    {
+      "case": "Cli-5",
+      "source_url": "https://raw.githubusercontent.com/apache/commons-cli/3880640ee6268a2ecb2912e1ae896153dc2229e5/src/java/org/apache/commons/cli/Util.java",
+      "patch_url": "https://raw.githubusercontent.com/rjust/defects4j/8c16da8230843cdc918eaf4ddb449637f02b83c6/framework/projects/Cli/patches/5.src.patch",
+      "fixed_source_sha256": "c96f5c39f4c7919918935ad3a099de0c0968648d686d85be96805c3f7b87001e",
+      "buggy_source_sha256": "51630d9d420863d146ae0880ddf92b709ff3629112bba033d6c5ad1b895acc15",
+      "raw_source_sha256": "c96f5c39f4c7919918935ad3a099de0c0968648d686d85be96805c3f7b87001e",
+      "patch_sha256": "40f2a1e3b627d074d57fe2df97c5a723c28024ae1a156126bb4bebe0636b5e15",
+      "source_decoding": "UTF-8",
+      "preflight_and_context_hashes_match": true
+    }
+  ]
+}

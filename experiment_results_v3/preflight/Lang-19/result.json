@@ -1,0 +1,57 @@
+{
+  "case": "Lang-19",
+  "project": "Lang",
+  "bug_id": "19",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "ab811fbb3976b80a9345848375016759812b3ef8dc017c5b0dac21bb35dfab76",
+  "revision_buggy": "23a71e792bf4ff7263d196047c2f378e888ce04f",
+  "revision_fixed": "8914d7f617f78aae8c85405856283c98d4e43990",
+  "modified_classes": [
+    "org.apache.commons.lang3.text.translate.NumericEntityUnescaper"
+  ],
+  "started_utc": "2026-11-27T03:44:44.564603+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaper",
+  "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+  "context_chars": 2474,
+  "source_sha256": "3748a4a7d3ebe7690a2fc25c9f0eb7afe953c7c02b9f3729596528dd0e9a3c24",
+  "package": "org.apache.commons.lang3.text.translate",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity\norg.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity\norg.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19b"
+  },
+  "finished_utc": "2026-11-27T03:45:07.320204+00:00"
+}

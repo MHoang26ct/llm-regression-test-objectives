@@ -1,0 +1,11 @@
+{
+  "job_id": "Math-92-r0-B2",
+  "case": "Math-92",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T05:08:21.949664+00:00",
+  "status": "job_budget_exhausted",
+  "charged_units": 59997,
+  "model_version": null,
+  "finished_utc": "2026-11-27T05:08:41.989272+00:00"
+}

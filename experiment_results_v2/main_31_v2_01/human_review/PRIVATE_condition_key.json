@@ -1,0 +1,542 @@
+[
+  {
+    "review_id": "REVIEW-0001",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 4,
+    "condition": "B0",
+    "job_id": "job-000237",
+    "test_index": 1,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0002",
+    "unit": "R12_FlightReservation",
+    "repeat": 1,
+    "condition": "B0",
+    "job_id": "job-000225",
+    "test_index": 5,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0003",
+    "unit": "R12_FlightReservation",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000191",
+    "test_index": 2,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0004",
+    "unit": "R08_AccountLockout",
+    "repeat": 3,
+    "condition": "B2",
+    "job_id": "job-000161",
+    "test_index": 2,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0005",
+    "unit": "R08_AccountLockout",
+    "repeat": 2,
+    "condition": "I",
+    "job_id": "job-000188",
+    "test_index": 0,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0006",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 4,
+    "condition": "B1",
+    "job_id": "job-000102",
+    "test_index": 4,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0007",
+    "unit": "R04_CreditApproval",
+    "repeat": 3,
+    "condition": "I",
+    "job_id": "job-000098",
+    "test_index": 1,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0008",
+    "unit": "R05_DiscountShipping",
+    "repeat": 3,
+    "condition": "B1",
+    "job_id": "job-000074",
+    "test_index": 4,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0009",
+    "unit": "R04_CreditApproval",
+    "repeat": 3,
+    "condition": "B0",
+    "job_id": "job-000115",
+    "test_index": 4,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0010",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 1,
+    "condition": "I",
+    "job_id": "job-000240",
+    "test_index": 2,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0011",
+    "unit": "R08_AccountLockout",
+    "repeat": 3,
+    "condition": "B1",
+    "job_id": "job-000146",
+    "test_index": 3,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0012",
+    "unit": "R01_Pagination",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000224",
+    "test_index": 4,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0013",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 4,
+    "condition": "B0",
+    "job_id": "job-000024",
+    "test_index": 9,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0014",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 4,
+    "condition": "I",
+    "job_id": "job-000022",
+    "test_index": 0,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0015",
+    "unit": "R03_PhoneValidation",
+    "repeat": 4,
+    "condition": "B0",
+    "job_id": "job-000189",
+    "test_index": 1,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0016",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 5,
+    "condition": "B0",
+    "job_id": "job-000150",
+    "test_index": 4,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0017",
+    "unit": "R01_Pagination",
+    "repeat": 2,
+    "condition": "B1",
+    "job_id": "job-000231",
+    "test_index": 4,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0018",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 3,
+    "condition": "I",
+    "job_id": "job-000126",
+    "test_index": 6,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0019",
+    "unit": "R02_PetAgeValidation",
+    "repeat": 5,
+    "condition": "B2",
+    "job_id": "job-000033",
+    "test_index": 2,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0020",
+    "unit": "R02_PetAgeValidation",
+    "repeat": 1,
+    "condition": "B0",
+    "job_id": "job-000096",
+    "test_index": 3,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0021",
+    "unit": "R08_AccountLockout",
+    "repeat": 5,
+    "condition": "B1",
+    "job_id": "job-000002",
+    "test_index": 3,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0022",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 3,
+    "condition": "B1",
+    "job_id": "job-000212",
+    "test_index": 4,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0023",
+    "unit": "R05_DiscountShipping",
+    "repeat": 2,
+    "condition": "B0",
+    "job_id": "job-000211",
+    "test_index": 1,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0024",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 2,
+    "condition": "B1",
+    "job_id": "job-000136",
+    "test_index": 2,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0025",
+    "unit": "R01_Pagination",
+    "repeat": 2,
+    "condition": "B0",
+    "job_id": "job-000026",
+    "test_index": 2,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0026",
+    "unit": "R08_AccountLockout",
+    "repeat": 1,
+    "condition": "I",
+    "job_id": "job-000208",
+    "test_index": 5,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0027",
+    "unit": "R03_PhoneValidation",
+    "repeat": 5,
+    "condition": "B2",
+    "job_id": "job-000082",
+    "test_index": 4,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0028",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 2,
+    "condition": "B2",
+    "job_id": "job-000067",
+    "test_index": 0,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0029",
+    "unit": "R01_Pagination",
+    "repeat": 3,
+    "condition": "I",
+    "job_id": "job-000179",
+    "test_index": 3,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0030",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 1,
+    "condition": "B1",
+    "job_id": "job-000034",
+    "test_index": 5,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0031",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 3,
+    "condition": "B2",
+    "job_id": "job-000013",
+    "test_index": 1,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0032",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 2,
+    "condition": "B2",
+    "job_id": "job-000109",
+    "test_index": 0,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0033",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 1,
+    "condition": "I",
+    "job_id": "job-000023",
+    "test_index": 2,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0034",
+    "unit": "R01_Pagination",
+    "repeat": 5,
+    "condition": "B1",
+    "job_id": "job-000091",
+    "test_index": 4,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0035",
+    "unit": "R01_Pagination",
+    "repeat": 1,
+    "condition": "B0",
+    "job_id": "job-000196",
+    "test_index": 4,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0036",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 2,
+    "condition": "I",
+    "job_id": "job-000152",
+    "test_index": 2,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0037",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 3,
+    "condition": "B0",
+    "job_id": "job-000127",
+    "test_index": 3,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0038",
+    "unit": "R05_DiscountShipping",
+    "repeat": 1,
+    "condition": "I",
+    "job_id": "job-000066",
+    "test_index": 1,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0039",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 3,
+    "condition": "B1",
+    "job_id": "job-000036",
+    "test_index": 1,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0040",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 1,
+    "condition": "B0",
+    "job_id": "job-000132",
+    "test_index": 1,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0041",
+    "unit": "R03_PhoneValidation",
+    "repeat": 3,
+    "condition": "I",
+    "job_id": "job-000038",
+    "test_index": 4,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0042",
+    "unit": "R01_Pagination",
+    "repeat": 5,
+    "condition": "I",
+    "job_id": "job-000040",
+    "test_index": 0,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0043",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 2,
+    "condition": "B2",
+    "job_id": "job-000134",
+    "test_index": 2,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0044",
+    "unit": "R08_AccountLockout",
+    "repeat": 4,
+    "condition": "I",
+    "job_id": "job-000222",
+    "test_index": 1,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0045",
+    "unit": "R03_PhoneValidation",
+    "repeat": 2,
+    "condition": "B2",
+    "job_id": "job-000218",
+    "test_index": 5,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0046",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 4,
+    "condition": "B1",
+    "job_id": "job-000028",
+    "test_index": 0,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0047",
+    "unit": "R04_CreditApproval",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000060",
+    "test_index": 0,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0048",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 1,
+    "condition": "B0",
+    "job_id": "job-000010",
+    "test_index": 4,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0049",
+    "unit": "R09_SubscriptionLifecycle",
+    "repeat": 4,
+    "condition": "B1",
+    "job_id": "job-000220",
+    "test_index": 0,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0050",
+    "unit": "R01_Pagination",
+    "repeat": 5,
+    "condition": "B2",
+    "job_id": "job-000162",
+    "test_index": 3,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0051",
+    "unit": "R12_FlightReservation",
+    "repeat": 3,
+    "condition": "I",
+    "job_id": "job-000077",
+    "test_index": 5,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0052",
+    "unit": "R04_CreditApproval",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000060",
+    "test_index": 3,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0053",
+    "unit": "R06_InsurancePremium",
+    "repeat": 4,
+    "condition": "I",
+    "job_id": "job-000143",
+    "test_index": 4,
+    "sampling_probability": 0.05928853754940711
+  },
+  {
+    "review_id": "REVIEW-0054",
+    "unit": "R05_DiscountShipping",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000001",
+    "test_index": 1,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0055",
+    "unit": "R10_ATMWithdrawal",
+    "repeat": 5,
+    "condition": "B0",
+    "job_id": "job-000105",
+    "test_index": 7,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0056",
+    "unit": "R11_EcommerceCheckout",
+    "repeat": 4,
+    "condition": "B1",
+    "job_id": "job-000102",
+    "test_index": 1,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0057",
+    "unit": "R08_AccountLockout",
+    "repeat": 4,
+    "condition": "B2",
+    "job_id": "job-000025",
+    "test_index": 2,
+    "sampling_probability": 0.04716981132075472
+  },
+  {
+    "review_id": "REVIEW-0058",
+    "unit": "R08_AccountLockout",
+    "repeat": 1,
+    "condition": "B1",
+    "job_id": "job-000207",
+    "test_index": 2,
+    "sampling_probability": 0.05226480836236934
+  },
+  {
+    "review_id": "REVIEW-0059",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 4,
+    "condition": "B0",
+    "job_id": "job-000237",
+    "test_index": 0,
+    "sampling_probability": 0.04672897196261682
+  },
+  {
+    "review_id": "REVIEW-0060",
+    "unit": "R07_OrderLifecycle",
+    "repeat": 5,
+    "condition": "B1",
+    "job_id": "job-000144",
+    "test_index": 0,
+    "sampling_probability": 0.05226480836236934
+  }
+]

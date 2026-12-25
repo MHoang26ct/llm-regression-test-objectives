@@ -1,0 +1,20 @@
+{
+  "case": "Math-37",
+  "project": "Math",
+  "bug_id": "37",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "2c4dfe01fd98095aefdc2508869d5b263405fc054e63fe75fb15d4cd9a552347",
+  "revision_buggy": "7dc0c33e7c50bbfe160f72cdc71ea18ae731eaea",
+  "revision_fixed": "95d15eff45cfcf40871d950c8ffecba2d95d63f9",
+  "modified_classes": [
+    "org.apache.commons.math.complex.Complex"
+  ],
+  "started_utc": "2026-11-27T03:43:38.130068+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.complex.Complex",
+  "context_chars": 40648,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:43:43.797830+00:00"
+}

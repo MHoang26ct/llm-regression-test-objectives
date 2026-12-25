@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic parsing of a simple long option without arguments",
+      "inputs": "Options: {long: 'help'}, Arguments: ['--help']",
+      "oracle": "cmd.hasOption('help') returns true"
+    },
+    {
+      "id": "R2",
+      "goal": "Test parsing of a long option with an argument using equals sign",
+      "inputs": "Options: {long: 'file', hasArg: true}, Arguments: ['--file=data.txt']",
+      "oracle": "cmd.hasOption('file') is true and cmd.getOptionValue('file') equals 'data.txt'"
+    },
+    {
+      "id": "R3",
+      "goal": "Test parsing of concatenated short options",
+      "inputs": "Options: {short: 'a'}, {short: 'b'}, Arguments: ['-ab']",
+      "oracle": "cmd.hasOption('a') is true and cmd.hasOption('b') is true"
+    },
+    {
+      "id": "R4",
+      "goal": "Test behavior when stopAtNonOption is true and a non-option argument is encountered",
+      "inputs": "Options: {long: 'a'}, Arguments: ['--a', 'extra'], stopAtNonOption: true",
+      "oracle": "cmd.hasOption('a') is true and cmd.getArgList() contains 'extra'"
+    },
+    {
+      "id": "R5",
+      "goal": "Test exception when a required option is missing",
+      "inputs": "Options: {long: 'req', required: true}, Arguments: []",
+      "oracle": "Throws MissingOptionException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test parsing with properties when option exists",
+      "inputs": "Options: {long: 'p', hasArg: true}, Properties: {'p': 'val'}",
+      "oracle": "cmd.hasOption('p') is true and cmd.getOptionValue('p') equals 'val'"
+    },
+    {
+      "id": "R7",
+      "goal": "Test parsing of double dash to stop option parsing",
+      "inputs": "Options: {long: 'a'}, Arguments: ['--a', '--', '--b']",
+      "oracle": "cmd.hasOption('a') is true and cmd.getArgList() contains '--b'"
+    },
+    {
+      "id": "R8",
+      "goal": "Test ambiguous long option exception",
+      "inputs": "Options: {long: 'apple'}, {long: 'apply'}, Arguments: ['--app']",
+      "oracle": "Throws AmbiguousOptionException"
+    },
+    {
+      "id": "R9",
+      "goal": "Test handling of negative numbers as arguments",
+      "inputs": "Options: {long: 'n', hasArg: true}, Arguments: ['--n', '-1.5']",
+      "oracle": "cmd.getOptionValue('n') equals '-1.5'"
+    },
+    {
+      "id": "R10",
+      "goal": "Test exception when required argument is missing",
+      "inputs": "Options: {long: 'f', hasArg: true}, Arguments: ['--f']",
+      "oracle": "Throws MissingArgumentException"
+    },
+    {
+      "id": "R11",
+      "goal": "Test java property style option parsing",
+      "inputs": "Options: {short: 'D', hasArgs: 2}, Arguments: ['-Dkey=value']",
+      "oracle": "cmd.hasOption('D') is true and cmd.getOptionValues('D') contains 'key' and 'value'"
+    },
+    {
+      "id": "R12",
+      "goal": "Test unrecognized option exception",
+      "inputs": "Options: {}, Arguments: ['--unknown']",
+      "oracle": "Throws UnrecognizedOptionException"
+    }
+  ]
+}

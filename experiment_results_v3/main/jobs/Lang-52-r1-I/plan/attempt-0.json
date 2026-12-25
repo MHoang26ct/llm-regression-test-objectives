@@ -1,0 +1,62 @@
+{
+  "attempt": 273,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:47:00.244470+00:00",
+  "input_token_estimate": 2443,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9899,
+  "request_sha256": "11a3917da34c592b8b31d90865c4ba1a1e12bb9fcfa455248d7f902d51ff4f4f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test escapeJava for basic characters\",\n      \"inputs\": \"String input = \\\"a\\\\\\\"b'c\\\\n\\\";\",\n      \"oracle\": \"assertEquals(\\\"a\\\\\\\\\\\\\\\"b'c\\\\\\\\n\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test escapeJavaScript with single quote escaping\",\n      \"inputs\": \"String input = \\\"'test'\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\'test\\\\\\\\'\\\", StringEscapeUtils.escapeJavaScript(input));\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test unescapeJava for unicode sequences\",\n      \"inputs\": \"String input = \\\"\\\\\\\\u0041\\\";\",\n      \"oracle\": \"assertEquals(\\\"A\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test unescapeJava for escaped special characters\",\n      \"inputs\": \"String input = \\\"\\\\\\\\n\\\\\\\\r\\\\\\\\t\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\n\\\\r\\\\t\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test escapeSql for simple string\",\n      \"inputs\": \"String input = \\\"O'Reilly\\\";\",\n      \"oracle\": \"assertEquals(\\\"O''Reilly\\\", StringEscapeUtils.escapeSql(input));\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test escapeJava with null input\",\n      \"inputs\": \"String input = null;\",\n      \"oracle\": \"assertNull(StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test escapeJava with non-ASCII characters\",\n      \"inputs\": \"String input = \\\"\\\\u0100\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\u0100\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test unescapeJava with trailing backslash\",\n      \"inputs\": \"String input = \\\"abc\\\\\\\\\\\";\",\n      \"oracle\": \"assertEquals(\\\"abc\\\\\\\\\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test escapeJava with forward slash\",\n      \"inputs\": \"String input = \\\"/\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\/\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test unescapeJava with invalid unicode sequence\",\n      \"inputs\": \"String input = \\\"\\\\\\\\uZZZZ\\\";\",\n      \"oracle\": \"assertThrows(NestableRuntimeException.class, () -> StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test escapeSql with empty string\",\n      \"inputs\": \"String input = \\\"\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\", StringEscapeUtils.escapeSql(input));\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test escapeJava with control character\",\n      \"inputs\": \"String input = \\\"\\\\u0001\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\u0001\\\", StringEscapeUtils.escapeJava(input));\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tvjdWbW9ktas6VqP1QPFycvrWWHoYVoE1uTYUTPjRQjO/xuhJtXzwW1HIXHMsR3nUx5HX9P8NPSe4hiQcIS7HAu8+qXWgBCSDRAa5P4h8lOg6rXnyorNQPjfgff+wjQqh13XdSMOUCAULJ1wuMeQnI4KcR0EBhYdxlpQhWWAz9eQaks3M5ca99+CJ+Z6AHXr+mYLVn0C6rx5fmBot9mOSIkw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2443,
+        "candidatesTokenCount": 840,
+        "totalTokenCount": 3283,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2443
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "RAsJa76BK7nN2roPwLy-yQ0"
+    }
+  },
+  "latency_seconds": 21.212281124999663,
+  "finished_utc": "2026-11-27T04:47:21.458950+00:00",
+  "usage": {
+    "promptTokenCount": 2443,
+    "candidatesTokenCount": 840,
+    "totalTokenCount": 3283,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2443
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7483,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

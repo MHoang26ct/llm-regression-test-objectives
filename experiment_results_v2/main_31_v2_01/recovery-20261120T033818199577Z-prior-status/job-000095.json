@@ -1,0 +1,8 @@
+{
+  "unit": "R09_SubscriptionLifecycle",
+  "repeat": 5,
+  "condition": "B2",
+  "job_id": "job-000095",
+  "quality": null,
+  "status": "service_circuit_open"
+}

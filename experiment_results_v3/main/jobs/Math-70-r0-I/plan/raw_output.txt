@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify solving a simple linear function with a root in the interval",
+      "inputs": "f(x) = x - 1.0, min = 0.0, max = 2.0",
+      "oracle": "result is approximately 1.0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify solving a quadratic function with a root in the interval",
+      "inputs": "f(x) = x^2 - 4.0, min = 0.0, max = 3.0",
+      "oracle": "result is approximately 2.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify behavior when the root is exactly at the midpoint",
+      "inputs": "f(x) = x - 1.0, min = 0.0, max = 2.0",
+      "oracle": "result is 1.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception handling when the interval is invalid (min >= max)",
+      "inputs": "f(x) = x - 1.0, min = 2.0, max = 1.0",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify convergence within the absolute accuracy limit",
+      "inputs": "f(x) = x - 1.0, min = 0.9, max = 1.1, absoluteAccuracy = 1E-6",
+      "oracle": "result satisfies |result - 1.0| <= 1E-6"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify behavior when no bracket exists (f(min) * f(max) > 0)",
+      "inputs": "f(x) = x^2 + 1.0, min = 0.0, max = 1.0",
+      "oracle": "throws FunctionEvaluationException or unexpected behavior based on midpoint logic"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify MaxIterationsExceededException when iterations are insufficient",
+      "inputs": "f(x) = x - 1.0, min = 0.0, max = 1000.0, maximalIterationCount = 1",
+      "oracle": "throws MaxIterationsExceededException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify solving with negative interval boundaries",
+      "inputs": "f(x) = x + 1.0, min = -2.0, max = 0.0",
+      "oracle": "result is approximately -1.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify solving a function where f(min) is positive and f(max) is negative",
+      "inputs": "f(x) = -x + 1.0, min = 0.0, max = 2.0",
+      "oracle": "result is approximately 1.0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior with a very small interval",
+      "inputs": "f(x) = x - 1.0, min = 0.999999, max = 1.000001",
+      "oracle": "result is approximately 1.0"
+    }
+  ]
+}

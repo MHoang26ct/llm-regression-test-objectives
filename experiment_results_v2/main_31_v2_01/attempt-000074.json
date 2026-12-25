@@ -1,0 +1,137 @@
+{
+  "call": 74,
+  "job_id": "job-000051",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R08_AccountLockout: An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.\nIn this single response, apply all applicable techniques among EP, BVA, DTT and STT to design tests. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"failedAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"ACTIVE\", \"LOCKED_FAILED_LOGINS\", \"PASSWORD_RESET_REQUIRED\", \"SUSPENDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"failedAttempts\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"LOGIN_SUCCESS\", \"LOGIN_FAILURE\", \"REQUIRE_RESET\", \"RESET_SUCCESS\", \"ADMIN_UNLOCK\", \"ADMIN_SUSPEND\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R08_AccountLockout\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R08_AccountLockout",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "LOGIN_SUCCESS",
+                      "LOGIN_FAILURE",
+                      "REQUIRE_RESET",
+                      "RESET_SUCCESS",
+                      "ADMIN_UNLOCK",
+                      "ADMIN_SUSPEND"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "ACTIVE",
+                      "LOCKED_FAILED_LOGINS",
+                      "PASSWORD_RESET_REQUIRED",
+                      "SUSPENDED"
+                    ],
+                    "type": "string"
+                  },
+                  "failedAttempts": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "failedAttempts",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-20T03:36:37.001727+00:00",
+  "response": {
+    "http_status": 429,
+    "body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22.623412001s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.1-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"22s\"\n      }\n    ]\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 0.5379347500000051,
+  "will_retry": true,
+  "retry_delay_seconds": 1
+}

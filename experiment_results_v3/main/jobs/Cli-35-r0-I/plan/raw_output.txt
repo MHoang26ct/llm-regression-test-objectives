@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify adding a simple option and checking its existence",
+      "inputs": "Options options = new Options(); options.addOption('a', 'test');",
+      "oracle": "options.hasOption('a') == true && options.getOption('a').getDescription().equals('test')"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify adding an option with a long name and retrieval",
+      "inputs": "Options options = new Options(); options.addOption('f', 'file', true, 'description');",
+      "oracle": "options.hasLongOption('file') == true && options.getOption('file').getLongOpt().equals('file')"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify stripping leading hyphens from option retrieval",
+      "inputs": "Options options = new Options(); options.addOption('a', 'desc');",
+      "oracle": "options.getOption('-a').getKey().equals('a')"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify that getRequiredOptions returns the added required option",
+      "inputs": "Options options = new Options(); Option opt = new Option('a', 'desc'); opt.setRequired(true); options.addOption(opt);",
+      "oracle": "options.getRequiredOptions().contains('a') == true"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify matching long options via prefix search",
+      "inputs": "Options options = new Options(); options.addOption('a', 'apple', false, ''); options.addOption('b', 'apply', false, '');",
+      "oracle": "options.getMatchingOptions('app').size() == 2"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify adding an OptionGroup and its required status",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); group.setRequired(true); group.addOption(new Option('a', 'desc')); options.addOptionGroup(group);",
+      "oracle": "options.getRequiredOptions().contains(group) == true"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify that adding an option to a group makes it reachable via getOption",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option('a', 'desc'); group.addOption(opt); options.addOptionGroup(group);",
+      "oracle": "options.getOption('a').equals(opt) == true"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify that getOptions returns all added options",
+      "inputs": "Options options = new Options(); options.addOption('a', ''); options.addOption('b', '');",
+      "oracle": "options.getOptions().size() == 2"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify hasShortOption correctly identifies short options",
+      "inputs": "Options options = new Options(); options.addOption('a', '');",
+      "oracle": "options.hasShortOption('a') == true && options.hasShortOption('b') == false"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior when retrieving a non-existent option",
+      "inputs": "Options options = new Options();",
+      "oracle": "options.getOption('nonexistent') == null && options.hasOption('nonexistent') == false"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify that adding a required option removes it from required list if already present",
+      "inputs": "Options options = new Options(); Option opt = new Option('a', ''); opt.setRequired(true); options.addOption(opt); options.addOption(opt);",
+      "oracle": "options.getRequiredOptions().size() == 1"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify that getOptionGroup returns the correct group for a given option",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option('a', ''); group.addOption(opt); options.addOptionGroup(group);",
+      "oracle": "options.getOptionGroup(opt).equals(group) == true"
+    }
+  ]
+}

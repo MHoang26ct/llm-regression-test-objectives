@@ -1,0 +1,19 @@
+{
+  "case": "Math-4",
+  "project": "Math",
+  "bug_id": "4",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "0a4d5367a7b7ab7978650fc0dd33220fe3a4799826dc6577e60b6a42f61eca86",
+  "revision_buggy": "0ee817712b9e8330fdfd6985752aa8f1b25ba9d9",
+  "revision_fixed": "d270055e874148a2742604be36ab977eec030fba",
+  "modified_classes": [
+    "org.apache.commons.math3.geometry.euclidean.threed.SubLine",
+    "org.apache.commons.math3.geometry.euclidean.twod.SubLine"
+  ],
+  "started_utc": "2026-11-27T03:36:22.616589+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:36:22.616963+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 76,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:08:48.366764+00:00",
+  "input_token_estimate": 4485,
+  "max_output_tokens": 7720,
+  "reserved_cost_units": 51061,
+  "request_sha256": "04dd10b4153f2410efccf357f96cb46276bb620bf7035f563310ce0e333792d9",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; import java.io.PrintWriter; import java.io.StringWriter; public class GeneratedRegressionTest { @Test public void testWidthSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100); Assert.assertEquals(100, formatter.getWidth()); } @Test public void testOptionComparatorReset() { HelpFormatter formatter = new HelpFormatter(); formatter.setOptionComparator(null); Assert.assertNotNull(formatter.getOptionComparator()); } @Test public void testRtrim() { HelpFormatter formatter = new HelpFormatter(); Assert.assertEquals(\\\"abc\\\", formatter.rtrim(\\\"abc   \\\")); Assert.assertEquals(\\\"\\\", formatter.rtrim(\\\"   \\\")); } @Test public void testCreatePadding() { HelpFormatter formatter = new HelpFormatter(); String result = formatter.createPadding(5); Assert.assertEquals(5, result.length()); Assert.assertEquals(\\\"     \\\", result); } @Test(expected = IllegalArgumentException.class) public void testPrintHelpNullSyntax() { HelpFormatter formatter = new HelpFormatter(); Options opts = new Options(); formatter.printHelp(null, opts); } @Test public void testSyntaxPrefix() { HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix(\\\"cmd: \\\"); Assert.assertEquals(\\\"cmd: \\\", formatter.getSyntaxPrefix()); } @Test public void testLeftPadding() { HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(10); Assert.assertEquals(10, formatter.getLeftPadding()); } @Test public void testArgName() { HelpFormatter formatter = new HelpFormatter(); formatter.setArgName(\\\"customArg\\\"); Assert.assertEquals(\\\"customArg\\\", formatter.getArgName()); } @Test public void testFindWrapPosShortText() { HelpFormatter formatter = new HelpFormatter(); int pos = formatter.findWrapPos(\\\"short\\\", 20, 0); Assert.assertEquals(-1, pos); } @Test public void testOptPrefix() { HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix(\\\"+\\\"); Assert.assertEquals(\\\"+\\\", formatter.getOptPrefix()); } @Test public void testLongOptPrefix() { HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix(\\\"---\\\"); Assert.assertEquals(\\\"---\\\", formatter.getLongOptPrefix()); } @Test public void testNewLine() { HelpFormatter formatter = new HelpFormatter(); formatter.setNewLine(\\\"\\\\n\\\"); Assert.assertEquals(\\\"\\\\n\\\", formatter.getNewLine()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMbQc0wEhMeRIsq3y/spa8KZ4d7lx/aHzsIEErN6xUh9EcujRArw2a+Z8gbCe2P/zT0BSdNXVmfjM/vrMbQnqJhu7SSfee6TkHtjk2dJJ3a3VQdBtienSa8Lxjg+ciTstIKxO+KK9F8uuq6SMesOmo3VUa063+Fh4N1BWLw2bZqyT8eFKkyYpZ/HZ5w7L/toTKDuZIlkzc/k/kxHzcQerl5Tw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4485,
+        "candidatesTokenCount": 569,
+        "totalTokenCount": 5054,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4485
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "UQIJa_aQN5Wh1e8Puci3iAs"
+    }
+  },
+  "latency_seconds": 45.04832379100003,
+  "finished_utc": "2026-11-27T04:09:33.419264+00:00",
+  "usage": {
+    "promptTokenCount": 4485,
+    "candidatesTokenCount": 569,
+    "totalTokenCount": 5054,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4485
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7899,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

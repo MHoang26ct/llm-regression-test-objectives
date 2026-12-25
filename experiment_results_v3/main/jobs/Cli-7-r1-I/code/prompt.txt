@@ -1,0 +1,149 @@
+Focal production class: org.apache.commons.cli2.builder.PatternBuilder
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli2.builder;
+import java.util.Iterator;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import org.apache.commons.cli2.Argument;
+import org.apache.commons.cli2.Option;
+import org.apache.commons.cli2.validation.ClassValidator;
+import org.apache.commons.cli2.validation.DateValidator;
+import org.apache.commons.cli2.validation.FileValidator;
+import org.apache.commons.cli2.validation.NumberValidator;
+import org.apache.commons.cli2.validation.UrlValidator;
+import org.apache.commons.cli2.validation.Validator;
+public class PatternBuilder {
+    private final GroupBuilder gbuilder;
+    private final DefaultOptionBuilder obuilder;
+    private final ArgumentBuilder abuilder;
+    public PatternBuilder() {
+        this(
+            new GroupBuilder(),
+            new DefaultOptionBuilder(),
+            new ArgumentBuilder());
+    }
+    public PatternBuilder(
+        final GroupBuilder gbuilder,
+        final DefaultOptionBuilder obuilder,
+        final ArgumentBuilder abuilder) {
+        this.gbuilder = gbuilder;
+        this.obuilder = obuilder;
+        this.abuilder = abuilder;
+    }
+    private final Set options = new LinkedHashSet();
+    public Option create() {
+        final Option option;
+        if (options.size() == 1) {
+            option = (Option)options.iterator().next();
+        }
+        else {
+            gbuilder.reset();
+            for (final Iterator i = options.iterator(); i.hasNext();) {
+                gbuilder.withOption((Option)i.next());
+            }
+            option = gbuilder.create();
+        }
+        reset();
+        return option;
+    }
+    public PatternBuilder reset() {
+        options.clear();
+        return this;
+    }
+    private void createOption(
+        final char type,
+        final boolean required,
+        final char opt) {
+        final Argument argument;
+        if (type != ' ') {
+            abuilder.reset();
+            abuilder.withValidator(validator(type));
+            if (required) {
+                abuilder.withMinimum(1);
+            }
+            if (type != '*') {
+                abuilder.withMaximum(1);
+            }
+            argument = abuilder.create();
+        }
+        else {
+            argument = null;
+        }
+        obuilder.reset();
+        obuilder.withArgument(argument);
+        obuilder.withShortName(String.valueOf(opt));
+        obuilder.withRequired(required);
+        options.add(obuilder.create());
+    }
+    public void withPattern(final String pattern) {
+        int sz = pattern.length();
+        char opt = ' ';
+        char ch = ' ';
+        char type = ' ';
+        boolean required = false;
+        for (int i = 0; i < sz; i++) {
+            ch = pattern.charAt(i);
+            switch (ch) {
+                case '!' :
+                    required = true;
+                    break;
+                case '@' :
+                case ':' :
+                case '%' :
+                case '+' :
+                case '#' :
+                case '<' :
+                case '>' :
+                case '*' :
+                case '/' :
+                    type = ch;
+                    break;
+                default :
+                    if (opt != ' ') {
+                        createOption(type, required, opt);
+                        required = false;
+                        type = ' ';
+                    }
+                    opt = ch;
+            }
+        }
+        if (opt != ' ') {
+            createOption(type, required, opt);
+        }
+    }
+    private static Validator validator(final char c) {
+        switch (c) {
+            case '@' :
+                final ClassValidator classv = new ClassValidator();
+                classv.setInstance(true);
+                return classv;
+            case '+' :
+                final ClassValidator instancev = new ClassValidator();
+                return instancev;
+            case '%' :
+                return NumberValidator.getNumberInstance();
+            case '#' :
+                return DateValidator.getDateInstance();
+            case '<' :
+                final FileValidator existingv = new FileValidator();
+                existingv.setExisting(true);
+                existingv.setFile(true);
+                return existingv;
+            case '>' :
+            case '*' :
+                return new FileValidator();
+            case '/' :
+                return new UrlValidator();
+            default :
+                return null;
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli2.builder; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify creation of a single simple option from a pattern", "inputs": "pattern = \"a\"", "oracle": "create() returns an Option with shortName \"a\" and no arguments"}, {"id": "R2", "goal": "Verify creation of multiple options from a pattern", "inputs": "pattern = \"ab\"", "oracle": "create() returns a Group containing options \"a\" and \"b\""}, {"id": "R3", "goal": "Verify required flag handling for an option", "inputs": "pattern = \"!a\"", "oracle": "create() returns an option with shortName \"a\" that is required"}, {"id": "R4", "goal": "Verify NumberValidator assignment via pattern", "inputs": "pattern = \"a%\"", "oracle": "create() returns an option \"a\" with an argument validated by NumberValidator"}, {"id": "R5", "goal": "Verify DateValidator assignment via pattern", "inputs": "pattern = \"a#\"", "oracle": "create() returns an option \"a\" with an argument validated by DateValidator"}, {"id": "R6", "goal": "Verify UrlValidator assignment via pattern", "inputs": "pattern = \"a/\"", "oracle": "create() returns an option \"a\" with an argument validated by UrlValidator"}, {"id": "R7", "goal": "Verify ClassValidator assignment via pattern", "inputs": "pattern = \"a+\"", "oracle": "create() returns an option \"a\" with an argument validated by ClassValidator"}, {"id": "R8", "goal": "Verify FileValidator assignment via pattern", "inputs": "pattern = \"a>\"", "oracle": "create() returns an option \"a\" with an argument validated by FileValidator"}, {"id": "R9", "goal": "Verify reset functionality clears internal state", "inputs": "pattern = \"a\"; reset(); create()", "oracle": "Throws exception or returns null/empty group because options set is cleared"}, {"id": "R10", "goal": "Verify FileValidator existing flag via pattern", "inputs": "pattern = \"a<\"", "oracle": "create() returns an option \"a\" with an argument validated by FileValidator with existing=true"}, {"id": "R11", "goal": "Verify multiple required attributes on one option", "inputs": "pattern = \"!a%\"", "oracle": "create() returns an option \"a\" that is required and has a number argument"}, {"id": "R12", "goal": "Verify multi-cardinality argument via pattern", "inputs": "pattern = \"a*\"", "oracle": "create() returns an option \"a\" with an argument that has no maximum cardinality"}]}

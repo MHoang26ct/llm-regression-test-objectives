@@ -1,0 +1,62 @@
+{
+  "attempt": 121,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:10.048938+00:00",
+  "input_token_estimate": 1429,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8885,
+  "request_sha256": "35987c755ae294c3f06547a8cfc16b9caf88948322fa731caa5cec1c89c6fee1",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify constructor and basic property getters\",\n      \"inputs\": \"p1 = (0,0,0), p2 = (1,0,0)\",\n      \"oracle\": \"getDirection() returns (1,0,0) and getOrigin() returns (0,0,0)\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test distance from a point on the line\",\n      \"inputs\": \"line through (0,0,0) and (1,0,0); point = (5,0,0)\",\n      \"oracle\": \"distance(point) should be 0.0\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test distance from a point off the line\",\n      \"inputs\": \"line through (0,0,0) and (1,0,0); point = (0,1,0)\",\n      \"oracle\": \"distance(point) should be 1.0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test intersection of two perpendicular lines\",\n      \"inputs\": \"line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (0,1,0)\",\n      \"oracle\": \"intersection(line2) should be (0,0,0)\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test intersection of parallel lines\",\n      \"inputs\": \"line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (1,1,0)\",\n      \"oracle\": \"intersection(line2) should be null\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test revert functionality\",\n      \"inputs\": \"line through (0,0,0) and (1,0,0)\",\n      \"oracle\": \"revert().getDirection() should be (-1,0,0)\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test pointAt conversion from abscissa\",\n      \"inputs\": \"line through (0,0,0) and (1,0,0); abscissa = 5.0\",\n      \"oracle\": \"pointAt(5.0) should be (5,0,0)\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test getAbscissa conversion from point\",\n      \"inputs\": \"line through (0,0,0) and (1,0,0); point = (3,0,0)\",\n      \"oracle\": \"getAbscissa((3,0,0)) should be 3.0\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test isSimilarTo for identical lines\",\n      \"inputs\": \"line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (2,0,0)\",\n      \"oracle\": \"isSimilarTo(line2) should be true\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test distance between two skew lines\",\n      \"inputs\": \"line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)\",\n      \"oracle\": \"distance(line2) should be 1.0\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test closestPoint between two skew lines\",\n      \"inputs\": \"line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)\",\n      \"oracle\": \"closestPoint(line2) should be (0,0,0)\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Ensure constructor throws exception for zero length segment\",\n      \"inputs\": \"p1 = (1,1,1), p2 = (1,1,1)\",\n      \"oracle\": \"throws MathIllegalArgumentException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRM5WJxys0eY0OqzxcleK3O5gEYcAouv70QNYuTnB2+jj2gpxfLV7nHm18Qjbr/TWUWzkIAF0Y8JrYPRQ3W4g5Enet4c5olwtY69IBYALtIa4K5p0mb6IL3xErEqiiu3qHEhJZEVsWfvIphVCwP7caLLu7AZlsTHsnr4bXZ5+9gpnxHrLP+Z3461RnFi/c+uXC6opgccI9o0GOgOui9FiS03eQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1429,
+        "candidatesTokenCount": 1002,
+        "totalTokenCount": 2431,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1429
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "cgUJa5ugFoSy2roP-cv0gAY"
+    }
+  },
+  "latency_seconds": 3.330370333000019,
+  "finished_utc": "2026-11-27T04:22:13.385936+00:00",
+  "usage": {
+    "promptTokenCount": 1429,
+    "candidatesTokenCount": 1002,
+    "totalTokenCount": 2431,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1429
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7441,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

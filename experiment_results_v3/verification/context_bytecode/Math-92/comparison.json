@@ -1,0 +1,18 @@
+{
+  "case": "Math-92",
+  "raw_sha256": "98b201b06c1bf9d541b282b3edddcd2827dd28a678a708ff000b2431779b7f45",
+  "sanitized_sha256": "ef72e1343e74ad185cca98921728120024968d86dd71e1dbf0726637e9a71b0d",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/util/MathUtils.class": "91eb3772bb6980826ee4d44a73e03343031aa38031897966de9f3f4d66f80213"
+    },
+    "sanitized": {
+      "org/apache/commons/math/util/MathUtils.class": "91eb3772bb6980826ee4d44a73e03343031aa38031897966de9f3f4d66f80213"
+    }
+  },
+  "identical_bytecode": true
+}

@@ -1,0 +1,383 @@
+{
+  "call": 170,
+  "job_id": "job-000130",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R04_CreditApproval: Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R04_BVA_01\", \"technique\": \"BVA\", \"description\": \"Credit score 720, DTI 0.35 results in Tier 1 approval\", \"expected_outcome\": \"APPROVED_TIER_1 (4.5% rate)\", \"evidence\": \"creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)\"}, {\"id\": \"R04_BVA_02\", \"technique\": \"BVA\", \"description\": \"Credit score 650, DTI 0.35, employment 2 years results in Tier 2 approval\", \"expected_outcome\": \"APPROVED_TIER_2 (6.5% rate)\", \"evidence\": \"creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)\"}, {\"id\": \"R04_BVA_03\", \"technique\": \"BVA\", \"description\": \"Credit score 650, DTI 0.36, employment 3 years results in manual review\", \"expected_outcome\": \"MANUAL_REVIEW\", \"evidence\": \"creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW\"}, {\"id\": \"R04_BVA_04\", \"technique\": \"BVA\", \"description\": \"Credit score 649 results in rejection\", \"expected_outcome\": \"REJECTED\", \"evidence\": \"creditScore < 650 or DTI > 0.45 -> REJECTED\"}, {\"id\": \"R04_BVA_05\", \"technique\": \"BVA\", \"description\": \"DTI 0.46 results in rejection\", \"expected_outcome\": \"REJECTED\", \"evidence\": \"creditScore < 650 or DTI > 0.45 -> REJECTED\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"decision\": {\"enum\": [\"APPROVED_TIER_1\", \"APPROVED_TIER_2\", \"MANUAL_REVIEW\", \"REJECTED\"], \"type\": \"string\"}, \"interestRate\": {\"enum\": [0, 4.5, 6.5], \"type\": \"number\"}}, \"required\": [\"decision\", \"interestRate\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"creditScore\": {\"maximum\": 850, \"minimum\": 300, \"type\": \"integer\"}, \"debtToIncome\": {\"maximum\": 1, \"minimum\": 0, \"type\": \"number\"}, \"employmentYears\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"creditScore\", \"debtToIncome\", \"employmentYears\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R04_CreditApproval\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R04_CreditApproval",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "creditScore": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 850
+                },
+                "debtToIncome": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "employmentYears": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "creditScore",
+                "debtToIncome",
+                "employmentYears"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "APPROVED_TIER_1",
+                    "APPROVED_TIER_2",
+                    "MANUAL_REVIEW",
+                    "REJECTED"
+                  ],
+                  "type": "string"
+                },
+                "interestRate": {
+                  "enum": [
+                    0,
+                    4.5,
+                    6.5
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "decision",
+                "interestRate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R04_CreditApproval",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R04-R1-PRIME",
+      "G-R04-R2-STD",
+      "G-R04-R3-MANUAL",
+      "G-R04-R4-LOWSCORE",
+      "G-R04-R5-HIGHDTI"
+    ],
+    "uncovered_rule_ids": [
+      "G-R04-R6-LOWEMP"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_R04_BVA_01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R1-PRIME"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_R04_BVA_02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R2-STD"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_R04_BVA_03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R3-MANUAL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_R04_BVA_04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R4-LOWSCORE"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_R04_BVA_05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R5-HIGHDTI"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R04_CreditApproval",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R04-R1-PRIME",
+        "G-R04-R2-STD",
+        "G-R04-R3-MANUAL",
+        "G-R04-R4-LOWSCORE",
+        "G-R04-R5-HIGHDTI"
+      ],
+      "uncovered_rule_ids": [
+        "G-R04-R6-LOWEMP"
+      ],
+      "coverage": 0.8333333333333334,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_R04_BVA_01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R1-PRIME"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_R04_BVA_02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R2-STD"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_R04_BVA_03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R3-MANUAL"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_R04_BVA_04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R4-LOWSCORE"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_R04_BVA_05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R5-HIGHDTI"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "structural_traceability": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:46:29.151925+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01_R04_BVA_01\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [\\n        \\\"R04_BVA_01\\\"\\n      ],\\n      \\\"rule_basis\\\": \\\"creditScore \\u003e= 720 and DTI \\u003c= 0.35 -\\u003e APPROVED_TIER_1\\\",\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 720,\\n        \\\"debtToIncome\\\": 0.35,\\n        \\\"employmentYears\\\": 5\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"APPROVED_TIER_1\\\",\\n        \\\"interestRate\\\": 4.5\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T02_R04_BVA_02\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [\\n        \\\"R04_BVA_02\\\"\\n      ],\\n      \\\"rule_basis\\\": \\\"creditScore in 650-719 and DTI \\u003c= 0.35 and employmentYears \\u003e= 2 -\\u003e APPROVED_TIER_2\\\",\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 650,\\n        \\\"debtToIncome\\\": 0.35,\\n        \\\"employmentYears\\\": 2\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"APPROVED_TIER_2\\\",\\n        \\\"interestRate\\\": 6.5\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T03_R04_BVA_03\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [\\n        \\\"R04_BVA_03\\\"\\n      ],\\n      \\\"rule_basis\\\": \\\"creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears \\u003e= 3 -\\u003e MANUAL_REVIEW\\\",\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 650,\\n        \\\"debtToIncome\\\": 0.36,\\n        \\\"employmentYears\\\": 3\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"MANUAL_REVIEW\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T04_R04_BVA_04\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [\\n        \\\"R04_BVA_04\\\"\\n      ],\\n      \\\"rule_basis\\\": \\\"creditScore \\u003c 650 or DTI \\u003e 0.45 -\\u003e REJECTED\\\",\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 649,\\n        \\\"debtToIncome\\\": 0.2,\\n        \\\"employmentYears\\\": 5\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"REJECTED\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T05_R04_BVA_05\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [\\n        \\\"R04_BVA_05\\\"\\n      ],\\n      \\\"rule_basis\\\": \\\"creditScore \\u003c 650 or DTI \\u003e 0.45 -\\u003e REJECTED\\\",\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 700,\\n        \\\"debtToIncome\\\": 0.46,\\n        \\\"employmentYears\\\": 5\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"REJECTED\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROOeKVYXjPG5BjCpqB752rvC5kcPIaL+Fp7zSs/1GVeB6Secr7Ahtt9jHPHwf7/QdGu3rEAnkMGdE9ruQ8iaNwgYe7KVjB/hqdIiVefSVIe+ExiPiqTyOrl/3jj3IvhRH/84TUsJk+T5ywc7FhGuLGaubGocn9q5VB+7vOaUZGjRNUfPGOirfc=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1219,\n    \"candidatesTokenCount\": 908,\n    \"totalTokenCount\": 2127,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1219\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"mML_atONIonT2roP4detsQo\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 6.242867167000043,
+  "usage": {
+    "promptTokenCount": 1219,
+    "candidatesTokenCount": 908,
+    "totalTokenCount": 2127,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1219
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_R04_BVA_01",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_BVA_01"
+        ],
+        "rule_basis": "creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1",
+        "inputs": {
+          "creditScore": 720,
+          "debtToIncome": 0.35,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_1",
+          "interestRate": 4.5
+        }
+      },
+      {
+        "id": "T02_R04_BVA_02",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_BVA_02"
+        ],
+        "rule_basis": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2",
+        "inputs": {
+          "creditScore": 650,
+          "debtToIncome": 0.35,
+          "employmentYears": 2
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_2",
+          "interestRate": 6.5
+        }
+      },
+      {
+        "id": "T03_R04_BVA_03",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_BVA_03"
+        ],
+        "rule_basis": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW",
+        "inputs": {
+          "creditScore": 650,
+          "debtToIncome": 0.36,
+          "employmentYears": 3
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "MANUAL_REVIEW",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T04_R04_BVA_04",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_BVA_04"
+        ],
+        "rule_basis": "creditScore < 650 or DTI > 0.45 -> REJECTED",
+        "inputs": {
+          "creditScore": 649,
+          "debtToIncome": 0.2,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T05_R04_BVA_05",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [
+          "R04_BVA_05"
+        ],
+        "rule_basis": "creditScore < 650 or DTI > 0.45 -> REJECTED",
+        "inputs": {
+          "creditScore": 700,
+          "debtToIncome": 0.46,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

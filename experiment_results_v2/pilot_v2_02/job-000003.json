@@ -1,0 +1,133 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 1,
+  "condition": "B1",
+  "job_id": "job-000003",
+  "quality": {
+    "unit_id": "R10_ATMWithdrawal",
+    "total_tests": 1,
+    "valid_tests": 0,
+    "invalid_tests": 1,
+    "total_gold_rules": 9,
+    "covered_rule_ids": [],
+    "uncovered_rule_ids": [
+      "G-R10-BVA-ABOVE-MAX",
+      "G-R10-BVA-BELOW-MIN",
+      "G-R10-BVA-MAX",
+      "G-R10-BVA-MIN",
+      "G-R10-BVA-MULTIPLE",
+      "G-R10-DTT-FUNDS",
+      "G-R10-DTT-LIMIT",
+      "G-R10-STT-PIN-BLOCK",
+      "G-R10-STT-PIN-SUCC"
+    ],
+    "coverage": 0.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T1_Withdrawal_BVA_Valid_Min",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R10_ATMWithdrawal",
+      "total_tests": 1,
+      "valid_tests": 0,
+      "invalid_tests": 1,
+      "total_gold_rules": 9,
+      "covered_rule_ids": [],
+      "uncovered_rule_ids": [
+        "G-R10-BVA-ABOVE-MAX",
+        "G-R10-BVA-BELOW-MIN",
+        "G-R10-BVA-MAX",
+        "G-R10-BVA-MIN",
+        "G-R10-BVA-MULTIPLE",
+        "G-R10-DTT-FUNDS",
+        "G-R10-DTT-LIMIT",
+        "G-R10-STT-PIN-BLOCK",
+        "G-R10-STT-PIN-SUCC"
+      ],
+      "coverage": 0.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T1_Withdrawal_BVA_Valid_Min",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": []
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 0,
+        "denominator": 9
+      },
+      "valid_test_rate": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "strict_artifact_validity": {
+        "numerator": 0,
+        "denominator": 1
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T1_Withdrawal_BVA_Valid_Min",
+        "requirement_id": "R10_ATMWithdrawal",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 20
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 1000,
+          "dailyLimitRemaining": 500,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 1000,
+            "dailyLimitRemaining": 500,
+            "status": "SUCCESS",
+            "dispensedAmount": 0,
+            "exception": "IllegalStateException"
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 980,
+            "dailyLimitRemaining": 480,
+            "status": "SUCCESS",
+            "dispensedAmount": 20,
+            "exception": "IllegalStateException"
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000003.json"
+}

@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "quality": null,
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000001.json"
+}

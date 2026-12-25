@@ -1,0 +1,4910 @@
+{
+  "instructions": "Judge concrete inputs, supported oracle and gold coverage without consulting automatic scores or condition key. Mark unclear cases unresolved; do not invent missing values. Rule-ID artifacts are intentionally removed, so this packet does not assess semantic traceability. Initial samples include invalid tests, not only passing ones.",
+  "records": [
+    {
+      "review_id": "REVIEW-0001",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0002",
+      "requirement": "Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts HOLD with precondition.availableSeats. One snapshot per step. Failed booking has chargedPrice 0 and preserves state/inventory. Successful booking returns total discounted fare. checkIn/cancel return chargedPrice 0. Invalid transitions return INVALID_STATUS. Discounts add. Only cancel a CONFIRMED booking and return its actual seat count; cancellation from HOLD is outside the supported domain. Fare-discount coverage is a specific rubric subset, not all possible pricing behavior.",
+      "test": {
+        "requirement_id": "R12_FlightReservation",
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 1,
+              "cabin": "ECONOMY",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 10
+            },
+            {
+              "action": "cancel",
+              "daysBeforeDeparture": 3,
+              "seatsToReturn": 1
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 9,
+            "status": "SUCCESS",
+            "chargedPrice": 200.0
+          },
+          {
+            "state": "CANCELLED",
+            "availableSeats": 10,
+            "status": "CANCELLED_NO_REFUND",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R12-BVA-SEAT1",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT0",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=0",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-BVA-SEAT9",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=9",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT10",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=10",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-DTT-FARE-DISCOUNT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BUSINESS, Elite=true, days>=14 -> 30% discount",
+          "expected": "$840 for 2 seats"
+        },
+        {
+          "id": "G-R12-STT-CONFIRM-CHECKIN",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "CONFIRMED + checkIn() -> CHECKED_IN",
+          "expected": "CHECKED_IN"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-YES",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days>=7 -> CANCELLED_WITH_REFUND",
+          "expected": "REFUND"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-NO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days<7 -> CANCELLED_NO_REFUND",
+          "expected": "NO_REFUND"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0003",
+      "requirement": "Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts HOLD with precondition.availableSeats. One snapshot per step. Failed booking has chargedPrice 0 and preserves state/inventory. Successful booking returns total discounted fare. checkIn/cancel return chargedPrice 0. Invalid transitions return INVALID_STATUS. Discounts add. Only cancel a CONFIRMED booking and return its actual seat count; cancellation from HOLD is outside the supported domain. Fare-discount coverage is a specific rubric subset, not all possible pricing behavior.",
+      "test": {
+        "requirement_id": "R12_FlightReservation",
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 1,
+              "cabin": "FIRST",
+              "isEliteMember": true,
+              "daysBeforeDeparture": 15
+            },
+            {
+              "action": "checkIn"
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 4,
+            "status": "SUCCESS",
+            "chargedPrice": 864.0
+          },
+          {
+            "state": "CHECKED_IN",
+            "availableSeats": 4,
+            "status": "SUCCESS",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R12-BVA-SEAT1",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT0",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=0",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-BVA-SEAT9",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=9",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT10",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=10",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-DTT-FARE-DISCOUNT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BUSINESS, Elite=true, days>=14 -> 30% discount",
+          "expected": "$840 for 2 seats"
+        },
+        {
+          "id": "G-R12-STT-CONFIRM-CHECKIN",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "CONFIRMED + checkIn() -> CHECKED_IN",
+          "expected": "CHECKED_IN"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-YES",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days>=7 -> CANCELLED_WITH_REFUND",
+          "expected": "REFUND"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-NO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days<7 -> CANCELLED_NO_REFUND",
+          "expected": "NO_REFUND"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0004",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "ADMIN_UNLOCK"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 1,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 2,
+            "exception": null
+          },
+          {
+            "state": "LOCKED_FAILED_LOGINS",
+            "failedAttempts": 3,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0005",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "LOGIN_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0006",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 5,
+              "unitPrice": 10.0,
+              "isVipMember": false,
+              "couponCode": null
+            },
+            {
+              "action": "confirmPayment",
+              "paymentSuccess": false,
+              "quantity": 5
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 10,
+            "status": "SUCCESS",
+            "finalPrice": 50.0
+          },
+          {
+            "state": "ABANDONED",
+            "stock": 10,
+            "status": "PAYMENT_REJECTED",
+            "finalPrice": 0.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0007",
+      "requirement": "Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].",
+      "test": {
+        "requirement_id": "R04_CreditApproval",
+        "inputs": {
+          "creditScore": 719,
+          "debtToIncome": 0.35,
+          "employmentYears": 2
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_2",
+          "interestRate": 6.5
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R04-R1-PRIME",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score>=720, DTI<=0.35",
+          "expected": "APPROVED_TIER_1"
+        },
+        {
+          "id": "G-R04-R2-STD",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp>=2",
+          "expected": "APPROVED_TIER_2"
+        },
+        {
+          "id": "G-R04-R3-MANUAL",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI 0.36-0.45, emp>=3",
+          "expected": "MANUAL_REVIEW"
+        },
+        {
+          "id": "G-R04-R4-LOWSCORE",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score<650",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R5-HIGHDTI",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "DTI>0.45",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R6-LOWEMP",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp<2",
+          "expected": "REJECTED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0008",
+      "requirement": "E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. discountPercentage is percentage points (20, not 0.20). Recognized coupons are case-sensitive in this supported domain; avoid case variants of SAVE5.",
+      "test": {
+        "requirement_id": "R05_DiscountShipping",
+        "inputs": {
+          "tier": "BRONZE",
+          "orderAmount": 100,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 0,
+          "shippingType": "FREE"
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R05-R1-GOLD-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, >=50",
+          "expected": "20% + FREE"
+        },
+        {
+          "id": "G-R05-R2-GOLD-LOW",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, <50",
+          "expected": "15% + STANDARD"
+        },
+        {
+          "id": "G-R05-R3-SILVER-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, >=75",
+          "expected": "10% + FREE"
+        },
+        {
+          "id": "G-R05-R4-SILVER-COUPON",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, <75, SAVE5",
+          "expected": "5% + STANDARD"
+        },
+        {
+          "id": "G-R05-R5-BRONZE-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE, >=100",
+          "expected": "0% + FREE"
+        },
+        {
+          "id": "G-R05-R6-DEFAULT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE/SILVER other",
+          "expected": "0% + STANDARD"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0009",
+      "requirement": "Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].",
+      "test": {
+        "requirement_id": "R04_CreditApproval",
+        "inputs": {
+          "creditScore": 700,
+          "debtToIncome": 0.5,
+          "employmentYears": 10
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R04-R1-PRIME",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score>=720, DTI<=0.35",
+          "expected": "APPROVED_TIER_1"
+        },
+        {
+          "id": "G-R04-R2-STD",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp>=2",
+          "expected": "APPROVED_TIER_2"
+        },
+        {
+          "id": "G-R04-R3-MANUAL",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI 0.36-0.45, emp>=3",
+          "expected": "MANUAL_REVIEW"
+        },
+        {
+          "id": "G-R04-R4-LOWSCORE",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score<650",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R5-HIGHDTI",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "DTI>0.45",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R6-LOWEMP",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp<2",
+          "expected": "REJECTED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0010",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 10,
+              "unitPrice": 10.0,
+              "isVipMember": true,
+              "couponCode": "DISCOUNT10"
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 20
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 20,
+            "status": "SUCCESS",
+            "finalPrice": 70.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0011",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "ADMIN_SUSPEND"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "SUSPENDED",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0012",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0013",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "eject"
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 500,
+          "dailyLimitRemaining": 500,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 500,
+            "dailyLimitRemaining": 500,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "EJECTED",
+            "pinAttempts": 0,
+            "balance": 500,
+            "dailyLimitRemaining": 500,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0014",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS",
+            "PAYMENT_RECOVERS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0015",
+      "requirement": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R03_PhoneValidation",
+        "inputs": {
+          "telephone": "12345678901"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R03-BLANK",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": ""
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-NONNUM",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": "098765432A"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN9",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 9
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN10",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 10
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN11",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 11
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN12",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 12
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0016",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS",
+            "GRACE_EXCEEDED"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          },
+          {
+            "state": "EXPIRED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0017",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": 0,
+          "size": 100
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0018",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 10,
+              "unitPrice": 10.0,
+              "isVipMember": false,
+              "couponCode": null
+            },
+            {
+              "action": "confirmPayment",
+              "paymentSuccess": true,
+              "quantity": 10
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 100
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 100,
+            "status": "SUCCESS",
+            "finalPrice": 95.0
+          },
+          {
+            "state": "COMPLETED",
+            "stock": 90,
+            "status": "SUCCESS",
+            "finalPrice": 0.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0019",
+      "requirement": "Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Choose an explicit precondition.referenceDate representing today; birthDate is a date or null. Avoid dates strictly between the 30th and 31st anniversaries and leap-day anniversary ambiguity. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R02_PetAgeValidation",
+        "inputs": {
+          "birthDate": "1990-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2024-01-01"
+        },
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R02-NULL",
+          "technique": "EP",
+          "type": "invalid_null",
+          "input": {
+            "birthDate": null
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R02-TODAY",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "relative": "today"
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R02-FUT",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "relative": "+1_day"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R02-MAX30",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "relative": "-30_years"
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R02-OVER30",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "relative": "-31_years"
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0020",
+      "requirement": "Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Choose an explicit precondition.referenceDate representing today; birthDate is a date or null. Avoid dates strictly between the 30th and 31st anniversaries and leap-day anniversary ambiguity. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R02_PetAgeValidation",
+        "inputs": {
+          "birthDate": "1990-01-01"
+        },
+        "precondition": {
+          "referenceDate": "2023-01-01"
+        },
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R02-NULL",
+          "technique": "EP",
+          "type": "invalid_null",
+          "input": {
+            "birthDate": null
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R02-TODAY",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "relative": "today"
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R02-FUT",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "relative": "+1_day"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R02-MAX30",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "relative": "-30_years"
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R02-OVER30",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "relative": "-31_years"
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0021",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "ADMIN_SUSPEND"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "SUSPENDED",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0022",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "CANCEL",
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          },
+          {
+            "state": "CANCELLED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0023",
+      "requirement": "E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. discountPercentage is percentage points (20, not 0.20). Recognized coupons are case-sensitive in this supported domain; avoid case variants of SAVE5.",
+      "test": {
+        "requirement_id": "R05_DiscountShipping",
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 49.99,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 15,
+          "shippingType": "STANDARD"
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R05-R1-GOLD-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, >=50",
+          "expected": "20% + FREE"
+        },
+        {
+          "id": "G-R05-R2-GOLD-LOW",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, <50",
+          "expected": "15% + STANDARD"
+        },
+        {
+          "id": "G-R05-R3-SILVER-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, >=75",
+          "expected": "10% + FREE"
+        },
+        {
+          "id": "G-R05-R4-SILVER-COUPON",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, <75, SAVE5",
+          "expected": "5% + STANDARD"
+        },
+        {
+          "id": "G-R05-R5-BRONZE-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE, >=100",
+          "expected": "0% + FREE"
+        },
+        {
+          "id": "G-R05-R6-DEFAULT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE/SILVER other",
+          "expected": "0% + STANDARD"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0024",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0025",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0026",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "REQUIRE_RESET",
+            "RESET_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PASSWORD_RESET_REQUIRED",
+            "failedAttempts": 0,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0027",
+      "requirement": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R03_PhoneValidation",
+        "inputs": {
+          "telephone": "12345a7890"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R03-BLANK",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": ""
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-NONNUM",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": "098765432A"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN9",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 9
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN10",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 10
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN11",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 11
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN12",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 12
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0028",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "UPGRADE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0029",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": 0,
+          "size": 1
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0030",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "PAYMENT_FAILS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "TRIAL",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0031",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            },
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            },
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 100,
+          "dailyLimitRemaining": 100,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "INSERTED",
+            "pinAttempts": 1,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "INSERTED",
+            "pinAttempts": 2,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_BLOCKED",
+            "pinAttempts": 3,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0032",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 1,
+              "unitPrice": 10.0,
+              "isVipMember": false,
+              "couponCode": null
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 10,
+            "status": "SUCCESS",
+            "finalPrice": 10.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0033",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0034",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": 0,
+          "size": 101
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0035",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": 0,
+          "size": 101
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0036",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0037",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 15
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 500,
+          "dailyLimitRemaining": 500,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 500,
+            "dailyLimitRemaining": 500,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 500,
+            "dailyLimitRemaining": 500,
+            "status": "INVALID_AMOUNT",
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0038",
+      "requirement": "E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. discountPercentage is percentage points (20, not 0.20). Recognized coupons are case-sensitive in this supported domain; avoid case variants of SAVE5.",
+      "test": {
+        "requirement_id": "R05_DiscountShipping",
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 49.99,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 15,
+          "shippingType": "STANDARD"
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R05-R1-GOLD-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, >=50",
+          "expected": "20% + FREE"
+        },
+        {
+          "id": "G-R05-R2-GOLD-LOW",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, <50",
+          "expected": "15% + STANDARD"
+        },
+        {
+          "id": "G-R05-R3-SILVER-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, >=75",
+          "expected": "10% + FREE"
+        },
+        {
+          "id": "G-R05-R4-SILVER-COUPON",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, <75, SAVE5",
+          "expected": "5% + STANDARD"
+        },
+        {
+          "id": "G-R05-R5-BRONZE-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE, >=100",
+          "expected": "0% + FREE"
+        },
+        {
+          "id": "G-R05-R6-DEFAULT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE/SILVER other",
+          "expected": "0% + STANDARD"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0039",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 500
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 10,
+          "dailyLimitRemaining": 1000,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 10,
+            "dailyLimitRemaining": 1000,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 10,
+            "dailyLimitRemaining": 1000,
+            "status": "INSUFFICIENT_FUNDS",
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0040",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 100,
+              "unitPrice": 10.0,
+              "isVipMember": false,
+              "couponCode": null
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 50
+        },
+        "expected_outcome": [
+          {
+            "state": "CART",
+            "stock": 50,
+            "status": "OUT_OF_STOCK",
+            "finalPrice": 0.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0041",
+      "requirement": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R03_PhoneValidation",
+        "inputs": {
+          "telephone": "1234567890"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R03-BLANK",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": ""
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-NONNUM",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": "098765432A"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN9",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 9
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN10",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 10
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN11",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 11
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN12",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 12
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0042",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0043",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 15
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 100,
+          "dailyLimitRemaining": 100,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": "INVALID_AMOUNT",
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0044",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 1,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 2,
+            "exception": null
+          },
+          {
+            "state": "LOCKED_FAILED_LOGINS",
+            "failedAttempts": 3,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0045",
+      "requirement": "Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.",
+      "test": {
+        "requirement_id": "R03_PhoneValidation",
+        "inputs": {
+          "telephone": ""
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R03-BLANK",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": ""
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-NONNUM",
+          "technique": "EP",
+          "type": "invalid_format",
+          "input": {
+            "telephone": "098765432A"
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN9",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 9
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R03-LEN10",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 10
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN11",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "length": 11
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R03-LEN12",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "length": 12
+          },
+          "expected": 400
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0046",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0047",
+      "requirement": "Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].",
+      "test": {
+        "requirement_id": "R04_CreditApproval",
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.2,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_1",
+          "interestRate": 4.5
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R04-R1-PRIME",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score>=720, DTI<=0.35",
+          "expected": "APPROVED_TIER_1"
+        },
+        {
+          "id": "G-R04-R2-STD",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp>=2",
+          "expected": "APPROVED_TIER_2"
+        },
+        {
+          "id": "G-R04-R3-MANUAL",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI 0.36-0.45, emp>=3",
+          "expected": "MANUAL_REVIEW"
+        },
+        {
+          "id": "G-R04-R4-LOWSCORE",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score<650",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R5-HIGHDTI",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "DTI>0.45",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R6-LOWEMP",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp<2",
+          "expected": "REJECTED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0048",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "CANCEL",
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          },
+          {
+            "state": "CANCELLED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0049",
+      "requirement": "Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.",
+      "test": {
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "inputs": {
+          "steps": [
+            "UPGRADE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R09-T1-UPGRADE",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "UPGRADE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T2-TRIAL-EXP",
+          "technique": "STT",
+          "from": "TRIAL",
+          "event": "CYCLE_END",
+          "to": "EXPIRED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T3-PAST-DUE",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "PAYMENT_FAILS",
+          "to": "PAST_DUE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T4-RECOVER",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "PAYMENT_RECOVERS",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T5-CANCEL",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "USER_CANCEL",
+          "to": "CANCELED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T6-REACTIVATE",
+          "technique": "STT",
+          "from": "CANCELED",
+          "event": "REACTIVATE",
+          "to": "ACTIVE",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R09-T7-GRACE-EXP",
+          "technique": "STT",
+          "from": "PAST_DUE",
+          "event": "GRACE_EXCEEDED",
+          "to": "EXPIRED",
+          "expected": "valid"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0050",
+      "requirement": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets. If page < 0 or size < 1 or size > 100, return 400 Bad Request.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. A null page or size means that query parameter is omitted. Status is a requirement-level adapter, not a live HTTP request.",
+      "test": {
+        "requirement_id": "R01_Pagination",
+        "inputs": {
+          "page": 5,
+          "size": 100
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R01-P-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 20
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-P-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": -1,
+            "size": 20
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MIN",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 1
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-LOW",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 0
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-S-MAX",
+          "technique": "BVA",
+          "type": "boundary_valid",
+          "input": {
+            "page": 0,
+            "size": 100
+          },
+          "expected": 200
+        },
+        {
+          "id": "G-R01-S-HIGH",
+          "technique": "BVA",
+          "type": "boundary_invalid",
+          "input": {
+            "page": 0,
+            "size": 101
+          },
+          "expected": 400
+        },
+        {
+          "id": "G-R01-DEF",
+          "technique": "EP",
+          "type": "default",
+          "input": {},
+          "expected": 200
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0051",
+      "requirement": "Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts HOLD with precondition.availableSeats. One snapshot per step. Failed booking has chargedPrice 0 and preserves state/inventory. Successful booking returns total discounted fare. checkIn/cancel return chargedPrice 0. Invalid transitions return INVALID_STATUS. Discounts add. Only cancel a CONFIRMED booking and return its actual seat count; cancellation from HOLD is outside the supported domain. Fare-discount coverage is a specific rubric subset, not all possible pricing behavior.",
+      "test": {
+        "requirement_id": "R12_FlightReservation",
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 1,
+              "cabin": "ECONOMY",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 0
+            },
+            {
+              "action": "cancel",
+              "daysBeforeDeparture": 6,
+              "seatsToReturn": 1
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 4,
+            "status": "SUCCESS",
+            "chargedPrice": 200
+          },
+          {
+            "state": "CANCELLED",
+            "availableSeats": 5,
+            "status": "CANCELLED_NO_REFUND",
+            "chargedPrice": 0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R12-BVA-SEAT1",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT0",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=0",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-BVA-SEAT9",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=9",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R12-BVA-SEAT10",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "seats=10",
+          "expected": "INVALID_SEAT_COUNT"
+        },
+        {
+          "id": "G-R12-DTT-FARE-DISCOUNT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BUSINESS, Elite=true, days>=14 -> 30% discount",
+          "expected": "$840 for 2 seats"
+        },
+        {
+          "id": "G-R12-STT-CONFIRM-CHECKIN",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "CONFIRMED + checkIn() -> CHECKED_IN",
+          "expected": "CHECKED_IN"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-YES",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days>=7 -> CANCELLED_WITH_REFUND",
+          "expected": "REFUND"
+        },
+        {
+          "id": "G-R12-DTT-REFUND-NO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "CONFIRMED + cancel with days<7 -> CANCELLED_NO_REFUND",
+          "expected": "NO_REFUND"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0052",
+      "requirement": "Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].",
+      "test": {
+        "requirement_id": "R04_CreditApproval",
+        "inputs": {
+          "creditScore": 600,
+          "debtToIncome": 0.1,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R04-R1-PRIME",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score>=720, DTI<=0.35",
+          "expected": "APPROVED_TIER_1"
+        },
+        {
+          "id": "G-R04-R2-STD",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp>=2",
+          "expected": "APPROVED_TIER_2"
+        },
+        {
+          "id": "G-R04-R3-MANUAL",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI 0.36-0.45, emp>=3",
+          "expected": "MANUAL_REVIEW"
+        },
+        {
+          "id": "G-R04-R4-LOWSCORE",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score<650",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R5-HIGHDTI",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "DTI>0.45",
+          "expected": "REJECTED"
+        },
+        {
+          "id": "G-R04-R6-LOWEMP",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "score 650-719, DTI<=0.35, emp<2",
+          "expected": "REJECTED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0053",
+      "requirement": "Auto policy pricing evaluates driverAge (16-100), horsepower (> 0), hasAtFaultAccidents (boolean), and licenseSuspended (boolean). Rules: (1) If licenseSuspended is true -> DECLINED; (2) driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge); (3) driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge); (4) driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge); (5) driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge).",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. surchargePercent is percentage points; DECLINED has surchargePercent 0. Rule priority follows the listed order.",
+      "test": {
+        "requirement_id": "R06_InsurancePremium",
+        "inputs": {
+          "driverAge": 30,
+          "horsepower": 100,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "STANDARD",
+          "surchargePercent": 0
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R06-SUSPENDED",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "licenseSuspended=true",
+          "expected": "DECLINED"
+        },
+        {
+          "id": "G-R06-YOUNG-FAST",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "age<25, hp>=200",
+          "expected": "HIGH +50%"
+        },
+        {
+          "id": "G-R06-YOUNG-STD",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "age<25, hp<200",
+          "expected": "MODERATE +20%"
+        },
+        {
+          "id": "G-R06-ADULT-ACC",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "age>=25, accidents=true",
+          "expected": "MODERATE +25%"
+        },
+        {
+          "id": "G-R06-ADULT-CLEAN",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "age>=25, accidents=false",
+          "expected": "STANDARD 0%"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0054",
+      "requirement": "E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. discountPercentage is percentage points (20, not 0.20). Recognized coupons are case-sensitive in this supported domain; avoid case variants of SAVE5.",
+      "test": {
+        "requirement_id": "R05_DiscountShipping",
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 49.99,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 15,
+          "shippingType": "STANDARD"
+        }
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R05-R1-GOLD-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, >=50",
+          "expected": "20% + FREE"
+        },
+        {
+          "id": "G-R05-R2-GOLD-LOW",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "GOLD, <50",
+          "expected": "15% + STANDARD"
+        },
+        {
+          "id": "G-R05-R3-SILVER-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, >=75",
+          "expected": "10% + FREE"
+        },
+        {
+          "id": "G-R05-R4-SILVER-COUPON",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "SILVER, <75, SAVE5",
+          "expected": "5% + STANDARD"
+        },
+        {
+          "id": "G-R05-R5-BRONZE-HIGH",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE, >=100",
+          "expected": "0% + FREE"
+        },
+        {
+          "id": "G-R05-R6-DEFAULT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "BRONZE/SILVER other",
+          "expected": "0% + STANDARD"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0055",
+      "requirement": "An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.",
+      "test": {
+        "requirement_id": "R10_ATMWithdrawal",
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 200
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 1000,
+          "dailyLimitRemaining": 100,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 1000,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 1000,
+            "dailyLimitRemaining": 100,
+            "status": "DAILY_LIMIT_EXCEEDED",
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R10-STT-PIN-SUCC",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "INSERTED + valid pin -> PIN_VERIFIED",
+          "expected": "PIN_VERIFIED"
+        },
+        {
+          "id": "G-R10-STT-PIN-BLOCK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "3 failed pin attempts -> PIN_BLOCKED",
+          "expected": "PIN_BLOCKED"
+        },
+        {
+          "id": "G-R10-BVA-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=20",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-BELOW-MIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=10",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=500",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R10-BVA-ABOVE-MAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=510",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-BVA-MULTIPLE",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "amount=25 (non-multiple of 10)",
+          "expected": "INVALID_AMOUNT"
+        },
+        {
+          "id": "G-R10-DTT-FUNDS",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount > balance",
+          "expected": "INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "G-R10-DTT-LIMIT",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "amount <= balance, amount > dailyLimit",
+          "expected": "DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0056",
+      "requirement": "Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.",
+      "test": {
+        "requirement_id": "R11_EcommerceCheckout",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 50,
+              "unitPrice": 1.0,
+              "isVipMember": false,
+              "couponCode": null
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 50
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 50,
+            "status": "SUCCESS",
+            "finalPrice": 50.0
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R11-BVA-QMIN",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=1",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QZERO",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=0",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-BVA-QMAX",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=50",
+          "expected": "SUCCESS"
+        },
+        {
+          "id": "G-R11-BVA-QOVER",
+          "technique": "BVA",
+          "type": "boundary",
+          "condition": "quantity=51",
+          "expected": "INVALID_QUANTITY"
+        },
+        {
+          "id": "G-R11-DTT-STOCK",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "quantity > stock",
+          "expected": "OUT_OF_STOCK"
+        },
+        {
+          "id": "G-R11-DTT-DISCOUNT-COMBO",
+          "technique": "DTT",
+          "type": "rule",
+          "condition": "VIP=true, DISCOUNT10, subtotal>=100 -> 30% discount",
+          "expected": "finalPrice=70% subtotal"
+        },
+        {
+          "id": "G-R11-STT-PAY-OK",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=true -> COMPLETED",
+          "expected": "COMPLETED"
+        },
+        {
+          "id": "G-R11-STT-PAY-FAIL",
+          "technique": "STT",
+          "type": "transition",
+          "condition": "AWAITING_PAYMENT + paymentSuccess=false -> ABANDONED",
+          "expected": "ABANDONED"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0057",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "REQUIRE_RESET",
+            "RESET_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PASSWORD_RESET_REQUIRED",
+            "failedAttempts": 0,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0058",
+      "requirement": "An account begins in ACTIVE state with 0 consecutive failed logins. Rules: (1) In ACTIVE, LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0; (2) In ACTIVE, LOGIN_FAILURE increments failed attempts; at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS; (3) In ACTIVE, REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED; (4) In ACTIVE, ADMIN_SUSPEND transitions to SUSPENDED; (5) In LOCKED_FAILED_LOGINS, ADMIN_UNLOCK resets counter and transitions to ACTIVE, while further login attempts are rejected; (6) In PASSWORD_RESET_REQUIRED, RESET_SUCCESS transitions to ACTIVE.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh ACTIVE account with failedAttempts 0. List every event and one snapshot after each event. exception is null on success; rejected events use IllegalStateException and preserve state/counter. Use only transitions specified by the requirement and locked login rejection.",
+      "test": {
+        "requirement_id": "R08_AccountLockout",
+        "inputs": {
+          "steps": [
+            "REQUIRE_RESET",
+            "RESET_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PASSWORD_RESET_REQUIRED",
+            "failedAttempts": 0,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R08-T1-SUCCESS",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T2-FAIL12",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (<3)",
+          "to": "ACTIVE",
+          "expected": "counter incremented"
+        },
+        {
+          "id": "G-R08-T3-LOCK3",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "LOGIN_FAILURE (=3)",
+          "to": "LOCKED_FAILED_LOGINS",
+          "expected": "locked"
+        },
+        {
+          "id": "G-R08-T4-UNLOCK",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "ADMIN_UNLOCK",
+          "to": "ACTIVE",
+          "expected": "counter=0"
+        },
+        {
+          "id": "G-R08-T5-RESET",
+          "technique": "STT",
+          "from": "ACTIVE",
+          "event": "REQUIRE_RESET",
+          "to": "PASSWORD_RESET_REQUIRED",
+          "expected": "reset required"
+        },
+        {
+          "id": "G-R08-T6-RESETSUCC",
+          "technique": "STT",
+          "from": "PASSWORD_RESET_REQUIRED",
+          "event": "RESET_SUCCESS",
+          "to": "ACTIVE",
+          "expected": "active"
+        },
+        {
+          "id": "G-R08-INV-LOCKED-LOGIN",
+          "technique": "STT",
+          "from": "LOCKED_FAILED_LOGINS",
+          "event": "LOGIN_FAILURE",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0059",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    },
+    {
+      "review_id": "REVIEW-0060",
+      "requirement": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.",
+      "interface_conventions": "Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.",
+      "test": {
+        "requirement_id": "R07_OrderLifecycle",
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      "gold_rubric": [
+        {
+          "id": "G-R07-T1-PAY",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "PAY",
+          "to": "PAID",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T2-CANCEL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "CANCEL",
+          "to": "CANCELLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T3-FULFILL",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "FULFILL",
+          "to": "FULFILLED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-T4-REFUND",
+          "technique": "STT",
+          "from": "PAID",
+          "event": "CANCEL",
+          "to": "REFUNDED",
+          "expected": "valid"
+        },
+        {
+          "id": "G-R07-INV-CREATE-FULFILL",
+          "technique": "STT",
+          "from": "CREATED",
+          "event": "FULFILL",
+          "expected": "IllegalStateException"
+        },
+        {
+          "id": "G-R07-INV-TERM",
+          "technique": "STT",
+          "from": "FULFILLED",
+          "event": "CANCEL",
+          "expected": "IllegalStateException"
+        }
+      ]
+    }
+  ]
+}

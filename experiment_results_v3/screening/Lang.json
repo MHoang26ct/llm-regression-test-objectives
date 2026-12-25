@@ -1,0 +1,1313 @@
+{
+  "project": "Lang",
+  "selection_seed": "v3-defects4j-selection-20261127",
+  "requested_eligible": 20,
+  "cases": [
+    {
+      "case": "Lang-52",
+      "project": "Lang",
+      "bug_id": "52",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "21a6d4658579e76d8059b66a5f223d710b2803b734f4fff3d234933d5ac68d9b",
+      "revision_buggy": "ed7e9b43494e490a51c25c410b2950005fd685ea",
+      "revision_fixed": "c22d9d59e5b86c33f91d7fa93d71cdc514c2edd9",
+      "modified_classes": [
+        "org.apache.commons.lang.StringEscapeUtils"
+      ],
+      "started_utc": "2026-11-27T03:35:38.940974+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.StringEscapeUtils",
+      "source_relative": "src/java/org/apache/commons/lang/StringEscapeUtils.java",
+      "context_chars": 25836,
+      "source_sha256": "6530dd6fcbaf9387522a98ff9e7841d0edeec230ef183550a65d7aff5a91f580",
+      "package": "org.apache.commons.lang",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-52f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-52b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaScript",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-52f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-52b"
+      },
+      "finished_utc": "2026-11-27T03:36:01.604458+00:00"
+    },
+    {
+      "case": "Lang-65",
+      "project": "Lang",
+      "bug_id": "65",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "22c3663b125e6d6254a566faba81fda60e11fb4d14513e071442001ae2ec448d",
+      "revision_buggy": "c62bd307657aab6bf4be06e5c4c232195f6620f9",
+      "revision_fixed": "9cbf70d82285d7ebdd190f7cd59f2a9d82a09c61",
+      "modified_classes": [
+        "org.apache.commons.lang.time.DateUtils"
+      ],
+      "started_utc": "2026-11-27T03:36:01.612283+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.time.DateUtils",
+      "source_relative": "src/java/org/apache/commons/lang/time/DateUtils.java",
+      "context_chars": 38624,
+      "source_sha256": "76f8035fc241e19ef4dfd4605109e86f1e73ae622ee9e1aec7543f814e4beb3b",
+      "package": "org.apache.commons.lang.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b"
+      },
+      "finished_utc": "2026-11-27T03:36:22.983542+00:00"
+    },
+    {
+      "case": "Lang-43",
+      "project": "Lang",
+      "bug_id": "43",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "28cfef5e9a2e858cb49b034d2e416294dbb17af47f6f5b79a61930a7e2f7cf42",
+      "revision_buggy": "eb8b39b145d863e8fca833c13479e466ad405c61",
+      "revision_fixed": "a38e2e942d622c1a84ed35bedb9aba045db7ab79",
+      "modified_classes": [
+        "org.apache.commons.lang.text.ExtendedMessageFormat"
+      ],
+      "started_utc": "2026-11-27T03:36:28.265733+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.text.ExtendedMessageFormat",
+      "source_relative": "src/java/org/apache/commons/lang/text/ExtendedMessageFormat.java",
+      "context_chars": 16267,
+      "source_sha256": "8057c3736a59b8259419ccabb828b5b89355e7f5fb4d3293d4eb7dd0095cbf8d",
+      "package": "org.apache.commons.lang.text",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-43f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-43b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.text.ExtendedMessageFormatTest::testEscapedQuote_LANG_477",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-43f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-43b"
+      },
+      "finished_utc": "2026-11-27T03:37:10.867861+00:00"
+    },
+    {
+      "case": "Lang-22",
+      "project": "Lang",
+      "bug_id": "22",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "3e78129a45ad8f6bca9b2c7c56b31b8466c384c3dd8274e6eec730c83c08cf65",
+      "revision_buggy": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+      "revision_fixed": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+      "modified_classes": [
+        "org.apache.commons.lang3.math.Fraction"
+      ],
+      "started_utc": "2026-11-27T03:38:45.012280+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.math.Fraction",
+      "source_relative": "src/main/java/org/apache/commons/lang3/math/Fraction.java",
+      "context_chars": 34605,
+      "source_sha256": "caa7144d63a9a23f10131b358cca61a83c699cc5bf16aaa89e45b1d5477481fd",
+      "package": "org.apache.commons.lang3.math",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int\norg.apache.commons.lang3.math.FractionTest::testReduce",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.lang3.math.FractionTest::testReduce",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int\norg.apache.commons.lang3.math.FractionTest::testReduce",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.lang3.math.FractionTest::testReduce",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22b"
+      },
+      "finished_utc": "2026-11-27T03:39:03.522630+00:00"
+    },
+    {
+      "case": "Lang-62",
+      "project": "Lang",
+      "bug_id": "62",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "405aaa04dc738e3482dec4a4c10d383ad3dd2927634f19cd2702110025db5fbd",
+      "revision_buggy": "8fde2caf64c323eb0422f7547de14ca7b1ee7a54",
+      "revision_fixed": "d8b6f5b5c6b92adff8965ab634b672e7b333f583",
+      "modified_classes": [
+        "org.apache.commons.lang.Entities"
+      ],
+      "started_utc": "2026-11-27T03:39:25.530051+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.Entities",
+      "source_relative": "src/java/org/apache/commons/lang/Entities.java",
+      "context_chars": 39849,
+      "source_sha256": "674cb82165a1df98e51470761bde4562dcaa0f6866e037c547809781472ffccf",
+      "package": "org.apache.commons.lang",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-62f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.EntitiesTest::testNumberOverflow",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.EntitiesTest::testNumberOverflow",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-62b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.EntitiesTest::testNumberOverflow",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.EntitiesTest::testNumberOverflow",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-62f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-62b"
+      },
+      "finished_utc": "2026-11-27T03:39:47.875397+00:00"
+    },
+    {
+      "case": "Lang-32",
+      "project": "Lang",
+      "bug_id": "32",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "53760f62063394c506ea42404a6b4eea9e2b065a6a60f1595d4274924bcc92f1",
+      "revision_buggy": "2fb9e71da695f4ffc1d390209944399b12c53a5d",
+      "revision_fixed": "1f35e7c99b66b8d46c4ad96558e694a10aa38062",
+      "modified_classes": [
+        "org.apache.commons.lang3.builder.HashCodeBuilder"
+      ],
+      "started_utc": "2026-11-27T03:39:52.707465+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.builder.HashCodeBuilder",
+      "source_relative": "src/main/java/org/apache/commons/lang3/builder/HashCodeBuilder.java",
+      "context_chars": 32405,
+      "source_sha256": "77fa76843c64633501580ef9090d58ecfb8d1bbec089bf3f4634b046ee8015c9",
+      "package": "org.apache.commons.lang3.builder",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-32f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-32b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.builder.HashCodeBuilderTest::testReflectionObjectCycle",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-32f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-32b"
+      },
+      "finished_utc": "2026-11-27T03:40:14.024852+00:00"
+    },
+    {
+      "case": "Lang-9",
+      "project": "Lang",
+      "bug_id": "9",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "56c931290ae906dea3076722842fa9d2bf67d6aa29480c7e286e16c2b986de1a",
+      "revision_buggy": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+      "revision_fixed": "65a6458eaa2e1f88278e4bb5753a68bd825e3a80",
+      "modified_classes": [
+        "org.apache.commons.lang3.time.FastDateParser"
+      ],
+      "started_utc": "2026-11-27T03:40:14.029695+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.time.FastDateParser",
+      "source_relative": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+      "context_chars": 29123,
+      "source_sha256": "2953b483f14ebc42026ccdf99d69457fabfb9ce1e7b20fb3a6270cd2551d904c",
+      "package": "org.apache.commons.lang3.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9b"
+      },
+      "finished_utc": "2026-11-27T03:40:37.829759+00:00"
+    },
+    {
+      "case": "Lang-46",
+      "project": "Lang",
+      "bug_id": "46",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "67d8c627fd9bec18e035aec06ca828eb6edec3085b4d1de12889fd1ab8f24c07",
+      "revision_buggy": "65b5dc69db3bfd08b4392dcee16fa0542b097812",
+      "revision_fixed": "dd0deed066e728d7b09e5fd69855c5ad7bf6bdb4",
+      "modified_classes": [
+        "org.apache.commons.lang.StringEscapeUtils"
+      ],
+      "started_utc": "2026-11-27T03:40:58.796630+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.StringEscapeUtils",
+      "source_relative": "src/java/org/apache/commons/lang/StringEscapeUtils.java",
+      "context_chars": 32699,
+      "source_sha256": "271ad4495b5a52d3b9bc7c3eb58c9de0e4952556b6dd59192245f56ee8a657b6",
+      "package": "org.apache.commons.lang",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.StringEscapeUtilsTest::testEscapeJavaWithSlash",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-46b"
+      },
+      "finished_utc": "2026-11-27T03:41:21.059524+00:00"
+    },
+    {
+      "case": "Lang-10",
+      "project": "Lang",
+      "bug_id": "10",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "686b6127bab49e4ec4e02652afe11d3f46a831a16fa27de186411cb1c9466098",
+      "revision_buggy": "192b1e1b6b96da05cb000b2c89b71467cbfaf245",
+      "revision_fixed": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+      "modified_classes": [
+        "org.apache.commons.lang3.time.FastDateParser"
+      ],
+      "started_utc": "2026-11-27T03:41:21.065352+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.time.FastDateParser",
+      "source_relative": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+      "context_chars": 28907,
+      "source_sha256": "55bfa954910ab53f32d918c254470457319e5677ea83a8c3a6d8f6b259908d47",
+      "package": "org.apache.commons.lang3.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_831\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_831",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_831",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_831",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_831\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_831",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_831",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_831",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10b"
+      },
+      "finished_utc": "2026-11-27T03:41:44.799423+00:00"
+    },
+    {
+      "case": "Lang-53",
+      "project": "Lang",
+      "bug_id": "53",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "6e194bacd31277f7048be22980e552db03537decfaaa75aac935bf7364a7e230",
+      "revision_buggy": "2dfca4a424fe60e2bbb99cf5e0a5f9352142cc08",
+      "revision_fixed": "050fe8e916507c9716983868284d64e58c1b56d2",
+      "modified_classes": [
+        "org.apache.commons.lang.time.DateUtils"
+      ],
+      "started_utc": "2026-11-27T03:41:49.570206+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.time.DateUtils",
+      "source_relative": "src/java/org/apache/commons/lang/time/DateUtils.java",
+      "context_chars": 38600,
+      "source_sha256": "623e79e4a726cde46722f0fd50a946a3ff288bc66619ff107e90828053f02c97",
+      "package": "org.apache.commons.lang.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DateUtilsTest::testRoundLang346",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-53b"
+      },
+      "finished_utc": "2026-11-27T03:42:10.865067+00:00"
+    },
+    {
+      "case": "Lang-28",
+      "project": "Lang",
+      "bug_id": "28",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "6fdc2913f9893097d17e042c2ffdab45482cbdf9175aa471fc8ac10fa6c9477a",
+      "revision_buggy": "c0041cafc2fda3fb437009d5417ba5ebeb32ad35",
+      "revision_fixed": "bef3eb6ed060d5ae14da6ce5a1909675b8cf5650",
+      "modified_classes": [
+        "org.apache.commons.lang3.text.translate.NumericEntityUnescaper"
+      ],
+      "started_utc": "2026-11-27T03:42:10.870427+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaper",
+      "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+      "context_chars": 1699,
+      "source_sha256": "8e80bd649a6e7ff8674fdf9e10d4abefab27e0761bc22bdbb6310220cbb6b08e",
+      "package": "org.apache.commons.lang3.text.translate",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28b"
+      },
+      "finished_utc": "2026-11-27T03:42:31.668428+00:00"
+    },
+    {
+      "case": "Lang-4",
+      "project": "Lang",
+      "bug_id": "4",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "73c5614619bd0c9cb34831b32b88d79a76a47f3537636aa62722e458af7cb14e",
+      "revision_buggy": "cd91a4f2cd0ced1178e8fd1f49229196eb88094c",
+      "revision_fixed": "0cdc976684efcf478397b68c1d54cefc87bb92c9",
+      "modified_classes": [
+        "org.apache.commons.lang3.text.translate.LookupTranslator"
+      ],
+      "started_utc": "2026-11-27T03:42:31.673632+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.text.translate.LookupTranslator",
+      "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/LookupTranslator.java",
+      "context_chars": 2194,
+      "source_sha256": "89dfd5ce5aa1bbcfcd365eea9f20e34d08af2a6301053b0b866ae5e6fc81fdce",
+      "package": "org.apache.commons.lang3.text.translate",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-4f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-4b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.LookupTranslatorTest::testLang882",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-4f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-4b"
+      },
+      "finished_utc": "2026-11-27T03:42:52.267603+00:00"
+    },
+    {
+      "case": "Lang-13",
+      "project": "Lang",
+      "bug_id": "13",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "862a3a429dab5c86e915faad8ab9d8170712bf5d1fee27be6048e95f41981a39",
+      "revision_buggy": "81797ed4402a982f90bd903c7437aeea4e3933f5",
+      "revision_fixed": "e9429c05e1a4797383fb405928088d2f8563ff97",
+      "modified_classes": [
+        "org.apache.commons.lang3.SerializationUtils"
+      ],
+      "started_utc": "2026-11-27T03:42:57.170208+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.SerializationUtils",
+      "source_relative": "src/main/java/org/apache/commons/lang3/SerializationUtils.java",
+      "context_chars": 10915,
+      "source_sha256": "4d8bfe8036574c59b75154f47e216345062eeff361d04421e7164c467440a85f",
+      "package": "org.apache.commons.lang3",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.SerializationUtilsTest::testPrimitiveTypeClassSerialization",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-13b"
+      },
+      "finished_utc": "2026-11-27T03:43:18.513673+00:00"
+    },
+    {
+      "case": "Lang-44",
+      "project": "Lang",
+      "bug_id": "44",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "93de5b8b342c0f1499c306a1fa208992b2f39d313a08a31fe69bd2191dfa444c",
+      "revision_buggy": "9d8846081ae80d36ca8da223dac2d1e116b0af33",
+      "revision_fixed": "0d0061f247b9c28b59b1af7e7a10def74718ac94",
+      "modified_classes": [
+        "org.apache.commons.lang.NumberUtils"
+      ],
+      "started_utc": "2026-11-27T03:43:28.278247+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.NumberUtils",
+      "source_relative": "src/java/org/apache/commons/lang/NumberUtils.java",
+      "context_chars": 23563,
+      "source_sha256": "272996004527abf30fd13fa3556728956bac7542db8201e8792b713fd4cb29e1",
+      "package": "org.apache.commons.lang",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.NumberUtilsTest::testLang457",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.NumberUtilsTest::testLang457",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.NumberUtilsTest::testLang457",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.NumberUtilsTest::testLang457",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-44b"
+      },
+      "finished_utc": "2026-11-27T03:43:50.460301+00:00"
+    },
+    {
+      "case": "Lang-8",
+      "project": "Lang",
+      "bug_id": "8",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "9d0a9183fb82a16f5f9fbdfddcaa381cf11a3f6e5586cc257a4d008d93355ca2",
+      "revision_buggy": "cfab1e4fa19755d65de7b81206d86f9e98622d8e",
+      "revision_fixed": "04babff3798680e012646988841bcc710a9e3c54",
+      "modified_classes": [
+        "org.apache.commons.lang3.time.FastDatePrinter"
+      ],
+      "started_utc": "2026-11-27T03:43:50.465470+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.time.FastDatePrinter",
+      "source_relative": "src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java",
+      "context_chars": 37638,
+      "source_sha256": "000e07569243bb116c9ccf8af48a6c2127e197c29e03a779a3c1804cb47e56aa",
+      "package": "org.apache.commons.lang3.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected\norg.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected\norg.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8b"
+      },
+      "finished_utc": "2026-11-27T03:44:13.717726+00:00"
+    },
+    {
+      "case": "Lang-55",
+      "project": "Lang",
+      "bug_id": "55",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "a32ab1ea8215ad90a6006cc83300eebeba9101c4e81ce685e5471a7bf20edd8e",
+      "revision_buggy": "de4952beaffe469b05f545b90344675e1889cb48",
+      "revision_fixed": "b16235ad108c4fcdb7117493394d26d2f0faeace",
+      "modified_classes": [
+        "org.apache.commons.lang.time.StopWatch"
+      ],
+      "started_utc": "2026-11-27T03:44:18.535352+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.time.StopWatch",
+      "source_relative": "src/java/org/apache/commons/lang/time/StopWatch.java",
+      "context_chars": 8327,
+      "source_sha256": "5989e2f623006bd0ef625348b6c9ca07fc618609eae545824ec9aba8204ded5f",
+      "package": "org.apache.commons.lang.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55b"
+      },
+      "finished_utc": "2026-11-27T03:44:39.812522+00:00"
+    },
+    {
+      "case": "Lang-19",
+      "project": "Lang",
+      "bug_id": "19",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "ab811fbb3976b80a9345848375016759812b3ef8dc017c5b0dac21bb35dfab76",
+      "revision_buggy": "23a71e792bf4ff7263d196047c2f378e888ce04f",
+      "revision_fixed": "8914d7f617f78aae8c85405856283c98d4e43990",
+      "modified_classes": [
+        "org.apache.commons.lang3.text.translate.NumericEntityUnescaper"
+      ],
+      "started_utc": "2026-11-27T03:44:44.564603+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaper",
+      "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+      "context_chars": 2474,
+      "source_sha256": "3748a4a7d3ebe7690a2fc25c9f0eb7afe953c7c02b9f3729596528dd0e9a3c24",
+      "package": "org.apache.commons.lang3.text.translate",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity\norg.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity",
+            "failures": 0
+          },
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity\norg.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testUnfinishedEntity",
+            "failures": 1
+          },
+          {
+            "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testOutOfBounds",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-19b"
+      },
+      "finished_utc": "2026-11-27T03:45:07.320204+00:00"
+    },
+    {
+      "case": "Lang-63",
+      "project": "Lang",
+      "bug_id": "63",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "b0ee65e42841c701aa07941e14b39bfc2ed568480e608a0badba594ead6d7f49",
+      "revision_buggy": "e91541fcbd89dc0567281127c950a8d9ead7189b",
+      "revision_fixed": "1d5c03fac601d6ce291c3fe3e5e51a11881e2fc0",
+      "modified_classes": [
+        "org.apache.commons.lang.time.DurationFormatUtils"
+      ],
+      "started_utc": "2026-11-27T03:45:07.325606+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.time.DurationFormatUtils",
+      "source_relative": "src/java/org/apache/commons/lang/time/DurationFormatUtils.java",
+      "context_chars": 22903,
+      "source_sha256": "9fcc2d57e4c5470fdc7894b3a7eab6bd0387b9d67647efd8b7a57ebd7fb179f2",
+      "package": "org.apache.commons.lang.time",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63b"
+      },
+      "finished_utc": "2026-11-27T03:45:27.951761+00:00"
+    },
+    {
+      "case": "Lang-23",
+      "project": "Lang",
+      "bug_id": "23",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "b8d353bee379a9130bbe6c139b2fbda0fe1439d63aaa5e59d5e00417f62cf2a6",
+      "revision_buggy": "66e42dc8b43d37ff011de69586f8e6764c4b3164",
+      "revision_fixed": "249788d799ca1c3964062bdc5c19a51ecc05c2f7",
+      "modified_classes": [
+        "org.apache.commons.lang3.text.ExtendedMessageFormat"
+      ],
+      "started_utc": "2026-11-27T03:45:33.014194+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang3.text.ExtendedMessageFormat",
+      "source_relative": "src/main/java/org/apache/commons/lang3/text/ExtendedMessageFormat.java",
+      "context_chars": 18385,
+      "source_sha256": "8a08a1ea252c52203a3db8ad7876a31566df6bf610c969f66c6a07a522f58390",
+      "package": "org.apache.commons.lang3.text",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-23f/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/test-classes",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-23b/target/classes",
+        "tests.trigger": "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang3.text.ExtendedMessageFormatTest::testEqualsHashcode",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-23f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-23b"
+      },
+      "finished_utc": "2026-11-27T03:45:54.165984+00:00"
+    },
+    {
+      "case": "Lang-49",
+      "project": "Lang",
+      "bug_id": "49",
+      "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+      "selection_key": "cbf9c45a005ddb04251b6351bb462a7d4fdc76775b027bd58b7070547f185c92",
+      "revision_buggy": "dab1bdfc0fec1d45def7d4e4870dc207bd954686",
+      "revision_fixed": "673385b43d0d5783039242460ba1c12b3f1f4e92",
+      "modified_classes": [
+        "org.apache.commons.lang.math.Fraction"
+      ],
+      "started_utc": "2026-11-27T03:51:37.015486+00:00",
+      "status": "eligible",
+      "max_context_chars": 40000,
+      "focal_class": "org.apache.commons.lang.math.Fraction",
+      "source_relative": "src/java/org/apache/commons/lang/math/Fraction.java",
+      "context_chars": 33927,
+      "source_sha256": "a7a9d23aec9d5ee6b4fcc064b95d29b79206e2503f4e0c8a8a191e0801836d90",
+      "package": "org.apache.commons.lang.math",
+      "f": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49f/target/classes",
+        "tests.trigger": "org.apache.commons.lang.math.FractionTest::testReduce",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.math.FractionTest::testReduce",
+            "failures": 0
+          }
+        ]
+      },
+      "b": {
+        "dir.bin.classes": "target/classes",
+        "dir.bin.tests": "target/tests",
+        "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49b/target/classes",
+        "tests.trigger": "org.apache.commons.lang.math.FractionTest::testReduce",
+        "trigger_verification": [
+          {
+            "test": "org.apache.commons.lang.math.FractionTest::testReduce",
+            "failures": 1
+          }
+        ]
+      },
+      "checkouts": {
+        "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49f",
+        "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-49b"
+      },
+      "finished_utc": "2026-11-27T03:51:56.944511+00:00"
+    }
+  ],
+  "screening": [
+    {
+      "case": "Lang-30",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "038f4925a8a0ccc37f6047181984a5bee0eb6083f37090e5cbef1ab3cf1f55fa"
+    },
+    {
+      "case": "Lang-7",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "05710fd026e12eb0bcd9a9ba36376908aeb66a064df75967860394b8041b3cf3"
+    },
+    {
+      "case": "Lang-21",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "090dffe0dfccb60e860e6609876e797f6e7bb0f930948e23d4bfcb5f390f74d9"
+    },
+    {
+      "case": "Lang-64",
+      "status": "excluded",
+      "reason": "development_focal_class",
+      "selection_key": "10d21d1baa7374f712639f00a6534e42c73a99a8f0dc10b0a49bf36a6d42fb24"
+    },
+    {
+      "case": "Lang-17",
+      "status": "excluded",
+      "reason": "development_focal_class",
+      "selection_key": "1af5466e24751bcc13c3a67bf2723e2b9d15c53ce99e70fa45ccf1eae52548fc"
+    },
+    {
+      "case": "Lang-54",
+      "status": "excluded",
+      "reason": "development_focal_class",
+      "selection_key": "1e4d25c673cb7bbad68db18694d68aa86b62be1cf8741ca58966f9cc6a0ad812"
+    },
+    {
+      "case": "Lang-58",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "20bc722d9a6788493056ddfa064e7ba60c2ae27f0bd8a47c79a4f3a9842a1b59"
+    },
+    {
+      "case": "Lang-52",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "21a6d4658579e76d8059b66a5f223d710b2803b734f4fff3d234933d5ac68d9b"
+    },
+    {
+      "case": "Lang-65",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "22c3663b125e6d6254a566faba81fda60e11fb4d14513e071442001ae2ec448d"
+    },
+    {
+      "case": "Lang-42",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "27a9fbd144caf808a87236316cc6d3e5f7a3b06b5db8e58540b819d19752322f"
+    },
+    {
+      "case": "Lang-43",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "28cfef5e9a2e858cb49b034d2e416294dbb17af47f6f5b79a61930a7e2f7cf42"
+    },
+    {
+      "case": "Lang-26",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "2a311e0cd93767de0325369264e294c954f9e10ddde1b34e937c49a2ea3cae24"
+    },
+    {
+      "case": "Lang-31",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "3540a6800bec4f0df2376555957fea572f6dc57c108265e1461123535444579c"
+    },
+    {
+      "case": "Lang-15",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "35faffe0a6869a84a1a45266fa2bef99c3f01731e50a4146e168b1f2b31d77fd"
+    },
+    {
+      "case": "Lang-22",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "3e78129a45ad8f6bca9b2c7c56b31b8466c384c3dd8274e6eec730c83c08cf65"
+    },
+    {
+      "case": "Lang-5",
+      "status": "excluded",
+      "reason": "development_focal_class",
+      "selection_key": "3e911898a196cc7b48f732f47512eebbec0ad90c4598e06c57c7acd917294762"
+    },
+    {
+      "case": "Lang-62",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "405aaa04dc738e3482dec4a4c10d383ad3dd2927634f19cd2702110025db5fbd"
+    },
+    {
+      "case": "Lang-29",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "4fc67016e73629606b1d7e5a2935a3449bb7b8eb842290252de0b0684b3dac83"
+    },
+    {
+      "case": "Lang-32",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "53760f62063394c506ea42404a6b4eea9e2b065a6a60f1595d4274924bcc92f1"
+    },
+    {
+      "case": "Lang-9",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "56c931290ae906dea3076722842fa9d2bf67d6aa29480c7e286e16c2b986de1a"
+    },
+    {
+      "case": "Lang-14",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "5f8d9746d76c45138c4d6bf4fd435274ce36ad0418ca4602c8d58bd0f43deb47"
+    },
+    {
+      "case": "Lang-61",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "6086b1f8c1c1c7654f2eade3d996a286eab1b17274cd510e115a3ef0fdc661c0"
+    },
+    {
+      "case": "Lang-47",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "6665dae81f70d5e9dabfad358685fc97314b7130584c5a6204681ee7d0d51b55"
+    },
+    {
+      "case": "Lang-16",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "66cf09ddab89bc86f8393ecac54c1ce260c3dbc9c80ff5d3a6b8dcd1d2e0f8df"
+    },
+    {
+      "case": "Lang-46",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "67d8c627fd9bec18e035aec06ca828eb6edec3085b4d1de12889fd1ab8f24c07"
+    },
+    {
+      "case": "Lang-10",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "686b6127bab49e4ec4e02652afe11d3f46a831a16fa27de186411cb1c9466098"
+    },
+    {
+      "case": "Lang-37",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "69495041dfe50fc1f88a62a4fef009aa8d18e61ae17f4d1ca09b245126f33665"
+    },
+    {
+      "case": "Lang-53",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "6e194bacd31277f7048be22980e552db03537decfaaa75aac935bf7364a7e230"
+    },
+    {
+      "case": "Lang-28",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "6fdc2913f9893097d17e042c2ffdab45482cbdf9175aa471fc8ac10fa6c9477a"
+    },
+    {
+      "case": "Lang-4",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "73c5614619bd0c9cb34831b32b88d79a76a47f3537636aa62722e458af7cb14e"
+    },
+    {
+      "case": "Lang-27",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "77cc689a880955158c9f1fa867c9629da75ba0e418acbbfc379d5cc0b07570ff"
+    },
+    {
+      "case": "Lang-13",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "862a3a429dab5c86e915faad8ab9d8170712bf5d1fee27be6048e95f41981a39"
+    },
+    {
+      "case": "Lang-41",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "8929ab3c829f9035b4b7cd77661d3eeb3ebde9aa90e3a7916930d40ef8f3744a"
+    },
+    {
+      "case": "Lang-39",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "89a8b3beb2d2c4e14196eccb8718ac1513e1677571a52731989b24c48ef22a32"
+    },
+    {
+      "case": "Lang-1",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "915d5b5d47b9b64d4d60ba4b2378bccbb080b2ffedd6d4f74581501c5d1fbe43"
+    },
+    {
+      "case": "Lang-44",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "93de5b8b342c0f1499c306a1fa208992b2f39d313a08a31fe69bd2191dfa444c"
+    },
+    {
+      "case": "Lang-8",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "9d0a9183fb82a16f5f9fbdfddcaa381cf11a3f6e5586cc257a4d008d93355ca2"
+    },
+    {
+      "case": "Lang-33",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "9f4967f4a2909d0bd97b216144ef7e4d0e77f617f905b2e651982cd3bf987149"
+    },
+    {
+      "case": "Lang-55",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "a32ab1ea8215ad90a6006cc83300eebeba9101c4e81ce685e5471a7bf20edd8e"
+    },
+    {
+      "case": "Lang-35",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "a5de3b4eaae8dcbeab2a3a1ca158f6ebb5028f316a0b494e24f5ac496d7d9108"
+    },
+    {
+      "case": "Lang-19",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "ab811fbb3976b80a9345848375016759812b3ef8dc017c5b0dac21bb35dfab76"
+    },
+    {
+      "case": "Lang-63",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "b0ee65e42841c701aa07941e14b39bfc2ed568480e608a0badba594ead6d7f49"
+    },
+    {
+      "case": "Lang-3",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "b81d9fe23ce4163662789ab5b412b6390e373317e8cc13ace9b5226bc2324a55"
+    },
+    {
+      "case": "Lang-23",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "b8d353bee379a9130bbe6c139b2fbda0fe1439d63aaa5e59d5e00417f62cf2a6"
+    },
+    {
+      "case": "Lang-36",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "bd3097e1d2ac16b8c7d1ff646c305decd0edb6a90c9aa6aa123af0fd90ae1ce3"
+    },
+    {
+      "case": "Lang-24",
+      "status": "excluded",
+      "reason": "focal_source_exceeds_context_limit",
+      "selection_key": "be4e6539c6fe6a66af419254e7ecda2ed5531b0f714860514191f535f309389e"
+    },
+    {
+      "case": "Lang-49",
+      "status": "eligible",
+      "reason": null,
+      "selection_key": "cbf9c45a005ddb04251b6351bb462a7d4fdc76775b027bd58b7070547f185c92"
+    }
+  ],
+  "finished": true,
+  "updated_utc": "2026-11-27T03:51:56.946398+00:00"
+}

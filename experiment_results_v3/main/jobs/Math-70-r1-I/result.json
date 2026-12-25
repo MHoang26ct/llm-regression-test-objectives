@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-70-r1-I",
+  "case": "Math-70",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:57:02.405346+00:00",
+  "status": "ok",
+  "charged_units": 10512,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:57:15.412667+00:00",
+  "source_sha256": "2854ef286e2b52f0b1d0f6504c4b5ed7b011c090f4442e710f474e4084c9ba9c",
+  "evaluation_classification": "candidate_detection"
+}

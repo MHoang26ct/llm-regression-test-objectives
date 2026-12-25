@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Lang",
+    "-v",
+    "61f",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-61f"
+  ],
+  "cwd": "/Users/mhoang26ct/My Project/Testing Paper",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 4.798146500000001,
+  "stdout": "",
+  "stderr": "Checking out 8e52e216 to /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h00 OK\nInit local repository...................................................... OK\nTag post-fix revision...................................................... OK\nApply patch................................................................ OK\nApply patch................................................................ OK\nApply patch................................................................ OK\nApply patch................................................................ OK\nApply patch................................................................ OK\nRename enum package in src................................................. OK\nMove enum package in src................................................... OK\nRename enum package in test................................................ OK\nMove enum package in test.................................................. OK\nRun post-checkout hook..................................................... OK\nExcluding broken/flaky tests............................................... OK\nExcluding broken/flaky tests............................................... OK\nExcluding broken/flaky tests............................................... OK\nBacking up build file: /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000 OK\nBacking up build file: /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000 OK\nInitialize fixed program version........................................... OK\nApply patch................................................................ OK\nInitialize buggy program version........................................... OK\nDiff 8e52e216:d8b6f5b5..................................................... OK\nApply patch................................................................ OK\nTag pre-fix revision....................................................... OK\nCheck out program version: Lang-61f........................................ OK\n",
+  "finished_utc": "2026-11-27T03:40:47.863784+00:00"
+}

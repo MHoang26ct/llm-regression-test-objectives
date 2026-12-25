@@ -1,0 +1,62 @@
+{
+  "attempt": 288,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:51:17.711550+00:00",
+  "input_token_estimate": 1224,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8680,
+  "request_sha256": "b49399fe8918ec0e51342a146384e81774fca03b75596574a4fc1e08f03a7170",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify creation of an Option with a single character\",\n      \"inputs\": \"OptionBuilder.create('f')\",\n      \"oracle\": \"Option object returned with opt='f', description=null, longOpt=null\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify creation of an Option with a long option string\",\n      \"inputs\": \"OptionBuilder.withLongOpt('file').create('f')\",\n      \"oracle\": \"Option object returned with opt='f', longOpt='file'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify creation of an Option without a short option but with a long option\",\n      \"inputs\": \"OptionBuilder.withLongOpt('file').create()\",\n      \"oracle\": \"Option object returned with opt=null, longOpt='file'\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify exception when creating an Option without short or long option\",\n      \"inputs\": \"OptionBuilder.create()\",\n      \"oracle\": \"IllegalArgumentException thrown\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify setting required property\",\n      \"inputs\": \"OptionBuilder.isRequired().create('r')\",\n      \"oracle\": \"Option.isRequired() returns true\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify setting argument count to 1\",\n      \"inputs\": \"OptionBuilder.hasArg().create('a')\",\n      \"oracle\": \"Option.getArgs() returns 1\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify setting unlimited argument count\",\n      \"inputs\": \"OptionBuilder.hasArgs().create('a')\",\n      \"oracle\": \"Option.getArgs() returns -2 (Option.UNLIMITED_VALUES)\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify setting argument name\",\n      \"inputs\": \"OptionBuilder.withArgName('filename').create('f')\",\n      \"oracle\": \"Option.getArgName() returns 'filename'\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify setting optional argument flag\",\n      \"inputs\": \"OptionBuilder.hasOptionalArg().create('o')\",\n      \"oracle\": \"Option.hasOptionalArg() returns true and Option.getArgs() returns 1\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify setting value separator\",\n      \"inputs\": \"OptionBuilder.withValueSeparator(':').create('s')\",\n      \"oracle\": \"Option.getValueSeparator() returns ':'\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify setting option type\",\n      \"inputs\": \"OptionBuilder.withType(Integer.class).create('i')\",\n      \"oracle\": \"Option.getType() returns Integer.class\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify state reset after creation\",\n      \"inputs\": \"OptionBuilder.withLongOpt('opt1').create('o1'); OptionBuilder.create('o2')\",\n      \"oracle\": \"Second call to create('o2') results in an Option with longOpt=null\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vwivsfcVznysqEMTjH96JGbnFfWlMLmFDFHB6bxYr6xGZrdoVZxRA/nL/gX4g+ynfosBlEbd/A/xjBLx+QafuhPwb7Vm5M4f5Wkz+VHTC6E7WMnl5F/NeX/5Mp1ost4P629tkoHIYuKwLYb0sC3XO11/G530MvhJqpVb60NhsWkBNTEbmjebpR/Q8RdFg9i45bh+n1cIl15Nwfp9qkvjTF2Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1224,
+        "candidatesTokenCount": 787,
+        "totalTokenCount": 2011,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1224
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "RgwJa61Pzefaug-EkIm4CA"
+    }
+  },
+  "latency_seconds": 3.1561727499997687,
+  "finished_utc": "2026-11-27T04:51:20.869648+00:00",
+  "usage": {
+    "promptTokenCount": 1224,
+    "candidatesTokenCount": 787,
+    "totalTokenCount": 2011,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1224
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5946,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

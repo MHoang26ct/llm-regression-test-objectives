@@ -1,0 +1,62 @@
+{
+  "attempt": 285,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:50:56.108439+00:00",
+  "input_token_estimate": 1204,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8660,
+  "request_sha256": "f80e71ddc607f244a4c239a907ff82b687fd9bce5ffafbcd43b5ecca853b9582",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getTime returns 0 when Stopwatch is in UNSTARTED state\",\n      \"inputs\": \"StopWatch sw = new StopWatch();\",\n      \"oracle\": \"sw.getTime() == 0\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify starting and stopping a stopwatch records a positive duration\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(100); sw.stop();\",\n      \"oracle\": \"sw.getTime() >= 100\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify IllegalStateException when starting an already started stopwatch\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.start();\",\n      \"oracle\": \"throws IllegalStateException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify reset allows restarting a stopped stopwatch\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.stop(); sw.reset(); sw.start();\",\n      \"oracle\": \"sw.runningState == 1 (STATE_RUNNING)\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify split functionality captures time without stopping the stopwatch\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.split(); long split = sw.getSplitTime(); Thread.sleep(50);\",\n      \"oracle\": \"split >= 50 && sw.getTime() >= 100\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify unsplit returns stopwatch to normal running state\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.split(); sw.unsplit();\",\n      \"oracle\": \"sw.splitState == 10 (STATE_UNSPLIT)\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify suspension pauses the stopwatch time accumulation\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.suspend(); long time1 = sw.getTime(); Thread.sleep(50);\",\n      \"oracle\": \"sw.getTime() == time1\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify resume continues time accumulation from suspended point\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.suspend(); sw.resume(); Thread.sleep(50);\",\n      \"oracle\": \"sw.getTime() >= 50\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify getSplitTime throws exception if not split\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.getSplitTime();\",\n      \"oracle\": \"throws IllegalStateException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify stop throws exception if stopwatch is not running or suspended\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.stop();\",\n      \"oracle\": \"throws IllegalStateException\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify suspend throws exception if not running\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.suspend();\",\n      \"oracle\": \"throws IllegalStateException\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify resume throws exception if not suspended\",\n      \"inputs\": \"StopWatch sw = new StopWatch(); sw.start(); sw.resume();\",\n      \"oracle\": \"throws IllegalStateException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vgsf0pVRNe2JT4+3KAvqUtbwFK4fh5IR+IJCX0IpAjmfOB6xjhapMqx5j1P52mBs7AJylIAogoS8rY1tCx6CkLjYPcpv7Eed0E70DSq210p08wEA6JXzENO+nMStzSiZ/cDKW3nmw0n5j6Gon1R5p+mmYBD/WTufjO7yA+7qE5fJQBPHoSXYykb3+hx/LEugpWa5dXdArngc7Ng7oIMCNkvQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1204,
+        "candidatesTokenCount": 897,
+        "totalTokenCount": 2101,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1204
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "MAwJa-TGG7Ov2roPld69uQk"
+    }
+  },
+  "latency_seconds": 2.849458042000151,
+  "finished_utc": "2026-11-27T04:50:58.960163+00:00",
+  "usage": {
+    "promptTokenCount": 1204,
+    "candidatesTokenCount": 897,
+    "totalTokenCount": 2101,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1204
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6586,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

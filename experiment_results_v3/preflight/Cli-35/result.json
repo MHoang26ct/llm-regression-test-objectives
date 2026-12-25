@@ -1,0 +1,49 @@
+{
+  "case": "Cli-35",
+  "project": "Cli",
+  "bug_id": "35",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "70b4a11c8b9d811cfdb28ba18cfb3edb0483c52f3efec37bbf8dbb79143df625",
+  "revision_buggy": "a154084dbf5af77f6f3a64a7561fd77aadb78429",
+  "revision_fixed": "085a1538fa20d8e48faad49eaffd697f024bf1af",
+  "modified_classes": [
+    "org.apache.commons.cli.Options"
+  ],
+  "started_utc": "2026-11-27T03:40:50.912023+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.Options",
+  "source_relative": "src/main/java/org/apache/commons/cli/Options.java",
+  "context_chars": 8888,
+  "source_sha256": "f13e8a10229451c4cad47d9a0d7bd965d914d871e6de6561d6710bf9824eaf95",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI252Test::testExactOptionNameMatch",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-35b"
+  },
+  "finished_utc": "2026-11-27T03:41:04.021535+00:00"
+}

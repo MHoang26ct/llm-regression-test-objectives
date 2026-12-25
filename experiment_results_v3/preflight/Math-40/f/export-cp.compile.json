@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "export",
+    "-p",
+    "cp.compile",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 2.5344494589999726,
+  "stdout": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f/target/classes",
+  "stderr": "Running ant (export.cp.compile)............................................ OK\n\n",
+  "finished_utc": "2026-11-27T03:46:13.608273+00:00"
+}

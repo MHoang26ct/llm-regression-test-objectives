@@ -1,0 +1,16 @@
+project,paired_mean_difference,bug_count
+Lang,-1,1
+Lang,-0.5,2
+Lang,0,16
+Lang,0.5,1
+Lang,1,0
+Math,-1,1
+Math,-0.5,1
+Math,0,18
+Math,0.5,0
+Math,1,0
+Cli,-1,0
+Cli,-0.5,0
+Cli,0,19
+Cli,0.5,1
+Cli,1,0

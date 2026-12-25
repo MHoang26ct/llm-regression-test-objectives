@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "export",
+    "-p",
+    "tests.trigger",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-1f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.6291474170000058,
+  "stdout": "org.apache.commons.cli.bug.BugCLI13Test::testCLI13",
+  "stderr": "Running ant (export.tests.trigger)......................................... OK\n\n",
+  "finished_utc": "2026-11-27T03:36:37.296396+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 320,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:56:57.215597+00:00",
+  "input_token_estimate": 774,
+  "max_output_tokens": 9828,
+  "reserved_cost_units": 59998,
+  "request_sha256": "1d6a46e82e2a1c9ff903cc7ad5722b9f4bb1b9cb02e349269cfbaaff14239caf",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.analysis.solvers;import org.junit.Test;import org.junit.Assert;import org.apache.commons.math.analysis.UnivariateRealFunction;import org.apache.commons.math.FunctionEvaluationException;import org.apache.commons.math.MaxIterationsExceededException;public class GeneratedRegressionTest {private static final double EPS = 1e-7;@Test public void testLinearFunction() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> x - 2.0;double result = solver.solve(f, 0.0, 4.0);Assert.assertEquals(2.0, result, 1e-6);}@Test public void testQuadraticFunction() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> (x - 1.0) * (x - 1.0) - 4.0;double result = solver.solve(f, 0.0, 5.0);Assert.assertEquals(3.0, result, 1e-6);}@Test public void testNegativeRoot() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> x + 5.0;double result = solver.solve(f, -10.0, 0.0);Assert.assertEquals(-5.0, result, 1e-6);}@Test public void testSolveWithInitial() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> x - 1.5;double result = solver.solve(f, 0.0, 3.0, 1.0);Assert.assertEquals(1.5, result, 1e-6);}@Test(expected = FunctionEvaluationException.class) public void testInvalidInterval() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> x;solver.solve(f, 5.0, 1.0);}@Test public void testConvergenceAtBoundaries() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> x;double result = solver.solve(f, -1e-7, 1e-7);Assert.assertEquals(0.0, result, 1e-6);}@Test public void testConstantFunctionThrows() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> 1.0;try {solver.solve(f, 0.0, 1.0);Assert.fail(\\\"Should have thrown MaxIterationsExceededException\\\");} catch (MaxIterationsExceededException e) {Assert.assertTrue(true);}}@Test public void testMaxIterations() throws Exception {BisectionSolver solver = new BisectionSolver();UnivariateRealFunction f = x -> Math.sin(x);try {solver.solve(f, 1.0, 10.0);Assert.fail(\\\"Should have thrown MaxIterationsExceededException\\\");} catch (MaxIterationsExceededException e) {Assert.assertNotNull(e);}}}\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vlx07jvvWfd0KrUH5WfkKb7qLQ4qwpxZ5FOpzmV7Cg3uAQ/XLejL0n1zIq8DZ0Z8Lj0Y5VVC8bL2YM79zp5mBqLKbK4XyAJD/oXeJHIGzMTPT4CcRl0iMxGuTvCQ2gYTMsxuCkXLuncGFQRopjgpiHyvyjHHej8+/GOLQRAbBsRpGJXfUvE+oqW5FnigIlikHMwT16jLE+fe4HTNMg01gP9w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 774,
+        "candidatesTokenCount": 706,
+        "totalTokenCount": 1480,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 774
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "mg0Ja9iUF8q81e8P-cqd2Qs"
+    }
+  },
+  "latency_seconds": 3.523331291999966,
+  "finished_utc": "2026-11-27T04:57:00.740310+00:00",
+  "usage": {
+    "promptTokenCount": 774,
+    "candidatesTokenCount": 706,
+    "totalTokenCount": 1480,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 774
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5010,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

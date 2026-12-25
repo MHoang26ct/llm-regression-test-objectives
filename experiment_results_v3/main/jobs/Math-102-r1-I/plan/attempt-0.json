@@ -1,0 +1,62 @@
+{
+  "attempt": 185,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:31:24.655155+00:00",
+  "input_token_estimate": 2556,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10012,
+  "request_sha256": "e27988dce0edc2f4bb299c518799cfb49e4439f98ae25b123f51fc887b373101",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test chiSquare calculation with valid input arrays\",\n      \"inputs\": \"expected = {10.0, 10.0}, observed = {10L, 10L}\",\n      \"oracle\": \"0.0\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify IllegalArgumentException when input arrays have different lengths\",\n      \"inputs\": \"expected = {10.0, 10.0}, observed = {10L}\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify IllegalArgumentException for non-positive expected counts\",\n      \"inputs\": \"expected = {0.0, 10.0}, observed = {10L, 10L}\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test chiSquareTest for contingency table (2x2)\",\n      \"inputs\": \"counts = {{10L, 20L}, {30L, 40L}}\",\n      \"oracle\": \"Value in range [0, 1]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify IllegalArgumentException for non-rectangular contingency table\",\n      \"inputs\": \"counts = {{10L, 20L}, {30L}}\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test chiSquareDataSetsComparison with equal total counts\",\n      \"inputs\": \"observed1 = {10L, 20L}, observed2 = {10L, 20L}\",\n      \"oracle\": \"0.0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify IllegalArgumentException for zero total counts in comparison\",\n      \"inputs\": \"observed1 = {0L, 0L}, observed2 = {0L, 0L}\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify chiSquareTest rejection when p-value < alpha\",\n      \"inputs\": \"expected = {10.0, 10.0}, observed = {1L, 19L}, alpha = 0.05\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify IllegalArgumentException for bad alpha value\",\n      \"inputs\": \"expected = {10.0, 10.0}, observed = {10L, 10L}, alpha = 0.6\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test chiSquareDataSetsComparison with unequal total counts\",\n      \"inputs\": \"observed1 = {10L, 20L}, observed2 = {20L, 40L}\",\n      \"oracle\": \"0.0\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify IllegalArgumentException when both observed counts are zero at same index\",\n      \"inputs\": \"observed1 = {0L, 10L}, observed2 = {0L, 10L}\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify contingency table validation for at least two rows\",\n      \"inputs\": \"counts = {{10L, 20L}}\",\n      \"oracle\": \"IllegalArgumentException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sL0RLy01tEcBMSJ/oBf2k3IEVrwth0m3FLMIKBDbX2uhJft5+JGDeJ/Rakzl+JHpi9il/7F6pXdkz70ohhEBMOhqDR12gxON4retCOoW1oZz7foF1sLsxnUY4xlU5VvkJ8RudO4mfMEvxq7xDwWO79alkZeGstYYLr0oy7UWkhJdydiC4n67IHleMp4Vyv1DyLyfuymChbbOl4ZwZ5Lo2nQg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2556,
+        "candidatesTokenCount": 871,
+        "totalTokenCount": 3427,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2556
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "nQcJa8riCaKu2roP7ofykAQ"
+    }
+  },
+  "latency_seconds": 3.3327640830002565,
+  "finished_utc": "2026-11-27T04:31:27.992007+00:00",
+  "usage": {
+    "promptTokenCount": 2556,
+    "candidatesTokenCount": 871,
+    "totalTokenCount": 3427,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2556
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7782,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

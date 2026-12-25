@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify bracket throws exception when function is null",
+      "inputs": "function=null, initial=0.0, lowerBound=-1.0, upperBound=1.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify bracket throws exception for invalid iterations",
+      "inputs": "function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify bracket throws exception for invalid bounds",
+      "inputs": "function=x->x, initial=0.5, lowerBound=1.0, upperBound=0.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify bracket finds a valid root interval",
+      "inputs": "function=x->x, initial=0.0, lowerBound=-2.0, upperBound=2.0",
+      "oracle": "result[0] <= 0.0 && result[1] >= 0.0 && (result[0]*result[1] <= 0.0)"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify bracket throws ConvergenceException when no root found",
+      "inputs": "function=x->x*x+1, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=1",
+      "oracle": "ConvergenceException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify midpoint calculation",
+      "inputs": "a=1.0, b=3.0",
+      "oracle": "result == 2.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify bracket behavior at exact boundaries",
+      "inputs": "function=x->x-0.5, initial=0.5, lowerBound=0.0, upperBound=1.0",
+      "oracle": "result[0] == 0.0 && result[1] == 1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify solve throws exception for null function",
+      "inputs": "f=null, x0=0.0, x1=1.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify bracket handles maximum iteration limit",
+      "inputs": "function=x->x*x+1, initial=0.0, lowerBound=-10.0, upperBound=10.0, maxIterations=2",
+      "oracle": "ConvergenceException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify midpoint with negative values",
+      "inputs": "a=-5.0, b=-1.0",
+      "oracle": "result == -3.0"
+    }
+  ]
+}

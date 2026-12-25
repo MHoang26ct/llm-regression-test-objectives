@@ -1,0 +1,123 @@
+{
+  "call": 249,
+  "job_id": "job-000197",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R05_DiscountShipping: E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:53:10.816731+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R05_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"GOLD tier and order amount exactly 50\\\",\\n      \\\"expected_outcome\\\": \\\"20% discount and FREE shipping\\\",\\n      \\\"evidence\\\": \\\"GOLD tier and order \\u003e= $50 -\\u003e 20% discount and FREE shipping\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R05_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"GOLD tier and order amount 49.99\\\",\\n      \\\"expected_outcome\\\": \\\"15% discount and STANDARD shipping\\\",\\n      \\\"evidence\\\": \\\"GOLD tier and order \\u003c $50 -\\u003e 15% discount and STANDARD shipping\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R05_03\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"SILVER tier and order amount exactly 75\\\",\\n      \\\"expected_outcome\\\": \\\"10% discount and FREE shipping\\\",\\n      \\\"evidence\\\": \\\"SILVER tier and order \\u003e= $75 -\\u003e 10% discount and FREE shipping\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R05_04\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"SILVER tier and order amount 74.99 with coupon SAVE5\\\",\\n      \\\"expected_outcome\\\": \\\"5% discount and STANDARD shipping\\\",\\n      \\\"evidence\\\": \\\"SILVER tier and order \\u003c $75 with coupon 'SAVE5' -\\u003e 5% discount and STANDARD shipping\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R05_05\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"BRONZE tier and order amount exactly 100\\\",\\n      \\\"expected_outcome\\\": \\\"0% discount and FREE shipping\\\",\\n      \\\"evidence\\\": \\\"BRONZE tier and order \\u003e= $100 -\\u003e 0% discount and FREE shipping\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R05_06\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Any case not matching specified criteria\\\",\\n      \\\"expected_outcome\\\": \\\"0% discount and STANDARD shipping\\\",\\n      \\\"evidence\\\": \\\"All other cases -\\u003e 0% discount and STANDARD shipping\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRMCfgew+xBOsCrIaE8KqhoHkI2BCsCEDqZhNEI/cN62y/bC2M9IFeZ840JkhRGLV2LCN3BZZRUfKB2ORpphm9i+9lgQB89wffBXbbFgtxdQ0+1DLYvfal8B/WJ6ceCJtAqPIDDmCSidNWzt2KkLsWc7SF6iF8ObkTT79F7O34LjJciopHF++Xc=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 416,\n    \"candidatesTokenCount\": 531,\n    \"totalTokenCount\": 947,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 416\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"KcT_arKYDsXZ9tMPlI6s4AE\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 6.13402320900002,
+  "usage": {
+    "promptTokenCount": 416,
+    "candidatesTokenCount": 531,
+    "totalTokenCount": 947,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 416
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R05_01",
+        "technique": "BVA",
+        "description": "GOLD tier and order amount exactly 50",
+        "expected_outcome": "20% discount and FREE shipping",
+        "evidence": "GOLD tier and order >= $50 -> 20% discount and FREE shipping"
+      },
+      {
+        "id": "R05_02",
+        "technique": "BVA",
+        "description": "GOLD tier and order amount 49.99",
+        "expected_outcome": "15% discount and STANDARD shipping",
+        "evidence": "GOLD tier and order < $50 -> 15% discount and STANDARD shipping"
+      },
+      {
+        "id": "R05_03",
+        "technique": "BVA",
+        "description": "SILVER tier and order amount exactly 75",
+        "expected_outcome": "10% discount and FREE shipping",
+        "evidence": "SILVER tier and order >= $75 -> 10% discount and FREE shipping"
+      },
+      {
+        "id": "R05_04",
+        "technique": "EP",
+        "description": "SILVER tier and order amount 74.99 with coupon SAVE5",
+        "expected_outcome": "5% discount and STANDARD shipping",
+        "evidence": "SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping"
+      },
+      {
+        "id": "R05_05",
+        "technique": "BVA",
+        "description": "BRONZE tier and order amount exactly 100",
+        "expected_outcome": "0% discount and FREE shipping",
+        "evidence": "BRONZE tier and order >= $100 -> 0% discount and FREE shipping"
+      },
+      {
+        "id": "R05_06",
+        "technique": "DTT",
+        "description": "Any case not matching specified criteria",
+        "expected_outcome": "0% discount and STANDARD shipping",
+        "evidence": "All other cases -> 0% discount and STANDARD shipping"
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

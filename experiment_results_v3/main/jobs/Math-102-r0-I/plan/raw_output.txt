@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify chiSquare calculation for valid expected and observed arrays",
+      "inputs": "expected = {10.0, 10.0}, observed = {8, 12}",
+      "oracle": "result should be 0.8"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify chiSquareTest throws exception for invalid alpha",
+      "inputs": "expected = {10.0, 10.0}, observed = {8, 12}, alpha = 0.6",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify chiSquare calculation for 2x2 contingency table",
+      "inputs": "counts = {{10, 20}, {30, 40}}",
+      "oracle": "result should be approximately 0.47619"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify chiSquareTest throws exception for non-rectangular table",
+      "inputs": "counts = {{1, 2}, {3}}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify chiSquareDataSetsComparison with equal total counts",
+      "inputs": "observed1 = {10, 20}, observed2 = {15, 15}",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify chiSquareDataSetsComparison throws exception for negative counts",
+      "inputs": "observed1 = {-1, 2}, observed2 = {1, 1}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify chiSquare calculation with rescaling when sums differ",
+      "inputs": "expected = {10.0, 10.0}, observed = {5, 5}",
+      "oracle": "result should be 0.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify chiSquareTest throws exception for empty table",
+      "inputs": "counts = {{}, {}}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify chiSquareTest returns boolean based on alpha",
+      "inputs": "expected = {10.0, 10.0}, observed = {8, 12}, alpha = 0.5",
+      "oracle": "result should be true (p-value > 0.5 is false, < 0.5 is true)"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify chiSquareDataSetsComparison throws exception if both observed are zero",
+      "inputs": "observed1 = {0, 10}, observed2 = {0, 10}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify chiSquare throws exception for expected array length < 2",
+      "inputs": "expected = {1.0}, observed = {1}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify chiSquare throws exception for mismatching array lengths",
+      "inputs": "expected = {10.0, 10.0, 10.0}, observed = {10, 10}",
+      "oracle": "IllegalArgumentException"
+    }
+  ]
+}

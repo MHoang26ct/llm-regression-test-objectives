@@ -1,0 +1,57 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Focal production class: org.apache.commons.math.util.MultidimensionalCounter\nThe following is the complete production class with comments removed uniformly.\n<source>\npackage org.apache.commons.math.util;\nimport org.apache.commons.math.exception.DimensionMismatchException;\nimport org.apache.commons.math.exception.OutOfRangeException;\nimport org.apache.commons.math.exception.NotStrictlyPositiveException;\nimport org.apache.commons.math.util.MathUtils;\npublic class MultidimensionalCounter implements Iterable<Integer> {\n    private final int dimension;\n    private final int[] uniCounterOffset;\n    private final int[] size;\n    private final int totalSize;\n    private final int last;\n    public class Iterator implements java.util.Iterator<Integer> {\n        private final int[] counter = new int[dimension];\n        private int count = -1;\n        Iterator() {\n            counter[last] = -1;\n        }\n        public boolean hasNext() {\n            for (int i = 0; i < dimension; i++) {\n                if (counter[i] != size[i] - 1) {\n                    return true;\n                }\n            }\n            return false;\n        }\n        public Integer next() {\n            for (int i = last; i >= 0; i--) {\n                if (counter[i] == size[i] - 1) {\n                    counter[i] = 0;\n                } else {\n                    ++counter[i];\n                    break;\n                }\n            }\n            return ++count;\n        }\n        public int getCount() {\n            return count;\n        }\n        public int[] getCounts() {\n            return MathUtils.copyOf(counter);\n        }\n        public int getCount(int dim) {\n            return counter[dim];\n        }\n        public void remove() {\n            throw new UnsupportedOperationException();\n        }\n    }\n    public MultidimensionalCounter(int ... size) {\n        dimension = size.length;\n        this.size = MathUtils.copyOf(size);\n        uniCounterOffset = new int[dimension];\n        last = dimension - 1;\n        int tS = size[last];\n        for (int i = 0; i < last; i++) {\n            int count = 1;\n            for (int j = i + 1; j < dimension; j++) {\n                count *= size[j];\n            }\n            uniCounterOffset[i] = count;\n            tS *= size[i];\n        }\n        uniCounterOffset[last] = 0;\n        if (tS <= 0) {\n            throw new NotStrictlyPositiveException(tS);\n        }\n        totalSize = tS;\n    }\n    public Iterator iterator() {\n        return new Iterator();\n    }\n    public int getDimension() {\n        return dimension;\n    }\n    public int[] getCounts(int index) {\n        if (index < 0 ||\n            index >= totalSize) {\n            throw new OutOfRangeException(index, 0, totalSize);\n        }\n        final int[] indices = new int[dimension];\n        int count = 0;\n        for (int i = 0; i < last; i++) {\n            int idx = 0;\n            final int offset = uniCounterOffset[i];\n            while (count <= index) {\n                count += offset;\n                ++idx;\n            }\n            --idx;\n            count -= offset;\n            indices[i] = idx;\n        }\n        indices[last] = index - count;\n        return indices;\n    }\n    public int getCount(int ... c) throws OutOfRangeException {\n        if (c.length != dimension) {\n            throw new DimensionMismatchException(c.length, dimension);\n        }\n        int count = 0;\n        for (int i = 0; i < dimension; i++) {\n            final int index = c[i];\n            if (index < 0 ||\n                index >= size[i]) {\n                throw new OutOfRangeException(index, 0, size[i] - 1);\n            }\n            count += uniCounterOffset[i] * c[i];\n        }\n        return count + c[last];\n    }\n    public int getSize() {\n        return totalSize;\n    }\n    public int[] getSizes() {\n        return MathUtils.copyOf(size);\n    }\n    @Override\n    public String toString() {\n        final StringBuilder sb = new StringBuilder();\n        for (int i = 0; i < dimension; i++) {\n            sb.append(\"[\").append(getCount(i)).append(\"]\");\n        }\n        return sb.toString();\n    }\n}\n\n</source>\nAvailable environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.\nConsider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Produce at most 12 concrete test objectives, each with a unique R1/R2/... id, goal, specific inputs, and oracle. Prioritize observable behavior of this class. Return only the requested JSON. Do not produce Java code.\nSchema: {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"rules\"], \"properties\": {\"rules\": {\"type\": \"array\", \"minItems\": 1, \"maxItems\": 12, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"goal\", \"inputs\", \"oracle\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"goal\": {\"type\": \"string\"}, \"inputs\": {\"type\": \"string\"}, \"oracle\": {\"type\": \"string\"}}}}}}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "thinkingConfig": {
+      "thinkingLevel": "minimal"
+    },
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rules"
+      ],
+      "properties": {
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "goal",
+              "inputs",
+              "oracle"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "goal": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "string"
+              },
+              "oracle": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

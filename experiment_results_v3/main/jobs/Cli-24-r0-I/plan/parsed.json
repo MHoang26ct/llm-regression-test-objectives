@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getWidth and setWidth functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100);",
+      "oracle": "formatter.getWidth() == 100"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify setOptionComparator with null resets to default",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setOptionComparator(null);",
+      "oracle": "formatter.getOptionComparator() != null"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify rtrim removes trailing whitespace",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); String result = formatter.rtrim('abc   ');",
+      "oracle": "result.equals('abc')"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify createPadding generates correct length string",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); String result = formatter.createPadding(5);",
+      "oracle": "result.length() == 5 && result.equals('     ')"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify printHelp throws exception when syntax is null",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Options opts = new Options(); formatter.printHelp(null, opts);",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getSyntaxPrefix and setSyntaxPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix('cmd: ');",
+      "oracle": "formatter.getSyntaxPrefix().equals('cmd: ')"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify getLeftPadding and setLeftPadding",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(10);",
+      "oracle": "formatter.getLeftPadding() == 10"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify getArgName and setArgName",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setArgName('customArg');",
+      "oracle": "formatter.getArgName().equals('customArg')"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify findWrapPos returns -1 for short text",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); int pos = formatter.findWrapPos('short', 20, 0);",
+      "oracle": "pos == -1"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify setOptPrefix and getOptPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix('+');",
+      "oracle": "formatter.getOptPrefix().equals('+')"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify setLongOptPrefix and getLongOptPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix('---');",
+      "oracle": "formatter.getLongOptPrefix().equals('---')"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify getNewLine and setNewLine",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setNewLine('\\n');",
+      "oracle": "formatter.getNewLine().equals('\\n')"
+    }
+  ]
+}

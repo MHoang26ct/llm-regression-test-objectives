@@ -1,0 +1,31 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Focal production class: org.apache.commons.lang3.text.translate.NumericEntityUnescaper\nThe following is the complete production class with comments removed uniformly.\n<source>\npackage org.apache.commons.lang3.text.translate;\nimport java.io.IOException;\nimport java.io.Writer;\npublic class NumericEntityUnescaper extends CharSequenceTranslator {\n    @Override\n    public int translate(CharSequence input, int index, Writer out) throws IOException {\n        if(input.charAt(index) == '&' && input.charAt(index + 1) == '#') {\n            int start = index + 2;\n            boolean isHex = false;\n            char firstChar = input.charAt(start);\n            if(firstChar == 'x' || firstChar == 'X') {\n                start++;\n                isHex = true;\n            }\n            int end = start;\n            while(input.charAt(end) != ';') {\n                end++;\n            }\n            int entityValue;\n            try {\n                if(isHex) {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 16);\n                } else {\n                    entityValue = Integer.parseInt(input.subSequence(start, end).toString(), 10);\n                }\n            } catch(NumberFormatException nfe) {\n                return 0;\n            }\n            if(entityValue > 0xFFFF) {\n                char[] chrs = Character.toChars(entityValue);\n                out.write(chrs[0]);\n                out.write(chrs[1]);\n            } else {\n                out.write(entityValue);\n            }\n            return 2 + (end - start) + (isHex ? 1 : 0) + 1;\n        }\n        return 0;\n    }\n}\n\n</source>\nAvailable environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.\nConsider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.lang3.text.translate; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.\nImplement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.\nCandidate plan:\n{\"rules\": [{\"id\": \"R1\", \"goal\": \"Test decimal numeric entity unescaping\", \"inputs\": \"&#65;\", \"oracle\": \"translate returns 4 and output is A\"}, {\"id\": \"R2\", \"goal\": \"Test hexadecimal numeric entity unescaping with lowercase x\", \"inputs\": \"&#x41;\", \"oracle\": \"translate returns 5 and output is A\"}, {\"id\": \"R3\", \"goal\": \"Test hexadecimal numeric entity unescaping with uppercase X\", \"inputs\": \"&#X41;\", \"oracle\": \"translate returns 5 and output is A\"}, {\"id\": \"R4\", \"goal\": \"Test supplementary character (Unicode > 0xFFFF) unescaping\", \"inputs\": \"&#x1F600;\", \"oracle\": \"translate returns 9 and output is Unicode emoji U+1F600\"}, {\"id\": \"R5\", \"goal\": \"Test non-numeric entity (no ampersand prefix)\", \"inputs\": \"A\", \"oracle\": \"translate returns 0\"}, {\"id\": \"R6\", \"goal\": \"Test malformed entity (missing semicolon)\", \"inputs\": \"&#65\", \"oracle\": \"Throws StringIndexOutOfBoundsException\"}, {\"id\": \"R7\", \"goal\": \"Test invalid number format in entity\", \"inputs\": \"&#abc;\", \"oracle\": \"translate returns 0\"}, {\"id\": \"R8\", \"goal\": \"Test index pointer at end of string\", \"inputs\": \"&\", \"oracle\": \"Throws StringIndexOutOfBoundsException\"}, {\"id\": \"R9\", \"goal\": \"Test entity with leading zeros in decimal\", \"inputs\": \"&#0065;\", \"oracle\": \"translate returns 6 and output is A\"}, {\"id\": \"R10\", \"goal\": \"Test entity with leading zeros in hex\", \"inputs\": \"&#x0041;\", \"oracle\": \"translate returns 7 and output is A\"}]}\n"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "thinkingConfig": {
+      "thinkingLevel": "minimal"
+    },
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "java_source"
+      ],
+      "properties": {
+        "java_source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

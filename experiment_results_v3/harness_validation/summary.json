@@ -1,0 +1,36 @@
+{
+  "checked_utc": "2026-11-27T03:34:30.486895+00:00",
+  "controls": [
+    {
+      "control": "known_trigger",
+      "expected": "candidate_detection",
+      "actual": "candidate_detection",
+      "pass": true
+    },
+    {
+      "control": "passing_negative",
+      "expected": "stable_no_detection",
+      "actual": "stable_no_detection",
+      "pass": true
+    },
+    {
+      "control": "fixed_failure",
+      "expected": "fixed_failing",
+      "actual": "fixed_failing",
+      "pass": true
+    },
+    {
+      "control": "compile_failure",
+      "expected": "compile_failure_fixed",
+      "actual": "compile_failure_fixed",
+      "pass": true
+    },
+    {
+      "control": "credential_read_denied",
+      "expected": "fixed_failing",
+      "actual": "fixed_failing",
+      "pass": true
+    }
+  ],
+  "all_pass": true
+}

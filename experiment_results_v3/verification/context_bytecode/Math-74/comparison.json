@@ -1,0 +1,18 @@
+{
+  "case": "Math-74",
+  "raw_sha256": "417d0e1955452f6ea692a028613b1813445f004476e8ad495d2f34ddbddf9965",
+  "sanitized_sha256": "a8e8ff1940cae40c19b410a03aae19b664c44495fbaa8fbb7c4a822af1f757f4",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.class": "d74678379ffa9e8367a31c5168f0e6110668233cc14ea0291ee2d01f8cb2155e"
+    },
+    "sanitized": {
+      "org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.class": "d74678379ffa9e8367a31c5168f0e6110668233cc14ea0291ee2d01f8cb2155e"
+    }
+  },
+  "identical_bytecode": true
+}

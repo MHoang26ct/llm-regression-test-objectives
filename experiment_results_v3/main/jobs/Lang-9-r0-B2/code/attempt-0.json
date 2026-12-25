@@ -1,0 +1,76 @@
+{
+  "attempt": 68,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:06:23.565019+00:00",
+  "input_token_estimate": 5368,
+  "max_output_tokens": 9062,
+  "reserved_cost_units": 59996,
+  "request_sha256": "63a3592487cf0d93e71474bf02c73775039400332769f49e408893eff8feda7d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.time; import org.junit.Test; import org.junit.Assert; import java.util.Date; import java.util.Locale; import java.util.TimeZone; import java.util.Calendar; import java.text.ParseException; public class GeneratedRegressionTest { @Test public void testEqualsAndHashCode() { FastDateParser p1 = new FastDateParser(\\\"yyyy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); FastDateParser p2 = new FastDateParser(\\\"yyyy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); FastDateParser p3 = new FastDateParser(\\\"dd-MM-yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Assert.assertEquals(p1, p2); Assert.assertNotEquals(p1, p3); Assert.assertEquals(p1.hashCode(), p2.hashCode()); } @Test public void testSimpleParse() throws ParseException { FastDateParser parser = new FastDateParser(\\\"yyyy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"2023-10-25\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(2023, cal.get(Calendar.YEAR)); Assert.assertEquals(Calendar.OCTOBER, cal.get(Calendar.MONTH)); Assert.assertEquals(25, cal.get(Calendar.DAY_OF_MONTH)); } @Test public void testAbbreviatedYear() throws ParseException { FastDateParser parser = new FastDateParser(\\\"yy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"23-01-01\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); int year = cal.get(Calendar.YEAR); Assert.assertTrue(year >= 2000 && year < 2100); } @Test public void testMonthTextParsing() throws ParseException { FastDateParser parser = new FastDateParser(\\\"MMMM\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"January\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(Calendar.JANUARY, cal.get(Calendar.MONTH)); } @Test public void testAmPmParsing() throws ParseException { FastDateParser parser = new FastDateParser(\\\"a\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"PM\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(Calendar.PM, cal.get(Calendar.AM_PM)); } @Test public void testLiteralParsing() throws ParseException { FastDateParser parser = new FastDateParser(\\\"yyyy 'year' MM 'month'\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"2023 year 05 month\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(2023, cal.get(Calendar.YEAR)); Assert.assertEquals(Calendar.MAY, cal.get(Calendar.MONTH)); } @Test(expected = ParseException.class) public void testInvalidFormatThrowsException() throws ParseException { FastDateParser parser = new FastDateParser(\\\"yyyy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); parser.parse(\\\"2023/10/25\\\"); } @Test public void testTimeZoneParsing() throws ParseException { FastDateParser parser = new FastDateParser(\\\"z\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"UTC\\\"); Assert.assertNotNull(date); } @Test public void testModuloHours() throws ParseException { FastDateParser parser = new FastDateParser(\\\"H\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"25\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(1, cal.get(Calendar.HOUR_OF_DAY)); } @Test public void testDayOfYear() throws ParseException { FastDateParser parser = new FastDateParser(\\\"D\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); Date date = parser.parse(\\\"32\\\"); Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); cal.setTime(date); Assert.assertEquals(32, cal.get(Calendar.DAY_OF_YEAR)); } @Test public void testToString() { FastDateParser parser = new FastDateParser(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US); String s = parser.toString(); Assert.assertTrue(s.contains(\\\"yyyy\\\")); Assert.assertTrue(s.contains(\\\"UTC\\\")); } @Test public void testGetters() { FastDateParser parser = new FastDateParser(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"GMT\\\"), Locale.UK); Assert.assertEquals(\\\"yyyy\\\", parser.getPattern()); Assert.assertEquals(Locale.UK, parser.getLocale()); Assert.assertEquals(\\\"GMT\\\", parser.getTimeZone().getID()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vX67N3XoRFkjZ1OZsQgr02THNr9UP+uexg9V63TNR/t27mCjcxxUkh5rhUr0ceqrcRRZWp8eBZtRdU2j8VReaCJSOgKeWlIKG/tNeSKyZHnQPCRpml+VLkqLUAtOVsFGYNkPrBwHPb5KhscGGyYTG3/bI5O9FTGM/ftTfUOZ6PThsGeMgt4yhzI38Lht67/qI2jaf/siI9RpWsIgixslt4sQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5368,
+        "candidatesTokenCount": 1268,
+        "totalTokenCount": 6636,
+        "cachedContentTokenCount": 1980,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5368
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1980
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "wAEJa6mYDP_zrfcPp9Lz4AU"
+    }
+  },
+  "latency_seconds": 4.508173624999927,
+  "finished_utc": "2026-11-27T04:06:28.077993+00:00",
+  "usage": {
+    "promptTokenCount": 5368,
+    "candidatesTokenCount": 1268,
+    "totalTokenCount": 6636,
+    "cachedContentTokenCount": 1980,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5368
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1980
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 12976,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

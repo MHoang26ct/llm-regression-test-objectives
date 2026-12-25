@@ -1,0 +1,136 @@
+Focal production class: org.apache.commons.math.util.MultidimensionalCounter
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.util;
+import org.apache.commons.math.exception.DimensionMismatchException;
+import org.apache.commons.math.exception.OutOfRangeException;
+import org.apache.commons.math.exception.NotStrictlyPositiveException;
+import org.apache.commons.math.util.MathUtils;
+public class MultidimensionalCounter implements Iterable<Integer> {
+    private final int dimension;
+    private final int[] uniCounterOffset;
+    private final int[] size;
+    private final int totalSize;
+    private final int last;
+    public class Iterator implements java.util.Iterator<Integer> {
+        private final int[] counter = new int[dimension];
+        private int count = -1;
+        Iterator() {
+            counter[last] = -1;
+        }
+        public boolean hasNext() {
+            for (int i = 0; i < dimension; i++) {
+                if (counter[i] != size[i] - 1) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        public Integer next() {
+            for (int i = last; i >= 0; i--) {
+                if (counter[i] == size[i] - 1) {
+                    counter[i] = 0;
+                } else {
+                    ++counter[i];
+                    break;
+                }
+            }
+            return ++count;
+        }
+        public int getCount() {
+            return count;
+        }
+        public int[] getCounts() {
+            return MathUtils.copyOf(counter);
+        }
+        public int getCount(int dim) {
+            return counter[dim];
+        }
+        public void remove() {
+            throw new UnsupportedOperationException();
+        }
+    }
+    public MultidimensionalCounter(int ... size) {
+        dimension = size.length;
+        this.size = MathUtils.copyOf(size);
+        uniCounterOffset = new int[dimension];
+        last = dimension - 1;
+        int tS = size[last];
+        for (int i = 0; i < last; i++) {
+            int count = 1;
+            for (int j = i + 1; j < dimension; j++) {
+                count *= size[j];
+            }
+            uniCounterOffset[i] = count;
+            tS *= size[i];
+        }
+        uniCounterOffset[last] = 0;
+        if (tS <= 0) {
+            throw new NotStrictlyPositiveException(tS);
+        }
+        totalSize = tS;
+    }
+    public Iterator iterator() {
+        return new Iterator();
+    }
+    public int getDimension() {
+        return dimension;
+    }
+    public int[] getCounts(int index) {
+        if (index < 0 ||
+            index >= totalSize) {
+            throw new OutOfRangeException(index, 0, totalSize);
+        }
+        final int[] indices = new int[dimension];
+        int count = 0;
+        for (int i = 0; i < last; i++) {
+            int idx = 0;
+            final int offset = uniCounterOffset[i];
+            while (count <= index) {
+                count += offset;
+                ++idx;
+            }
+            --idx;
+            count -= offset;
+            indices[i] = idx;
+        }
+        indices[last] = index - count;
+        return indices;
+    }
+    public int getCount(int ... c) throws OutOfRangeException {
+        if (c.length != dimension) {
+            throw new DimensionMismatchException(c.length, dimension);
+        }
+        int count = 0;
+        for (int i = 0; i < dimension; i++) {
+            final int index = c[i];
+            if (index < 0 ||
+                index >= size[i]) {
+                throw new OutOfRangeException(index, 0, size[i] - 1);
+            }
+            count += uniCounterOffset[i] * c[i];
+        }
+        return count + c[last];
+    }
+    public int getSize() {
+        return totalSize;
+    }
+    public int[] getSizes() {
+        return MathUtils.copyOf(size);
+    }
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < dimension; i++) {
+            sb.append("[").append(getCount(i)).append("]");
+        }
+        return sb.toString();
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.util; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify constructor initializes sizes and totalSize correctly", "inputs": "new int[]{2, 3, 4}", "oracle": "getSize() returns 24 and getSizes() returns [2, 3, 4]"}, {"id": "R2", "goal": "Verify getCount converts multidimensional indices to linear index correctly", "inputs": "new int[]{2, 3, 4}, indices={1, 2, 3}", "oracle": "getCount(1, 2, 3) returns 23"}, {"id": "R3", "goal": "Verify getCounts converts linear index to multidimensional indices correctly", "inputs": "new int[]{2, 3, 4}, index=23", "oracle": "getCounts(23) returns {1, 2, 3}"}, {"id": "R4", "goal": "Verify iterator traverses all elements correctly", "inputs": "new int[]{2, 2}", "oracle": "Iterator yields 4 elements and final count is 3"}, {"id": "R5", "goal": "Verify exception for non-positive size in constructor", "inputs": "new int[]{2, 0, 4}", "oracle": "Throws NotStrictlyPositiveException"}, {"id": "R6", "goal": "Verify DimensionMismatchException in getCount", "inputs": "new int[]{2, 2}, indices={1}", "oracle": "Throws DimensionMismatchException"}, {"id": "R7", "goal": "Verify OutOfRangeException for linear index in getCounts", "inputs": "new int[]{2, 2}, index=4", "oracle": "Throws OutOfRangeException"}, {"id": "R8", "goal": "Verify OutOfRangeException for multidimensional index in getCount", "inputs": "new int[]{2, 2}, indices={0, 2}", "oracle": "Throws OutOfRangeException"}, {"id": "R9", "goal": "Verify toString representation", "inputs": "new int[]{2, 3}", "oracle": "toString() returns appropriate string format"}, {"id": "R10", "goal": "Verify iterator getCount(dim) method", "inputs": "new int[]{2, 3}, iterator step 1", "oracle": "iterator.getCount(0) returns 0 and iterator.getCount(1) returns 1"}]}

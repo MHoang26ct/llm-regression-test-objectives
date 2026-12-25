@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>EcommerceCheckoutService.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package org.research.testdesign.hybrid;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public class EcommerceCheckoutService {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public enum SessionState { CART, AWAITING_PAYMENT, COMPLETED, ABANDONED }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public enum CheckoutStatus { SUCCESS, OUT_OF_STOCK, INVALID_QUANTITY, INVALID_STATE, PAYMENT_REJECTED }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public record CheckoutResult(CheckoutStatus status, double finalPrice, SessionState state) {}</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int MIN_QUANTITY = 1;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int MAX_QUANTITY = 50;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    private SessionState state = SessionState.CART;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private int stock;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public EcommerceCheckoutService(int initialStock) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.stock = initialStock;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public CheckoutResult preparePayment(int quantity, double unitPrice, boolean isVipMember, String couponCode) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_20'>1</a>
+<span>
+1. preparePayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (state != SessionState.CART) {</span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_21'/>
+21
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_21'>1</a>
+<span>
+1. preparePayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; NO_COVERAGE<br/>
+
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class='survived'>            return new CheckoutResult(CheckoutStatus.INVALID_STATE, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_23'/>
+23
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_23'>4</a>
+<span>
+1. preparePayment : changed conditional boundary &rarr; SURVIVED<br/>
+2. preparePayment : negated conditional &rarr; KILLED<br/>
+3. preparePayment : negated conditional &rarr; KILLED<br/>
+4. preparePayment : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (quantity &#60; MIN_QUANTITY || quantity &#62; MAX_QUANTITY) {</span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_24'/>
+24
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_24'>1</a>
+<span>
+1. preparePayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; NO_COVERAGE<br/>
+
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class='survived'>            return new CheckoutResult(CheckoutStatus.INVALID_QUANTITY, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_26'/>
+26
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_26'>2</a>
+<span>
+1. preparePayment : changed conditional boundary &rarr; SURVIVED<br/>
+2. preparePayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (quantity &#62; stock) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_27'>1</a>
+<span>
+1. preparePayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return new CheckoutResult(CheckoutStatus.OUT_OF_STOCK, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_30'>1</a>
+<span>
+1. preparePayment : Replaced double multiplication with division &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double subtotal = quantity * unitPrice;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        double discountRate = 0.0;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_32'/>
+32
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_32'>1</a>
+<span>
+1. preparePayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (isVipMember) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_33'>1</a>
+<span>
+1. preparePayment : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            discountRate += 0.15;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_35'>1</a>
+<span>
+1. preparePayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (&#34;DISCOUNT10&#34;.equalsIgnoreCase(couponCode)) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_36'/>
+36
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_36'>1</a>
+<span>
+1. preparePayment : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            discountRate += 0.10;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_38'/>
+38
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_38'>2</a>
+<span>
+1. preparePayment : negated conditional &rarr; KILLED<br/>
+2. preparePayment : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (subtotal &#62;= 100.0) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_39'/>
+39
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_39'>1</a>
+<span>
+1. preparePayment : Replaced double addition with subtraction &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            discountRate += 0.05;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_40'/>
+40
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_40'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_42'/>
+42
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_42'>2</a>
+<span>
+1. preparePayment : Replaced double multiplication with division &rarr; KILLED<br/>
+2. preparePayment : Replaced double subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        double finalPrice = Math.max(0.0, subtotal * (1.0 - discountRate));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        state = SessionState.AWAITING_PAYMENT;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_44'/>
+44
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_44'>1</a>
+<span>
+1. preparePayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return new CheckoutResult(CheckoutStatus.SUCCESS, finalPrice, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public CheckoutResult confirmPayment(boolean paymentSuccess, int quantity) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_48'/>
+48
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_48'>1</a>
+<span>
+1. confirmPayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (state != SessionState.AWAITING_PAYMENT) {</span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_49'/>
+49
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_49'>1</a>
+<span>
+1. confirmPayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; NO_COVERAGE<br/>
+
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class='survived'>            return new CheckoutResult(CheckoutStatus.INVALID_STATE, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_50'/>
+50
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_50'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_51'/>
+51
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_51'>1</a>
+<span>
+1. confirmPayment : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (paymentSuccess) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_52'/>
+52
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_52'>1</a>
+<span>
+1. confirmPayment : Replaced integer subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            stock -= quantity;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            state = SessionState.COMPLETED;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_54'/>
+54
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_54'>1</a>
+<span>
+1. confirmPayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return new CheckoutResult(CheckoutStatus.SUCCESS, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        } else {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            state = SessionState.ABANDONED;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_57'/>
+57
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_57'>1</a>
+<span>
+1. confirmPayment : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            return new CheckoutResult(CheckoutStatus.PAYMENT_REJECTED, 0.0, state);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_60'/>
+60
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_60'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_61'/>
+61
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_61'>1</a>
+<span>
+1. getState : replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::getState &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    public SessionState getState() { return state; }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_62'/>
+62
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_62'>1</a>
+<span>
+1. getStock : replaced int return with 0 for org/research/testdesign/hybrid/EcommerceCheckoutService::getStock &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>    public int getStock() { return stock; }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@561d88ee_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_21'>21</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_21'/> 
+
+<p class='NO_COVERAGE'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>none</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; NO_COVERAGE</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[25],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[25],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[25],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_6()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_5()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_7()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_0()]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_24'>24</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_24'/> 
+
+<p class='NO_COVERAGE'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>none</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; NO_COVERAGE</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_26'>26</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_26'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[43],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[43],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=org.research.testdesign.hybrid.EcommerceCheckoutService,-method=preparePayment,-methodDesc=(IDZLjava/lang/String;)Lorg/research/testdesign/hybrid/EcommerceCheckoutService$CheckoutResult;],-indexes=[43],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_0()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_1()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_6()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_2()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_5()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_7()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_4()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_3()]</li> <li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_0()]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_1()]</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_32'>32</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_32'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_2()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_36'>36</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_36'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_38'>38</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_38'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> negated conditional &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_39'>39</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_39'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_5()]</span></span> Replaced double addition with subtraction &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_42'>42</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_42'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</span></span> Replaced double multiplication with division &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()]</span></span> Replaced double subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_44'>44</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_44'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>preparePayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()]</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::preparePayment &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_48'>48</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_48'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_49'>49</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_49'/> 
+
+<p class='NO_COVERAGE'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>none</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; NO_COVERAGE</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_51'>51</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_51'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_52'>52</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_52'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_3()]</span></span> Replaced integer subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_54'>54</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_54'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_3()]</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_57'>57</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_57'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>confirmPayment<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()]</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::confirmPayment &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_61'>61</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_61'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getState<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> replaced return value with null for org/research/testdesign/hybrid/EcommerceCheckoutService::getState &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@561d88ee_62'>62</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@561d88ee_62'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getStock<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()]</span></span> replaced int return with 0 for org/research/testdesign/hybrid/EcommerceCheckoutService::getStock &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_7()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_6()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000209_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000240_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_5()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000126_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedITest.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedITest]/[method:job_000069_0()] (7 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.18.2
+
+</body>
+</html>

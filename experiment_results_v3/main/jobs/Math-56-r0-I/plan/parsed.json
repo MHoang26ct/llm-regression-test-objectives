@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct total size calculation for 2D array",
+      "inputs": "new MultidimensionalCounter(2, 3)",
+      "oracle": "getSize() returns 6"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getCount converts multidimensional indices to linear index",
+      "inputs": "new MultidimensionalCounter(2, 3).getCount(1, 1)",
+      "oracle": "returns 4"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getCounts converts linear index back to multidimensional indices",
+      "inputs": "new MultidimensionalCounter(2, 3).getCounts(4)",
+      "oracle": "returns array [1, 1]"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception on negative linear index",
+      "inputs": "new MultidimensionalCounter(2, 3).getCounts(-1)",
+      "oracle": "throws OutOfRangeException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception on index equal to total size",
+      "inputs": "new MultidimensionalCounter(2, 3).getCounts(6)",
+      "oracle": "throws OutOfRangeException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify exception on dimension mismatch in getCount",
+      "inputs": "new MultidimensionalCounter(2, 3).getCount(1)",
+      "oracle": "throws DimensionMismatchException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify exception on out of range coordinate in getCount",
+      "inputs": "new MultidimensionalCounter(2, 3).getCount(0, 5)",
+      "oracle": "throws OutOfRangeException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify iterator traversal sequence",
+      "inputs": "MultidimensionalCounter mc = new MultidimensionalCounter(2, 2); Iterator it = mc.iterator(); it.next(); it.next();",
+      "oracle": "it.getCounts() returns [0, 1] and it.getCount() returns 1"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify exception on non-positive dimension size",
+      "inputs": "new MultidimensionalCounter(2, 0)",
+      "oracle": "throws NotStrictlyPositiveException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getDimension returns correct dimension count",
+      "inputs": "new MultidimensionalCounter(5, 4, 3)",
+      "oracle": "getDimension() returns 3"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getSizes returns a copy of input sizes",
+      "inputs": "int[] s = {2, 3}; MultidimensionalCounter mc = new MultidimensionalCounter(s); s[0] = 99;",
+      "oracle": "mc.getSizes() returns [2, 3]"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify toString representation",
+      "inputs": "new MultidimensionalCounter(2, 2).toString()",
+      "oracle": "returns \"[0][0]\" initially, or appropriate formatted string"
+    }
+  ]
+}

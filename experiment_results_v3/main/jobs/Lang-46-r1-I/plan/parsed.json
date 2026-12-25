@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test escapeJava with basic characters",
+      "inputs": "String input = \"'test' \\\\ \\\" \\n\";",
+      "oracle": "StringEscapeUtils.escapeJava(input) should be \"'test' \\\\\\\\ \\\" \\\\n\""
+    },
+    {
+      "id": "R2",
+      "goal": "Test unescapeJava with unicode escapes",
+      "inputs": "String input = \"\\\\u0041\";",
+      "oracle": "StringEscapeUtils.unescapeJava(input) should be \"A\""
+    },
+    {
+      "id": "R3",
+      "goal": "Test escapeJavaScript with single quotes",
+      "inputs": "String input = \"'test'\";",
+      "oracle": "StringEscapeUtils.escapeJavaScript(input) should be \"\\\\'test\\\\'\""
+    },
+    {
+      "id": "R4",
+      "goal": "Test escapeSql with single quotes",
+      "inputs": "String input = \"O'Reilly\";",
+      "oracle": "StringEscapeUtils.escapeSql(input) should be \"O''Reilly\""
+    },
+    {
+      "id": "R5",
+      "goal": "Test escapeCsv with special characters",
+      "inputs": "String input = \"test,data\";",
+      "oracle": "StringEscapeUtils.escapeCsv(input) should be \"\\\"test,data\\\"\""
+    },
+    {
+      "id": "R6",
+      "goal": "Test unescapeCsv with quoted string",
+      "inputs": "String input = \"\\\"test,data\\\"\";",
+      "oracle": "StringEscapeUtils.unescapeCsv(input) should be \"test,data\""
+    },
+    {
+      "id": "R7",
+      "goal": "Test escapeJava with null input",
+      "inputs": "String input = null;",
+      "oracle": "StringEscapeUtils.escapeJava(input) should be null"
+    },
+    {
+      "id": "R8",
+      "goal": "Test escapeJava with control characters",
+      "inputs": "String input = \"\\b\\f\\n\\r\\t\";",
+      "oracle": "StringEscapeUtils.escapeJava(input) should be \"\\\\b\\\\f\\\\n\\\\r\\\\t\""
+    },
+    {
+      "id": "R9",
+      "goal": "Test unescapeJava with invalid unicode sequence",
+      "inputs": "String input = \"\\\\u123G\";",
+      "oracle": "StringEscapeUtils.unescapeJava(input) should throw NestableRuntimeException"
+    },
+    {
+      "id": "R10",
+      "goal": "Test escapeCsv with escaped quote",
+      "inputs": "String input = \"\\\"test\\\"\";",
+      "oracle": "StringEscapeUtils.escapeCsv(input) should be \"\\\"\\\"\\\"test\\\"\\\"\\\"\""
+    },
+    {
+      "id": "R11",
+      "goal": "Test escapeJava with non-ASCII characters",
+      "inputs": "String input = \"ሴ\";",
+      "oracle": "StringEscapeUtils.escapeJava(input) should be \"\\\\u1234\""
+    },
+    {
+      "id": "R12",
+      "goal": "Test escapeJava with forward slash",
+      "inputs": "String input = \"/\";",
+      "oracle": "StringEscapeUtils.escapeJava(input) should be \"/\""
+    }
+  ]
+}

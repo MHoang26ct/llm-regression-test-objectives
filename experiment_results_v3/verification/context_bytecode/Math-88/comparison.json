@@ -1,0 +1,18 @@
+{
+  "case": "Math-88",
+  "raw_sha256": "e1061556c2638ecb6759de8652af87020162fc853dcbcbaf79c690d4989cc8cc",
+  "sanitized_sha256": "d0bd2045b383b8e768849fd399b0acaf6317103fd0c2e1675a0a231ddf6c7b53",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/optimization/linear/SimplexTableau.class": "a1103909d6b41d75ad535aa636f9db415819402314e6fc9e0606b85ad817542c"
+    },
+    "sanitized": {
+      "org/apache/commons/math/optimization/linear/SimplexTableau.class": "a1103909d6b41d75ad535aa636f9db415819402314e6fc9e0606b85ad817542c"
+    }
+  },
+  "identical_bytecode": true
+}

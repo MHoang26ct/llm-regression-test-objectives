@@ -1,0 +1,49 @@
+{
+  "case": "Lang-5",
+  "project": "Lang",
+  "bug_id": "5",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3e911898a196cc7b48f732f47512eebbec0ad90c4598e06c57c7acd917294762",
+  "revision_buggy": "bc255ccf5c239666ab54e5a31720d3f482ae78eb",
+  "revision_fixed": "4d46f014fb8ee44386feb5fec52509f35d0e36ea",
+  "modified_classes": [
+    "org.apache.commons.lang3.LocaleUtils"
+  ],
+  "started_utc": "2026-11-27T03:39:03.527975+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.LocaleUtils",
+  "source_relative": "src/main/java/org/apache/commons/lang3/LocaleUtils.java",
+  "context_chars": 12289,
+  "source_sha256": "35e52fab295bf4c3341041e2516e13528a8d794113e7f2978d33b5dce7709a61",
+  "package": "org.apache.commons.lang3",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-5f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.LocaleUtilsTest::testLang865",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.LocaleUtilsTest::testLang865",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-5b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.LocaleUtilsTest::testLang865",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.LocaleUtilsTest::testLang865",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-5f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-5b"
+  },
+  "finished_utc": "2026-11-27T03:39:25.525290+00:00"
+}

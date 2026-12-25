@@ -1,0 +1,62 @@
+{
+  "attempt": 246,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:40:44.213759+00:00",
+  "input_token_estimate": 2945,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10401,
+  "request_sha256": "08b16073341183764c4946c10c36fc8cf9c7dd96ff12747d35765acbbe9a7ef3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test HashCodeBuilder constructor with invalid even initial value\",\n      \"inputs\": \"initialValue=2, multiplierValue=3\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test HashCodeBuilder constructor with invalid zero multiplier\",\n      \"inputs\": \"initialValue=3, multiplierValue=0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify HashCodeBuilder appends basic primitive types correctly\",\n      \"inputs\": \"int val1=5, int val2=10, initial=17, multiplier=37\",\n      \"oracle\": \"toHashCode() returns 17*37+5, then (17*37+5)*37+10\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify HashCodeBuilder handles null array append\",\n      \"inputs\": \"int[] array=null, initial=17, multiplier=37\",\n      \"oracle\": \"toHashCode() returns 17*37\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify HashCodeBuilder handles int array append\",\n      \"inputs\": \"int[] array={1, 2}, initial=17, multiplier=37\",\n      \"oracle\": \"toHashCode() returns ((17*37+1)*37+2)\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify HashCodeBuilder appends boolean correctly\",\n      \"inputs\": \"boolean val=true, initial=17, multiplier=37\",\n      \"oracle\": \"toHashCode() returns 17*37+0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify reflectionHashCode throws exception on null input\",\n      \"inputs\": \"Object obj=null\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify reflectionHashCode processes fields of an object\",\n      \"inputs\": \"class Test { int a = 5; }\",\n      \"oracle\": \"reflectionHashCode(new Test()) returns 17*37+5\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify reflectionHashCode excludes specified fields\",\n      \"inputs\": \"class Test { int a = 5; int b = 10; }, excludeFields={\\\"a\\\"}\",\n      \"oracle\": \"reflectionHashCode(new Test(), excludeFields) returns 17*37+10\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify HashCodeBuilder handles double array correctly\",\n      \"inputs\": \"double[] array={1.0}, initial=17, multiplier=37\",\n      \"oracle\": \"toHashCode() returns 17*37 + (int)Double.doubleToLongBits(1.0) ^ ((int)Double.doubleToLongBits(1.0) >> 32)\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify append(Object) handles nested array correctly\",\n      \"inputs\": \"Object[] arr = {new int[]{1}}\",\n      \"oracle\": \"toHashCode() results in correct hash of nested array\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify appendSuper behaves correctly\",\n      \"inputs\": \"initial=17, multiplier=37, superHash=100\",\n      \"oracle\": \"toHashCode() returns 17*37+100\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sc2YT+drE2fbUNpERQR/kuhlmdwfQhAuN7BLLw7Je1GolJtDqIF4Jg8j7Y26RbV6sVxBm9Cdw4rGeBRYT1occO60LzpTbo54pEeI88yRBITvk6LkRFUxFYubDRSrz1WxRKyIOYFuGy3rROe5cF0HGvgHbumPrkMTObzKPBAGwcdjFBcM978gXWJB0LEk0UI/fBV3fA0XxnDSVCDZ53fp8+Sg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2945,
+        "candidatesTokenCount": 886,
+        "totalTokenCount": 3831,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2945
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "zQkJa-yRJcaX9tMPlNuuwAE"
+    }
+  },
+  "latency_seconds": 5.825849791999644,
+  "finished_utc": "2026-11-27T04:40:50.041564+00:00",
+  "usage": {
+    "promptTokenCount": 2945,
+    "candidatesTokenCount": 886,
+    "totalTokenCount": 3831,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2945
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8261,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

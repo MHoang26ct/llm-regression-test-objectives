@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test escapeJava with special control characters",
+      "inputs": "String input = \"\\b\\n\\t\\f\\r\";",
+      "oracle": "assertEquals(\"\\\\b\\\\n\\\\t\\\\f\\\\r\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R2",
+      "goal": "Test escapeJava with double quotes and backslashes",
+      "inputs": "String input = \"\\\"\\\\/\";",
+      "oracle": "assertEquals(\"\\\\\\\"\\\\\\\\\\\\/\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R3",
+      "goal": "Test escapeJavaScript with single quotes",
+      "inputs": "String input = \"'\";",
+      "oracle": "assertEquals(\"\\\\'\", StringEscapeUtils.escapeJavaScript(input));"
+    },
+    {
+      "id": "R4",
+      "goal": "Test unescapeJava for unicode sequences",
+      "inputs": "String input = \"\\\\u0041\";",
+      "oracle": "assertEquals(\"A\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R5",
+      "goal": "Test unescapeJava for escaped control characters",
+      "inputs": "String input = \"\\\\n\\\\t\";",
+      "oracle": "assertEquals(\"\\n\\t\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R6",
+      "goal": "Test escapeSql with single quote",
+      "inputs": "String input = \"O'Reilly\";",
+      "oracle": "assertEquals(\"O''Reilly\", StringEscapeUtils.escapeSql(input));"
+    },
+    {
+      "id": "R7",
+      "goal": "Test null input handling for escapeJava",
+      "inputs": "String input = null;",
+      "oracle": "assertNull(StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R8",
+      "goal": "Test escapeJava with non-ASCII characters",
+      "inputs": "String input = \"\\u1234\";",
+      "oracle": "assertEquals(\"\\\\u1234\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R9",
+      "goal": "Test unescapeJava with trailing slash",
+      "inputs": "String input = \"abc\\\\\";",
+      "oracle": "assertEquals(\"abc\\\\\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R10",
+      "goal": "Test illegal argument exception for writer null check",
+      "inputs": "Writer w = null; String s = \"test\";",
+      "oracle": "try { StringEscapeUtils.escapeJava(w, s); fail(); } catch (IllegalArgumentException e) { }"
+    }
+  ]
+}

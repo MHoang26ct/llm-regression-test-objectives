@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of null arguments list",
+      "inputs": "Options options = new Options(); Parser p = new PosixParser(); p.parse(options, null);",
+      "oracle": "The returned CommandLine object should be empty and no exception should be thrown."
+    },
+    {
+      "id": "R2",
+      "goal": "Verify handling of '--' as end of options",
+      "inputs": "Options options = new Options(); Parser p = new PosixParser(); CommandLine cmd = p.parse(options, new String[]{\"--\", \"arg1\"});",
+      "oracle": "The CommandLine should contain 'arg1' as a plain argument, not an option."
+    },
+    {
+      "id": "R3",
+      "goal": "Verify throwing MissingOptionException when required option is missing",
+      "inputs": "Options options = new Options(); options.addRequiredOption(\"f\", \"flag\", false, \"desc\"); Parser p = new PosixParser(); p.parse(options, new String[]{});",
+      "oracle": "Throws MissingOptionException."
+    },
+    {
+      "id": "R4",
+      "goal": "Verify processing of properties when no option is provided",
+      "inputs": "Options options = new Options(); Option opt = new Option(\"f\", true, \"desc\"); options.addOption(opt); Properties props = new Properties(); props.setProperty(\"f\", \"val\"); Parser p = new PosixParser(); CommandLine cmd = p.parse(options, new String[]{}, props);",
+      "oracle": "CommandLine should contain the option 'f' with value 'val'."
+    },
+    {
+      "id": "R5",
+      "goal": "Verify UnrecognizedOptionException for unknown option",
+      "inputs": "Options options = new Options(); Parser p = new PosixParser(); p.parse(options, new String[]{\"-unknown\"});",
+      "oracle": "Throws UnrecognizedOptionException."
+    },
+    {
+      "id": "R6",
+      "goal": "Verify stopAtNonOption behavior",
+      "inputs": "Options options = new Options(); Parser p = new PosixParser(); CommandLine cmd = p.parse(options, new String[]{\"-opt\", \"extra\"}, true);",
+      "oracle": "The CommandLine should contain '-opt' but 'extra' should be treated as a remaining argument."
+    },
+    {
+      "id": "R7",
+      "goal": "Verify processing of arguments for an option",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", true, \"desc\"); Parser p = new PosixParser(); CommandLine cmd = p.parse(options, new String[]{\"-f\", \"val1\", \"val2\"});",
+      "oracle": "Option 'f' should have value 'val1' (assuming single argument per option behavior)."
+    },
+    {
+      "id": "R8",
+      "goal": "Verify MissingArgumentException when argument is expected but not provided",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", true, \"desc\"); Parser p = new PosixParser(); p.parse(options, new String[]{\"-f\"});",
+      "oracle": "Throws MissingArgumentException."
+    },
+    {
+      "id": "R9",
+      "goal": "Verify that '-' is treated as an argument when stopAtNonOption is false",
+      "inputs": "Options options = new Options(); Parser p = new PosixParser(); CommandLine cmd = p.parse(options, new String[]{\"-\"});",
+      "oracle": "CommandLine should contain '-' as a plain argument."
+    },
+    {
+      "id": "R10",
+      "goal": "Verify clearing of values before parsing",
+      "inputs": "Options options = new Options(); Option opt = new Option(\"f\", true, \"desc\"); options.addOption(opt); Parser p = new PosixParser(); p.parse(options, new String[]{}); p.parse(options, new String[]{});",
+      "oracle": "The option values should be reset between consecutive parse calls."
+    }
+  ]
+}

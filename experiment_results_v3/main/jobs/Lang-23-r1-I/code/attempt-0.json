@@ -1,0 +1,62 @@
+{
+  "attempt": 222,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:37:25.295884+00:00",
+  "input_token_estimate": 3786,
+  "max_output_tokens": 6207,
+  "reserved_cost_units": 41284,
+  "request_sha256": "d1b94f79c70a3a0a4696d41693aca336192174d5e63523842c48b06420820941",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text; import org.junit.Test; import org.junit.Assert; import java.util.HashMap; import java.text.NumberFormat; public class GeneratedRegressionTest { @Test public void testSimplePattern() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"Hello {0}\\\"); Assert.assertEquals(\\\"Hello {0}\\\", emf.toPattern()); } @Test(expected = IllegalArgumentException.class) public void testInvalidFormatIndex() { new ExtendedMessageFormat(\\\"Hello {a}\\\"); } @Test public void testEmptyRegistry() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"Test {0}\\\", new HashMap<String, FormatFactory>()); Assert.assertEquals(\\\"Test {0}\\\", emf.toPattern()); } @Test public void testEqualsMethod() { ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\\\"Test\\\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\\\"Test\\\"); Assert.assertTrue(emf1.equals(emf2)); } @Test(expected = IllegalArgumentException.class) public void testUnterminatedQuotedString() { new ExtendedMessageFormat(\\\"Test '{0}\\\"); } @Test public void testHashCodeConsistency() { ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\\\"A\\\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\\\"A\\\"); Assert.assertEquals(emf1.hashCode(), emf2.hashCode()); } @Test(expected = UnsupportedOperationException.class) public void testSetFormatThrowsException() { new ExtendedMessageFormat(\\\"{0}\\\").setFormat(0, NumberFormat.getInstance()); } @Test public void testApplyPatternEmpty() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"old\\\"); emf.applyPattern(\\\"\\\"); Assert.assertEquals(\\\"\\\", emf.toPattern()); } @Test public void testConstructorNullRegistry() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0}\\\", null); Assert.assertEquals(\\\"{0}\\\", emf.toPattern()); } @Test public void testEscapedQuotes() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"''{0}''\\\"); Assert.assertEquals(\\\"''{0}''\\\", emf.toPattern()); } @Test public void testWhitespaceInFormatElement() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{ 0 }\\\"); Assert.assertEquals(\\\"{0}\\\", emf.toPattern()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uFe1iaIHT++VbxBfssEHqUKev4kgaYFljqBHyM5h2ySarEKYQS8dVR77lZNvJpnrxm7HtxxBsyIlNstXNc2y+KdpA/wQVTc02vR4euAuXhJR304N9j1PhAS1CWax0XdP7r70oZTl/sfPWHUd4DAvcnLJNjsB3hEGBZwS96hzIdhayqshdV5hgU3BiADh/jVNxgE1DWd6UODTyDP1s+BAqrZQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3786,
+        "candidatesTokenCount": 525,
+        "totalTokenCount": 4311,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3786
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "BgkJa9LcOabD0-kP7tfniQQ"
+    }
+  },
+  "latency_seconds": 3.4617526249999173,
+  "finished_utc": "2026-11-27T04:37:28.760188+00:00",
+  "usage": {
+    "promptTokenCount": 3786,
+    "candidatesTokenCount": 525,
+    "totalTokenCount": 4311,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3786
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6936,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

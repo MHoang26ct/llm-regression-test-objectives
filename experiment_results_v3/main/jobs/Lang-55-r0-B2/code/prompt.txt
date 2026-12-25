@@ -1,0 +1,103 @@
+Focal production class: org.apache.commons.lang.time.StopWatch
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.lang.time;
+public class StopWatch {
+    private static final int STATE_UNSTARTED = 0;
+    private static final int STATE_RUNNING   = 1;
+    private static final int STATE_STOPPED   = 2;
+    private static final int STATE_SUSPENDED = 3;
+    private static final int STATE_UNSPLIT = 10;
+    private static final int STATE_SPLIT   = 11;
+    private int runningState = STATE_UNSTARTED;
+    private int splitState   = STATE_UNSPLIT;
+    private long startTime = -1;
+    private long stopTime = -1;
+    public StopWatch() {
+        super();
+    }
+    public void start() {
+        if(this.runningState == STATE_STOPPED) {
+            throw new IllegalStateException("Stopwatch must be reset before being restarted. ");
+        }
+        if(this.runningState != STATE_UNSTARTED) {
+            throw new IllegalStateException("Stopwatch already started. ");
+        }
+        stopTime = -1;
+        startTime = System.currentTimeMillis();
+        this.runningState = STATE_RUNNING;
+    }
+    public void stop() {
+        if(this.runningState != STATE_RUNNING && this.runningState != STATE_SUSPENDED) {
+            throw new IllegalStateException("Stopwatch is not running. ");
+        }
+        if(this.runningState == STATE_RUNNING) {
+            stopTime = System.currentTimeMillis();
+        }
+        this.runningState = STATE_STOPPED;
+    }
+    public void reset() {
+        this.runningState = STATE_UNSTARTED;
+        this.splitState   = STATE_UNSPLIT;
+        startTime = -1;
+        stopTime = -1;
+    }
+    public void split() {
+        if(this.runningState != STATE_RUNNING) {
+            throw new IllegalStateException("Stopwatch is not running. ");
+        }
+        stopTime = System.currentTimeMillis();
+        this.splitState = STATE_SPLIT;
+    }
+    public void unsplit() {
+        if(this.splitState != STATE_SPLIT) {
+            throw new IllegalStateException("Stopwatch has not been split. ");
+        }
+        stopTime = -1;
+        this.splitState = STATE_UNSPLIT;
+    }
+    public void suspend() {
+        if(this.runningState != STATE_RUNNING) {
+            throw new IllegalStateException("Stopwatch must be running to suspend. ");
+        }
+        stopTime = System.currentTimeMillis();
+        this.runningState = STATE_SUSPENDED;
+    }
+    public void resume() {
+        if(this.runningState != STATE_SUSPENDED) {
+            throw new IllegalStateException("Stopwatch must be suspended to resume. ");
+        }
+        startTime += (System.currentTimeMillis() - stopTime);
+        stopTime = -1;
+        this.runningState = STATE_RUNNING;
+    }
+    public long getTime() {
+        if(this.runningState == STATE_STOPPED || this.runningState == STATE_SUSPENDED) {
+            return this.stopTime - this.startTime;
+        } else
+        if(this.runningState == STATE_UNSTARTED) {
+            return 0;
+        } else
+        if(this.runningState == STATE_RUNNING) {
+            return System.currentTimeMillis() - this.startTime;
+        }
+        throw new RuntimeException("Illegal running state has occured. ");
+    }
+    public long getSplitTime() {
+        if(this.splitState != STATE_SPLIT) {
+            throw new IllegalStateException("Stopwatch must be split to get the split time. ");
+        }
+        return this.stopTime - this.startTime;
+    }
+    public String toString() {
+        return DurationFormatUtils.formatDurationHMS(getTime());
+    }
+    public String toSplitString() {
+        return DurationFormatUtils.formatDurationHMS(getSplitTime());
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.lang.time; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Generate the test suite directly in this response.

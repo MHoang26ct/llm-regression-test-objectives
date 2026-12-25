@@ -1,0 +1,138 @@
+{
+  "call": 259,
+  "job_id": "job-000205",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R12_FlightReservation: Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "artifact_validation_error",
+  "quality": null,
+  "started_utc": "2026-11-20T03:54:00.484571+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R12_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Test booking with 0 seats requested.\\\",\\n      \\\"expected_outcome\\\": \\\"Invalid input or error as seatsRequested must be 1 to 9.\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_BVA_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Test booking with 1 seat requested.\\\",\\n      \\\"expected_outcome\\\": \\\"Booking proceeds if seats available.\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_BVA_03\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Test booking with 9 seats requested.\\\",\\n      \\\"expected_outcome\\\": \\\"Booking proceeds if seats available.\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_BVA_04\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Test booking with 10 seats requested.\\\",\\n      \\\"expected_outcome\\\": \\\"Invalid input or error as seatsRequested must be 1 to 9.\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_STT_01\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition checkIn from CONFIRMED state.\\\",\\n      \\\"expected_outcome\\\": \\\"Transition to CHECKED_IN.\\\",\\n      \\\"evidence\\\": \\\"only valid in CONFIRMED state, transitions to CHECKED_IN.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_STT_02\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition checkIn from HOLD state.\\\",\\n      \\\"expected_outcome\\\": \\\"Invalid operation error.\\\",\\n      \\\"evidence\\\": \\\"only valid in CONFIRMED state\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_STT_03\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Cancel booking with 7 days before departure.\\\",\\n      \\\"expected_outcome\\\": \\\"Transition to CANCELLED_WITH_REFUND.\\\",\\n      \\\"evidence\\\": \\\"if daysBeforeDeparture \\u003e= 7 -\\u003e CANCELLED_WITH_REFUND\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_STT_04\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Cancel booking with 6 days before departure.\\\",\\n      \\\"expected_outcome\\\": \\\"Transition to CANCELLED_NO_REFUND.\\\",\\n      \\\"evidence\\\": \\\"if \\u003c 7 -\\u003e CANCELLED_NO_REFUND.\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROJnkhYDf0dIefkL/Onc+wMbzs/w8qthWM4OuDe9tvTJtQC1nBeAF3P7Htvyi/G7Mkce3mnd6kYBZiyIrfPzPQpsgIb4r/B/Ge6/ZrcEL5Vr0bH53sI2Ov9gonfkA5NDUGl9gOMHWvcdvd9Q2UaHnSb4ygDKUNNNNdZSxWu9xjsi5reFA0PiBg=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 454,\n    \"candidatesTokenCount\": 664,\n    \"totalTokenCount\": 1118,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 454\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"W8T_atbNHser0-kPhrC96Qg\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 6.082196791999991,
+  "usage": {
+    "promptTokenCount": 454,
+    "candidatesTokenCount": 664,
+    "totalTokenCount": 1118,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R12_BVA_01",
+        "technique": "BVA",
+        "description": "Test booking with 0 seats requested.",
+        "expected_outcome": "Invalid input or error as seatsRequested must be 1 to 9.",
+        "evidence": "seatsRequested must be 1 to 9."
+      },
+      {
+        "id": "R12_BVA_02",
+        "technique": "BVA",
+        "description": "Test booking with 1 seat requested.",
+        "expected_outcome": "Booking proceeds if seats available.",
+        "evidence": "seatsRequested must be 1 to 9."
+      },
+      {
+        "id": "R12_BVA_03",
+        "technique": "BVA",
+        "description": "Test booking with 9 seats requested.",
+        "expected_outcome": "Booking proceeds if seats available.",
+        "evidence": "seatsRequested must be 1 to 9."
+      },
+      {
+        "id": "R12_BVA_04",
+        "technique": "BVA",
+        "description": "Test booking with 10 seats requested.",
+        "expected_outcome": "Invalid input or error as seatsRequested must be 1 to 9.",
+        "evidence": "seatsRequested must be 1 to 9."
+      },
+      {
+        "id": "R12_STT_01",
+        "technique": "STT",
+        "description": "Transition checkIn from CONFIRMED state.",
+        "expected_outcome": "Transition to CHECKED_IN.",
+        "evidence": "only valid in CONFIRMED state, transitions to CHECKED_IN."
+      },
+      {
+        "id": "R12_STT_02",
+        "technique": "STT",
+        "description": "Transition checkIn from HOLD state.",
+        "expected_outcome": "Invalid operation error.",
+        "evidence": "only valid in CONFIRMED state"
+      },
+      {
+        "id": "R12_STT_03",
+        "technique": "STT",
+        "description": "Cancel booking with 7 days before departure.",
+        "expected_outcome": "Transition to CANCELLED_WITH_REFUND.",
+        "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+      },
+      {
+        "id": "R12_STT_04",
+        "technique": "STT",
+        "description": "Cancel booking with 6 days before departure.",
+        "expected_outcome": "Transition to CANCELLED_NO_REFUND.",
+        "evidence": "if < 7 -> CANCELLED_NO_REFUND."
+      }
+    ]
+  },
+  "error_detail": "Rule evidence is not a verbatim requirement substring",
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

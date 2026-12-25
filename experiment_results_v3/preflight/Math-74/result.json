@@ -1,0 +1,49 @@
+{
+  "case": "Math-74",
+  "project": "Math",
+  "bug_id": "74",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "21af9783cb4c4fa80aa0785f6b47f5fda8db38c718fe647eb99cc6110a3b28ac",
+  "revision_buggy": "e00564e3b7f437b0771eedd72d24082e8219a077",
+  "revision_fixed": "8dd2239074e3e1bbadc9f6ce55cd2c2b02a7c9fc",
+  "modified_classes": [
+    "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator"
+  ],
+  "started_utc": "2026-11-27T03:41:33.112113+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator",
+  "source_relative": "src/main/java/org/apache/commons/math/ode/nonstiff/EmbeddedRungeKuttaIntegrator.java",
+  "context_chars": 13706,
+  "source_sha256": "417d0e1955452f6ea692a028613b1813445f004476e8ad495d2f34ddbddf9965",
+  "package": "org.apache.commons.math.ode.nonstiff",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74f/target/classes",
+    "tests.trigger": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b/target/classes",
+    "tests.trigger": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b"
+  },
+  "finished_utc": "2026-11-27T03:42:00.181724+00:00"
+}

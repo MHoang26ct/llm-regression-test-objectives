@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getTime returns 0 when Stopwatch is in UNSTARTED state",
+      "inputs": "StopWatch sw = new StopWatch();",
+      "oracle": "sw.getTime() == 0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify starting and stopping a stopwatch records a positive duration",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(100); sw.stop();",
+      "oracle": "sw.getTime() >= 100"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify IllegalStateException when starting an already started stopwatch",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.start();",
+      "oracle": "throws IllegalStateException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify reset allows restarting a stopped stopwatch",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.stop(); sw.reset(); sw.start();",
+      "oracle": "sw.runningState == 1 (STATE_RUNNING)"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify split functionality captures time without stopping the stopwatch",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.split(); long split = sw.getSplitTime(); Thread.sleep(50);",
+      "oracle": "split >= 50 && sw.getTime() >= 100"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify unsplit returns stopwatch to normal running state",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.split(); sw.unsplit();",
+      "oracle": "sw.splitState == 10 (STATE_UNSPLIT)"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify suspension pauses the stopwatch time accumulation",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.suspend(); long time1 = sw.getTime(); Thread.sleep(50);",
+      "oracle": "sw.getTime() == time1"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify resume continues time accumulation from suspended point",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.suspend(); sw.resume(); Thread.sleep(50);",
+      "oracle": "sw.getTime() >= 50"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getSplitTime throws exception if not split",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.getSplitTime();",
+      "oracle": "throws IllegalStateException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify stop throws exception if stopwatch is not running or suspended",
+      "inputs": "StopWatch sw = new StopWatch(); sw.stop();",
+      "oracle": "throws IllegalStateException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify suspend throws exception if not running",
+      "inputs": "StopWatch sw = new StopWatch(); sw.suspend();",
+      "oracle": "throws IllegalStateException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify resume throws exception if not suspended",
+      "inputs": "StopWatch sw = new StopWatch(); sw.start(); sw.resume();",
+      "oracle": "throws IllegalStateException"
+    }
+  ]
+}

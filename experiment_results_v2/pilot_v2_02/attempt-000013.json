@@ -1,0 +1,228 @@
+{
+  "call": 13,
+  "job_id": "job-000012",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nDesign tests using exclusively STT (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"]}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R07_OrderLifecycle"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "CANCEL",
+                      "FULFILL"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "CREATED",
+                      "PAID",
+                      "FULFILLED",
+                      "CANCELLED",
+                      "REFUNDED"
+                    ]
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R07_OrderLifecycle",
+    "total_tests": 1,
+    "valid_tests": 0,
+    "invalid_tests": 1,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [],
+    "uncovered_rule_ids": [
+      "G-R07-INV-CREATE-FULFILL",
+      "G-R07-INV-TERM",
+      "G-R07-T1-PAY",
+      "G-R07-T2-CANCEL",
+      "G-R07-T3-FULFILL",
+      "G-R07-T4-REFUND"
+    ],
+    "coverage": 0.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R07_OrderLifecycle",
+      "total_tests": 1,
+      "valid_tests": 0,
+      "invalid_tests": 1,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [],
+      "uncovered_rule_ids": [
+        "G-R07-INV-CREATE-FULFILL",
+        "G-R07-INV-TERM",
+        "G-R07-T1-PAY",
+        "G-R07-T2-CANCEL",
+        "G-R07-T3-FULFILL",
+        "G-R07-T4-REFUND"
+      ],
+      "coverage": 0.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": []
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "strict_artifact_validity": {
+        "numerator": 0,
+        "denominator": 1
+      }
+    }
+  },
+  "started_utc": "2026-11-19T16:40:35.141557+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"PAY\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"PAID\\\",\\n          \\\"exception\\\": \\\"IllegalStateException\\\"\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnsKeQFpFH0Tjla9nwTOvr8FXaPtwSyeMbEFDU0Ce5le9HUj/DeXKoFdMfjjhhkM3qV+WecDUGp/MZz7ysek73cWKBafvFOAtxIAwNTWCHG24Xdgv4uKiE/UUi5vWwnWJMEKEY0fyZWBNC8rcg/e8eQLIhyyLyETsueKB5A=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 581,\n    \"candidatesTokenCount\": 119,\n    \"totalTokenCount\": 700,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 581\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"hCb_apCzFqul2roP66bwwA0\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 9.027514374999981,
+  "usage": {
+    "promptTokenCount": 581,
+    "candidatesTokenCount": 119,
+    "totalTokenCount": 700,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 581
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

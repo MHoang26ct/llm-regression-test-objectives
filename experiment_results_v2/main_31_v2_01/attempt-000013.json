@@ -1,0 +1,113 @@
+{
+  "call": 13,
+  "job_id": "job-000009",
+  "stage": "tests",
+  "retry": 1,
+  "prompt": "Requirement R02_PetAgeValidation: Pet registration requires a 'birthDate' (YYYY-MM-DD). The date must not be null and cannot be in the future relative to today. The pet age cannot exceed 30 years. Valid dates are accepted (200); null, future, or age > 30 years are rejected (400).\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Choose an explicit precondition.referenceDate representing today; birthDate is a date or null. Avoid dates strictly between the 30th and 31st anniversaries and leap-day anniversary ambiguity. Status maps accepted/rejected to 200/400.\nDesign tests using exclusively BVA (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"status\": {\"enum\": [200, 400], \"type\": \"number\"}}, \"required\": [\"status\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"birthDate\": {\"format\": \"date\", \"type\": [\"string\", \"null\"]}}, \"required\": [\"birthDate\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"referenceDate\": {\"format\": \"date\", \"type\": \"string\"}}, \"required\": [\"referenceDate\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R02_PetAgeValidation\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R02_PetAgeValidation",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "birthDate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date"
+                }
+              },
+              "required": [
+                "birthDate"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {
+                "referenceDate": {
+                  "type": "string",
+                  "format": "date"
+                }
+              },
+              "required": [
+                "referenceDate"
+              ],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    200,
+                    400
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-19T17:15:33.541924+00:00",
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.738345167000006,
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

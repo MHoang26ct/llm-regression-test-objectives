@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify basic duration formatting for hours, minutes, and seconds.",
+      "inputs": "formatDurationHMS(3661000L)",
+      "oracle": "1:01:01.000"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify duration formatting with padding enabled (default).",
+      "inputs": "formatDuration(65000L, \"m:s\")",
+      "oracle": "1:05"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify duration formatting with padding disabled.",
+      "inputs": "formatDuration(65000L, \"m:s\", false)",
+      "oracle": "1:5"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify ISO duration format for standard duration.",
+      "inputs": "formatDurationISO(3661000L)",
+      "oracle": "P0Y0M0DT1H1M1.000S"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify formatDurationWords with suppressed leading zeros.",
+      "inputs": "formatDurationWords(65000L, true, false)",
+      "oracle": "1 minute 5 seconds"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify formatDurationWords with singular unit output.",
+      "inputs": "formatDurationWords(61000L, false, false)",
+      "oracle": "0 days 0 hours 1 minute 1 second"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify period formatting over a short duration (less than 28 days).",
+      "inputs": "formatPeriod(0L, 86400000L, \"d\")",
+      "oracle": "1"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify period formatting with years.",
+      "inputs": "formatPeriod(0L, 31536000000L, \"y\")",
+      "oracle": "1"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify handling of literal strings in format tokens.",
+      "inputs": "formatDuration(1000L, \"'seconds:'s\")",
+      "oracle": "seconds:1"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify milliseconds formatting when following seconds.",
+      "inputs": "formatDuration(1234L, \"s.S\")",
+      "oracle": "1.234"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify period formatting with months.",
+      "inputs": "formatPeriod(0L, 2592000000L, \"M\")",
+      "oracle": "1"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify duration formatting with zero duration.",
+      "inputs": "formatDuration(0L, \"H:m:s\")",
+      "oracle": "0:0:0"
+    }
+  ]
+}

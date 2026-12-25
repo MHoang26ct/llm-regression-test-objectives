@@ -1,0 +1,62 @@
+{
+  "attempt": 136,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:23:47.742493+00:00",
+  "input_token_estimate": 4268,
+  "max_output_tokens": 7534,
+  "reserved_cost_units": 49728,
+  "request_sha256": "823ed2a01b058a5c4b8f8b8757250e2f9f65554f9f607321faa7de5b5a9440dd",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.util.Properties; public class GeneratedRegressionTest { @Test public void testLongOption() throws ParseException { Options options = new Options().addOption(\\\"a\\\", \\\"apple\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--apple\\\"}); Assert.assertTrue(cmd.hasOption(\\\"apple\\\")); } @Test public void testLongOptionWithEqual() throws ParseException { Options options = new Options().addOption(\\\"b\\\", \\\"banana\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--banana=yellow\\\"}); Assert.assertEquals(\\\"yellow\\\", cmd.getOptionValue(\\\"banana\\\")); } @Test public void testConcatenatedShortOptions() throws ParseException { Options options = new Options().addOption(\\\"x\\\", false, \\\"desc\\\").addOption(\\\"y\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-xy\\\"}); Assert.assertTrue(cmd.hasOption(\\\"x\\\")); Assert.assertTrue(cmd.hasOption(\\\"y\\\")); } @Test public void testStopAtNonOption() throws ParseException { Options options = new Options().addOption(\\\"a\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-a\\\", \\\"non-option\\\", \\\"-a\\\"}, true); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(2, cmd.getArgList().size()); Assert.assertEquals(\\\"non-option\\\", cmd.getArgList().get(0)); } @Test(expected = UnrecognizedOptionException.class) public void testUnrecognizedOption() throws ParseException { Options options = new Options(); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"--unknown\\\"}); } @Test public void testShortOptionWithConcatenatedArg() throws ParseException { Options options = new Options().addOption(\\\"f\\\", \\\"file\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-fvalue\\\"}); Assert.assertEquals(\\\"value\\\", cmd.getOptionValue(\\\"f\\\")); } @Test(expected = MissingOptionException.class) public void testRequiredOptionsMissing() throws ParseException { Options options = new Options().addOption(Option.builder(\\\"r\\\").required(true).build()); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{}); } @Test public void testDoubleDash() throws ParseException { Options options = new Options().addOption(\\\"a\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--\\\", \\\"-a\\\"}); Assert.assertFalse(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(\\\"-a\\\", cmd.getArgList().get(0)); } @Test public void testJavaPropertyStyle() throws ParseException { Options options = new Options().addOption(Option.builder(\\\"D\\\").hasArgs().build()); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-Dkey=value\\\"}); String[] values = cmd.getOptionValues(\\\"D\\\"); Assert.assertEquals(\\\"key\\\", values[0]); Assert.assertEquals(\\\"value\\\", values[1]); } @Test(expected = MissingArgumentException.class) public void testMissingArgument() throws ParseException { Options options = new Options().addOption(\\\"a\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"-a\\\"}); } @Test(expected = AmbiguousOptionException.class) public void testAmbiguousOption() throws ParseException { Options options = new Options().addOption(\\\"apple\\\", false, \\\"desc\\\").addOption(\\\"apply\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"--app\\\"}); } @Test public void testPropertiesInjection() throws ParseException { Options options = new Options().addOption(\\\"p\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); Properties props = new Properties(); props.setProperty(\\\"p\\\", \\\"val\\\"); CommandLine cmd = parser.parse(options, new String[]{}, props); Assert.assertEquals(\\\"val\\\", cmd.getOptionValue(\\\"p\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sTs7nzWTqyiK/96CM1Tvwx9ot4bkjjuEaBw6CybQ/xM6YijKabcZ15dWR9BYPyYGf1Y+RMRKS95cosDLslMRkfjiG9Qka4177bi0gRg1Tbx8HV77HczSdDI9nLT9ey6M5Hk4BL8cVh/AI3oG1QbNv41FOrtgwQrP7wev54CGyqovk0Gb11VxQp/m+btz6ALD+u9/pXrUsV28Nx0zy3Cx8pEA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4268,
+        "candidatesTokenCount": 1024,
+        "totalTokenCount": 5292,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4268
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "1AUJa-CDD57p1e8P5uai0Qw"
+    }
+  },
+  "latency_seconds": 3.9495917500000814,
+  "finished_utc": "2026-11-27T04:23:51.692697+00:00",
+  "usage": {
+    "promptTokenCount": 4268,
+    "candidatesTokenCount": 1024,
+    "totalTokenCount": 5292,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4268
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10412,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

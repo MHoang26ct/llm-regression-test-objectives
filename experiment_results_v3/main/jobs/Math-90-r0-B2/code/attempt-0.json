@@ -1,0 +1,62 @@
+{
+  "attempt": 26,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:58:24.535683+00:00",
+  "input_token_estimate": 1908,
+  "max_output_tokens": 9639,
+  "reserved_cost_units": 59998,
+  "request_sha256": "37bc88ac65b99076a90cb0de452b07d4acb2de64406d7006b6578c6684ea3787",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.stat; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testAddAndGetCount() { Frequency f = new Frequency(); f.addValue(1); f.addValue(1); f.addValue(2); Assert.assertEquals(2L, f.getCount(1)); Assert.assertEquals(1L, f.getCount(2)); Assert.assertEquals(0L, f.getCount(3)); } @Test public void testAddAndGetSumFreq() { Frequency f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(3L); Assert.assertEquals(3L, f.getSumFreq()); f.clear(); Assert.assertEquals(0L, f.getSumFreq()); } @Test public void testGetPct() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); Assert.assertEquals(0.5, f.getPct(1), 0.0001); Assert.assertEquals(Double.NaN, f.getPct(3), 0.0001); } @Test public void testGetCumFreq() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(3); Assert.assertEquals(1L, f.getCumFreq(1)); Assert.assertEquals(2L, f.getCumFreq(2)); Assert.assertEquals(3L, f.getCumFreq(3)); } @Test public void testGetCumPct() { Frequency f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(4); Assert.assertEquals(0.3333, f.getCumPct(1), 0.0001); Assert.assertEquals(0.6666, f.getCumPct(2), 0.0001); Assert.assertEquals(1.0, f.getCumPct(4), 0.0001); } @Test public void testCharValues() { Frequency f = new Frequency(); f.addValue('a'); f.addValue('a'); f.addValue('b'); Assert.assertEquals(2L, f.getCount('a')); Assert.assertEquals(0.6666, f.getPct('a'), 0.0001); } @Test public void testIntegerConsistency() { Frequency f = new Frequency(); f.addValue(1); f.addValue(Long.valueOf(1)); Assert.assertEquals(2L, f.getCount(1)); } @Test(expected = IllegalArgumentException.class) public void testInvalidTypeAdd() { Frequency f = new Frequency(); f.addValue(1); f.addValue(\\\"string\\\"); } @Test public void testEmptyFrequency() { Frequency f = new Frequency(); Assert.assertEquals(Double.NaN, f.getPct(1), 0.0); Assert.assertEquals(Double.NaN, f.getCumPct(1), 0.0); } @Test public void testToString() { Frequency f = new Frequency(); f.addValue(1); String s = f.toString(); Assert.assertTrue(s.contains(\\\"1\\\")); Assert.assertTrue(s.contains(\\\"100%\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNaiBGgLyz767Snh1sJNpM8sdDwip+mTqrCNHw73MiWpVC3tMld6cn5WdqEOyvNba5wsAOZSZPJHrgzzJqWCCisqAmauGNxhkD/VXF6qSN7vYxEo4znHwZQ6HkWPWjD8kNjuQIDTjV2TmnhYed1IRQ5smu6jISv+zdm8CKlrmMc4MyOkPBjNVpiXnBAUZk7r7BHbKr/qW3Ei14D16zp0NrXxQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1908,
+        "candidatesTokenCount": 745,
+        "totalTokenCount": 2653,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1908
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "4f8Ia6vTCKiM2roPyIjpqQU"
+    }
+  },
+  "latency_seconds": 3.8444343749999916,
+  "finished_utc": "2026-11-27T03:58:28.381415+00:00",
+  "usage": {
+    "promptTokenCount": 1908,
+    "candidatesTokenCount": 745,
+    "totalTokenCount": 2653,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1908
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6378,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

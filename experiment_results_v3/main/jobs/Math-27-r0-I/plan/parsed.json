@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test Fraction constructor with zero denominator",
+      "inputs": "new Fraction(1, 0)",
+      "oracle": "MathArithmeticException"
+    },
+    {
+      "id": "R2",
+      "goal": "Test fraction reduction on construction",
+      "inputs": "new Fraction(2, 4)",
+      "oracle": "numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R3",
+      "goal": "Test negation with integer overflow",
+      "inputs": "new Fraction(Integer.MIN_VALUE, 1)",
+      "oracle": "MathArithmeticException"
+    },
+    {
+      "id": "R4",
+      "goal": "Test addition of two fractions",
+      "inputs": "new Fraction(1, 3).add(new Fraction(1, 6))",
+      "oracle": "numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R5",
+      "goal": "Test multiplication by zero",
+      "inputs": "new Fraction(5, 7).multiply(new Fraction(0, 1))",
+      "oracle": "numerator is 0, denominator is 1"
+    },
+    {
+      "id": "R6",
+      "goal": "Test division by zero fraction",
+      "inputs": "new Fraction(1, 2).divide(new Fraction(0, 1))",
+      "oracle": "MathArithmeticException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test getReducedFraction with negative denominator",
+      "inputs": "Fraction.getReducedFraction(1, -2)",
+      "oracle": "numerator is -1, denominator is 2"
+    },
+    {
+      "id": "R8",
+      "goal": "Test doubleValue precision",
+      "inputs": "new Fraction(1, 3).doubleValue()",
+      "oracle": "approximately 0.3333333333333333"
+    },
+    {
+      "id": "R9",
+      "goal": "Test equality check",
+      "inputs": "new Fraction(1, 2).equals(new Fraction(2, 4))",
+      "oracle": "true"
+    },
+    {
+      "id": "R10",
+      "goal": "Test toString format",
+      "inputs": "new Fraction(1, 3).toString()",
+      "oracle": "1 / 3"
+    },
+    {
+      "id": "R11",
+      "goal": "Test reciprocal",
+      "inputs": "new Fraction(2, 3).reciprocal()",
+      "oracle": "numerator is 3, denominator is 2"
+    },
+    {
+      "id": "R12",
+      "goal": "Test abs with negative numerator",
+      "inputs": "new Fraction(-5, 2).abs()",
+      "oracle": "numerator is 5, denominator is 2"
+    }
+  ]
+}

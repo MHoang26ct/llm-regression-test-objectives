@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify clone method returns null when input is null",
+      "inputs": "SerializationUtils.clone(null)",
+      "oracle": "assertNull(result)"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify clone method creates a deep copy of a serializable object",
+      "inputs": "String obj = \"test\"; String clone = SerializationUtils.clone(obj);",
+      "oracle": "assertEquals(obj, clone); assertNotSame(obj, clone);"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify serialize throws IllegalArgumentException when OutputStream is null",
+      "inputs": "SerializationUtils.serialize(\"test\", null)",
+      "oracle": "assertThrows(IllegalArgumentException.class)"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify deserialize throws IllegalArgumentException when InputStream is null",
+      "inputs": "SerializationUtils.deserialize((InputStream) null)",
+      "oracle": "assertThrows(IllegalArgumentException.class)"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify deserialize throws IllegalArgumentException when byte array is null",
+      "inputs": "SerializationUtils.deserialize((byte[]) null)",
+      "oracle": "assertThrows(IllegalArgumentException.class)"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify round-trip serialization and deserialization for a simple object",
+      "inputs": "Integer obj = 123; byte[] data = SerializationUtils.serialize(obj); Integer result = (Integer) SerializationUtils.deserialize(data);",
+      "oracle": "assertEquals(obj, result)"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify serialization of an empty object",
+      "inputs": "Object obj = new Object(); SerializationUtils.serialize((java.io.Serializable) obj);",
+      "oracle": "assertThrows(java.io.NotSerializableException.class)"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify ClassLoaderAwareObjectInputStream resolves primitive types correctly",
+      "inputs": "byte[] data = SerializationUtils.serialize(100); Object result = SerializationUtils.deserialize(data);",
+      "oracle": "assertEquals(100, result)"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify clone throws SerializationException for non-serializable objects",
+      "inputs": "SerializationUtils.clone(new Object())",
+      "oracle": "assertThrows(SerializationException.class)"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify deserialize handles corrupted byte array input",
+      "inputs": "byte[] data = new byte[]{1, 2, 3}; SerializationUtils.deserialize(data);",
+      "oracle": "assertThrows(SerializationException.class)"
+    }
+  ]
+}

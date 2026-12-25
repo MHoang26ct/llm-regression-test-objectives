@@ -1,0 +1,456 @@
+{
+  "version": 2,
+  "created_utc": "2026-11-19T17:06:44.910243+00:00",
+  "config": {
+    "execute": true,
+    "benchmark": "benchmark/benchmark_specs.json",
+    "output": "experiment_results_v2/pilot_31_v2_01",
+    "units": [
+      "R07_OrderLifecycle",
+      "R10_ATMWithdrawal"
+    ],
+    "repeats": 1,
+    "max_calls": 10,
+    "seed": 20261119,
+    "model": "gemini-3.1-flash-lite",
+    "retries": 0,
+    "max_retry_wait": 60,
+    "timeout": 90,
+    "max_output_tokens": 4096,
+    "temperature": 0.7,
+    "budget_ledger": "experiment_results_v2/request_budget.json",
+    "max_consecutive_service_errors": 6
+  },
+  "source_sha256": {
+    "/Users/mhoang26ct/My Project/Testing Paper/run_experiment_v2.py": "287a6e0155102c9dcdddf055d550c4c941bbb0db8ab7318e842654255be72cb5",
+    "benchmark/benchmark_specs.json": "4b62adee1e24a1c967d070c3e71e368db357f6b8bb2380301d5407471c030415",
+    "/Users/mhoang26ct/My Project/Testing Paper/analyze_results_v2.py": "0c1354338e915958bd8d661d62643cfaa00939c388ebf4894e2565db6794469f",
+    "/Users/mhoang26ct/My Project/Testing Paper/evaluate_v2.py": "dbfda044545ba051edf6d52652e70df33a53338fad6f7dbe43cb52487f9107ce",
+    "benchmark/contracts_v2.json": "66026747db210d2040df24df7b62bc9083632bec3a4bc7330808121f3043b679",
+    "benchmark/src/test/java/org/research/testdesign/dtt/DiscountShippingServiceTest.java": "f8010d82babe0ac312515f704d46789f1e39d7bd3cc3765422634e49070acd62",
+    "benchmark/src/test/java/org/research/testdesign/dtt/CreditApprovalServiceTest.java": "a90c4d42da26706e009552f98b2250f8afd622c4dd72a18c068b462fb764332d",
+    "benchmark/src/test/java/org/research/testdesign/dtt/InsuranceRiskServiceTest.java": "7052207d35e8c4f65d66b3eb9ab87d47bfce78431084a1f8c6e936b0d4b4efb5",
+    "benchmark/src/test/java/org/research/testdesign/epbva/PaginationServiceTest.java": "dd3e92c8c72177b571e2632be5519e00f82a4ff5c1f65741348cfaa549491dd3",
+    "benchmark/src/test/java/org/research/testdesign/epbva/PhoneValidatorTest.java": "bec6fd371ee7801f63dc1c1c57fc83ef16ece854b67f669b49e5d14555663b2f",
+    "benchmark/src/test/java/org/research/testdesign/epbva/PetAgeValidatorTest.java": "019c163ab65cde4ab7f19ab55efb01436b93338b1f7e941c2b609cd46a8dfbfd",
+    "benchmark/src/test/java/org/research/testdesign/bridge/StructuredTestBridge.java": "2e5ed0120642fc7958b8d12f994e6fe22bd06a2078e5b82edb6ad18a897abbd3",
+    "benchmark/src/test/java/org/research/testdesign/hybrid/EcommerceCheckoutServiceTest.java": "287695d840e93bdef270972f2327b4d1be9ea35d7062cda9bb7d2a886e40a21b",
+    "benchmark/src/test/java/org/research/testdesign/hybrid/FlightReservationServiceTest.java": "ea09327d5c65890dc68630284429d3f0f6211235545f0a498e2e9da43f2c579a",
+    "benchmark/src/test/java/org/research/testdesign/hybrid/AtmWithdrawalServiceTest.java": "ac7cbbfff65b8d7e5ac15c36ab24d0fb9bf9f6de3b27ecc20778d3095964c25e",
+    "benchmark/src/test/java/org/research/testdesign/stt/OrderStateMachineTest.java": "1a319a420092092ac35c2a9c1782b55ce1891e784a0a50fe61ef0d7ff466fdb6",
+    "benchmark/src/test/java/org/research/testdesign/stt/SubscriptionStateMachineTest.java": "ebcffa97286d590d90c5f1ca5836f7a752a09fd16cbffcd55d0a904da46f78e6",
+    "benchmark/src/test/java/org/research/testdesign/stt/AccountSecurityStateMachineTest.java": "4029506ab91e98dbbc1d6a1d5e28dfd09fd40976247f2116b48248c33d4e73b8",
+    "benchmark/src/main/java/org/research/testdesign/dtt/CreditApprovalService.java": "a9fbd08ba42a21972331226a5aaf462f06e83f5408b79871133ee430a488be16",
+    "benchmark/src/main/java/org/research/testdesign/dtt/DiscountShippingService.java": "2f491230f653883904d47d87b80a520b53c8631748b5baa5d2c0759ebaeaae15",
+    "benchmark/src/main/java/org/research/testdesign/dtt/InsuranceRiskService.java": "e6401a68e6679264f1000806a484d1cdc91c16d4b6b7b4b8d41714a8cffb5200",
+    "benchmark/src/main/java/org/research/testdesign/epbva/PetAgeValidator.java": "c230273b9fb801bfe5f1c9eae8ae530f95702182b120398f279edd9a8c41ca94",
+    "benchmark/src/main/java/org/research/testdesign/epbva/PhoneValidator.java": "a1ed88a81468e0591781dfb4369137670c1732a95376d7de69e7e53c3066e2b7",
+    "benchmark/src/main/java/org/research/testdesign/epbva/PaginationService.java": "462bd026510079bf12d683a4d6affb8945e87f8bedeb63810c54ab67a8edc909",
+    "benchmark/src/main/java/org/research/testdesign/hybrid/FlightReservationService.java": "3789c55e2bb46e8854c73dc27df51908c20cdd954fc34f8a04761888197ef666",
+    "benchmark/src/main/java/org/research/testdesign/hybrid/EcommerceCheckoutService.java": "8ec83738d087c9fae02d1c77037d2ae0a4904481e80320f28fdb74d4464dceff",
+    "benchmark/src/main/java/org/research/testdesign/hybrid/AtmWithdrawalService.java": "955945adadcd17947983c40e725832299be4b780bc35603ab3881c150a147acd",
+    "benchmark/src/main/java/org/research/testdesign/stt/AccountSecurityStateMachine.java": "595e916d46bb9a5d79cb8a3a8adf99292ecf860f9faa564a7397eb48c3494ade",
+    "benchmark/src/main/java/org/research/testdesign/stt/OrderStateMachine.java": "fb4be47c58b2eff4199e9340a533b205d1340123de6d4e78cd6568c3880083c2",
+    "benchmark/src/main/java/org/research/testdesign/stt/SubscriptionStateMachine.java": "a170e6965b3a5742202d63029ef2ded4d00aed89301175b197c5d4be9bfd846c",
+    "execute_tests_v2.py": "459665386f904e243fa364a3c5a07e9bb1aee1ad76a2d7e4ef75018bea884977",
+    "mutation_v2.py": "21962a8cac15ea58fc988beefd8391c81bc966175d13c3a7c5e298b4e93ed95e",
+    "EXPERIMENT_PROTOCOL_V2.md": "76f8268690f877438a0075772568789ca475e58234839aa8324b65f7bef83d68",
+    "benchmark/pom.xml": "a04f54183f052fb3ce5c1bd3590bb83ab869ec0e7e39db8af1051d4248dc13aa"
+  },
+  "schedule": [
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000001"
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000002"
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000003"
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000004"
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000005"
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000006"
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000007"
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000008"
+    }
+  ],
+  "schemas": {
+    "R07_OrderLifecycle": {
+      "type": "object",
+      "properties": {
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirement_id": {
+                "const": "R07_OrderLifecycle",
+                "type": "string"
+              },
+              "rule_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "rule_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inputs": {
+                "type": "object",
+                "properties": {
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "enum": [
+                        "PAY",
+                        "CANCEL",
+                        "FULFILL"
+                      ],
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "steps"
+                ],
+                "additionalProperties": false
+              },
+              "precondition": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              },
+              "expected_outcome": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "CREATED",
+                        "PAID",
+                        "FULFILLED",
+                        "CANCELLED",
+                        "REFUNDED"
+                      ],
+                      "type": "string"
+                    },
+                    "exception": {
+                      "enum": [
+                        null,
+                        "IllegalStateException"
+                      ],
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "exception"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "requirement_id",
+              "rule_ids",
+              "rule_basis",
+              "inputs",
+              "precondition",
+              "expected_outcome"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "tests"
+      ],
+      "additionalProperties": false
+    },
+    "R10_ATMWithdrawal": {
+      "type": "object",
+      "properties": {
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requirement_id": {
+                "const": "R10_ATMWithdrawal",
+                "type": "string"
+              },
+              "rule_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "rule_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "inputs": {
+                "type": "object",
+                "properties": {
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "oneOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "action": {
+                              "const": "enterPin",
+                              "type": "string"
+                            },
+                            "pin": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "pin"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "action": {
+                              "const": "withdraw",
+                              "type": "string"
+                            },
+                            "amount": {
+                              "type": "number",
+                              "minimum": -1000000000000,
+                              "maximum": 1000000000000
+                            }
+                          },
+                          "required": [
+                            "action",
+                            "amount"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "action": {
+                              "const": "eject",
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "action"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "steps"
+                ],
+                "additionalProperties": false
+              },
+              "precondition": {
+                "type": "object",
+                "properties": {
+                  "balance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "dailyLimitRemaining": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "correctPin": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "balance",
+                  "dailyLimitRemaining",
+                  "correctPin"
+                ],
+                "additionalProperties": false
+              },
+              "expected_outcome": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "enum": [
+                        "INSERTED",
+                        "PIN_VERIFIED",
+                        "PIN_BLOCKED",
+                        "EJECTED"
+                      ],
+                      "type": "string"
+                    },
+                    "pinAttempts": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 3
+                    },
+                    "balance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "dailyLimitRemaining": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "status": {
+                      "enum": [
+                        null,
+                        "SUCCESS",
+                        "INVALID_AMOUNT",
+                        "INSUFFICIENT_FUNDS",
+                        "DAILY_LIMIT_EXCEEDED",
+                        "CARD_NOT_VERIFIED"
+                      ],
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "dispensedAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000000000
+                    },
+                    "exception": {
+                      "enum": [
+                        null,
+                        "IllegalStateException"
+                      ],
+                      "type": [
+                        "null",
+                        "string"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state",
+                    "pinAttempts",
+                    "balance",
+                    "dailyLimitRemaining",
+                    "status",
+                    "dispensedAmount",
+                    "exception"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "requirement_id",
+              "rule_ids",
+              "rule_basis",
+              "inputs",
+              "precondition",
+              "expected_outcome"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "tests"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "prompts": {
+    "R07_OrderLifecycle": {
+      "B0": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nGenerate a comprehensive functional test suite. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "B1": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nDesign tests using exclusively STT (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "B2": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nIn this single response, apply all applicable techniques among EP, BVA, DTT and STT to design tests. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "I_rules": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+      "I_tests_template": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs a fresh order in CREATED. inputs.steps lists events in order. expected_outcome contains a snapshot after EVERY event. Catch a declared IllegalStateException and continue with unchanged state; exception is null on success.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: \"<stage1.rules>\"\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"CREATED\", \"PAID\", \"FULFILLED\", \"CANCELLED\", \"REFUNDED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"PAY\", \"CANCEL\", \"FULFILL\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R07_OrderLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}"
+    },
+    "R10_ATMWithdrawal": {
+      "B0": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.\nGenerate a comprehensive functional test suite. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dispensedAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"pinAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"INSERTED\", \"PIN_VERIFIED\", \"PIN_BLOCKED\", \"EJECTED\"], \"type\": \"string\"}, \"status\": {\"enum\": [null, \"SUCCESS\", \"INVALID_AMOUNT\", \"INSUFFICIENT_FUNDS\", \"DAILY_LIMIT_EXCEEDED\", \"CARD_NOT_VERIFIED\"], \"type\": [\"null\", \"string\"]}}, \"required\": [\"state\", \"pinAttempts\", \"balance\", \"dailyLimitRemaining\", \"status\", \"dispensedAmount\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"enterPin\", \"type\": \"string\"}, \"pin\": {\"type\": \"string\"}}, \"required\": [\"action\", \"pin\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"withdraw\", \"type\": \"string\"}, \"amount\": {\"maximum\": 1000000000000, \"minimum\": -1000000000000, \"type\": \"number\"}}, \"required\": [\"action\", \"amount\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"eject\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"correctPin\": {\"type\": \"string\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"balance\", \"dailyLimitRemaining\", \"correctPin\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R10_ATMWithdrawal\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "B1": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.\nDesign tests using exclusively BVA (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dispensedAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"pinAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"INSERTED\", \"PIN_VERIFIED\", \"PIN_BLOCKED\", \"EJECTED\"], \"type\": \"string\"}, \"status\": {\"enum\": [null, \"SUCCESS\", \"INVALID_AMOUNT\", \"INSUFFICIENT_FUNDS\", \"DAILY_LIMIT_EXCEEDED\", \"CARD_NOT_VERIFIED\"], \"type\": [\"null\", \"string\"]}}, \"required\": [\"state\", \"pinAttempts\", \"balance\", \"dailyLimitRemaining\", \"status\", \"dispensedAmount\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"enterPin\", \"type\": \"string\"}, \"pin\": {\"type\": \"string\"}}, \"required\": [\"action\", \"pin\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"withdraw\", \"type\": \"string\"}, \"amount\": {\"maximum\": 1000000000000, \"minimum\": -1000000000000, \"type\": \"number\"}}, \"required\": [\"action\", \"amount\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"eject\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"correctPin\": {\"type\": \"string\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"balance\", \"dailyLimitRemaining\", \"correctPin\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R10_ATMWithdrawal\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "B2": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.\nIn this single response, apply all applicable techniques among EP, BVA, DTT and STT to design tests. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dispensedAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"pinAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"INSERTED\", \"PIN_VERIFIED\", \"PIN_BLOCKED\", \"EJECTED\"], \"type\": \"string\"}, \"status\": {\"enum\": [null, \"SUCCESS\", \"INVALID_AMOUNT\", \"INSUFFICIENT_FUNDS\", \"DAILY_LIMIT_EXCEEDED\", \"CARD_NOT_VERIFIED\"], \"type\": [\"null\", \"string\"]}}, \"required\": [\"state\", \"pinAttempts\", \"balance\", \"dailyLimitRemaining\", \"status\", \"dispensedAmount\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"enterPin\", \"type\": \"string\"}, \"pin\": {\"type\": \"string\"}}, \"required\": [\"action\", \"pin\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"withdraw\", \"type\": \"string\"}, \"amount\": {\"maximum\": 1000000000000, \"minimum\": -1000000000000, \"type\": \"number\"}}, \"required\": [\"action\", \"amount\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"eject\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"correctPin\": {\"type\": \"string\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"balance\", \"dailyLimitRemaining\", \"correctPin\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R10_ATMWithdrawal\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+      "I_rules": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+      "I_tests_template": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: \"<stage1.rules>\"\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dispensedAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"pinAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"INSERTED\", \"PIN_VERIFIED\", \"PIN_BLOCKED\", \"EJECTED\"], \"type\": \"string\"}, \"status\": {\"enum\": [null, \"SUCCESS\", \"INVALID_AMOUNT\", \"INSUFFICIENT_FUNDS\", \"DAILY_LIMIT_EXCEEDED\", \"CARD_NOT_VERIFIED\"], \"type\": [\"null\", \"string\"]}}, \"required\": [\"state\", \"pinAttempts\", \"balance\", \"dailyLimitRemaining\", \"status\", \"dispensedAmount\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"enterPin\", \"type\": \"string\"}, \"pin\": {\"type\": \"string\"}}, \"required\": [\"action\", \"pin\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"withdraw\", \"type\": \"string\"}, \"amount\": {\"maximum\": 1000000000000, \"minimum\": -1000000000000, \"type\": \"number\"}}, \"required\": [\"action\", \"amount\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"eject\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"correctPin\": {\"type\": \"string\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"balance\", \"dailyLimitRemaining\", \"correctPin\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R10_ATMWithdrawal\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}"
+    }
+  },
+  "dependency": null,
+  "nominal_calls_without_retries": 10,
+  "design": "Independent units; repeats nested within unit. Seed shuffles job order, not provider randomness.",
+  "analysis_label": "exploratory",
+  "status": "planned"
+}

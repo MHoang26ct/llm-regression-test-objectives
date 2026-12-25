@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct tableau dimensions for a simple linear program with non-negative variables",
+      "inputs": "Objective: 2x + 3y; Constraints: x + y <= 5; GoalType: MAXIMIZE; RestrictToNonNegative: true",
+      "oracle": "Tableau width should be 5 (2 decision + 1 slack + 1 objective + 1 RHS) and height 2 (1 objective + 1 constraint)"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify tableau construction when variables are unrestricted",
+      "inputs": "Objective: 1x; Constraints: x <= 1; GoalType: MAXIMIZE; RestrictToNonNegative: false",
+      "oracle": "Tableau width should include an extra column for the inverted coefficient sum of unrestricted variables"
+    },
+    {
+      "id": "R3",
+      "goal": "Ensure normalization flips signs for negative constraints",
+      "inputs": "Constraint: 1x + 1y >= -5",
+      "oracle": "Normalized constraint should have coefficients [-1, -1], relationship LEQ, and value 5"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify artificial variable count calculation for equality constraints",
+      "inputs": "Constraints: 1x + 1y = 2",
+      "oracle": "numArtificialVariables should be 1"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify objective function row initialization when artificial variables exist",
+      "inputs": "Constraints: 1x + 1y = 1",
+      "oracle": "The tableau should have 2 objective rows (phase I and phase II) and phase I should be initialized"
+    },
+    {
+      "id": "R6",
+      "goal": "Check equality of two identical SimplexTableau instances",
+      "inputs": "Two identical sets of objective functions and constraints",
+      "oracle": "equals() method should return true"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify row subtraction logic for tableau operations",
+      "inputs": "Tableau row 0: [1, 2, 3], row 1: [1, 1, 1], subtractRow(0, 1, 1.0)",
+      "oracle": "Row 0 should become [0, 1, 2]"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify row division logic for tableau operations",
+      "inputs": "Tableau row 0: [2, 4, 6], divideRow(0, 2.0)",
+      "oracle": "Row 0 should become [1, 2, 3]"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getOriginalNumDecisionVariables when restrictToNonNegative is false",
+      "inputs": "numDecisionVariables initialized with 2 (1 var + 1 unrestricted)",
+      "oracle": "getOriginalNumDecisionVariables() should return 1"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior when discarding artificial variables",
+      "inputs": "Tableau with 1 artificial variable, call discardArtificialVariables()",
+      "oracle": "numArtificialVariables should be 0 and tableau width should decrease"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getBasicRow returns null when multiple non-zero entries exist in a column",
+      "inputs": "Column with entries 1.0 at row 1 and 1.0 at row 2",
+      "oracle": "getBasicRow() should return null"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify hash code consistency for equal objects",
+      "inputs": "Two identical SimplexTableau objects",
+      "oracle": "hashCode() should be identical for both objects"
+    }
+  ]
+}

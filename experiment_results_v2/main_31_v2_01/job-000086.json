@@ -1,0 +1,73 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 4,
+  "condition": "I",
+  "job_id": "job-000086",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R10_STT_01",
+          "technique": "STT",
+          "description": "Enter correct PIN when card is INSERTED",
+          "expected_outcome": "Transition to PIN_VERIFIED",
+          "evidence": "matching PIN transitions to PIN_VERIFIED"
+        },
+        {
+          "id": "R10_STT_02",
+          "technique": "STT",
+          "description": "Enter incorrect PIN three times",
+          "expected_outcome": "Transition to PIN_BLOCKED",
+          "evidence": "at 3 failed attempts, transitions to PIN_BLOCKED"
+        },
+        {
+          "id": "R10_BVA_01",
+          "technique": "BVA",
+          "description": "Request withdrawal of $20 (minimum amount)",
+          "expected_outcome": "SUCCESS (if funds and limits allow)",
+          "evidence": "minimum $20"
+        },
+        {
+          "id": "R10_BVA_02",
+          "technique": "BVA",
+          "description": "Request withdrawal of $500 (maximum amount)",
+          "expected_outcome": "SUCCESS (if funds and limits allow)",
+          "evidence": "maximum single withdrawal of $500"
+        },
+        {
+          "id": "R10_EP_01",
+          "technique": "EP",
+          "description": "Request withdrawal amount not in multiples of $10",
+          "expected_outcome": "Failure",
+          "evidence": "amount must be in multiples of $10"
+        },
+        {
+          "id": "R10_STT_03",
+          "technique": "STT",
+          "description": "Request withdrawal when card is not in PIN_VERIFIED state",
+          "expected_outcome": "Return CARD_NOT_VERIFIED",
+          "evidence": "In other card states, withdrawal returns CARD_NOT_VERIFIED"
+        },
+        {
+          "id": "R10_EP_02",
+          "technique": "EP",
+          "description": "Request withdrawal where amount exceeds balance",
+          "expected_outcome": "Return INSUFFICIENT_FUNDS",
+          "evidence": "if amount > balance -> INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "R10_EP_03",
+          "technique": "EP",
+          "description": "Request withdrawal where amount exceeds daily limit",
+          "expected_outcome": "Return DAILY_LIMIT_EXCEEDED",
+          "evidence": "if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000116.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

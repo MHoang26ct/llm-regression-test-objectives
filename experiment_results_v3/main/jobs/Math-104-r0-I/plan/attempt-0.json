@@ -1,0 +1,62 @@
+{
+  "attempt": 198,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:34:10.385868+00:00",
+  "input_token_estimate": 1791,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9247,
+  "request_sha256": "5fbb9f28dc41dcfdf7d673eb83d5e27e8a7d8a23a5ede2d73e1ee089aab52c7f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify logGamma returns NaN for non-positive input\",\n      \"inputs\": \"x = -1.0\",\n      \"oracle\": \"result is Double.NaN\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify logGamma calculates correct value for positive input\",\n      \"inputs\": \"x = 1.0\",\n      \"oracle\": \"result is 0.0\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify regularizedGammaP returns NaN for negative a\",\n      \"inputs\": \"a = -1.0, x = 1.0\",\n      \"oracle\": \"result is Double.NaN\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify regularizedGammaP returns 0.0 when x is 0.0\",\n      \"inputs\": \"a = 1.0, x = 0.0\",\n      \"oracle\": \"result is 0.0\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify regularizedGammaP returns 1.0 - regularizedGammaQ for large x\",\n      \"inputs\": \"a = 2.0, x = 5.0\",\n      \"oracle\": \"result is equal to 1.0 - Gamma.regularizedGammaQ(2.0, 5.0)\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify regularizedGammaQ returns 1.0 when x is 0.0\",\n      \"inputs\": \"a = 1.0, x = 0.0\",\n      \"oracle\": \"result is 1.0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify regularizedGammaQ returns NaN for invalid input\",\n      \"inputs\": \"a = 1.0, x = -1.0\",\n      \"oracle\": \"result is Double.NaN\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify regularizedGammaP throws MaxIterationsExceededException for small maxIterations\",\n      \"inputs\": \"a = 10.0, x = 1.0, epsilon = 1e-15, maxIterations = 1\",\n      \"oracle\": \"throws MaxIterationsExceededException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify regularizedGammaQ delegates correctly when x < a\",\n      \"inputs\": \"a = 5.0, x = 1.0\",\n      \"oracle\": \"result equals 1.0 - regularizedGammaP(5.0, 1.0)\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify logGamma behavior for NaN input\",\n      \"inputs\": \"x = Double.NaN\",\n      \"oracle\": \"result is Double.NaN\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify regularizedGammaP with large a and x values\",\n      \"inputs\": \"a = 100.0, x = 100.0\",\n      \"oracle\": \"result is approximately 0.5\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify regularizedGammaQ with a = 1.0, x = 1.0\",\n      \"inputs\": \"a = 1.0, x = 1.0\",\n      \"oracle\": \"result is equal to exp(-1.0)\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPqBe3O6BV9BjM3AGV1JMvTwca3J+XY+UbDnzJ7xvXhFT4ccE/1ANwpg7Qngd4TXRMPHAvef+Ujolbw+kJfTBB2F/ibfj+UiOG5eFYe1LsDzAYuM4BE8hz9JVoCoLg/ZMkVYxAzujZ8YeQF6vyGY0CbdUUeGXklKv9Ipnxhda1VU1Y8P5KrllHE5DWBiiPO4MSw+aF6YlN/KymOS4aRUB0nfQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1791,
+        "candidatesTokenCount": 859,
+        "totalTokenCount": 2650,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1791
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "QwgJa-rzKsP11e8Pn5vQkAs"
+    }
+  },
+  "latency_seconds": 3.636484124999697,
+  "finished_utc": "2026-11-27T04:34:14.023630+00:00",
+  "usage": {
+    "promptTokenCount": 1791,
+    "candidatesTokenCount": 859,
+    "totalTokenCount": 2650,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1791
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6945,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

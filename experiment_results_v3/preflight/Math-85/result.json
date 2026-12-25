@@ -1,0 +1,49 @@
+{
+  "case": "Math-85",
+  "project": "Math",
+  "bug_id": "85",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "2bc4748e75a665e9985d962c89f2688850c101b495cd464584457fb0540dea05",
+  "revision_buggy": "26281773d85fa96594c16aee56e36805f3254064",
+  "revision_fixed": "b9d8c68e2f5f7f3a13773140a7ee4bf62972f17c",
+  "modified_classes": [
+    "org.apache.commons.math.analysis.solvers.UnivariateRealSolverUtils"
+  ],
+  "started_utc": "2026-11-27T03:43:10.473819+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.analysis.solvers.UnivariateRealSolverUtils",
+  "source_relative": "src/java/org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.java",
+  "context_chars": 9443,
+  "source_sha256": "1c1f0805276d527bfc64fc0a2c8b2243abc4c1c6711e046d3fcad8439b3c0be7",
+  "package": "org.apache.commons.math.analysis.solvers",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85f/target/classes",
+    "tests.trigger": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85b/target/classes",
+    "tests.trigger": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.distribution.NormalDistributionTest::testMath280",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-85b"
+  },
+  "finished_utc": "2026-11-27T03:43:38.121725+00:00"
+}

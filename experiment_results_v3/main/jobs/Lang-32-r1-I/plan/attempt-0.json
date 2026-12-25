@@ -1,0 +1,62 @@
+{
+  "attempt": 54,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:03:29.272656+00:00",
+  "input_token_estimate": 2945,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10401,
+  "request_sha256": "08b16073341183764c4946c10c36fc8cf9c7dd96ff12747d35765acbbe9a7ef3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test HashCodeBuilder constructor validation for even initial value\",\n      \"inputs\": \"new HashCodeBuilder(16, 37)\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test HashCodeBuilder constructor validation for zero multiplier\",\n      \"inputs\": \"new HashCodeBuilder(17, 0)\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test reflectionHashCode for a simple object with no fields\",\n      \"inputs\": \"class Empty { }, new Empty()\",\n      \"oracle\": \"17\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test reflectionHashCode with primitive field\",\n      \"inputs\": \"class A { int x = 1; }, new A()\",\n      \"oracle\": \"17 * 37 + 1 = 630\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test reflectionHashCode with excluded field\",\n      \"inputs\": \"class A { int x = 1; int y = 2; }, new A(), excludeFields = {\\\"y\\\"}\",\n      \"oracle\": \"17 * 37 + 1 = 630\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test append method for boolean array\",\n      \"inputs\": \"new HashCodeBuilder().append(new boolean[]{true, false}).toHashCode()\",\n      \"oracle\": \"17 * 37 * 37 + 0 * 37 + 1 = 23315\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test append method for null array\",\n      \"inputs\": \"new HashCodeBuilder().append((int[]) null).toHashCode()\",\n      \"oracle\": \"17 * 37 = 629\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test append method for double value\",\n      \"inputs\": \"new HashCodeBuilder().append(1.0).toHashCode()\",\n      \"oracle\": \"17 * 37 + (int) (Double.doubleToLongBits(1.0) ^ (Double.doubleToLongBits(1.0) >> 32)) = 17 * 37 + 1072693248 = 1072693877\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test reflectionHashCode with transient field (default false)\",\n      \"inputs\": \"class A { transient int x = 1; }, new A()\",\n      \"oracle\": \"17\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test reflectionHashCode with transient field (testTransients = true)\",\n      \"inputs\": \"class A { transient int x = 1; }, new A(), testTransients = true\",\n      \"oracle\": \"630\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test appendSuper functionality\",\n      \"inputs\": \"new HashCodeBuilder().appendSuper(100).toHashCode()\",\n      \"oracle\": \"17 * 37 + 100 = 729\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test reflectionHashCode with null input object\",\n      \"inputs\": \"reflectionHashCode(null)\",\n      \"oracle\": \"IllegalArgumentException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMB89V499DVb28IoEy+XrYwpg21gMIGxekQtZ2tTZiUcfDC+lG/uEgvDbnBO19t0CwKqOw6aily58A3Th3b/WEfoEpdRTK2ml+JW1IYoicc4JevvAVCV59C8+UzY5Nx+xMkEyAKLVF3Toyus1jqr7Rq5VLXvARieqNh2ol7UsOA9/sIncJIRxKz5aQ0ZkZS/NnUU5m9OMDJrkKuWk0h8vweCw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2945,
+        "candidatesTokenCount": 869,
+        "totalTokenCount": 3814,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2945
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "EgEJa_6FMcnM2roPxd2vmA0"
+    }
+  },
+  "latency_seconds": 4.699075125000036,
+  "finished_utc": "2026-11-27T04:03:33.972302+00:00",
+  "usage": {
+    "promptTokenCount": 2945,
+    "candidatesTokenCount": 869,
+    "totalTokenCount": 3814,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2945
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8159,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

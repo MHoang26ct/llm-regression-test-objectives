@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "checkout",
+    "-p",
+    "Math",
+    "-v",
+    "44f",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44f"
+  ],
+  "cwd": "/Users/mhoang26ct/My Project/Testing Paper",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 5.103135082999984,
+  "stdout": "",
+  "stderr": "Checking out 7980a242 to /private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h00 OK\nInit local repository...................................................... OK\nTag post-fix revision...................................................... OK\nRun post-checkout hook..................................................... OK\nExcluding broken/flaky tests............................................... OK\nExcluding broken/flaky tests............................................... OK\nExcluding broken/flaky tests............................................... OK\nInitialize fixed program version........................................... OK\nApply patch................................................................ OK\nInitialize buggy program version........................................... OK\nDiff 7980a242:3e6a8820..................................................... OK\nApply patch................................................................ OK\nTag pre-fix revision....................................................... OK\nCheck out program version: Math-44f........................................ OK\n",
+  "finished_utc": "2026-11-27T03:42:15.637991+00:00"
+}

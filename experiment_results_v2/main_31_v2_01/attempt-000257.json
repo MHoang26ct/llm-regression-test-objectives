@@ -1,0 +1,377 @@
+{
+  "call": 257,
+  "job_id": "job-000203",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R03_PhoneValidation: Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R03_BVA_01\", \"technique\": \"BVA\", \"description\": \"Validation of telephone number with minimum length of 10 digits\", \"expected_outcome\": \"Accepted (200)\", \"evidence\": \"between 10 and 11 digits\"}, {\"id\": \"R03_BVA_02\", \"technique\": \"BVA\", \"description\": \"Validation of telephone number with maximum length of 11 digits\", \"expected_outcome\": \"Accepted (200)\", \"evidence\": \"between 10 and 11 digits\"}, {\"id\": \"R03_BVA_03\", \"technique\": \"BVA\", \"description\": \"Validation of telephone number with length of 9 digits\", \"expected_outcome\": \"Rejected with 400\", \"evidence\": \"shorter than 10\"}, {\"id\": \"R03_BVA_04\", \"technique\": \"BVA\", \"description\": \"Validation of telephone number with length of 12 digits\", \"expected_outcome\": \"Rejected with 400\", \"evidence\": \"longer than 11 digits\"}, {\"id\": \"R03_EP_01\", \"technique\": \"EP\", \"description\": \"Validation of telephone number containing non-digit characters\", \"expected_outcome\": \"Rejected with 400\", \"evidence\": \"Non-digits\"}, {\"id\": \"R03_EP_02\", \"technique\": \"EP\", \"description\": \"Validation of null or blank telephone number strings\", \"expected_outcome\": \"Rejected with 400\", \"evidence\": \"null/blank strings\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"status\": {\"enum\": [200, 400], \"type\": \"number\"}}, \"required\": [\"status\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"telephone\": {\"type\": [\"string\", \"null\"]}}, \"required\": [\"telephone\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R03_PhoneValidation\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R03_PhoneValidation",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "telephone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "telephone"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    200,
+                    400
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R03_PhoneValidation",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R03-BLANK",
+      "G-R03-LEN10",
+      "G-R03-LEN11",
+      "G-R03-LEN12",
+      "G-R03-LEN9",
+      "G-R03-NONNUM"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN10"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN11"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN9"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN12"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-NONNUM"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-BLANK"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R03_PhoneValidation",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R03-BLANK",
+        "G-R03-LEN10",
+        "G-R03-LEN11",
+        "G-R03-LEN12",
+        "G-R03-LEN9",
+        "G-R03-NONNUM"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN10"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN11"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN9"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN12"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-NONNUM"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-BLANK"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "structural_traceability": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:53:50.219733+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_BVA_01\\\"],\\n      \\\"rule_basis\\\": \\\"Minimum length of 10 digits\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"1234567890\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T02\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_BVA_02\\\"],\\n      \\\"rule_basis\\\": \\\"Maximum length of 11 digits\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"12345678901\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T03\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_BVA_03\\\"],\\n      \\\"rule_basis\\\": \\\"Length shorter than 10 digits\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"123456789\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T04\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_BVA_04\\\"],\\n      \\\"rule_basis\\\": \\\"Length longer than 11 digits\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"123456789012\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T05\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_EP_01\\\"],\\n      \\\"rule_basis\\\": \\\"Contains non-digit characters\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"123456789a\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T06\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03_EP_02\\\"],\\n      \\\"rule_basis\\\": \\\"Null or blank telephone string\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRNsr9XSMGn5O53+iUVo15mW/sUAA/6AuT1OR7LCra7Wo/VxkWojZTmveABlvE44gdsBM2gRzKhLLkn7wt+/ESL0dRJxvJZEz502OW43tNi8qRc1CnwUoWbpMybRmX6qZe6wdA/3oGL73qVCQVK41nTfhezlQWrcjL9GVW+axHyZwOJR4TEezDs=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 841,\n    \"candidatesTokenCount\": 705,\n    \"totalTokenCount\": 1546,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 841\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"UcT_ar3kE4nT2roP4detsQo\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 5.103695583999979,
+  "usage": {
+    "promptTokenCount": 841,
+    "candidatesTokenCount": 705,
+    "totalTokenCount": 1546,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 841
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_BVA_01"
+        ],
+        "rule_basis": "Minimum length of 10 digits",
+        "inputs": {
+          "telephone": "1234567890"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_BVA_02"
+        ],
+        "rule_basis": "Maximum length of 11 digits",
+        "inputs": {
+          "telephone": "12345678901"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_BVA_03"
+        ],
+        "rule_basis": "Length shorter than 10 digits",
+        "inputs": {
+          "telephone": "123456789"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_BVA_04"
+        ],
+        "rule_basis": "Length longer than 11 digits",
+        "inputs": {
+          "telephone": "123456789012"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_EP_01"
+        ],
+        "rule_basis": "Contains non-digit characters",
+        "inputs": {
+          "telephone": "123456789a"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T06",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03_EP_02"
+        ],
+        "rule_basis": "Null or blank telephone string",
+        "inputs": {
+          "telephone": ""
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

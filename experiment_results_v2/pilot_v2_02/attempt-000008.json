@@ -1,0 +1,116 @@
+{
+  "call": 8,
+  "job_id": "job-000008",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R04_CreditApproval: Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-19T16:38:32.294718+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R04_1\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"creditScore \\u003e= 720 and DTI \\u003c= 0.35 results in APPROVED_TIER_1 (4.5% rate)\\\",\\n      \\\"expected_outcome\\\": \\\"APPROVED_TIER_1\\\",\\n      \\\"evidence\\\": \\\"(1) creditScore \\u003e= 720 and DTI \\u003c= 0.35 -\\u003e APPROVED_TIER_1 (4.5% rate)\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R04_2\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"creditScore in 650-719 and DTI \\u003c= 0.35 and employmentYears \\u003e= 2 results in APPROVED_TIER_2 (6.5% rate)\\\",\\n      \\\"expected_outcome\\\": \\\"APPROVED_TIER_2\\\",\\n      \\\"evidence\\\": \\\"(2) creditScore in 650-719 and DTI \\u003c= 0.35 and employmentYears \\u003e= 2 -\\u003e APPROVED_TIER_2 (6.5% rate)\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R04_3\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears \\u003e= 3 results in MANUAL_REVIEW\\\",\\n      \\\"expected_outcome\\\": \\\"MANUAL_REVIEW\\\",\\n      \\\"evidence\\\": \\\"(3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears \\u003e= 3 -\\u003e MANUAL_REVIEW\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R04_4\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"creditScore \\u003c 650 or DTI \\u003e 0.45 results in REJECTED\\\",\\n      \\\"expected_outcome\\\": \\\"REJECTED\\\",\\n      \\\"evidence\\\": \\\"(4) creditScore \\u003c 650 or DTI \\u003e 0.45 -\\u003e REJECTED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R04_5\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"otherwise results in REJECTED\\\",\\n      \\\"expected_outcome\\\": \\\"REJECTED\\\",\\n      \\\"evidence\\\": \\\"(5) otherwise REJECTED.\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnsKeQFpFH0TwinVutojoui0cdP/1g39hVJUW5YrSDXpyM+EvpplES4N59hKXhxuj+XnwNke8Im6Kh73hTKKkdLK6iuSgWTaHUejePiFzu9aLUpjUHcZxCV2OzoH/ez5YAFAlMuNgvXE06Wq6QTuF107n1kxDxizHMwWBNM=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 405,\n    \"candidatesTokenCount\": 554,\n    \"totalTokenCount\": 959,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 405\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"CSb_avnNHJ-Z0-kP-vnPmQQ\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 10.59847904099999,
+  "usage": {
+    "promptTokenCount": 405,
+    "candidatesTokenCount": 554,
+    "totalTokenCount": 959,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 405
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R04_1",
+        "technique": "EP",
+        "description": "creditScore >= 720 and DTI <= 0.35 results in APPROVED_TIER_1 (4.5% rate)",
+        "expected_outcome": "APPROVED_TIER_1",
+        "evidence": "(1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)"
+      },
+      {
+        "id": "R04_2",
+        "technique": "EP",
+        "description": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 results in APPROVED_TIER_2 (6.5% rate)",
+        "expected_outcome": "APPROVED_TIER_2",
+        "evidence": "(2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)"
+      },
+      {
+        "id": "R04_3",
+        "technique": "EP",
+        "description": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 results in MANUAL_REVIEW",
+        "expected_outcome": "MANUAL_REVIEW",
+        "evidence": "(3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW"
+      },
+      {
+        "id": "R04_4",
+        "technique": "EP",
+        "description": "creditScore < 650 or DTI > 0.45 results in REJECTED",
+        "expected_outcome": "REJECTED",
+        "evidence": "(4) creditScore < 650 or DTI > 0.45 -> REJECTED"
+      },
+      {
+        "id": "R04_5",
+        "technique": "EP",
+        "description": "otherwise results in REJECTED",
+        "expected_outcome": "REJECTED",
+        "evidence": "(5) otherwise REJECTED."
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

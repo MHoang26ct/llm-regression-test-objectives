@@ -1,0 +1,62 @@
+{
+  "attempt": 171,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:29:47.053895+00:00",
+  "input_token_estimate": 666,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8122,
+  "request_sha256": "e16419268a0e69f8148848788da33dd1d821b827674af70d6224aa62e882719b",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test decimal numeric entity unescaping\",\n      \"inputs\": \"&#65;\",\n      \"oracle\": \"out.write('A'); return 4\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test hexadecimal numeric entity unescaping with 'x'\",\n      \"inputs\": \"&#x41;\",\n      \"oracle\": \"out.write('A'); return 5\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test hexadecimal numeric entity unescaping with 'X'\",\n      \"inputs\": \"&#X41;\",\n      \"oracle\": \"out.write('A'); return 5\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test supplementary character (above 0xFFFF) unescaping\",\n      \"inputs\": \"&#x1F600;\",\n      \"oracle\": \"out.write(0xD83D); out.write(0xDE00); return 8\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test invalid number format handling\",\n      \"inputs\": \"&#abc;\",\n      \"oracle\": \"return 0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test input not starting with &#\",\n      \"inputs\": \"abc\",\n      \"oracle\": \"return 0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test input starting with & but not #\",\n      \"inputs\": \"&amp;\",\n      \"oracle\": \"return 0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test decimal value 0\",\n      \"inputs\": \"&#0;\",\n      \"oracle\": \"out.write(0); return 3\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test boundary value for single plane character\",\n      \"inputs\": \"&#65535;\",\n      \"oracle\": \"out.write(65535); return 7\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test input missing terminating semicolon\",\n      \"inputs\": \"&#65\",\n      \"oracle\": \"Throws StringIndexOutOfBoundsException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPkkTgJkOrMU+52B0tv5rHeyLYpvDq7Y0GW1dfV3oCZ/F1okqpu6M6Vu9kG+Dl5w3qqfodhd3Yy40Zf2KtS8dHWEFQc8n0B5hHCw1T6ty27RT2Ir9bNg2XtLPgHKF6hX+q6dVY9wdOAnl7MxZG6cJRFihV6cWe+bhGXff9e5YDTBBJ6h7Wa6kIPY/z/BxrzgbQDR9oWbz+hk9We+seSed6pxg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 666,
+        "candidatesTokenCount": 555,
+        "totalTokenCount": 1221,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 666
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "OwcJa73rFsy32roP7J69gAI"
+    }
+  },
+  "latency_seconds": 2.4282289170000695,
+  "finished_utc": "2026-11-27T04:29:49.486360+00:00",
+  "usage": {
+    "promptTokenCount": 666,
+    "candidatesTokenCount": 555,
+    "totalTokenCount": 1221,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 666
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 3996,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

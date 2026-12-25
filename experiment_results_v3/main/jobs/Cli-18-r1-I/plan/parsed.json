@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test flattening of long options with equals sign",
+      "inputs": "Options options = new Options(); String[] args = {\"--file=test.txt\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"--file\", \"test.txt\"]"
+    },
+    {
+      "id": "R2",
+      "goal": "Test flattening of single dash argument",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"-\"]"
+    },
+    {
+      "id": "R3",
+      "goal": "Test flattening of short option known to the parser",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"desc\"); String[] args = {\"-a\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"-a\"]"
+    },
+    {
+      "id": "R4",
+      "goal": "Test burstToken with combined short options without arguments",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"a\"); options.addOption(\"b\", false, \"b\"); String[] args = {\"-ab\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"-a\", \"-b\"]"
+    },
+    {
+      "id": "R5",
+      "goal": "Test burstToken with argument attached to last short option",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"a\"); options.addOption(\"b\", true, \"b\"); String[] args = {\"-abvalue\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"-a\", \"-b\", \"value\"]"
+    },
+    {
+      "id": "R6",
+      "goal": "Test stopAtNonOption behavior when encountering non-option",
+      "inputs": "Options options = new Options(); String[] args = {\"non-option\", \"-a\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"--\", \"non-option\", \"-a\"]"
+    },
+    {
+      "id": "R7",
+      "goal": "Test flattening of unrecognized short option with stopAtNonOption enabled",
+      "inputs": "Options options = new Options(); String[] args = {\"-z\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"--\", \"-z\"]"
+    },
+    {
+      "id": "R8",
+      "goal": "Test flattening of long option without equals sign",
+      "inputs": "Options options = new Options(); String[] args = {\"--long\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"--long\"]"
+    },
+    {
+      "id": "R9",
+      "goal": "Test that stopAtNonOption false allows processing of non-options as tokens",
+      "inputs": "Options options = new Options(); String[] args = {\"arg1\", \"arg2\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);",
+      "oracle": "The output array should contain [\"arg1\", \"arg2\"]"
+    },
+    {
+      "id": "R10",
+      "goal": "Test burstToken behavior for unknown short option when stopAtNonOption is true",
+      "inputs": "Options options = new Options(); String[] args = {\"-x\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);",
+      "oracle": "The output array should contain [\"--\", \"-x\"]"
+    }
+  ]
+}

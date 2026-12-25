@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-86-r0-I",
+  "case": "Math-86",
+  "repetition": 0,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:53:25.949095+00:00",
+  "status": "ok",
+  "charged_units": 17665,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:53:38.093282+00:00",
+  "source_sha256": "0c64e30460a4ed685cfbfa1ef49503b1e163d16fb887658011b3a3be7338ee9f",
+  "evaluation_classification": "compile_failure_fixed"
+}

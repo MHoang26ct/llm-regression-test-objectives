@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify addValue with integer types and getCount",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(1); f.addValue(2);",
+      "oracle": "f.getCount(1) == 2 && f.getCount(2) == 1 && f.getCount(3) == 0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getSumFreq with multiple additions",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(3);",
+      "oracle": "f.getSumFreq() == 3"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getPct calculation with non-empty frequency table",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(2);",
+      "oracle": "f.getPct(1) == 0.5 && f.getPct(2) == 0.5"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify getPct returns NaN when frequency table is empty",
+      "inputs": "f = new Frequency();",
+      "oracle": "f.getPct(1) == Double.NaN"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify getCumFreq with multiple values",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(2); f.addValue(3);",
+      "oracle": "f.getCumFreq(1) == 1 && f.getCumFreq(2) == 2 && f.getCumFreq(3) == 3"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getCumPct with multiple values",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(2);",
+      "oracle": "f.getCumPct(1) == 0.5 && f.getCumPct(2) == 1.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify addValue with character types",
+      "inputs": "f = new Frequency(); f.addValue('a'); f.addValue('a');",
+      "oracle": "f.getCount('a') == 2"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify clear operation empties the frequency table",
+      "inputs": "f = new Frequency(); f.addValue(1); f.clear();",
+      "oracle": "f.getSumFreq() == 0 && f.getCount(1) == 0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getCumFreq returns 0 for values smaller than the minimum",
+      "inputs": "f = new Frequency(); f.addValue(10);",
+      "oracle": "f.getCumFreq(5) == 0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getCumFreq returns total sum for values larger than the maximum",
+      "inputs": "f = new Frequency(); f.addValue(1);",
+      "oracle": "f.getCumFreq(5) == 1"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify addValue throws IllegalArgumentException for incompatible types",
+      "inputs": "f = new Frequency(); f.addValue(1);",
+      "oracle": "try { f.addValue(\"string\"); } catch (IllegalArgumentException e) { return true; } return false;"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify valuesIterator returns correct set of values",
+      "inputs": "f = new Frequency(); f.addValue(1); f.addValue(2);",
+      "oracle": "it = f.valuesIterator(); val1 = it.next(); val2 = it.next(); (val1.equals(1L) && val2.equals(2L)) || (val1.equals(2L) && val2.equals(1L))"
+    }
+  ]
+}

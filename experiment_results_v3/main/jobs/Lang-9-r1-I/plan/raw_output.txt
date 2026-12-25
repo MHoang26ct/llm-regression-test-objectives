@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic date parsing with standard pattern",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"2023-10-27\"",
+      "oracle": "Date object representing October 27, 2023"
+    },
+    {
+      "id": "R2",
+      "goal": "Test parsing with abbreviated year adjustment",
+      "inputs": "pattern: \"yy-MM-dd\", input: \"23-10-27\"",
+      "oracle": "Date object representing October 27, 2023 (assuming current year threshold)"
+    },
+    {
+      "id": "R3",
+      "goal": "Test parsing with AM/PM text strategy",
+      "inputs": "pattern: \"h a\", input: \"10 PM\"",
+      "oracle": "Calendar object with HOUR=10 and AM_PM=1"
+    },
+    {
+      "id": "R4",
+      "goal": "Test parsing with month as text",
+      "inputs": "pattern: \"MMMM\", input: \"January\", locale: Locale.US",
+      "oracle": "Calendar object with MONTH=0"
+    },
+    {
+      "id": "R5",
+      "goal": "Test handling of invalid pattern exception",
+      "inputs": "pattern: \"invalid\"",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test parsing failure for unparseable input",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"not-a-date\"",
+      "oracle": "ParseException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test TimeZone parsing with GMT offset",
+      "inputs": "pattern: \"yyyy-MM-dd Z\", input: \"2023-01-01 +0500\"",
+      "oracle": "Calendar object with TimeZone set to GMT+05:00"
+    },
+    {
+      "id": "R8",
+      "goal": "Test equality of two FastDateParser instances with same configuration",
+      "inputs": "instance1: FastDateParser(\"yyyy\", UTC, US), instance2: FastDateParser(\"yyyy\", UTC, US)",
+      "oracle": "instance1.equals(instance2) is true"
+    },
+    {
+      "id": "R9",
+      "goal": "Test parsing with quoted literal in pattern",
+      "inputs": "pattern: \"yyyy 'year'\", input: \"2023 year\"",
+      "oracle": "Date object representing year 2023"
+    },
+    {
+      "id": "R10",
+      "goal": "Test parsing with Japanese Imperial locale restriction",
+      "inputs": "pattern: \"yyyy\", input: \"1800\", locale: FastDateParser.JAPANESE_IMPERIAL",
+      "oracle": "ParseException"
+    },
+    {
+      "id": "R11",
+      "goal": "Test parsing with multiple strategies combined",
+      "inputs": "pattern: \"yyyyMMddHHmmss\", input: \"20231027143000\"",
+      "oracle": "Date object representing 2023-10-27 14:30:00"
+    },
+    {
+      "id": "R12",
+      "goal": "Test parsing with modulo hour strategy",
+      "inputs": "pattern: \"HH\", input: \"25\"",
+      "oracle": "Calendar with HOUR_OF_DAY set to 1 (25 % 24)"
+    }
+  ]
+}

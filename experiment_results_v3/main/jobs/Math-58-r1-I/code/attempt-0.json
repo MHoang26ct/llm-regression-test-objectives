@@ -1,0 +1,62 @@
+{
+  "attempt": 271,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:46:42.536840+00:00",
+  "input_token_estimate": 2972,
+  "max_output_tokens": 8090,
+  "reserved_cost_units": 51768,
+  "request_sha256": "25e31b8a0890fd25155540dd83f5a84af4a9833fbe16eff188966cb3c483def5",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.optimization.fitting; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.exception.NullArgumentException; import org.apache.commons.math.exception.NumberIsTooSmallException; import org.apache.commons.math.exception.OutOfRangeException; import java.util.Comparator; public class GeneratedRegressionTest { @Test(expected = NullArgumentException.class) public void testParameterGuesserNull() { new GaussianFitter.ParameterGuesser(null); } @Test(expected = NumberIsTooSmallException.class) public void testParameterGuesserTooFewPoints() { new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 2) }); } @Test public void testBasicGuessPeak() { GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[] { new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, 1, 0.5) }); double[] guess = guesser.guess(); Assert.assertEquals(1.0, guess[0], 1e-9); Assert.assertEquals(0.0, guess[1], 1e-9); Assert.assertTrue(guess[2] > 0); } @Test public void testFindMaxY() { WeightedObservedPoint[] points = new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 5), new WeightedObservedPoint(1, 2, 2) }; java.lang.reflect.Method m = GaussianFitter.ParameterGuesser.class.getDeclaredMethod(\\\"findMaxY\\\", WeightedObservedPoint[].class); m.setAccessible(true); int index = (Integer) m.invoke(new GaussianFitter.ParameterGuesser(points), (Object) points); Assert.assertEquals(1, index); } @Test public void testInterpolationOutOfRange() { try { WeightedObservedPoint[] points = new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 2) }; java.lang.reflect.Method m = GaussianFitter.ParameterGuesser.class.getDeclaredMethod(\\\"interpolateXAtY\\\", WeightedObservedPoint[].class, int.class, int.class, double.class); m.setAccessible(true); m.invoke(new GaussianFitter.ParameterGuesser(points), points, 0, 1, 5.0); } catch (Exception e) { Assert.assertTrue(e.getCause() instanceof OutOfRangeException); } } @Test public void testIsBetween() throws Exception { java.lang.reflect.Method m = GaussianFitter.ParameterGuesser.class.getDeclaredMethod(\\\"isBetween\\\", double.class, double.class, double.class); m.setAccessible(true); GaussianFitter.ParameterGuesser pg = new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[]{new WeightedObservedPoint(1,0,0), new WeightedObservedPoint(1,1,0), new WeightedObservedPoint(1,2,0)}); Assert.assertTrue((Boolean) m.invoke(pg, 2.0, 1.0, 3.0)); Assert.assertFalse((Boolean) m.invoke(pg, 4.0, 1.0, 3.0)); } @Test public void testComparatorSort() throws Exception { java.lang.reflect.Method m = GaussianFitter.ParameterGuesser.class.getDeclaredMethod(\\\"createWeightedObservedPointComparator\\\"); m.setAccessible(true); Comparator<WeightedObservedPoint> comp = (Comparator<WeightedObservedPoint>) m.invoke(new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[]{new WeightedObservedPoint(1,0,0), new WeightedObservedPoint(1,1,0), new WeightedObservedPoint(1,2,0)})); Assert.assertTrue(comp.compare(new WeightedObservedPoint(1, 1, 0), new WeightedObservedPoint(1, 2, 0)) < 0); Assert.assertTrue(comp.compare(null, new WeightedObservedPoint(1, 0, 0)) < 0); } @Test public void testBasicGuessUnsorted() { GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[] { new WeightedObservedPoint(1, 5, 0.1), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, -5, 0.1) }); double[] guess = guesser.guess(); Assert.assertEquals(0.0, guess[1], 0.1); } @Test public void testInterpolationCalculation() throws Exception { WeightedObservedPoint[] points = new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 2, 2) }; java.lang.reflect.Method m = GaussianFitter.ParameterGuesser.class.getDeclaredMethod(\\\"interpolateXAtY\\\", WeightedObservedPoint[].class, int.class, int.class, double.class); m.setAccessible(true); double x = (Double) m.invoke(new GaussianFitter.ParameterGuesser(points), points, 0, 1, 1.0); Assert.assertEquals(1.0, x, 1e-9); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sGdFxh9+G5qpKNP6cL6sMcLQlE0v92FujlktG2iqeUwQiYiwOz3gI7YAjV73/vglNTcaKfzC4CGC6DRws/F6+WzvLug8bR9+2F+y2nsWM0lpUsvyQURQtn+paE6EnRoJSq3IknYokKJWSK7yyKsVfqtOhdYejbq3hWBrTX4/rD5sosTZyr2rYncwdZ2UmzTlUN7i+svIuU0BDe2c5xJuy1tw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2972,
+        "candidatesTokenCount": 1282,
+        "totalTokenCount": 4254,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2972
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "MwsJa5-CPc6s1e8PyZXxqAw"
+    }
+  },
+  "latency_seconds": 4.9203086249999615,
+  "finished_utc": "2026-11-27T04:46:47.458885+00:00",
+  "usage": {
+    "promptTokenCount": 2972,
+    "candidatesTokenCount": 1282,
+    "totalTokenCount": 4254,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2972
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10664,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

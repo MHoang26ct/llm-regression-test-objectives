@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-78-r0-B2",
+  "case": "Math-78",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:28:32.799149+00:00",
+  "status": "ok",
+  "charged_units": 6904,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:28:38.008424+00:00",
+  "source_sha256": "6c730c5c6f565d2440724527d2916226ae5fc3498976a778db7fc632dfbba4d1",
+  "evaluation_classification": "compile_failure_fixed"
+}

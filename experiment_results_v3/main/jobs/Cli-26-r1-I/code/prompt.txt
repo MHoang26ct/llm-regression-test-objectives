@@ -1,0 +1,145 @@
+Focal production class: org.apache.commons.cli.OptionBuilder
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+public final class OptionBuilder
+{
+    private static String longopt;
+    private static String description;
+    private static String argName;
+    private static boolean required;
+    private static int numberOfArgs = Option.UNINITIALIZED;
+    private static Object type;
+    private static boolean optionalArg;
+    private static char valuesep;
+    private static OptionBuilder instance = new OptionBuilder();
+    private OptionBuilder()
+    {
+    }
+    private static void reset()
+    {
+        description = null;
+        argName = "arg";
+        longopt = null;
+        type = null;
+        required = false;
+        numberOfArgs = Option.UNINITIALIZED;
+        optionalArg = false;
+        valuesep = (char) 0;
+    }
+    public static OptionBuilder withLongOpt(String newLongopt)
+    {
+        OptionBuilder.longopt = newLongopt;
+        return instance;
+    }
+    public static OptionBuilder hasArg()
+    {
+        OptionBuilder.numberOfArgs = 1;
+        return instance;
+    }
+    public static OptionBuilder hasArg(boolean hasArg)
+    {
+        OptionBuilder.numberOfArgs = hasArg ? 1 : Option.UNINITIALIZED;
+        return instance;
+    }
+    public static OptionBuilder withArgName(String name)
+    {
+        OptionBuilder.argName = name;
+        return instance;
+    }
+    public static OptionBuilder isRequired()
+    {
+        OptionBuilder.required = true;
+        return instance;
+    }
+    public static OptionBuilder withValueSeparator(char sep)
+    {
+        OptionBuilder.valuesep = sep;
+        return instance;
+    }
+    public static OptionBuilder withValueSeparator()
+    {
+        OptionBuilder.valuesep = '=';
+        return instance;
+    }
+    public static OptionBuilder isRequired(boolean newRequired)
+    {
+        OptionBuilder.required = newRequired;
+        return instance;
+    }
+    public static OptionBuilder hasArgs()
+    {
+        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
+        return instance;
+    }
+    public static OptionBuilder hasArgs(int num)
+    {
+        OptionBuilder.numberOfArgs = num;
+        return instance;
+    }
+    public static OptionBuilder hasOptionalArg()
+    {
+        OptionBuilder.numberOfArgs = 1;
+        OptionBuilder.optionalArg = true;
+        return instance;
+    }
+    public static OptionBuilder hasOptionalArgs()
+    {
+        OptionBuilder.numberOfArgs = Option.UNLIMITED_VALUES;
+        OptionBuilder.optionalArg = true;
+        return instance;
+    }
+    public static OptionBuilder hasOptionalArgs(int numArgs)
+    {
+        OptionBuilder.numberOfArgs = numArgs;
+        OptionBuilder.optionalArg = true;
+        return instance;
+    }
+    public static OptionBuilder withType(Object newType)
+    {
+        OptionBuilder.type = newType;
+        return instance;
+    }
+    public static OptionBuilder withDescription(String newDescription)
+    {
+        OptionBuilder.description = newDescription;
+        return instance;
+    }
+    public static Option create(char opt) throws IllegalArgumentException
+    {
+        return create(String.valueOf(opt));
+    }
+    public static Option create() throws IllegalArgumentException
+    {
+        if (longopt == null)
+        {
+            OptionBuilder.reset();
+            throw new IllegalArgumentException("must specify longopt");
+        }
+        return create(null);
+    }
+    public static Option create(String opt) throws IllegalArgumentException
+    {
+        Option option = null;
+        try {
+            option = new Option(opt, description);
+            option.setLongOpt(longopt);
+            option.setRequired(required);
+            option.setOptionalArg(optionalArg);
+            option.setArgs(numberOfArgs);
+            option.setType(type);
+            option.setValueSeparator(valuesep);
+            option.setArgName(argName);
+        } finally {
+            OptionBuilder.reset();
+        }
+        return option;
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify creation of a simple Option with a short name", "inputs": "OptionBuilder.create('a')", "oracle": "The returned Option should have the opt 'a' and description null."}, {"id": "R2", "goal": "Verify creation of an Option with a long option name", "inputs": "OptionBuilder.withLongOpt('long').create('l')", "oracle": "The returned Option should have opt 'l' and longOpt 'long'."}, {"id": "R3", "goal": "Verify creation of an Option fails when no short or long option is provided", "inputs": "OptionBuilder.create()", "oracle": "Should throw an IllegalArgumentException with message 'must specify longopt'."}, {"id": "R4", "goal": "Verify setting and retrieving an argument name", "inputs": "OptionBuilder.withArgName('testArg').create('t')", "oracle": "The returned Option should have argName 'testArg'."}, {"id": "R5", "goal": "Verify setting an option as required", "inputs": "OptionBuilder.isRequired().create('r')", "oracle": "The returned Option should return true for isRequired()."}, {"id": "R6", "goal": "Verify setting an option with a specific number of arguments", "inputs": "OptionBuilder.hasArgs(5).create('a')", "oracle": "The returned Option should have argument count set to 5."}, {"id": "R7", "goal": "Verify setting an option with unlimited arguments", "inputs": "OptionBuilder.hasArgs().create('u')", "oracle": "The returned Option should have argument count set to Option.UNLIMITED_VALUES."}, {"id": "R8", "goal": "Verify setting a value separator character", "inputs": "OptionBuilder.withValueSeparator(':').create('v')", "oracle": "The returned Option should have value separator ':'."}, {"id": "R9", "goal": "Verify setting an optional argument", "inputs": "OptionBuilder.hasOptionalArg().create('o')", "oracle": "The returned Option should have optionalArg set to true and arg count 1."}, {"id": "R10", "goal": "Verify setting the type of an option", "inputs": "OptionBuilder.withType(Integer.class).create('i')", "oracle": "The returned Option should have type Integer.class."}, {"id": "R11", "goal": "Verify that reset is called after creation", "inputs": "OptionBuilder.withLongOpt('l').create('l'); OptionBuilder.create('a')", "oracle": "The second call to create('a') should succeed without longopt side effects from the first call."}, {"id": "R12", "goal": "Verify description is set correctly", "inputs": "OptionBuilder.withDescription('test description').create('d')", "oracle": "The returned Option should return 'test description' from getDescription()."}]}

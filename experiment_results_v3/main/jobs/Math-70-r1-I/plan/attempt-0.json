@@ -1,0 +1,62 @@
+{
+  "attempt": 321,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:03.725409+00:00",
+  "input_token_estimate": 789,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8245,
+  "request_sha256": "adb19db04c9146424fb399ca649eddfe5c2b7fea044680cbae552fb093d5d625",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify bisection solver finds root for a simple linear function\",\n      \"inputs\": \"f(x) = x - 2, interval [0, 5]\",\n      \"oracle\": \"result should be approximately 2.0 with default accuracy\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify bisection solver throws exception for invalid interval [min, max]\",\n      \"inputs\": \"f(x) = x - 2, min = 5.0, max = 0.0\",\n      \"oracle\": \"throws FunctionEvaluationException or IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify bisection solver handles negative root\",\n      \"inputs\": \"f(x) = x + 3, interval [-5, 0]\",\n      \"oracle\": \"result should be approximately -3.0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify bisection solver throws MaxIterationsExceededException when max iterations reached\",\n      \"inputs\": \"f(x) = x - 2, interval [0, 1], maximalIterationCount = 1\",\n      \"oracle\": \"throws MaxIterationsExceededException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify bisection solver accuracy with a non-linear function\",\n      \"inputs\": \"f(x) = x^2 - 4, interval [0, 3]\",\n      \"oracle\": \"result should be approximately 2.0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify solver behavior when min equals max (invalid interval)\",\n      \"inputs\": \"f(x) = x, min = 2.0, max = 2.0\",\n      \"oracle\": \"throws IllegalArgumentException due to verifyInterval\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify solver behavior when signs at endpoints are same\",\n      \"inputs\": \"f(x) = x^2 + 1, interval [1, 2]\",\n      \"oracle\": \"throws FunctionEvaluationException or similar as it cannot bracket root\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify solver handles very small intervals\",\n      \"inputs\": \"f(x) = x - 1.000000000001, interval [1, 1.000000000002]\",\n      \"oracle\": \"result should be approximately 1.000000000001\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify solver usage with initial guess parameter\",\n      \"inputs\": \"f(x) = x - 2, interval [0, 4], initial = 1.0\",\n      \"oracle\": \"result should be approximately 2.0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sfYc1GIMghF8qk5B0Tc+M/JkzMIQLkydiW9hTT4txgkn8cewrnz8CzOVLyjOVSeFim0XWfbfQxXgYBNYIZsi9u+Yighc/0IRdHLWUTLVkpznTMYFcoSVLKWEw4GgGxZWJHhfXHZccYfo/RTkVpoR/FyNNPj5zUpTKDkPN4IQA7rSMbGL8p6wmGuu/FAJ84FZR4CoDj9R6uJ7DMSoAnqflTDg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 789,
+        "candidatesTokenCount": 708,
+        "totalTokenCount": 1497,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 789
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "oA0Ja8nVM8aMvr0PsbqhmQM"
+    }
+  },
+  "latency_seconds": 5.934100791999754,
+  "finished_utc": "2026-11-27T04:57:09.660592+00:00",
+  "usage": {
+    "promptTokenCount": 789,
+    "candidatesTokenCount": 708,
+    "totalTokenCount": 1497,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 789
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5037,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

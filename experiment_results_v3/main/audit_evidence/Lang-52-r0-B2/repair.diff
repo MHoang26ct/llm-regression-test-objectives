@@ -1,0 +1,13 @@
+--- buggy.java
++++ fixed.java
+@@ -232,6 +232,10 @@
+                     case '\\':
+                         out.write('\\');
+                         out.write('\\');
++                        break;
++                    case '/':
++                        out.write('\\');
++                        out.write('/');
+                         break;
+                     default :
+                         out.write(ch);

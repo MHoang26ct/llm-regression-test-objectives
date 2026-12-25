@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-88-r1-I",
+  "case": "Math-88",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:38:17.289913+00:00",
+  "status": "ok",
+  "charged_units": 22217,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:38:29.067154+00:00",
+  "source_sha256": "cceab1ba93562d9341d98e4e41771e05983edb9644ccf226ee2e1e58bb52187d",
+  "evaluation_classification": "compile_failure_fixed"
+}

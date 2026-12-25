@@ -1,0 +1,415 @@
+{
+  "unit": "R08_AccountLockout",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000208",
+  "quality": {
+    "unit_id": "R08_AccountLockout",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 7,
+    "covered_rule_ids": [
+      "G-R08-INV-LOCKED-LOGIN",
+      "G-R08-T1-SUCCESS",
+      "G-R08-T2-FAIL12",
+      "G-R08-T3-LOCK3",
+      "G-R08-T4-UNLOCK",
+      "G-R08-T5-RESET",
+      "G-R08-T6-RESETSUCC"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_LoginSuccessReset",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R08-T1-SUCCESS",
+          "G-R08-T2-FAIL12"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_LockoutThreshold",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R08-T2-FAIL12",
+          "G-R08-T3-LOCK3"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_RequireResetState",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R08-T5-RESET"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_AdminSuspend",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 4,
+        "id": "T05_UnlockAndReject",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R08-INV-LOCKED-LOGIN",
+          "G-R08-T2-FAIL12",
+          "G-R08-T3-LOCK3",
+          "G-R08-T4-UNLOCK"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06_ResetSuccess",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R08-T5-RESET",
+          "G-R08-T6-RESETSUCC"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R08_AccountLockout",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 7,
+      "covered_rule_ids": [
+        "G-R08-INV-LOCKED-LOGIN",
+        "G-R08-T1-SUCCESS",
+        "G-R08-T2-FAIL12",
+        "G-R08-T3-LOCK3",
+        "G-R08-T4-UNLOCK",
+        "G-R08-T5-RESET",
+        "G-R08-T6-RESETSUCC"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_LoginSuccessReset",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R08-T1-SUCCESS",
+            "G-R08-T2-FAIL12"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_LockoutThreshold",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R08-T2-FAIL12",
+            "G-R08-T3-LOCK3"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_RequireResetState",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R08-T5-RESET"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_AdminSuspend",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 4,
+          "id": "T05_UnlockAndReject",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R08-INV-LOCKED-LOGIN",
+            "G-R08-T2-FAIL12",
+            "G-R08-T3-LOCK3",
+            "G-R08-T4-UNLOCK"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06_ResetSuccess",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R08-T5-RESET",
+            "G-R08-T6-RESETSUCC"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "structural_traceability": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R08_01",
+          "technique": "EP",
+          "description": "Verify LOGIN_SUCCESS in ACTIVE state resets failed attempts to 0 and maintains ACTIVE status.",
+          "expected_outcome": "Account remains ACTIVE and failed attempts reset to 0.",
+          "evidence": "LOGIN_SUCCESS keeps account in ACTIVE and resets failed attempts to 0"
+        },
+        {
+          "id": "R08_02",
+          "technique": "BVA",
+          "description": "Verify transition to LOCKED_FAILED_LOGINS occurs exactly at 3 consecutive failed login attempts while in ACTIVE state.",
+          "expected_outcome": "Account transitions to LOCKED_FAILED_LOGINS.",
+          "evidence": "at 3 consecutive failed attempts, it transitions to LOCKED_FAILED_LOGINS"
+        },
+        {
+          "id": "R08_03",
+          "technique": "DTT",
+          "description": "Verify REQUIRE_RESET transition from ACTIVE state to PASSWORD_RESET_REQUIRED.",
+          "expected_outcome": "Account transitions to PASSWORD_RESET_REQUIRED.",
+          "evidence": "REQUIRE_RESET transitions to PASSWORD_RESET_REQUIRED"
+        },
+        {
+          "id": "R08_04",
+          "technique": "DTT",
+          "description": "Verify ADMIN_SUSPEND transition from ACTIVE state to SUSPENDED.",
+          "expected_outcome": "Account transitions to SUSPENDED.",
+          "evidence": "ADMIN_SUSPEND transitions to SUSPENDED"
+        },
+        {
+          "id": "R08_05",
+          "technique": "STT",
+          "description": "Verify ADMIN_UNLOCK transition from LOCKED_FAILED_LOGINS state to ACTIVE state.",
+          "expected_outcome": "Account transitions to ACTIVE and counter resets.",
+          "evidence": "ADMIN_UNLOCK resets counter and transitions to ACTIVE"
+        },
+        {
+          "id": "R08_06",
+          "technique": "STT",
+          "description": "Verify RESET_SUCCESS transition from PASSWORD_RESET_REQUIRED state to ACTIVE state.",
+          "expected_outcome": "Account transitions to ACTIVE.",
+          "evidence": "RESET_SUCCESS transitions to ACTIVE"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000262.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_LoginSuccessReset",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_01"
+        ],
+        "rule_basis": "Verify LOGIN_SUCCESS in ACTIVE state resets failed attempts to 0 and maintains ACTIVE status.",
+        "inputs": {
+          "steps": [
+            "LOGIN_FAILURE",
+            "LOGIN_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 1,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T02_LockoutThreshold",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_02"
+        ],
+        "rule_basis": "Verify transition to LOCKED_FAILED_LOGINS occurs exactly at 3 consecutive failed login attempts while in ACTIVE state.",
+        "inputs": {
+          "steps": [
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 1,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 2,
+            "exception": null
+          },
+          {
+            "state": "LOCKED_FAILED_LOGINS",
+            "failedAttempts": 3,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T03_RequireResetState",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_03"
+        ],
+        "rule_basis": "Verify REQUIRE_RESET transition from ACTIVE state to PASSWORD_RESET_REQUIRED.",
+        "inputs": {
+          "steps": [
+            "REQUIRE_RESET"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PASSWORD_RESET_REQUIRED",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T04_AdminSuspend",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_04"
+        ],
+        "rule_basis": "Verify ADMIN_SUSPEND transition from ACTIVE state to SUSPENDED.",
+        "inputs": {
+          "steps": [
+            "ADMIN_SUSPEND"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "SUSPENDED",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T05_UnlockAndReject",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_02",
+          "R08_05"
+        ],
+        "rule_basis": "Verify ADMIN_UNLOCK transition from LOCKED_FAILED_LOGINS state to ACTIVE state and rejection of login.",
+        "inputs": {
+          "steps": [
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "LOGIN_FAILURE",
+            "ADMIN_UNLOCK"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 1,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 2,
+            "exception": null
+          },
+          {
+            "state": "LOCKED_FAILED_LOGINS",
+            "failedAttempts": 3,
+            "exception": null
+          },
+          {
+            "state": "LOCKED_FAILED_LOGINS",
+            "failedAttempts": 3,
+            "exception": "IllegalStateException"
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T06_ResetSuccess",
+        "requirement_id": "R08_AccountLockout",
+        "rule_ids": [
+          "R08_03",
+          "R08_06"
+        ],
+        "rule_basis": "Verify RESET_SUCCESS transition from PASSWORD_RESET_REQUIRED state to ACTIVE state.",
+        "inputs": {
+          "steps": [
+            "REQUIRE_RESET",
+            "RESET_SUCCESS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PASSWORD_RESET_REQUIRED",
+            "failedAttempts": 0,
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "failedAttempts": 0,
+            "exception": null
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000263.json"
+}

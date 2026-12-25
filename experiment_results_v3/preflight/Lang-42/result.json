@@ -1,0 +1,20 @@
+{
+  "case": "Lang-42",
+  "project": "Lang",
+  "bug_id": "42",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "27a9fbd144caf808a87236316cc6d3e5f7a3b06b5db8e58540b819d19752322f",
+  "revision_buggy": "00fee20efcd5d1e79cfcac501f19f2163a34fd09",
+  "revision_fixed": "c0683957931ffa3df218ff68ca31e257174a6466",
+  "modified_classes": [
+    "org.apache.commons.lang.Entities"
+  ],
+  "started_utc": "2026-11-27T03:36:22.991696+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.Entities",
+  "context_chars": 40132,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:36:28.261005+00:00"
+}

@@ -1,0 +1,20 @@
+{
+  "case": "Math-3",
+  "project": "Math",
+  "bug_id": "3",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3355cc2a3670181bfa1625218f9355d7a71c53d4999908b32fab562035e1a232",
+  "revision_buggy": "7cdc540aa6dd90cc4479ce44d033f492637cfcf7",
+  "revision_fixed": "91d280b7300b0f601cd76a880c26784a822f96b8",
+  "modified_classes": [
+    "org.apache.commons.math3.util.MathArrays"
+  ],
+  "started_utc": "2026-11-27T03:44:33.831264+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math3.util.MathArrays",
+  "context_chars": 54490,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:44:39.511494+00:00"
+}

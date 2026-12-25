@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test ParameterGuesser with less than 3 observations",
+      "inputs": "new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1)}",
+      "oracle": "Expect NumberIsTooSmallException"
+    },
+    {
+      "id": "R2",
+      "goal": "Test ParameterGuesser with null input array",
+      "inputs": "null",
+      "oracle": "Expect NullArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Test ParameterGuesser basicGuess logic with simple Gaussian data",
+      "inputs": "new WeightedObservedPoint[]{new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 0.5)}",
+      "oracle": "Verify returned parameters array has 3 elements, index 1 (mean) is close to 0"
+    },
+    {
+      "id": "R4",
+      "goal": "Test findMaxY logic on points with distinct peaks",
+      "inputs": "points with Y values: {1.0, 5.0, 2.0}",
+      "oracle": "Verify index returned is 1"
+    },
+    {
+      "id": "R5",
+      "goal": "Test interpolateXAtY functionality for linear interpolation",
+      "inputs": "points: {(0,0), (2,2)}, target Y = 1",
+      "oracle": "Verify X returned is 1.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test isBetween logic for values within boundary",
+      "inputs": "value=0.5, boundary1=0.0, boundary2=1.0",
+      "oracle": "Verify returns true"
+    },
+    {
+      "id": "R7",
+      "goal": "Test isBetween logic for values outside boundary",
+      "inputs": "value=2.0, boundary1=0.0, boundary2=1.0",
+      "oracle": "Verify returns false"
+    },
+    {
+      "id": "R8",
+      "goal": "Test ParameterGuesser sort order (comparator)",
+      "inputs": "points in unsorted order: {(2,0), (1,0), (0,0)}",
+      "oracle": "Verify sorted order is {(0,0), (1,0), (2,0)}"
+    },
+    {
+      "id": "R9",
+      "goal": "Test GaussianFitter fit() execution triggers ParameterGuesser",
+      "inputs": "GaussianFitter instance with valid observations",
+      "oracle": "Verify fit() returns a double array of size 3 without throwing exception"
+    },
+    {
+      "id": "R10",
+      "goal": "Test getInterpolationPointsForY with Y out of range",
+      "inputs": "points with Y in [0, 1], request Y=5",
+      "oracle": "Expect OutOfRangeException"
+    },
+    {
+      "id": "R11",
+      "goal": "Test interpolateXAtY with exact Y match",
+      "inputs": "points: {(0,0), (2,2)}, target Y = 2",
+      "oracle": "Verify returned X is 2.0"
+    },
+    {
+      "id": "R12",
+      "goal": "Test ParameterGuesser clone consistency",
+      "inputs": "observations array",
+      "oracle": "Verify guess() returns a different array instance than internal parameters"
+    }
+  ]
+}

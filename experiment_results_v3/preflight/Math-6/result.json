@@ -1,0 +1,24 @@
+{
+  "case": "Math-6",
+  "project": "Math",
+  "bug_id": "6",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3c6f932d58e278412b2c5a7752db6c939fc584e992c4a073287c408a484a6484",
+  "revision_buggy": "4e4e8fad43b1b105395d56d9bae98297d3fefdb1",
+  "revision_fixed": "f83bbc1d68bd457dfccd370afb248126ce031eb6",
+  "modified_classes": [
+    "org.apache.commons.math3.optim.BaseOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.scalar.gradient.NonLinearConjugateGradientOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.scalar.noderiv.CMAESOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.scalar.noderiv.PowellOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.scalar.noderiv.SimplexOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.vector.jacobian.GaussNewtonOptimizer",
+    "org.apache.commons.math3.optim.nonlinear.vector.jacobian.LevenbergMarquardtOptimizer"
+  ],
+  "started_utc": "2026-11-27T03:45:34.211060+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:45:34.211317+00:00"
+}

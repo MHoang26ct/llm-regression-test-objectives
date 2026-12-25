@@ -1,0 +1,62 @@
+{
+  "attempt": 278,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:47:51.905638+00:00",
+  "input_token_estimate": 2796,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10252,
+  "request_sha256": "2f74eb960a4af41436ebf8514d37f45895b51d53acece356044cdf1869c44443",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify basic pattern application without registry\",\n      \"inputs\": \"pattern = \\\"{0,number,integer}\\\"\",\n      \"oracle\": \"toPattern() returns \\\"{0,number,integer}\\\"\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify pattern with custom format factory\",\n      \"inputs\": \"pattern = \\\"{0,test}\\\", registry = Map containing 'test' -> FormatFactory\",\n      \"oracle\": \"toPattern() returns \\\"{0,test}\\\" and format is correctly applied\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify handling of quoted strings in pattern\",\n      \"inputs\": \"pattern = \\\"'{' {0} '}'\\\"\",\n      \"oracle\": \"toPattern() returns \\\"'{' {0} '}'\\\"\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify exception for invalid format argument index\",\n      \"inputs\": \"pattern = \\\"{abc}\\\"\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify exception for unterminated format element\",\n      \"inputs\": \"pattern = \\\"{0,\\\"\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify exception for unterminated quoted string\",\n      \"inputs\": \"pattern = \\\"'{0\\\"\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify UnsupportedOperationException for setFormat\",\n      \"inputs\": \"formatElementIndex = 0, newFormat = null\",\n      \"oracle\": \"throws UnsupportedOperationException\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify handling of multiple format elements\",\n      \"inputs\": \"pattern = \\\"{0,number} {1,date}\\\"\",\n      \"oracle\": \"toPattern() returns \\\"{0,number} {1,date}\\\"\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify whitespace handling in format element\",\n      \"inputs\": \"pattern = \\\"{ 0 , number }\\\"\",\n      \"oracle\": \"toPattern() returns \\\"{0,number}\\\"\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify nested braces in format description\",\n      \"inputs\": \"pattern = \\\"{0,test,{1}}\\\"\",\n      \"oracle\": \"toPattern() returns \\\"{0,test,{1}}\\\"\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify registry lookup failure falls back to string representation\",\n      \"inputs\": \"pattern = \\\"{0,unknown}\\\", registry = empty map\",\n      \"oracle\": \"toPattern() returns \\\"{0,unknown}\\\"\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify escaped quote handling\",\n      \"inputs\": \"pattern = \\\"''{0}''\\\"\",\n      \"oracle\": \"toPattern() returns \\\"''{0}''\\\"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vbgkXbzcMw+a+Sm4R3y/5UgMrnq2hXZ7oLn3aHYXfQyOi7MKvrsJlS5Xkseor4IWB4r7vtNeP/wTRH73+6tLTi5BkaLMkg4s7oTHeTBKCrlu5GsfNY/V4LjZdhoJzGGO16BokGMl97YBL5w0szLgEADbeHutoqgti8zeFB5TgIlBRnev0ZxRd6sIVXCpgdQAJUu+doSzrWltnACBsV2zE7cQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2796,
+        "candidatesTokenCount": 759,
+        "totalTokenCount": 3555,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2796
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "eAsJa9HVGeKK2roP6vvKiQY"
+    }
+  },
+  "latency_seconds": 105.29294104199971,
+  "finished_utc": "2026-11-27T04:49:37.204648+00:00",
+  "usage": {
+    "promptTokenCount": 2796,
+    "candidatesTokenCount": 759,
+    "totalTokenCount": 3555,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2796
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7350,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

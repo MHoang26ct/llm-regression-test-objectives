@@ -1,0 +1,62 @@
+{
+  "attempt": 350,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:46.452451+00:00",
+  "input_token_estimate": 1356,
+  "max_output_tokens": 9731,
+  "reserved_cost_units": 59998,
+  "request_sha256": "509d6deb99b9fa78dff194e7b955b3cfa21d1d6a3df5c00a982c5663c361bb79",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.lang3; import org.junit.Assert; import org.junit.Test; import java.io.Serializable; import java.util.ArrayList; import java.util.List; public class GeneratedRegressionTest { @Test public void testCloneSerializable() { String original = \\\"test\\\"; String cloned = SerializationUtils.clone(original); Assert.assertEquals(original, cloned); Assert.assertNotSame(original, cloned); } @Test public void testCloneNull() { Assert.assertNull(SerializationUtils.clone(null)); } @Test public void testSerializeDeserializeByteArray() { List<String> list = new ArrayList<String>(); list.add(\\\"a\\\"); list.add(\\\"b\\\"); byte[] data = SerializationUtils.serialize((Serializable) list); Object deserialized = SerializationUtils.deserialize(data); Assert.assertEquals(list, deserialized); } @Test(expected = IllegalArgumentException.class) public void testSerializeNullOutputStream() { SerializationUtils.serialize(\\\"test\\\", null); } @Test(expected = IllegalArgumentException.class) public void testDeserializeNullInputStream() { SerializationUtils.deserialize((java.io.InputStream) null); } @Test(expected = IllegalArgumentException.class) public void testDeserializeNullByteArray() { SerializationUtils.deserialize((byte[]) null); } @Test public void testCloneComplexObject() { List<Integer> list = new ArrayList<Integer>(); list.add(1); list.add(2); List<Integer> cloned = SerializationUtils.clone(list); Assert.assertEquals(list, cloned); Assert.assertNotSame(list, cloned); } @Test public void testSerializeDeserializePrimitiveWrapper() { Integer val = 123; byte[] data = SerializationUtils.serialize(val); Integer deserialized = (Integer) SerializationUtils.deserialize(data); Assert.assertEquals(val, deserialized); } @Test public void testClassLoaderAwareObjectInputStreamWithPrimitives() { byte[] data = SerializationUtils.serialize(Integer.valueOf(10)); Object obj = SerializationUtils.deserialize(data); Assert.assertTrue(obj instanceof Integer); Assert.assertEquals(10, ((Integer) obj).intValue()); } @Test public void testSerializeEmptyByteArray() { byte[] data = SerializationUtils.serialize(\\\"\\\"); Assert.assertTrue(data.length > 0); Object deserialized = SerializationUtils.deserialize(data); Assert.assertEquals(\\\"\\\", deserialized); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3unhNZU2Nu9AKgw683jKhu+oS6lFi22YRTwuJnQsZkhpJCujyLj1uBYbIjjRxWP7eP7tnLpASr4Ixq0rNC6Od8lyXud2a6VkMe5Sqvf+L1SZyzJOsXop7L3w3xm+iUYB95mCRbDRRdZ3TfjC53rbdX96PjM6hkk/4tMr1HVZ9GeGpwim9nVFybjcTWqrTnbtnC4bRmTrKSeGbJsFd2a8Bo8RA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1356,
+        "candidatesTokenCount": 519,
+        "totalTokenCount": 1875,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1356
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "fw4Ja_PpAc-M0-kP65LQ8QM"
+    }
+  },
+  "latency_seconds": 4.557125875000111,
+  "finished_utc": "2026-11-27T05:00:51.014223+00:00",
+  "usage": {
+    "promptTokenCount": 1356,
+    "candidatesTokenCount": 519,
+    "totalTokenCount": 1875,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1356
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4470,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

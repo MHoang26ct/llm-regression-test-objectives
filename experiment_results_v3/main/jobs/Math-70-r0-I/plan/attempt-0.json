@@ -1,0 +1,62 @@
+{
+  "attempt": 239,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:39:28.888408+00:00",
+  "input_token_estimate": 789,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8245,
+  "request_sha256": "adb19db04c9146424fb399ca649eddfe5c2b7fea044680cbae552fb093d5d625",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify solving a simple linear function with a root in the interval\",\n      \"inputs\": \"f(x) = x - 1.0, min = 0.0, max = 2.0\",\n      \"oracle\": \"result is approximately 1.0\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify solving a quadratic function with a root in the interval\",\n      \"inputs\": \"f(x) = x^2 - 4.0, min = 0.0, max = 3.0\",\n      \"oracle\": \"result is approximately 2.0\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify behavior when the root is exactly at the midpoint\",\n      \"inputs\": \"f(x) = x - 1.0, min = 0.0, max = 2.0\",\n      \"oracle\": \"result is 1.0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify exception handling when the interval is invalid (min >= max)\",\n      \"inputs\": \"f(x) = x - 1.0, min = 2.0, max = 1.0\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify convergence within the absolute accuracy limit\",\n      \"inputs\": \"f(x) = x - 1.0, min = 0.9, max = 1.1, absoluteAccuracy = 1E-6\",\n      \"oracle\": \"result satisfies |result - 1.0| <= 1E-6\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify behavior when no bracket exists (f(min) * f(max) > 0)\",\n      \"inputs\": \"f(x) = x^2 + 1.0, min = 0.0, max = 1.0\",\n      \"oracle\": \"throws FunctionEvaluationException or unexpected behavior based on midpoint logic\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify MaxIterationsExceededException when iterations are insufficient\",\n      \"inputs\": \"f(x) = x - 1.0, min = 0.0, max = 1000.0, maximalIterationCount = 1\",\n      \"oracle\": \"throws MaxIterationsExceededException\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify solving with negative interval boundaries\",\n      \"inputs\": \"f(x) = x + 1.0, min = -2.0, max = 0.0\",\n      \"oracle\": \"result is approximately -1.0\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify solving a function where f(min) is positive and f(max) is negative\",\n      \"inputs\": \"f(x) = -x + 1.0, min = 0.0, max = 2.0\",\n      \"oracle\": \"result is approximately 1.0\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify behavior with a very small interval\",\n      \"inputs\": \"f(x) = x - 1.0, min = 0.999999, max = 1.000001\",\n      \"oracle\": \"result is approximately 1.0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3shIObTmAkjW1Z8mTw5pxZBVWusWiTzvG8fij439nhiIlx+jsmKbUZDu6nPprQRDIG/pcdmofx4cY1F2EkYWvAUg40rRPadTlFitU+RFZJovuQJxBBKewdpszCk7pYNdRkM04bDsi27dln1VPeGG6RqqDj5UA0XhTfRSq1dYkXa69bnTqWt+Ww3fNbP8FKNa1ftMrBCny8/S9NF/6dmt6kT3A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 789,
+        "candidatesTokenCount": 846,
+        "totalTokenCount": 1635,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 789
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "gQkJa46HC4_c2roP74jI4Q8"
+    }
+  },
+  "latency_seconds": 2.646615040999677,
+  "finished_utc": "2026-11-27T04:39:31.535487+00:00",
+  "usage": {
+    "promptTokenCount": 789,
+    "candidatesTokenCount": 846,
+    "totalTokenCount": 1635,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 789
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5865,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,63 @@
+Focal production class: org.apache.commons.math.analysis.solvers.BisectionSolver
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.analysis.solvers;
+import org.apache.commons.math.FunctionEvaluationException;
+import org.apache.commons.math.MaxIterationsExceededException;
+import org.apache.commons.math.analysis.UnivariateRealFunction;
+public class BisectionSolver extends UnivariateRealSolverImpl {
+    @Deprecated
+    public BisectionSolver(UnivariateRealFunction f) {
+        super(f, 100, 1E-6);
+    }
+    public BisectionSolver() {
+        super(100, 1E-6);
+    }
+    @Deprecated
+    public double solve(double min, double max, double initial)
+        throws MaxIterationsExceededException, FunctionEvaluationException {
+        return solve(f, min, max);
+    }
+    @Deprecated
+    public double solve(double min, double max)
+        throws MaxIterationsExceededException, FunctionEvaluationException {
+        return solve(f, min, max);
+    }
+    public double solve(final UnivariateRealFunction f, double min, double max, double initial)
+        throws MaxIterationsExceededException, FunctionEvaluationException {
+        return solve(f, min, max);
+    }
+    public double solve(final UnivariateRealFunction f, double min, double max)
+        throws MaxIterationsExceededException, FunctionEvaluationException {
+        clearResult();
+        verifyInterval(min,max);
+        double m;
+        double fm;
+        double fmin;
+        int i = 0;
+        while (i < maximalIterationCount) {
+            m = UnivariateRealSolverUtils.midpoint(min, max);
+           fmin = f.value(min);
+           fm = f.value(m);
+            if (fm * fmin > 0.0) {
+                min = m;
+            } else {
+                max = m;
+            }
+            if (Math.abs(max - min) <= absoluteAccuracy) {
+                m = UnivariateRealSolverUtils.midpoint(min, max);
+                setResult(m, i);
+                return m;
+            }
+            ++i;
+        }
+        throw new MaxIterationsExceededException(maximalIterationCount);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.analysis.solvers; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify solving a simple linear function with a root in the interval", "inputs": "f(x) = x - 1.0, min = 0.0, max = 2.0", "oracle": "result is approximately 1.0"}, {"id": "R2", "goal": "Verify solving a quadratic function with a root in the interval", "inputs": "f(x) = x^2 - 4.0, min = 0.0, max = 3.0", "oracle": "result is approximately 2.0"}, {"id": "R3", "goal": "Verify behavior when the root is exactly at the midpoint", "inputs": "f(x) = x - 1.0, min = 0.0, max = 2.0", "oracle": "result is 1.0"}, {"id": "R4", "goal": "Verify exception handling when the interval is invalid (min >= max)", "inputs": "f(x) = x - 1.0, min = 2.0, max = 1.0", "oracle": "throws IllegalArgumentException"}, {"id": "R5", "goal": "Verify convergence within the absolute accuracy limit", "inputs": "f(x) = x - 1.0, min = 0.9, max = 1.1, absoluteAccuracy = 1E-6", "oracle": "result satisfies |result - 1.0| <= 1E-6"}, {"id": "R6", "goal": "Verify behavior when no bracket exists (f(min) * f(max) > 0)", "inputs": "f(x) = x^2 + 1.0, min = 0.0, max = 1.0", "oracle": "throws FunctionEvaluationException or unexpected behavior based on midpoint logic"}, {"id": "R7", "goal": "Verify MaxIterationsExceededException when iterations are insufficient", "inputs": "f(x) = x - 1.0, min = 0.0, max = 1000.0, maximalIterationCount = 1", "oracle": "throws MaxIterationsExceededException"}, {"id": "R8", "goal": "Verify solving with negative interval boundaries", "inputs": "f(x) = x + 1.0, min = -2.0, max = 0.0", "oracle": "result is approximately -1.0"}, {"id": "R9", "goal": "Verify solving a function where f(min) is positive and f(max) is negative", "inputs": "f(x) = -x + 1.0, min = 0.0, max = 2.0", "oracle": "result is approximately 1.0"}, {"id": "R10", "goal": "Verify behavior with a very small interval", "inputs": "f(x) = x - 1.0, min = 0.999999, max = 1.000001", "oracle": "result is approximately 1.0"}]}

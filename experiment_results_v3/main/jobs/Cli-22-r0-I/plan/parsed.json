@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test flattening of long options with equals sign",
+      "inputs": "Options options = new Options().addOption(\"f\", \"file\", true, \"file\"); String[] args = {\"--file=test.txt\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"--file\", \"test.txt\"}"
+    },
+    {
+      "id": "R2",
+      "goal": "Test short option bursting",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"a\").addOption(\"b\", false, \"b\"); String[] args = {\"-ab\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"-a\", \"-b\"}"
+    },
+    {
+      "id": "R3",
+      "goal": "Test stopAtNonOption behavior with non-option argument",
+      "inputs": "Options options = new Options(); String[] args = {\"arg1\", \"arg2\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result should be {\"--\", \"arg1\", \"arg2\"}"
+    },
+    {
+      "id": "R4",
+      "goal": "Test single dash as argument",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"-\"}"
+    },
+    {
+      "id": "R5",
+      "goal": "Test short option with argument inside burst",
+      "inputs": "Options options = new Options().addOption(\"f\", \"file\", true, \"file\"); String[] args = {\"-fvalue\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"-f\", \"value\"}"
+    },
+    {
+      "id": "R6",
+      "goal": "Test stopAtNonOption with long option without argument",
+      "inputs": "Options options = new Options().addOption(\"v\", \"verbose\", false, \"verbose\"); String[] args = {\"--verbose\", \"non-opt\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result should be {\"--verbose\", \"--\", \"non-opt\"}"
+    },
+    {
+      "id": "R7",
+      "goal": "Test unknown short option in burst mode without stopAtNonOption",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"a\"); String[] args = {\"-ax\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"-a\", \"-ax\"}"
+    },
+    {
+      "id": "R8",
+      "goal": "Test unknown short option in burst mode with stopAtNonOption",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"a\"); String[] args = {\"-ax\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, true);",
+      "oracle": "result should be {\"-a\", \"--\", \"x\"}"
+    },
+    {
+      "id": "R9",
+      "goal": "Test empty arguments array",
+      "inputs": "Options options = new Options(); String[] args = {}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be empty array"
+    },
+    {
+      "id": "R10",
+      "goal": "Test long option without equals sign",
+      "inputs": "Options options = new Options().addOption(\"v\", \"version\", false, \"version\"); String[] args = {\"--version\"}; PosixParser parser = new PosixParser(); String[] result = parser.flatten(options, args, false);",
+      "oracle": "result should be {\"--version\"}"
+    }
+  ]
+}

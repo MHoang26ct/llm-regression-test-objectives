@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test default width property accessibility",
+      "inputs": "HelpFormatter instance, getWidth()",
+      "oracle": "Return 74"
+    },
+    {
+      "id": "R2",
+      "goal": "Test setWidth modification",
+      "inputs": "HelpFormatter instance, setWidth(80), getWidth()",
+      "oracle": "Return 80"
+    },
+    {
+      "id": "R3",
+      "goal": "Test rtrim with whitespace string",
+      "inputs": "HelpFormatter instance, rtrim('  test  ')",
+      "oracle": "Return '  test'"
+    },
+    {
+      "id": "R4",
+      "goal": "Test rtrim with null string",
+      "inputs": "HelpFormatter instance, rtrim(null)",
+      "oracle": "Return null"
+    },
+    {
+      "id": "R5",
+      "goal": "Test createPadding with zero length",
+      "inputs": "HelpFormatter instance, createPadding(0)",
+      "oracle": "Return ''"
+    },
+    {
+      "id": "R6",
+      "goal": "Test createPadding with positive length",
+      "inputs": "HelpFormatter instance, createPadding(3)",
+      "oracle": "Return '   '"
+    },
+    {
+      "id": "R7",
+      "goal": "Test findWrapPos when no wrapping is needed",
+      "inputs": "HelpFormatter instance, findWrapPos('short text', 20, 0)",
+      "oracle": "Return -1"
+    },
+    {
+      "id": "R8",
+      "goal": "Test findWrapPos with exact width break",
+      "inputs": "HelpFormatter instance, findWrapPos('long text', 4, 0)",
+      "oracle": "Return 4"
+    },
+    {
+      "id": "R9",
+      "goal": "Test printHelp throws exception for null syntax",
+      "inputs": "HelpFormatter instance, printHelp(null, new Options())",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R10",
+      "goal": "Test setArgName and getArgName persistence",
+      "inputs": "HelpFormatter instance, setArgName('myArg'), getArgName()",
+      "oracle": "Return 'myArg'"
+    },
+    {
+      "id": "R11",
+      "goal": "Test setLeftPadding modification",
+      "inputs": "HelpFormatter instance, setLeftPadding(5), getLeftPadding()",
+      "oracle": "Return 5"
+    },
+    {
+      "id": "R12",
+      "goal": "Test setDescPadding modification",
+      "inputs": "HelpFormatter instance, setDescPadding(10), getDescPadding()",
+      "oracle": "Return 10"
+    }
+  ]
+}

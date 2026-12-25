@@ -1,0 +1,57 @@
+{
+  "case": "Lang-22",
+  "project": "Lang",
+  "bug_id": "22",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3e78129a45ad8f6bca9b2c7c56b31b8466c384c3dd8274e6eec730c83c08cf65",
+  "revision_buggy": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+  "revision_fixed": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+  "modified_classes": [
+    "org.apache.commons.lang3.math.Fraction"
+  ],
+  "started_utc": "2026-11-27T03:38:45.012280+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.math.Fraction",
+  "source_relative": "src/main/java/org/apache/commons/lang3/math/Fraction.java",
+  "context_chars": 34605,
+  "source_sha256": "caa7144d63a9a23f10131b358cca61a83c699cc5bf16aaa89e45b1d5477481fd",
+  "package": "org.apache.commons.lang3.math",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int\norg.apache.commons.lang3.math.FractionTest::testReduce",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.lang3.math.FractionTest::testReduce",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int\norg.apache.commons.lang3.math.FractionTest::testReduce",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.math.FractionTest::testReducedFactory_int_int",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.lang3.math.FractionTest::testReduce",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-22b"
+  },
+  "finished_utc": "2026-11-27T03:39:03.522630+00:00"
+}

@@ -1,0 +1,137 @@
+{
+  "call": 164,
+  "job_id": "job-000126",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R11_EcommerceCheckout: Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-20T03:45:56.996830+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R11_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Quantity boundary check - lower bound\\\",\\n      \\\"expected_outcome\\\": \\\"Valid\\\",\\n      \\\"evidence\\\": \\\"quantity must be between 1 and 50 inclusive\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_BVA_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Quantity boundary check - upper bound\\\",\\n      \\\"expected_outcome\\\": \\\"Valid\\\",\\n      \\\"evidence\\\": \\\"quantity must be between 1 and 50 inclusive\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_EP_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Quantity exceeds stock\\\",\\n      \\\"expected_outcome\\\": \\\"OUT_OF_STOCK\\\",\\n      \\\"evidence\\\": \\\"If quantity \\u003e stock -\\u003e OUT_OF_STOCK\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_DTT_01\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Discount calculation for VIP member\\\",\\n      \\\"expected_outcome\\\": \\\"Subtotal includes 15% discount\\\",\\n      \\\"evidence\\\": \\\"VIP gets +15%\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_DTT_02\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Discount calculation for coupon DISCOUNT10\\\",\\n      \\\"expected_outcome\\\": \\\"Subtotal includes 10% discount\\\",\\n      \\\"evidence\\\": \\\"coupon 'DISCOUNT10' gets +10%\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_DTT_03\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Discount calculation for subtotal threshold\\\",\\n      \\\"expected_outcome\\\": \\\"Subtotal includes 5% discount\\\",\\n      \\\"evidence\\\": \\\"subtotal \\u003e= $100 gets +5%\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_STT_01\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"State transition on successful payment\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to COMPLETED\\\",\\n      \\\"evidence\\\": \\\"if paymentSuccess is true -\\u003e stock deducted, transitions to COMPLETED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R11_STT_02\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"State transition on failed payment\\\",\\n      \\\"expected_outcome\\\": \\\"State transitions to ABANDONED\\\",\\n      \\\"evidence\\\": \\\"if paymentSuccess is false -\\u003e transitions to ABANDONED\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRMr+HevNLPI8Nh4sq/UloVabRDjxFkD/Uqarobsh8nOtqzFC2sbdN4d0M6ePUCmkLRtSOe6LfJSpkd+WsP61rN8MpJLAZ+1PaQwT9vXd+kRADdHIGpUN9uUm/6K8qLd6lNNktUTsMT49YwzW9a7pBTMaDoF/bKx/MopEIGmmRKAdDkOvkhTV+U=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 415,\n    \"candidatesTokenCount\": 618,\n    \"totalTokenCount\": 1033,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 415\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"dcL_atTvIYOh1e8P0qrG4Qg\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 6.320851207999965,
+  "usage": {
+    "promptTokenCount": 415,
+    "candidatesTokenCount": 618,
+    "totalTokenCount": 1033,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 415
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R11_BVA_01",
+        "technique": "BVA",
+        "description": "Quantity boundary check - lower bound",
+        "expected_outcome": "Valid",
+        "evidence": "quantity must be between 1 and 50 inclusive"
+      },
+      {
+        "id": "R11_BVA_02",
+        "technique": "BVA",
+        "description": "Quantity boundary check - upper bound",
+        "expected_outcome": "Valid",
+        "evidence": "quantity must be between 1 and 50 inclusive"
+      },
+      {
+        "id": "R11_EP_01",
+        "technique": "EP",
+        "description": "Quantity exceeds stock",
+        "expected_outcome": "OUT_OF_STOCK",
+        "evidence": "If quantity > stock -> OUT_OF_STOCK"
+      },
+      {
+        "id": "R11_DTT_01",
+        "technique": "DTT",
+        "description": "Discount calculation for VIP member",
+        "expected_outcome": "Subtotal includes 15% discount",
+        "evidence": "VIP gets +15%"
+      },
+      {
+        "id": "R11_DTT_02",
+        "technique": "DTT",
+        "description": "Discount calculation for coupon DISCOUNT10",
+        "expected_outcome": "Subtotal includes 10% discount",
+        "evidence": "coupon 'DISCOUNT10' gets +10%"
+      },
+      {
+        "id": "R11_DTT_03",
+        "technique": "DTT",
+        "description": "Discount calculation for subtotal threshold",
+        "expected_outcome": "Subtotal includes 5% discount",
+        "evidence": "subtotal >= $100 gets +5%"
+      },
+      {
+        "id": "R11_STT_01",
+        "technique": "STT",
+        "description": "State transition on successful payment",
+        "expected_outcome": "State transitions to COMPLETED",
+        "evidence": "if paymentSuccess is true -> stock deducted, transitions to COMPLETED"
+      },
+      {
+        "id": "R11_STT_02",
+        "technique": "STT",
+        "description": "State transition on failed payment",
+        "expected_outcome": "State transitions to ABANDONED",
+        "evidence": "if paymentSuccess is false -> transitions to ABANDONED"
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

@@ -1,0 +1,131 @@
+{
+  "call": 4,
+  "job_id": "job-000004",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R05_DiscountShipping: E-commerce checkout calculates discount and shipping based on customer tier (GOLD, SILVER, BRONZE), orderAmount (>= 0), and couponCode. Rules: (1) GOLD tier and order >= $50 -> 20% discount and FREE shipping; (2) GOLD tier and order < $50 -> 15% discount and STANDARD shipping; (3) SILVER tier and order >= $75 -> 10% discount and FREE shipping; (4) SILVER tier and order < $75 with coupon 'SAVE5' -> 5% discount and STANDARD shipping; (5) BRONZE tier and order >= $100 -> 0% discount and FREE shipping; (6) All other cases -> 0% discount and STANDARD shipping.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. discountPercentage is percentage points (20, not 0.20). Recognized coupons are case-sensitive in this supported domain; avoid case variants of SAVE5.\nGenerate a comprehensive functional test suite. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"discountPercentage\": {\"enum\": [0, 5, 10, 15, 20], \"type\": \"number\"}, \"shippingType\": {\"enum\": [\"FREE\", \"STANDARD\"], \"type\": \"string\"}}, \"required\": [\"discountPercentage\", \"shippingType\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"couponCode\": {\"type\": [\"string\", \"null\"]}, \"orderAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"tier\": {\"enum\": [\"GOLD\", \"SILVER\", \"BRONZE\"], \"type\": \"string\"}}, \"required\": [\"tier\", \"orderAmount\", \"couponCode\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R05_DiscountShipping\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R05_DiscountShipping",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "tier": {
+                  "enum": [
+                    "GOLD",
+                    "SILVER",
+                    "BRONZE"
+                  ],
+                  "type": "string"
+                },
+                "orderAmount": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "couponCode": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "tier",
+                "orderAmount",
+                "couponCode"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "discountPercentage": {
+                  "enum": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ],
+                  "type": "number"
+                },
+                "shippingType": {
+                  "enum": [
+                    "FREE",
+                    "STANDARD"
+                  ],
+                  "type": "string"
+                }
+              },
+              "required": [
+                "discountPercentage",
+                "shippingType"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-19T17:13:32.874893+00:00",
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 2.221605709000002,
+  "will_retry": true,
+  "retry_delay_seconds": 1
+}

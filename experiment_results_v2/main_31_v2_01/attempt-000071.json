@@ -1,0 +1,133 @@
+{
+  "call": 71,
+  "job_id": "job-000049",
+  "stage": "tests",
+  "retry": 1,
+  "prompt": "Requirement R09_SubscriptionLifecycle: Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R09_01\", \"technique\": \"STT\", \"description\": \"Transition from TRIAL to ACTIVE upon UPGRADE\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"TRIAL + UPGRADE -> ACTIVE\"}, {\"id\": \"R09_02\", \"technique\": \"STT\", \"description\": \"Transition from TRIAL to EXPIRED upon CYCLE_END\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"TRIAL + CYCLE_END -> EXPIRED\"}, {\"id\": \"R09_03\", \"technique\": \"STT\", \"description\": \"Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS\", \"expected_outcome\": \"PAST_DUE\", \"evidence\": \"ACTIVE + PAYMENT_FAILS -> PAST_DUE\"}, {\"id\": \"R09_04\", \"technique\": \"STT\", \"description\": \"Transition from ACTIVE to CANCELED upon USER_CANCEL\", \"expected_outcome\": \"CANCELED\", \"evidence\": \"ACTIVE + USER_CANCEL -> CANCELED\"}, {\"id\": \"R09_05\", \"technique\": \"STT\", \"description\": \"Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"PAST_DUE + PAYMENT_RECOVERS -> ACTIVE\"}, {\"id\": \"R09_06\", \"technique\": \"STT\", \"description\": \"Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"PAST_DUE + GRACE_EXCEEDED -> EXPIRED\"}, {\"id\": \"R09_07\", \"technique\": \"STT\", \"description\": \"Transition from CANCELED to ACTIVE upon REACTIVATE\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"CANCELED + REACTIVATE -> ACTIVE\"}, {\"id\": \"R09_08\", \"technique\": \"STT\", \"description\": \"Transition from CANCELED to EXPIRED upon CYCLE_END\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"CANCELED + CYCLE_END -> EXPIRED\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"TRIAL\", \"ACTIVE\", \"PAST_DUE\", \"CANCELED\", \"EXPIRED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"UPGRADE\", \"PAYMENT_FAILS\", \"PAYMENT_RECOVERS\", \"USER_CANCEL\", \"REACTIVATE\", \"GRACE_EXCEEDED\", \"CYCLE_END\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R09_SubscriptionLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R09_SubscriptionLifecycle",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "UPGRADE",
+                      "PAYMENT_FAILS",
+                      "PAYMENT_RECOVERS",
+                      "USER_CANCEL",
+                      "REACTIVATE",
+                      "GRACE_EXCEEDED",
+                      "CYCLE_END"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "TRIAL",
+                      "ACTIVE",
+                      "PAST_DUE",
+                      "CANCELED",
+                      "EXPIRED"
+                    ],
+                    "type": "string"
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-20T03:36:34.389484+00:00",
+  "response": {
+    "http_status": 429,
+    "body": "{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 15, model: gemini-3.1-flash-lite, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 25.228354279s.\",\n    \"status\": \"RESOURCE_EXHAUSTED\",\n    \"details\": [\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.Help\",\n        \"links\": [\n          {\n            \"description\": \"Learn more about Gemini API quotas\",\n            \"url\": \"https://aistudio.google.com/docs/rate-limits\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.QuotaFailure\",\n        \"violations\": [\n          {\n            \"description\": \"Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\n            \"quotaMetric\": \"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\n            \"quotaId\": \"GenerateRequestsPerMinutePerProjectPerModel-FreeTier\",\n            \"quotaDimensions\": {\n              \"model\": \"gemini-3.1-flash-lite\",\n              \"location\": \"global\"\n            },\n            \"quotaValue\": \"15\"\n          }\n        ]\n      },\n      {\n        \"@type\": \"type.googleapis.com/google.rpc.RetryInfo\",\n        \"retryDelay\": \"25s\"\n      }\n    ]\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 0.6248740420000161,
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

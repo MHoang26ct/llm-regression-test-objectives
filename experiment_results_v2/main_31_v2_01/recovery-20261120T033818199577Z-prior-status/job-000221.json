@@ -1,0 +1,8 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 4,
+  "condition": "B0",
+  "job_id": "job-000221",
+  "quality": null,
+  "status": "service_circuit_open"
+}

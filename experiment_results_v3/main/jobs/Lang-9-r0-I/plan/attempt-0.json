@@ -1,0 +1,62 @@
+{
+  "attempt": 66,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:06:10.293190+00:00",
+  "input_token_estimate": 5385,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 12841,
+  "request_sha256": "98126749f2baf60c2ee5391689f24fb67d8086e3b4ae99960a846b682721c7e6",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test basic date parsing with standard format\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"2023-10-27\\\"\",\n      \"oracle\": \"Verify the returned Date object represents Oct 27, 2023\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test parsing with abbreviated year (two-digit year)\",\n      \"inputs\": \"pattern: \\\"yy\\\", input: \\\"23\\\"\",\n      \"oracle\": \"Verify it parses to a year within a reasonable window (e.g., 2023)\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test month parsing with full text names\",\n      \"inputs\": \"pattern: \\\"MMMM\\\", input: \\\"January\\\", locale: Locale.US\",\n      \"oracle\": \"Verify it parses to Month 0 (January)\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test parsing of AM/PM field\",\n      \"inputs\": \"pattern: \\\"a\\\", input: \\\"PM\\\", locale: Locale.US\",\n      \"oracle\": \"Verify it sets the calendar field to Calendar.PM\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test parsing with invalid pattern format\",\n      \"inputs\": \"pattern: \\\"invalid_pattern_xyz\\\"\",\n      \"oracle\": \"Expect IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test parsing with unparseable date string\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"2023/10/27\\\"\",\n      \"oracle\": \"Expect ParseException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test parsing with time zone offset\",\n      \"inputs\": \"pattern: \\\"Z\\\", input: \\\"+0500\\\"\",\n      \"oracle\": \"Verify the calendar timezone is correctly set to GMT+05:00\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test equality of two FastDateParser instances\",\n      \"inputs\": \"p1: new FastDateParser(\\\"yyyy\\\", TZ, LOCALE), p2: new FastDateParser(\\\"yyyy\\\", TZ, LOCALE)\",\n      \"oracle\": \"p1.equals(p2) should return true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test parsing of day of week using short names\",\n      \"inputs\": \"pattern: \\\"E\\\", input: \\\"Mon\\\", locale: Locale.US\",\n      \"oracle\": \"Verify it parses to Calendar.MONDAY\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test parsing of month using numeric format\",\n      \"inputs\": \"pattern: \\\"MM\\\", input: \\\"12\\\"\",\n      \"oracle\": \"Verify it parses to Calendar.DECEMBER\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test parsing with literal characters in pattern\",\n      \"inputs\": \"pattern: \\\"'Date:' yyyy-MM-dd\\\", input: \\\"Date: 2023-01-01\\\"\",\n      \"oracle\": \"Verify it correctly skips 'Date:' and parses the date\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test hashCode consistency\",\n      \"inputs\": \"p1 = new FastDateParser(\\\"yyyy\\\", TZ, LOCALE), p2 = new FastDateParser(\\\"yyyy\\\", TZ, LOCALE)\",\n      \"oracle\": \"p1.hashCode() should equal p2.hashCode()\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROVmX+om+T5FwLczaZuRSM481C4fNfueZcQQPKjKfJMPFsMpKR6zXzYWuzfgu514bTwYlyDfVwS/3+JCbGRSB+NO2v/UDutV/E8y9IED84aV8oyKqw3galEI/VCo2FNPz0n7kU2I5M9yJp0MO5NY1iXtkX6egkCWSwK7zlErYunZvUfRgt080xn4Oh93NlK8hqr+5AHbBYEGs3Z1DklZgG4EA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5385,
+        "candidatesTokenCount": 880,
+        "totalTokenCount": 6265,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5385
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "swEJa_riMpDh0-kP6_m5mA0"
+    }
+  },
+  "latency_seconds": 5.180598000000032,
+  "finished_utc": "2026-11-27T04:06:15.475815+00:00",
+  "usage": {
+    "promptTokenCount": 5385,
+    "candidatesTokenCount": 880,
+    "totalTokenCount": 6265,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5385
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10665,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

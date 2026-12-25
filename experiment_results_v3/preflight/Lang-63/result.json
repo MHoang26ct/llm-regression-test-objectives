@@ -1,0 +1,49 @@
+{
+  "case": "Lang-63",
+  "project": "Lang",
+  "bug_id": "63",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "b0ee65e42841c701aa07941e14b39bfc2ed568480e608a0badba594ead6d7f49",
+  "revision_buggy": "e91541fcbd89dc0567281127c950a8d9ead7189b",
+  "revision_fixed": "1d5c03fac601d6ce291c3fe3e5e51a11881e2fc0",
+  "modified_classes": [
+    "org.apache.commons.lang.time.DurationFormatUtils"
+  ],
+  "started_utc": "2026-11-27T03:45:07.325606+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.time.DurationFormatUtils",
+  "source_relative": "src/java/org/apache/commons/lang/time/DurationFormatUtils.java",
+  "context_chars": 22903,
+  "source_sha256": "9fcc2d57e4c5470fdc7894b3a7eab6bd0387b9d67647efd8b7a57ebd7fb179f2",
+  "package": "org.apache.commons.lang.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DurationFormatUtilsTest::testJiraLang281",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-63b"
+  },
+  "finished_utc": "2026-11-27T03:45:27.951761+00:00"
+}

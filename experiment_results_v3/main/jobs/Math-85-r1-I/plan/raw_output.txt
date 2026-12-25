@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify bracket throws exception when function is null",
+      "inputs": "function=null, initial=0.0, lowerBound=-1.0, upperBound=1.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify bracket throws exception for invalid iterations",
+      "inputs": "function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify bracket throws exception for invalid bounds",
+      "inputs": "function=x->x, initial=0.5, lowerBound=1.0, upperBound=0.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify bracket finds valid bounds for a linear function",
+      "inputs": "function=x->x, initial=0.0, lowerBound=-2.0, upperBound=2.0",
+      "oracle": "return array where f(a)*f(b) <= 0.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify bracket throws convergence exception when no root bracketed",
+      "inputs": "function=x->x*x+1, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=1",
+      "oracle": "ConvergenceException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify midpoint calculation",
+      "inputs": "a=1.0, b=3.0",
+      "oracle": "2.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify midpoint with negative values",
+      "inputs": "a=-2.0, b=0.0",
+      "oracle": "-1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify solve throws exception for null function",
+      "inputs": "f=null, x0=0.0, x1=1.0",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify bracket respects iteration limit",
+      "inputs": "function=x->x*x+1, initial=0.0, lowerBound=-5.0, upperBound=5.0, maxIterations=2",
+      "oracle": "ConvergenceException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify bracket returns input bounds when root is at initial",
+      "inputs": "function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0",
+      "oracle": "array containing -1.0 and 1.0 (or smaller interval containing 0)"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify bracket handles boundary condition where initial is at lower bound",
+      "inputs": "function=x->x-0.5, initial=-1.0, lowerBound=-1.0, upperBound=1.0",
+      "oracle": "array with a=-1.0 and b=0.0 (since f(-1)=-1.5, f(0)=-0.5, f(1)=0.5)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify bracket handles boundary condition where initial is at upper bound",
+      "inputs": "function=x->x+0.5, initial=1.0, lowerBound=-1.0, upperBound=1.0",
+      "oracle": "array with a=0.0 and b=1.0"
+    }
+  ]
+}

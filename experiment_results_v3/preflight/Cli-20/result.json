@@ -1,0 +1,49 @@
+{
+  "case": "Cli-20",
+  "project": "Cli",
+  "bug_id": "20",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "0bf1484c78a5639930f93986c2cc0b85e75e5504e56a73575dab42dc8780f71c",
+  "revision_buggy": "b1331806960001da95424315b6103d755107b519",
+  "revision_fixed": "99aa05af2bfef3980ad8f94230cd077e8d30c5ea",
+  "modified_classes": [
+    "org.apache.commons.cli.PosixParser"
+  ],
+  "started_utc": "2026-11-27T03:35:46.720960+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.PosixParser",
+  "source_relative": "src/java/org/apache/commons/cli/PosixParser.java",
+  "context_chars": 9566,
+  "source_sha256": "762ddab06bf5c376cb8947ed015719fd4486570bcd62507c0d69cd20aa7f93dc",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop3",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PosixParserTest::testStop3",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.PosixParserTest::testStop3",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PosixParserTest::testStop3",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-20b"
+  },
+  "finished_utc": "2026-11-27T03:36:02.105718+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 83,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:12:18.507547+00:00",
+  "input_token_estimate": 2262,
+  "max_output_tokens": 8347,
+  "reserved_cost_units": 52600,
+  "request_sha256": "5e4808883ad73ee71db39d545712143df5aba88c9d8053eb96073ee53db8a644",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math3.geometry.euclidean.threed; import org.apache.commons.math3.exception.MathIllegalArgumentException; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { @Test public void testConstructionAndGetters() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Assert.assertEquals(1.0, line.getDirection().getX(), 1e-10); Assert.assertEquals(0.0, line.getOrigin().getX(), 1e-10); } @Test public void testPointAtAndAbscissa() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Vector3D p = line.pointAt(5.0); Assert.assertEquals(5.0, p.getX(), 1e-10); Assert.assertEquals(5.0, line.getAbscissa(p), 1e-10); } @Test public void testRevert() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Assert.assertEquals(-1.0, line.revert().getDirection().getX(), 1e-10); } @Test public void testDistancePointToLine() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Assert.assertEquals(1.0, line.distance(new Vector3D(0, 1, 0)), 1e-10); } @Test public void testContainsTrue() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Assert.assertTrue(line.contains(new Vector3D(0.5, 0, 0))); } @Test public void testContainsFalse() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Assert.assertFalse(line.contains(new Vector3D(0, 0, 1))); } @Test public void testDistanceParallelLines() { Line line1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line line2 = new Line(new Vector3D(0, 1, 0), new Vector3D(1, 1, 0)); Assert.assertEquals(1.0, line1.distance(line2), 1e-10); } @Test public void testIntersection() { Line line1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line line2 = new Line(new Vector3D(0, 0, 0), new Vector3D(0, 1, 0)); Vector3D inter = line1.intersection(line2); Assert.assertNotNull(inter); Assert.assertEquals(0.0, inter.getNorm(), 1e-10); } @Test public void testIntersectionSkewLines() { Line line1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line line2 = new Line(new Vector3D(0, 1, 0), new Vector3D(0, 1, 1)); Assert.assertNull(line1.intersection(line2)); } @Test public void testSimilarityIdenticalLines() { Line line1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line line2 = new Line(new Vector3D(0, 0, 0), new Vector3D(2, 0, 0)); Assert.assertTrue(line1.isSimilarTo(line2)); } @Test public void testSimilarityParallelDistinctLines() { Line line1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line line2 = new Line(new Vector3D(0, 1, 0), new Vector3D(1, 1, 0)); Assert.assertFalse(line1.isSimilarTo(line2)); } @Test(expected = MathIllegalArgumentException.class) public void testZeroNormException() { new Line(new Vector3D(0, 0, 0), new Vector3D(0, 0, 0)); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMj+ALAJar5t8H3S0W/AwCjISWruV7gva8jWPOuUQ+GvmqRms1TiRQHZpf+uto2Bjo4GFi+Mq0QsMXRi0QkQtilVShnTeEbmP55Lcl5Rt3oi3zIZXZN/vLZv2L5x7O/fTum3LRtEf+KTQ/6Hh3eDIp4ZtOcmJgCTKRhtzIlqQi6IiRJGdrWajurirsXYte57Gb9KeiLsAnLUhcJWGN6IvB64g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2262,
+        "candidatesTokenCount": 1068,
+        "totalTokenCount": 3330,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2262
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "IwMJa49Ai53T6Q_E_96ADw"
+    }
+  },
+  "latency_seconds": 9.53644625000004,
+  "finished_utc": "2026-11-27T04:12:28.046633+00:00",
+  "usage": {
+    "promptTokenCount": 2262,
+    "candidatesTokenCount": 1068,
+    "totalTokenCount": 3330,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8670,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

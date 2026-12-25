@@ -1,0 +1,62 @@
+{
+  "attempt": 9,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:38:52.264351+00:00",
+  "input_token_estimate": 3645,
+  "max_output_tokens": 8042,
+  "reserved_cost_units": 52153,
+  "request_sha256": "fef87f5ad4ef7837839de31c37fdfa9379b7040d7f20bddb94f4d6a2ccfa6f9d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.util.List; import java.util.Locale; public class GeneratedRegressionTest { @Test public void testToLocaleLanguageOnly() { Locale result = LocaleUtils.toLocale(\\\"en\\\"); Assert.assertEquals(\\\"en\\\", result.getLanguage()); Assert.assertEquals(\\\"\\\", result.getCountry()); } @Test public void testToLocaleLanguageAndCountry() { Locale result = LocaleUtils.toLocale(\\\"en_GB\\\"); Assert.assertEquals(\\\"en\\\", result.getLanguage()); Assert.assertEquals(\\\"GB\\\", result.getCountry()); } @Test public void testToLocaleFull() { Locale result = LocaleUtils.toLocale(\\\"en_GB_xxx\\\"); Assert.assertEquals(\\\"en\\\", result.getLanguage()); Assert.assertEquals(\\\"GB\\\", result.getCountry()); Assert.assertEquals(\\\"xxx\\\", result.getVariant()); } @Test(expected = IllegalArgumentException.class) public void testToLocaleInvalidTooShort() { LocaleUtils.toLocale(\\\"e\\\"); } @Test public void testLocaleLookupListStandard() { List result = LocaleUtils.localeLookupList(new Locale(\\\"fr\\\", \\\"CA\\\")); Assert.assertEquals(2, result.size()); Assert.assertEquals(new Locale(\\\"fr\\\", \\\"CA\\\"), result.get(0)); Assert.assertEquals(new Locale(\\\"fr\\\", \\\"\\\"), result.get(1)); } @Test public void testLocaleLookupListFullWithDefault() { List result = LocaleUtils.localeLookupList(new Locale(\\\"fr\\\", \\\"CA\\\", \\\"xxx\\\"), new Locale(\\\"en\\\")); Assert.assertEquals(4, result.size()); Assert.assertEquals(\\\"xxx\\\", ((Locale)result.get(0)).getVariant()); Assert.assertEquals(\\\"en\\\", ((Locale)result.get(3)).getLanguage()); } @Test public void testAvailableLocaleListNotEmpty() { List result = LocaleUtils.availableLocaleList(); Assert.assertTrue(result.size() > 0); } @Test public void testIsAvailableLocaleUS() { Assert.assertTrue(LocaleUtils.isAvailableLocale(Locale.US)); } @Test public void testLanguagesByCountryValid() { List result = LocaleUtils.languagesByCountry(\\\"US\\\"); Assert.assertTrue(result.size() > 0); Assert.assertEquals(\\\"US\\\", ((Locale)result.get(0)).getCountry()); } @Test public void testCountriesByLanguageValid() { List result = LocaleUtils.countriesByLanguage(\\\"en\\\"); Assert.assertTrue(result.size() > 0); Assert.assertEquals(\\\"en\\\", ((Locale)result.get(0)).getLanguage()); } @Test public void testToLocaleNull() { Assert.assertNull(LocaleUtils.toLocale(null)); } @Test public void testLanguagesByCountryNull() { List result = LocaleUtils.languagesByCountry(null); Assert.assertTrue(result.isEmpty()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPgtFNjGtGywNPkIvlfFbqzr03eMSAFFal9T0mtyZGTGO52PV5M5t90R4hk4rICDGHeogaS0mvsT85xB9dRIWC6lOe+rmcTDeUU+0XdIHd710sANmM93v+uqZ3AL6Nux4WJMVpZKAWcs3XygakJiAcgrEyb+MvXj1tIbWn0gg+9qbaKRsAJ7aRKn9X4Z/W5BWBQqRtNFwmOjZSUwrSngEycqw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3645,
+        "candidatesTokenCount": 649,
+        "totalTokenCount": 4294,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3645
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "TvsIa9i0AuT11e8Ps6ikkQM"
+    }
+  },
+  "latency_seconds": 3.5846071660000014,
+  "finished_utc": "2026-11-27T03:38:55.849983+00:00",
+  "usage": {
+    "promptTokenCount": 3645,
+    "candidatesTokenCount": 649,
+    "totalTokenCount": 4294,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3645
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7539,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

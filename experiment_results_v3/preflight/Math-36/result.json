@@ -1,0 +1,57 @@
+{
+  "case": "Math-36",
+  "project": "Math",
+  "bug_id": "36",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "1e2dc204f69e38835dff4801f74a6b5ed51938713b31ed96094631285acc8294",
+  "revision_buggy": "57a0248da2129e0a2244385a4574d7434682f3f0",
+  "revision_fixed": "8a83581eaf0fb46000ffe3093b8b4152dcc18b91",
+  "modified_classes": [
+    "org.apache.commons.math.fraction.BigFraction"
+  ],
+  "started_utc": "2026-11-27T03:40:32.345624+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.fraction.BigFraction",
+  "source_relative": "src/main/java/org/apache/commons/math/fraction/BigFraction.java",
+  "context_chars": 37445,
+  "source_sha256": "4be303646cbae50dc28a0cdcb86876697d4f34d7da05dd19c0ffd573518956ff",
+  "package": "org.apache.commons.math.fraction",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36f/target/classes",
+    "tests.trigger": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator\norg.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36b/target/classes",
+    "tests.trigger": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator\norg.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.fraction.BigFractionTest::testFloatValueForLargeNumeratorAndDenominator",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.math.fraction.BigFractionTest::testDoubleValueForLargeNumeratorAndDenominator",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-36b"
+  },
+  "finished_utc": "2026-11-27T03:41:05.585599+00:00"
+}

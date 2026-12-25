@@ -1,0 +1,13 @@
+{
+  "job_id": "Lang-62-r1-I",
+  "case": "Lang-62",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:44:20.285700+00:00",
+  "status": "ok",
+  "charged_units": 20954,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:44:30.889521+00:00",
+  "source_sha256": "18806e3dfc58c68aca1db668b5a7927353b2474197c6ba6376144c6a1a805b4e",
+  "evaluation_classification": "candidate_detection"
+}

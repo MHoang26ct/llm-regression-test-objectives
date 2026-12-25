@@ -1,0 +1,18 @@
+{
+  "case": "Cli-7",
+  "raw_sha256": "fb8c9df9066e4eb15abc5d162c01cdfe929ea2d3d7c223e5d41d8fe371cfe3e8",
+  "sanitized_sha256": "3e72c7453706c7a58110354b06cbe01fe7389b3a84ee2c47e3e952c1e6bdd4bb",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/cli2/builder/PatternBuilder.class": "2e3468a93baec401b0673c03890229977e6b05a9a7220e2239e26bc55e6c2fc7"
+    },
+    "sanitized": {
+      "org/apache/commons/cli2/builder/PatternBuilder.class": "2e3468a93baec401b0673c03890229977e6b05a9a7220e2239e26bc55e6c2fc7"
+    }
+  },
+  "identical_bytecode": true
+}

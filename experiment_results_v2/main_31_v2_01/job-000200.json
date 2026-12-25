@@ -1,0 +1,59 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 4,
+  "condition": "I",
+  "job_id": "job-000200",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R01_BVA_Page_Min",
+          "technique": "BVA",
+          "description": "Verify page parameter boundary at 0",
+          "expected_outcome": "Returns 200 with a page of pets",
+          "evidence": "page (minimum: 0, default: 0)"
+        },
+        {
+          "id": "R01_BVA_Page_Invalid",
+          "technique": "BVA",
+          "description": "Verify page parameter boundary below 0",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "If page < 0"
+        },
+        {
+          "id": "R01_BVA_Size_Min",
+          "technique": "BVA",
+          "description": "Verify size parameter boundary at 1",
+          "expected_outcome": "Returns 200 with a page of pets",
+          "evidence": "size (minimum: 1"
+        },
+        {
+          "id": "R01_BVA_Size_Below_Min",
+          "technique": "BVA",
+          "description": "Verify size parameter boundary below 1",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "size < 1"
+        },
+        {
+          "id": "R01_BVA_Size_Max",
+          "technique": "BVA",
+          "description": "Verify size parameter boundary at 100",
+          "expected_outcome": "Returns 200 with a page of pets",
+          "evidence": "maximum: 100"
+        },
+        {
+          "id": "R01_BVA_Size_Above_Max",
+          "technique": "BVA",
+          "description": "Verify size parameter boundary above 100",
+          "expected_outcome": "Return 400 Bad Request",
+          "evidence": "size > 100"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000253.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

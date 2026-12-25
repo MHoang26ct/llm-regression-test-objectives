@@ -1,0 +1,62 @@
+{
+  "attempt": 149,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:25:12.748070+00:00",
+  "input_token_estimate": 3832,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11288,
+  "request_sha256": "bacddae145c00d8547ad61d969e16f9ba47507e3b820866faadd59e9a3c7c191",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify basic duration formatting with H:mm:ss.SSS\",\n      \"inputs\": \"long durationMillis = 65000L; String format = \\\"H:mm:ss.SSS\\\";\",\n      \"oracle\": \"0:01:05.000\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify duration formatting with zero padding\",\n      \"inputs\": \"long durationMillis = 1000L; String format = \\\"ss\\\"; boolean padWithZeros = true;\",\n      \"oracle\": \"01\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify duration formatting without zero padding\",\n      \"inputs\": \"long durationMillis = 1000L; String format = \\\"s\\\"; boolean padWithZeros = false;\",\n      \"oracle\": \"1\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify ISO duration format\",\n      \"inputs\": \"long durationMillis = 1000L;\",\n      \"oracle\": \"P0Y0M0DT0H0M1.000S\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify formatDurationWords with suppression of leading zeros\",\n      \"inputs\": \"long durationMillis = 60000L; boolean suppressLeadingZeroElements = true; boolean suppressTrailingZeroElements = false;\",\n      \"oracle\": \"1 minute 0 seconds\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify formatDurationHMS helper method\",\n      \"inputs\": \"long durationMillis = 3661000L;\",\n      \"oracle\": \"1:01:01.000\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify period formatting for short duration (less than 28 days)\",\n      \"inputs\": \"long startMillis = 0L; long endMillis = 5000L; String format = \\\"s\\\";\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify handling of literal characters in format pattern\",\n      \"inputs\": \"long durationMillis = 1000L; String format = \\\"'seconds:'s\\\";\",\n      \"oracle\": \"seconds:1\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify formatDurationWords singular/plural handling\",\n      \"inputs\": \"long durationMillis = 61000L; boolean suppressLeadingZeroElements = false; boolean suppressTrailingZeroElements = false;\",\n      \"oracle\": \"0 days 0 hours 1 minute 1 second\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify formatDuration with days calculation\",\n      \"inputs\": \"long durationMillis = 86400000L; String format = \\\"d\\\";\",\n      \"oracle\": \"1\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify formatDuration with milliseconds handling when last segment is seconds\",\n      \"inputs\": \"long durationMillis = 1500L; String format = \\\"s.S\\\";\",\n      \"oracle\": \"1.5\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify formatDurationWords with suppression of trailing zeros\",\n      \"inputs\": \"long durationMillis = 86400000L; boolean suppressLeadingZeroElements = false; boolean suppressTrailingZeroElements = true;\",\n      \"oracle\": \"1 day\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMvRd0tkGBg5Rmt4OW5HNi27i8KYg+ScXKloULSjK6V59OqDoSikRtesa8J0ZS3ImQASiHiwOGR+JsGA41rukBMVIV3wFlUcljR5Zq+PKqMCy28WlhigyMLRebr4WLKRwagf4VlyiMdbXd78CeTRUf4TKH9YGc1JCTqudFNABaVbfl0yRPoLNrCSBnJiYUKMCjYIg7xgKXxndbd+GVNTB8YBg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3832,
+        "candidatesTokenCount": 875,
+        "totalTokenCount": 4707,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3832
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "KQYJa9r8EKOf0-kPg7uLyQg"
+    }
+  },
+  "latency_seconds": 3.4213790000001154,
+  "finished_utc": "2026-11-27T04:25:16.171428+00:00",
+  "usage": {
+    "promptTokenCount": 3832,
+    "candidatesTokenCount": 875,
+    "totalTokenCount": 4707,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3832
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9082,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

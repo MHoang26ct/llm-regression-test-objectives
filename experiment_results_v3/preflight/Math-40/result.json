@@ -1,0 +1,49 @@
+{
+  "case": "Math-40",
+  "project": "Math",
+  "bug_id": "40",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3f733c6ada76abf27113a3ac48e687f025a313425457ddac871f8083c4676841",
+  "revision_buggy": "b241c3962faa9b71726ce47d9315c2af0d5c8ad7",
+  "revision_fixed": "faa7785779c79578e38336853cb9de5abfae4813",
+  "modified_classes": [
+    "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver"
+  ],
+  "started_utc": "2026-11-27T03:46:04.050959+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolver",
+  "source_relative": "src/main/java/org/apache/commons/math/analysis/solvers/BracketingNthOrderBrentSolver.java",
+  "context_chars": 14511,
+  "source_sha256": "824a92b3640d849b49702e29c9e7e15f3b5d75898561c16c58c15a484d7c7221",
+  "package": "org.apache.commons.math.analysis.solvers",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f/target/classes",
+    "tests.trigger": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b/target/classes",
+    "tests.trigger": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b"
+  },
+  "finished_utc": "2026-11-27T03:46:30.814985+00:00"
+}

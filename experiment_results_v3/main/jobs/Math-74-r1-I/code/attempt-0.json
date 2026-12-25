@@ -1,0 +1,62 @@
+{
+  "attempt": 377,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:08:14.813459+00:00",
+  "input_token_estimate": 2993,
+  "max_output_tokens": 8399,
+  "reserved_cost_units": 53643,
+  "request_sha256": "6d8e08c62a9a0211b70a28fc891440a587a0b7674a67cbc0b86ab7b4a57a053e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.ode.nonstiff; import org.apache.commons.math.ode.FirstOrderDifferentialEquations; import org.apache.commons.math.ode.IntegratorException; import org.apache.commons.math.ode.sampling.StepHandler; import org.apache.commons.math.ode.sampling.StepInterpolator; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { private static class MockIntegrator extends EmbeddedRungeKuttaIntegrator { public MockIntegrator() { super(\\\"Mock\\\", true, new double[0], new double[0][0], new double[0], new DormandPrince54StepInterpolator(), 0.1, 10.0, 1.0e-10, 1.0e-10); } @Override public int getOrder() { return 5; } @Override protected double estimateError(double[][] yDotK, double[] y0, double[] y1, double h) { return 0.0; } } private static class MockODE implements FirstOrderDifferentialEquations { public int getDimension() { return 1; } public void computeDerivatives(double t, double[] y, double[] yDot) { yDot[0] = 1.0; } } @Test public void testSafety() { MockIntegrator integrator = new MockIntegrator(); integrator.setSafety(0.85); Assert.assertEquals(0.85, integrator.getSafety(), 1e-15); } @Test public void testMinReduction() { MockIntegrator integrator = new MockIntegrator(); integrator.setMinReduction(0.3); Assert.assertEquals(0.3, integrator.getMinReduction(), 1e-15); } @Test public void testMaxGrowth() { MockIntegrator integrator = new MockIntegrator(); integrator.setMaxGrowth(5.0); Assert.assertEquals(5.0, integrator.getMaxGrowth(), 1e-15); } @Test(expected = Exception.class) public void testDimensionMismatch() throws Exception { MockIntegrator integrator = new MockIntegrator(); integrator.integrate(new MockODE(), 0.0, new double[2], 1.0, new double[2]); } @Test public void testIntegrationReturnTime() throws Exception { MockIntegrator integrator = new MockIntegrator(); double t0 = 0.0; double t = 1.0; double[] y = new double[1]; double stopTime = integrator.integrate(new MockODE(), t0, new double[]{0.0}, t, y); Assert.assertEquals(t, stopTime, 1e-10); } @Test public void testStepHandlerReset() throws Exception { MockIntegrator integrator = new MockIntegrator(); final boolean[] resetCalled = {false}; integrator.addStepHandler(new StepHandler() { public void reset() { resetCalled[0] = true; } public void handleStep(StepInterpolator interpolator, boolean isLast) {} public boolean requiresDenseOutput() { return false; } }); integrator.integrate(new MockODE(), 0.0, new double[]{0.0}, 0.1, new double[1]); Assert.assertTrue(resetCalled[0]); } @Test(expected = NullPointerException.class) public void testSanityChecksNullEquations() throws Exception { MockIntegrator integrator = new MockIntegrator(); integrator.integrate(null, 0.0, new double[1], 1.0, new double[1]); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3u4ufbMLEVPnRCYi61sQb2TltSf3xmKmv4DhfuIlCqT7XDlibtj0rH2Fn3czfAOYWWM33BEe+tNjZxCEkLqv9NHSEZnXE7Cvq/F9jzjiQWzxw4HT2Il71Iwv9DaagRpbjwtz2omhfdtoXU2kCXnGeTCyQLN0HO7vwrtavGpJ70R7iTvXBmlNNPCtwqibnw0ppqW0DQCtPsw0nNnetYKnO64VA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2993,
+        "candidatesTokenCount": 771,
+        "totalTokenCount": 3764,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2993
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "QBAJa8PsO52N1e8PsaqHkQI"
+    }
+  },
+  "latency_seconds": 5.569740625000122,
+  "finished_utc": "2026-11-27T05:08:20.385135+00:00",
+  "usage": {
+    "promptTokenCount": 2993,
+    "candidatesTokenCount": 771,
+    "totalTokenCount": 3764,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2993
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7619,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 244,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:40:25.353976+00:00",
+  "input_token_estimate": 1184,
+  "max_output_tokens": 9760,
+  "reserved_cost_units": 60000,
+  "request_sha256": "d222fbfb1cefe5df12037cb26b771af08514d128bb99bd5ab9211e0010de4e04",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { @Test public void testFlattenLongOptionWithEquals() { PosixParser parser = new PosixParser(); Options options = new Options(); String[] args = {\\\"--file=test.txt\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"--file\\\", \\\"test.txt\\\"}, result); } @Test public void testFlattenSimpleOption() { PosixParser parser = new PosixParser(); Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"desc\\\"); String[] args = {\\\"-a\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-a\\\"}, result); } @Test public void testFlattenBurstOption() { PosixParser parser = new PosixParser(); Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", false, \\\"b\\\"); String[] args = {\\\"-ab\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-a\\\", \\\"-b\\\"}, result); } @Test public void testFlattenBurstOptionWithArgument() { PosixParser parser = new PosixParser(); Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", true, \\\"b\\\"); String[] args = {\\\"-abValue\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-a\\\", \\\"-b\\\", \\\"Value\\\"}, result); } @Test public void testFlattenStopAtNonOption() { PosixParser parser = new PosixParser(); Options options = new Options(); String[] args = {\\\"-a\\\", \\\"non-opt\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-a\\\", \\\"--\\\", \\\"non-opt\\\"}, result); } @Test public void testFlattenDashOnly() { PosixParser parser = new PosixParser(); Options options = new Options(); String[] args = {\\\"-\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-\\\"}, result); } @Test public void testFlattenLongOptionNoEquals() { PosixParser parser = new PosixParser(); Options options = new Options(); String[] args = {\\\"--verbose\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"--verbose\\\"}, result); } @Test public void testBurstWithUnknownOptionStopAtNonOption() { PosixParser parser = new PosixParser(); Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); String[] args = {\\\"-ax\\\"}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{\\\"-a\\\", \\\"--\\\", \\\"x\\\"}, result); } @Test public void testFlattenEmpty() { PosixParser parser = new PosixParser(); Options options = new Options(); String[] args = {}; String[] result = parser.flatten(options, args, true); Assert.assertArrayEquals(new String[]{}, result); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sraTXpzwCuk/SvmviAhQeKqiMhUNPTq8PmvRbxSbc2Q0b4d869N5omia7LpIuL4q0g08iyYGRLSOC3DqgSum0/8Waq5hWJIjgSF4mL33itospggLmqCWy06WbC5BqxmPUP6GvRMhRoBgyDNKV+gaftvjfYTe2VrbrGj8k+AWoSWa50/dl2W8YJY3rMYIGoaEvlitht+vLMT1/f/ujIqH+gEw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1184,
+        "candidatesTokenCount": 760,
+        "totalTokenCount": 1944,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1184
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ugkJa6_rKKGM1e8PjJCv2Ag"
+    }
+  },
+  "latency_seconds": 6.858448542000133,
+  "finished_utc": "2026-11-27T04:40:32.213687+00:00",
+  "usage": {
+    "promptTokenCount": 1184,
+    "candidatesTokenCount": 760,
+    "totalTokenCount": 1944,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1184
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5744,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

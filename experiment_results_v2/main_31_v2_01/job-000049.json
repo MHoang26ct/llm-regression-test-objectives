@@ -1,0 +1,75 @@
+{
+  "unit": "R09_SubscriptionLifecycle",
+  "repeat": 2,
+  "condition": "I",
+  "job_id": "job-000049",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R09_01",
+          "technique": "STT",
+          "description": "Transition from TRIAL to ACTIVE upon UPGRADE",
+          "expected_outcome": "ACTIVE",
+          "evidence": "TRIAL + UPGRADE -> ACTIVE"
+        },
+        {
+          "id": "R09_02",
+          "technique": "STT",
+          "description": "Transition from TRIAL to EXPIRED upon CYCLE_END",
+          "expected_outcome": "EXPIRED",
+          "evidence": "TRIAL + CYCLE_END -> EXPIRED"
+        },
+        {
+          "id": "R09_03",
+          "technique": "STT",
+          "description": "Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS",
+          "expected_outcome": "PAST_DUE",
+          "evidence": "ACTIVE + PAYMENT_FAILS -> PAST_DUE"
+        },
+        {
+          "id": "R09_04",
+          "technique": "STT",
+          "description": "Transition from ACTIVE to CANCELED upon USER_CANCEL",
+          "expected_outcome": "CANCELED",
+          "evidence": "ACTIVE + USER_CANCEL -> CANCELED"
+        },
+        {
+          "id": "R09_05",
+          "technique": "STT",
+          "description": "Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS",
+          "expected_outcome": "ACTIVE",
+          "evidence": "PAST_DUE + PAYMENT_RECOVERS -> ACTIVE"
+        },
+        {
+          "id": "R09_06",
+          "technique": "STT",
+          "description": "Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED",
+          "expected_outcome": "EXPIRED",
+          "evidence": "PAST_DUE + GRACE_EXCEEDED -> EXPIRED"
+        },
+        {
+          "id": "R09_07",
+          "technique": "STT",
+          "description": "Transition from CANCELED to ACTIVE upon REACTIVATE",
+          "expected_outcome": "ACTIVE",
+          "evidence": "CANCELED + REACTIVATE -> ACTIVE"
+        },
+        {
+          "id": "R09_08",
+          "technique": "STT",
+          "description": "Transition from CANCELED to EXPIRED upon CYCLE_END",
+          "expected_outcome": "EXPIRED",
+          "evidence": "CANCELED + CYCLE_END -> EXPIRED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000069.json"
+  },
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000071.json"
+}

@@ -1,0 +1,102 @@
+Focal production class: org.apache.commons.math3.geometry.euclidean.threed.Line
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math3.geometry.euclidean.threed;
+import org.apache.commons.math3.exception.MathIllegalArgumentException;
+import org.apache.commons.math3.exception.util.LocalizedFormats;
+import org.apache.commons.math3.geometry.Vector;
+import org.apache.commons.math3.geometry.euclidean.oned.Euclidean1D;
+import org.apache.commons.math3.geometry.euclidean.oned.IntervalsSet;
+import org.apache.commons.math3.geometry.euclidean.oned.Vector1D;
+import org.apache.commons.math3.geometry.partitioning.Embedding;
+import org.apache.commons.math3.util.FastMath;
+import org.apache.commons.math3.util.Precision;
+public class Line implements Embedding<Euclidean3D, Euclidean1D> {
+    private Vector3D direction;
+    private Vector3D zero;
+    public Line(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {
+        reset(p1, p2);
+    }
+    public Line(final Line line) {
+        this.direction = line.direction;
+        this.zero      = line.zero;
+    }
+    public void reset(final Vector3D p1, final Vector3D p2) throws MathIllegalArgumentException {
+        final Vector3D delta = p2.subtract(p1);
+        final double norm2 = delta.getNormSq();
+        if (norm2 == 0.0) {
+            throw new MathIllegalArgumentException(LocalizedFormats.ZERO_NORM);
+        }
+        this.direction = new Vector3D(1.0 / FastMath.sqrt(norm2), delta);
+        zero = new Vector3D(1.0, p1, -p1.dotProduct(delta) / norm2, delta);
+    }
+    public Line revert() {
+        final Line reverted = new Line(this);
+        reverted.direction = reverted.direction.negate();
+        return reverted;
+    }
+    public Vector3D getDirection() {
+        return direction;
+    }
+    public Vector3D getOrigin() {
+        return zero;
+    }
+    public double getAbscissa(final Vector3D point) {
+        return point.subtract(zero).dotProduct(direction);
+    }
+    public Vector3D pointAt(final double abscissa) {
+        return new Vector3D(1.0, zero, abscissa, direction);
+    }
+    public Vector1D toSubSpace(final Vector<Euclidean3D> point) {
+        return new Vector1D(getAbscissa((Vector3D) point));
+    }
+    public Vector3D toSpace(final Vector<Euclidean1D> point) {
+        return pointAt(((Vector1D) point).getX());
+    }
+    public boolean isSimilarTo(final Line line) {
+        final double angle = Vector3D.angle(direction, line.direction);
+        return ((angle < 1.0e-10) || (angle > (FastMath.PI - 1.0e-10))) && contains(line.zero);
+    }
+    public boolean contains(final Vector3D p) {
+        return distance(p) < 1.0e-10;
+    }
+    public double distance(final Vector3D p) {
+        final Vector3D d = p.subtract(zero);
+        final Vector3D n = new Vector3D(1.0, d, -d.dotProduct(direction), direction);
+        return n.getNorm();
+    }
+    public double distance(final Line line) {
+        final Vector3D normal = Vector3D.crossProduct(direction, line.direction);
+        final double n = normal.getNorm();
+        if (n < Precision.SAFE_MIN) {
+            return distance(line.zero);
+        }
+        final double offset = line.zero.subtract(zero).dotProduct(normal) / n;
+        return FastMath.abs(offset);
+    }
+    public Vector3D closestPoint(final Line line) {
+        final double cos = direction.dotProduct(line.direction);
+        final double n = 1 - cos * cos;
+        if (n < Precision.EPSILON) {
+            return zero;
+        }
+        final Vector3D delta0 = line.zero.subtract(zero);
+        final double a        = delta0.dotProduct(direction);
+        final double b        = delta0.dotProduct(line.direction);
+        return new Vector3D(1, zero, (a - b * cos) / n, direction);
+    }
+    public Vector3D intersection(final Line line) {
+        final Vector3D closest = closestPoint(line);
+        return line.contains(closest) ? closest : null;
+    }
+    public SubLine wholeLine() {
+        return new SubLine(this, new IntervalsSet());
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math3.geometry.euclidean.threed; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify constructor and basic property getters", "inputs": "p1 = (0,0,0), p2 = (1,0,0)", "oracle": "getDirection() returns (1,0,0) and getOrigin() returns (0,0,0)"}, {"id": "R2", "goal": "Test distance from a point on the line", "inputs": "line through (0,0,0) and (1,0,0); point = (5,0,0)", "oracle": "distance(point) should be 0.0"}, {"id": "R3", "goal": "Test distance from a point off the line", "inputs": "line through (0,0,0) and (1,0,0); point = (0,1,0)", "oracle": "distance(point) should be 1.0"}, {"id": "R4", "goal": "Test intersection of two perpendicular lines", "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (0,1,0)", "oracle": "intersection(line2) should be (0,0,0)"}, {"id": "R5", "goal": "Test intersection of parallel lines", "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (1,1,0)", "oracle": "intersection(line2) should be null"}, {"id": "R6", "goal": "Test revert functionality", "inputs": "line through (0,0,0) and (1,0,0)", "oracle": "revert().getDirection() should be (-1,0,0)"}, {"id": "R7", "goal": "Test pointAt conversion from abscissa", "inputs": "line through (0,0,0) and (1,0,0); abscissa = 5.0", "oracle": "pointAt(5.0) should be (5,0,0)"}, {"id": "R8", "goal": "Test getAbscissa conversion from point", "inputs": "line through (0,0,0) and (1,0,0); point = (3,0,0)", "oracle": "getAbscissa((3,0,0)) should be 3.0"}, {"id": "R9", "goal": "Test isSimilarTo for identical lines", "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (2,0,0)", "oracle": "isSimilarTo(line2) should be true"}, {"id": "R10", "goal": "Test distance between two skew lines", "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)", "oracle": "distance(line2) should be 1.0"}, {"id": "R11", "goal": "Test closestPoint between two skew lines", "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)", "oracle": "closestPoint(line2) should be (0,0,0)"}, {"id": "R12", "goal": "Ensure constructor throws exception for zero length segment", "inputs": "p1 = (1,1,1), p2 = (1,1,1)", "oracle": "throws MathIllegalArgumentException"}]}

@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify hasOption returns true for existing short option",
+      "inputs": "CommandLine cl = new CommandLine(); Option opt = new Option('a', 'alpha', false, ''); cl.addOption(opt); boolean result = cl.hasOption('a');",
+      "oracle": "result should be true"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify hasOption returns true for existing long option",
+      "inputs": "CommandLine cl = new CommandLine(); Option opt = new Option('a', 'alpha', false, ''); cl.addOption(opt); boolean result = cl.hasOption(\"alpha\");",
+      "oracle": "result should be true"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify hasOption returns false for non-existent option",
+      "inputs": "CommandLine cl = new CommandLine(); boolean result = cl.hasOption(\"b\");",
+      "oracle": "result should be false"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify getOptionValue returns the first value of a multi-valued option",
+      "inputs": "CommandLine cl = new CommandLine(); Option opt = new Option('a', \"opt\", true, \"\"); opt.addValue(\"val1\"); opt.addValue(\"val2\"); cl.addOption(opt); String val = cl.getOptionValue(\"a\");",
+      "oracle": "val should be \"val1\""
+    },
+    {
+      "id": "R5",
+      "goal": "Verify getOptionValue returns default value when option is missing",
+      "inputs": "CommandLine cl = new CommandLine(); String val = cl.getOptionValue(\"x\", \"default\");",
+      "oracle": "val should be \"default\""
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getOptionValues returns all values for an option",
+      "inputs": "CommandLine cl = new CommandLine(); Option opt = new Option('a', \"opt\", true, \"\"); opt.addValue(\"v1\"); opt.addValue(\"v2\"); cl.addOption(opt); String[] vals = cl.getOptionValues(\"a\");",
+      "oracle": "vals should contain [\"v1\", \"v2\"]"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify getArgs returns all added arguments",
+      "inputs": "CommandLine cl = new CommandLine(); cl.addArg(\"arg1\"); cl.addArg(\"arg2\"); String[] args = cl.getArgs();",
+      "oracle": "args should be [\"arg1\", \"arg2\"]"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify getOptions returns all added options",
+      "inputs": "CommandLine cl = new CommandLine(); Option o1 = new Option(\"a\", \"\"); Option o2 = new Option(\"b\", \"\"); cl.addOption(o1); cl.addOption(o2); Option[] opts = cl.getOptions();",
+      "oracle": "opts length should be 2 and contain both o1 and o2"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getOptionObject returns null for non-existent option",
+      "inputs": "CommandLine cl = new CommandLine(); Object obj = cl.getOptionObject(\"nonexistent\");",
+      "oracle": "obj should be null"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify resolveOption handles leading hyphens correctly",
+      "inputs": "CommandLine cl = new CommandLine(); Option opt = new Option(\"a\", \"\"); cl.addOption(opt); boolean res = cl.hasOption(\"-a\");",
+      "oracle": "res should be true"
+    }
+  ]
+}

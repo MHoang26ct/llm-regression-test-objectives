@@ -1,0 +1,158 @@
+Focal production class: org.apache.commons.cli.PosixParser
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+public class PosixParser extends Parser {
+    private ArrayList tokens = new ArrayList();
+    private boolean eatTheRest;
+    private Option currentOption;
+    private Options options;
+    private void init()
+    {
+        eatTheRest = false;
+        tokens.clear();
+        currentOption = null;
+    }
+    protected String[] flatten(Options options, String[] arguments,
+                               boolean stopAtNonOption)
+    {
+        init();
+        this.options = options;
+        Iterator iter = Arrays.asList(arguments).iterator();
+        String token;
+        while (iter.hasNext())
+        {
+            token = (String) iter.next();
+            if (token.startsWith("--"))
+            {
+                if (token.indexOf('=') != -1)
+                {
+                    tokens.add(token.substring(0, token.indexOf('=')));
+                    tokens.add(token.substring(token.indexOf('=') + 1,
+                                               token.length()));
+                }
+                else
+                {
+                    tokens.add(token);
+                }
+            }
+            else if ("-".equals(token))
+            {
+                processSingleHyphen(token);
+            }
+            else if (token.startsWith("-"))
+            {
+                int tokenLength = token.length();
+                if (tokenLength == 2)
+                {
+                    processOptionToken(token, stopAtNonOption);
+                }
+                else if (options.hasOption(token)) {
+                	tokens.add(token);
+                }
+                else
+                {
+                    burstToken(token, stopAtNonOption);
+                }
+            }
+            else
+            {
+                if (stopAtNonOption)
+                {
+                    process(token);
+                }
+                else
+                {
+                    tokens.add(token);
+                }
+            }
+            gobble(iter);
+        }
+        return (String[]) tokens.toArray(new String[] {  });
+    }
+    private void gobble(Iterator iter)
+    {
+        if (eatTheRest)
+        {
+            while (iter.hasNext())
+            {
+                tokens.add(iter.next());
+            }
+        }
+    }
+    private void process(String value)
+    {
+        if ((currentOption != null) && currentOption.hasArg())
+        {
+            if (currentOption.hasArg())
+            {
+                tokens.add(value);
+                currentOption = null;
+            }
+            else if (currentOption.hasArgs())
+            {
+                tokens.add(value);
+            }
+        }
+        else
+        {
+            eatTheRest = true;
+            tokens.add("--");
+            tokens.add(value);
+        }
+    }
+    private void processSingleHyphen(String hyphen)
+    {
+        tokens.add(hyphen);
+    }
+    private void processOptionToken(String token, boolean stopAtNonOption)
+    {
+        if (this.options.hasOption(token))
+        {
+            currentOption = this.options.getOption(token);
+            tokens.add(token);
+        }
+        else if (stopAtNonOption)
+        {
+            eatTheRest = true;
+        }
+    }
+    protected void burstToken(String token, boolean stopAtNonOption)
+    {
+        int tokenLength = token.length();
+        for (int i = 1; i < tokenLength; i++)
+        {
+            String ch = String.valueOf(token.charAt(i));
+            boolean hasOption = options.hasOption(ch);
+            if (hasOption)
+            {
+                tokens.add("-" + ch);
+                currentOption = options.getOption(ch);
+                if (currentOption.hasArg() && (token.length() != (i + 1)))
+                {
+                    tokens.add(token.substring(i + 1));
+                    break;
+                }
+            }
+            else if (stopAtNonOption)
+            {
+                process(token.substring(i));
+            }
+            else
+            {
+                tokens.add(token);
+                break;
+            }
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify splitting of long options with equals sign", "inputs": "Options options = new Options(); String[] args = {\"--file=test.txt\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"--file\", \"test.txt\"]"}, {"id": "R2", "goal": "Verify processing of a single hyphen as a non-option token", "inputs": "Options options = new Options(); String[] args = {\"-\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"-\"]"}, {"id": "R3", "goal": "Verify stopAtNonOption behavior when an unknown option is encountered", "inputs": "Options options = new Options(); String[] args = {\"-z\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);", "oracle": "The tokens list should be empty and eatTheRest should be true"}, {"id": "R4", "goal": "Verify burst token behavior for clustered options", "inputs": "Options options = new Options(); options.addOption(\"a\", false); options.addOption(\"b\", false); String[] args = {\"-ab\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"-a\", \"-b\"]"}, {"id": "R5", "goal": "Verify consumption of remaining arguments when stopAtNonOption is false", "inputs": "Options options = new Options(); String[] args = {\"arg1\", \"arg2\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"arg1\", \"arg2\"]"}, {"id": "R6", "goal": "Verify burst token behavior when an option requires an argument", "inputs": "Options options = new Options(); options.addOption(\"f\", true); String[] args = {\"-fvalue\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"-f\", \"value\"]"}, {"id": "R7", "goal": "Verify processing of standard short options", "inputs": "Options options = new Options(); options.addOption(\"v\", false); String[] args = {\"-v\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"-v\"]"}, {"id": "R8", "goal": "Verify that unknown token is treated as argument when stopAtNonOption is false", "inputs": "Options options = new Options(); String[] args = {\"-unknown\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"-unknown\"]"}, {"id": "R9", "goal": "Verify that long options without equals sign are kept as single token", "inputs": "Options options = new Options(); String[] args = {\"--help\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);", "oracle": "The tokens list should contain [\"--help\"]"}, {"id": "R10", "goal": "Verify that stopAtNonOption=true causes remaining args to be prepended with --", "inputs": "Options options = new Options(); options.addOption(\"f\", true); String[] args = {\"-f\", \"val1\", \"extra\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);", "oracle": "The tokens list should contain [\"-f\", \"val1\", \"--\", \"extra\"]"}]}

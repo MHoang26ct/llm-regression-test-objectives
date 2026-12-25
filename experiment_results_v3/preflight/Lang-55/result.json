@@ -1,0 +1,49 @@
+{
+  "case": "Lang-55",
+  "project": "Lang",
+  "bug_id": "55",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "a32ab1ea8215ad90a6006cc83300eebeba9101c4e81ce685e5471a7bf20edd8e",
+  "revision_buggy": "de4952beaffe469b05f545b90344675e1889cb48",
+  "revision_fixed": "b16235ad108c4fcdb7117493394d26d2f0faeace",
+  "modified_classes": [
+    "org.apache.commons.lang.time.StopWatch"
+  ],
+  "started_utc": "2026-11-27T03:44:18.535352+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.time.StopWatch",
+  "source_relative": "src/java/org/apache/commons/lang/time/StopWatch.java",
+  "context_chars": 8327,
+  "source_sha256": "5989e2f623006bd0ef625348b6c9ca07fc618609eae545824ec9aba8204ded5f",
+  "package": "org.apache.commons.lang.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.StopWatchTest::testLang315",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-55b"
+  },
+  "finished_utc": "2026-11-27T03:44:39.812522+00:00"
+}

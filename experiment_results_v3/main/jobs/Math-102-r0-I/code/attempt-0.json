@@ -1,0 +1,62 @@
+{
+  "attempt": 177,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:30:27.725351+00:00",
+  "input_token_estimate": 3262,
+  "max_output_tokens": 8113,
+  "reserved_cost_units": 52196,
+  "request_sha256": "78962f5f5428d328ae1d6967fac1c70086eeca44c9e3d8f5ed126942dca14030",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.stat.inference; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.MathException; public class GeneratedRegressionTest { private final ChiSquareTestImpl test = new ChiSquareTestImpl(); @Test public void testChiSquareCalculation() { double[] expected = {10.0, 10.0}; long[] observed = {8, 12}; Assert.assertEquals(0.8, test.chiSquare(expected, observed), 1e-10); } @Test(expected = IllegalArgumentException.class) public void testChiSquareTestInvalidAlpha() throws MathException { double[] expected = {10.0, 10.0}; long[] observed = {8, 12}; test.chiSquareTest(expected, observed, 0.6); } @Test public void testChiSquareContingencyTable() { long[][] counts = {{10, 20}, {30, 40}}; Assert.assertEquals(0.4761904761904762, test.chiSquare(counts), 1e-10); } @Test(expected = IllegalArgumentException.class) public void testChiSquareTestNonRectangular() { long[][] counts = {{1, 2}, {3}}; test.chiSquare(counts); } @Test public void testChiSquareDataSetsComparisonEqualTotals() { long[] observed1 = {10, 20}; long[] observed2 = {15, 15}; Assert.assertEquals(2.0, test.chiSquareDataSetsComparison(observed1, observed2), 1e-10); } @Test(expected = IllegalArgumentException.class) public void testChiSquareDataSetsComparisonNegative() { long[] observed1 = {-1, 2}; long[] observed2 = {1, 1}; test.chiSquareDataSetsComparison(observed1, observed2); } @Test public void testChiSquareRescaling() { double[] expected = {10.0, 10.0}; long[] observed = {5, 5}; Assert.assertEquals(0.0, test.chiSquare(expected, observed), 1e-10); } @Test(expected = IllegalArgumentException.class) public void testChiSquareTestEmptyTable() { long[][] counts = {{}, {}}; test.chiSquare(counts); } @Test public void testChiSquareTestBooleanResult() throws MathException { double[] expected = {10.0, 10.0}; long[] observed = {8, 12}; Assert.assertTrue(test.chiSquareTest(expected, observed, 0.5)); } @Test(expected = IllegalArgumentException.class) public void testChiSquareDataSetsComparisonBothZero() { long[] observed1 = {0, 10}; long[] observed2 = {0, 10}; test.chiSquareDataSetsComparison(observed1, observed2); } @Test(expected = IllegalArgumentException.class) public void testChiSquareInvalidLength() { double[] expected = {1.0}; long[] observed = {1}; test.chiSquare(expected, observed); } @Test(expected = IllegalArgumentException.class) public void testChiSquareMismatchLength() { double[] expected = {10.0, 10.0, 10.0}; long[] observed = {10, 10}; test.chiSquare(expected, observed); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMzYw9AKpl/ry+Pd0NqxG/O1bGgg0SLPzaoa+i/1oW1zw1ja5gwerquFh7qmMLYy4n/VnOJSZ1YKEZpcGPSnA3XyV4WizAIKE1f4k446jq17YtE8O4Hkkt1uXY4FW1UfHFGs6gYaz1PGCzyJ3hHD+5x6Fv0//rxcuQdLqoOzaPU7kyykKAFHA6vovFSuaQkzhlTu120D6m5P4b7ysiobpxT9w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3262,
+        "candidatesTokenCount": 769,
+        "totalTokenCount": 4031,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3262
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ZAcJa6-7D-PR2roPv4mx6AU"
+    }
+  },
+  "latency_seconds": 4.758102041000029,
+  "finished_utc": "2026-11-27T04:30:32.486791+00:00",
+  "usage": {
+    "promptTokenCount": 3262,
+    "candidatesTokenCount": 769,
+    "totalTokenCount": 4031,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3262
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7876,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,49 @@
+{
+  "case": "Lang-28",
+  "project": "Lang",
+  "bug_id": "28",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "6fdc2913f9893097d17e042c2ffdab45482cbdf9175aa471fc8ac10fa6c9477a",
+  "revision_buggy": "c0041cafc2fda3fb437009d5417ba5ebeb32ad35",
+  "revision_fixed": "bef3eb6ed060d5ae14da6ce5a1909675b8cf5650",
+  "modified_classes": [
+    "org.apache.commons.lang3.text.translate.NumericEntityUnescaper"
+  ],
+  "started_utc": "2026-11-27T03:42:10.870427+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.text.translate.NumericEntityUnescaper",
+  "source_relative": "src/main/java/org/apache/commons/lang3/text/translate/NumericEntityUnescaper.java",
+  "context_chars": 1699,
+  "source_sha256": "8e80bd649a6e7ff8674fdf9e10d4abefab27e0761bc22bdbb6310220cbb6b08e",
+  "package": "org.apache.commons.lang3.text.translate",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.text.translate.NumericEntityUnescaperTest::testSupplementaryUnescaping",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-28b"
+  },
+  "finished_utc": "2026-11-27T03:42:31.668428+00:00"
+}

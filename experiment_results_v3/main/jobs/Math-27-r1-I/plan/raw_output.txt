@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor handles simple fraction reduction correctly",
+      "inputs": "new Fraction(2, 4)",
+      "oracle": "numerator is 1, denominator is 2"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify exception on zero denominator",
+      "inputs": "new Fraction(1, 0)",
+      "oracle": "throws MathArithmeticException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify equality logic",
+      "inputs": "new Fraction(1, 2).equals(new Fraction(2, 4))",
+      "oracle": "returns true"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify addition of two fractions",
+      "inputs": "new Fraction(1, 3).add(new Fraction(1, 3))",
+      "oracle": "numerator is 2, denominator is 3"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify multiplication of two fractions",
+      "inputs": "new Fraction(1, 2).multiply(new Fraction(2, 3))",
+      "oracle": "numerator is 1, denominator is 3"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify division of two fractions",
+      "inputs": "new Fraction(1, 2).divide(new Fraction(3, 4))",
+      "oracle": "numerator is 2, denominator is 3"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify string representation",
+      "inputs": "new Fraction(1, 3).toString()",
+      "oracle": "equals \"1 / 3\""
+    },
+    {
+      "id": "R8",
+      "goal": "Verify double value conversion",
+      "inputs": "new Fraction(1, 4).doubleValue()",
+      "oracle": "equals 0.25"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify negate operation",
+      "inputs": "new Fraction(1, 2).negate()",
+      "oracle": "numerator is -1, denominator is 2"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify reciprocal operation",
+      "inputs": "new Fraction(2, 3).reciprocal()",
+      "oracle": "numerator is 3, denominator is 2"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getReducedFraction with zero numerator",
+      "inputs": "Fraction.getReducedFraction(0, 5)",
+      "oracle": "returns Fraction.ZERO"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify compareTo method",
+      "inputs": "new Fraction(1, 2).compareTo(new Fraction(1, 3))",
+      "oracle": "returns 1"
+    }
+  ]
+}

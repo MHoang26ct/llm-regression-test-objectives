@@ -1,0 +1,140 @@
+Focal production class: org.apache.commons.lang3.SerializationUtils
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.lang3;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.ObjectStreamClass;
+import java.io.OutputStream;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+public class SerializationUtils {
+    public SerializationUtils() {
+        super();
+    }
+    public static <T extends Serializable> T clone(T object) {
+        if (object == null) {
+            return null;
+        }
+        byte[] objectData = serialize(object);
+        ByteArrayInputStream bais = new ByteArrayInputStream(objectData);
+        ClassLoaderAwareObjectInputStream in = null;
+        try {
+            in = new ClassLoaderAwareObjectInputStream(bais, object.getClass().getClassLoader());
+            @SuppressWarnings("unchecked")
+            T readObject = (T) in.readObject();
+            return readObject;
+        } catch (ClassNotFoundException ex) {
+            throw new SerializationException("ClassNotFoundException while reading cloned object data", ex);
+        } catch (IOException ex) {
+            throw new SerializationException("IOException while reading cloned object data", ex);
+        } finally {
+            try {
+                if (in != null) {
+                    in.close();
+                }
+            } catch (IOException ex) {
+                throw new SerializationException("IOException on closing cloned object data InputStream.", ex);
+            }
+        }
+    }
+    public static void serialize(Serializable obj, OutputStream outputStream) {
+        if (outputStream == null) {
+            throw new IllegalArgumentException("The OutputStream must not be null");
+        }
+        ObjectOutputStream out = null;
+        try {
+            out = new ObjectOutputStream(outputStream);
+            out.writeObject(obj);
+        } catch (IOException ex) {
+            throw new SerializationException(ex);
+        } finally {
+            try {
+                if (out != null) {
+                    out.close();
+                }
+            } catch (IOException ex) {
+            }
+        }
+    }
+    public static byte[] serialize(Serializable obj) {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream(512);
+        serialize(obj, baos);
+        return baos.toByteArray();
+    }
+    public static Object deserialize(InputStream inputStream) {
+        if (inputStream == null) {
+            throw new IllegalArgumentException("The InputStream must not be null");
+        }
+        ObjectInputStream in = null;
+        try {
+            in = new ObjectInputStream(inputStream);
+            return in.readObject();
+        } catch (ClassNotFoundException ex) {
+            throw new SerializationException(ex);
+        } catch (IOException ex) {
+            throw new SerializationException(ex);
+        } finally {
+            try {
+                if (in != null) {
+                    in.close();
+                }
+            } catch (IOException ex) {
+            }
+        }
+    }
+    public static Object deserialize(byte[] objectData) {
+        if (objectData == null) {
+            throw new IllegalArgumentException("The byte[] must not be null");
+        }
+        ByteArrayInputStream bais = new ByteArrayInputStream(objectData);
+        return deserialize(bais);
+    }
+     static class ClassLoaderAwareObjectInputStream extends ObjectInputStream {
+        private static final Map<String, Class<?>> primitiveTypes =
+                new HashMap<String, Class<?>>();
+        private ClassLoader classLoader;
+        public ClassLoaderAwareObjectInputStream(InputStream in, ClassLoader classLoader) throws IOException {
+            super(in);
+            this.classLoader = classLoader;
+            primitiveTypes.put("byte", byte.class);
+            primitiveTypes.put("short", short.class);
+            primitiveTypes.put("int", int.class);
+            primitiveTypes.put("long", long.class);
+            primitiveTypes.put("float", float.class);
+            primitiveTypes.put("double", double.class);
+            primitiveTypes.put("boolean", boolean.class);
+            primitiveTypes.put("char", char.class);
+            primitiveTypes.put("void", void.class);
+        }
+        @Override
+        protected Class<?> resolveClass(ObjectStreamClass desc) throws IOException, ClassNotFoundException {
+            String name = desc.getName();
+            try {
+                return Class.forName(name, false, classLoader);
+            } catch (ClassNotFoundException ex) {
+                try {
+                    return Class.forName(name, false, Thread.currentThread().getContextClassLoader());
+                } catch (ClassNotFoundException cnfe) {
+                    Class<?> cls = primitiveTypes.get(name);
+                    if (cls != null)
+                        return cls;
+                    else
+                        throw cnfe;
+                }
+            }
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.lang3; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify clone method returns null when input is null", "inputs": "SerializationUtils.clone(null)", "oracle": "assertNull(result)"}, {"id": "R2", "goal": "Verify clone method creates a deep copy of a serializable object", "inputs": "String obj = \"test\"; String clone = SerializationUtils.clone(obj);", "oracle": "assertEquals(obj, clone); assertNotSame(obj, clone);"}, {"id": "R3", "goal": "Verify serialize throws IllegalArgumentException when OutputStream is null", "inputs": "SerializationUtils.serialize(\"test\", null)", "oracle": "assertThrows(IllegalArgumentException.class)"}, {"id": "R4", "goal": "Verify deserialize throws IllegalArgumentException when InputStream is null", "inputs": "SerializationUtils.deserialize((InputStream) null)", "oracle": "assertThrows(IllegalArgumentException.class)"}, {"id": "R5", "goal": "Verify deserialize throws IllegalArgumentException when byte array is null", "inputs": "SerializationUtils.deserialize((byte[]) null)", "oracle": "assertThrows(IllegalArgumentException.class)"}, {"id": "R6", "goal": "Verify round-trip serialization and deserialization for a simple object", "inputs": "Integer obj = 123; byte[] data = SerializationUtils.serialize(obj); Integer result = (Integer) SerializationUtils.deserialize(data);", "oracle": "assertEquals(obj, result)"}, {"id": "R7", "goal": "Verify serialization of an empty object", "inputs": "Object obj = new Object(); SerializationUtils.serialize((java.io.Serializable) obj);", "oracle": "assertThrows(java.io.NotSerializableException.class)"}, {"id": "R8", "goal": "Verify ClassLoaderAwareObjectInputStream resolves primitive types correctly", "inputs": "byte[] data = SerializationUtils.serialize(100); Object result = SerializationUtils.deserialize(data);", "oracle": "assertEquals(100, result)"}, {"id": "R9", "goal": "Verify clone throws SerializationException for non-serializable objects", "inputs": "SerializationUtils.clone(new Object())", "oracle": "assertThrows(SerializationException.class)"}, {"id": "R10", "goal": "Verify deserialize handles corrupted byte array input", "inputs": "byte[] data = new byte[]{1, 2, 3}; SerializationUtils.deserialize(data);", "oracle": "assertThrows(SerializationException.class)"}]}

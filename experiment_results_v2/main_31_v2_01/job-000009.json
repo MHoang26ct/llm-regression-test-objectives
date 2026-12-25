@@ -1,0 +1,10 @@
+{
+  "unit": "R02_PetAgeValidation",
+  "repeat": 5,
+  "condition": "B1",
+  "job_id": "job-000009",
+  "quality": null,
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000013.json"
+}

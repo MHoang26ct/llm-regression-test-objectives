@@ -1,0 +1,18 @@
+{
+  "case": "Math-9",
+  "raw_sha256": "2f8cbc637627c2e2252e59be43891450d56a8b74be2a57a7b0fde9fd11b3416e",
+  "sanitized_sha256": "02a87b6173ab4f0f5e9bff80866543543e5beaf69ed1b6a81563bbf2335e7ea3",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math3/geometry/euclidean/threed/Line.class": "90a7998c9540c1564572d24e76bf59a492aec04e3294c58b63cedc479ce63745"
+    },
+    "sanitized": {
+      "org/apache/commons/math3/geometry/euclidean/threed/Line.class": "90a7998c9540c1564572d24e76bf59a492aec04e3294c58b63cedc479ce63745"
+    }
+  },
+  "identical_bytecode": true
+}

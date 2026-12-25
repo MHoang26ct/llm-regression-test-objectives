@@ -1,0 +1,18 @@
+{
+  "case": "Lang-22",
+  "raw_sha256": "caa7144d63a9a23f10131b358cca61a83c699cc5bf16aaa89e45b1d5477481fd",
+  "sanitized_sha256": "35386ab9bc1706cc3bb5f36655c83c5741286936d02822c0f9f7c0816fa492e4",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/math/Fraction.class": "67061f89b4ed9f3176d41aa193c5925ea66f84072895d702afb7a9573d773022"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/math/Fraction.class": "67061f89b4ed9f3176d41aa193c5925ea66f84072895d702afb7a9573d773022"
+    }
+  },
+  "identical_bytecode": true
+}

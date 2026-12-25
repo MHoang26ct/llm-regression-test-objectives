@@ -1,0 +1,62 @@
+{
+  "attempt": 337,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:59:11.091527+00:00",
+  "input_token_estimate": 3795,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11251,
+  "request_sha256": "ed675d1b476765531b9e84e5911cdf7214e95271f38ec216582d0341bfa27461",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getWidth and setWidth functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100);\",\n      \"oracle\": \"formatter.getWidth() == 100\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify default option prefix is '-'\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter();\",\n      \"oracle\": \"formatter.getOptPrefix().equals(\\\"-\\\")\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify setArgName and getArgName functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setArgName(\\\"value\\\");\",\n      \"oracle\": \"formatter.getArgName().equals(\\\"value\\\")\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify exception thrown when printHelp is called with null syntax\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.printHelp(null, new Options());\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify exception thrown when printHelp is called with empty syntax\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.printHelp(\\\"\\\", new Options());\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify getLeftPadding and setLeftPadding functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(5);\",\n      \"oracle\": \"formatter.getLeftPadding() == 5\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify setDescPadding and getDescPadding functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setDescPadding(10);\",\n      \"oracle\": \"formatter.getDescPadding() == 10\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify setSyntaxPrefix and getSyntaxPrefix functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix(\\\"cmd: \\\");\",\n      \"oracle\": \"formatter.getSyntaxPrefix().equals(\\\"cmd: \\\")\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify setLongOptPrefix and getLongOptPrefix functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix(\\\"++\\\");\",\n      \"oracle\": \"formatter.getLongOptPrefix().equals(\\\"++\\\")\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify custom option comparator can be set\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); java.util.Comparator comp = (o1, o2) -> 0; formatter.setOptionComparator(comp);\",\n      \"oracle\": \"formatter.getOptionComparator() == comp\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify setOptionComparator resets to default when null is passed\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setOptionComparator(null);\",\n      \"oracle\": \"formatter.getOptionComparator() != null\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify default newline property reflects system property\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter();\",\n      \"oracle\": \"formatter.getNewLine().equals(System.getProperty(\\\"line.separator\\\"))\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v+rkpfLmz3Ux02DjjnpEWRyfg8cTL6W1/63IfCYCbUUbIQBpenMr+ukeAQAMEZNOKAvSLWRdIGUTZdl+Z0ClMKGOQpe3JZV2y2fkc3uE9FlxY7N1W/H3HA34KxUIjDLZnowmLCHP7YkJxaXUqyO/45KOlYvr7tfLyYsTQDhoY594gaitPKtFh+HvJbSF2UI0KMj7449RTTJLaP2rDXTEfsnw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3795,
+        "candidatesTokenCount": 874,
+        "totalTokenCount": 4669,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3795
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Hw4Ja86SJcaXosUP4NHQ4Ao"
+    }
+  },
+  "latency_seconds": 3.6596262089997253,
+  "finished_utc": "2026-11-27T04:59:14.752743+00:00",
+  "usage": {
+    "promptTokenCount": 3795,
+    "candidatesTokenCount": 874,
+    "totalTokenCount": 4669,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3795
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9039,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

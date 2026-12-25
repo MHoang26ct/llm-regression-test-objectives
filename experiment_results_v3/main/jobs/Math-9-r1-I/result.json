@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-9-r1-I",
+  "case": "Math-9",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:22:09.169753+00:00",
+  "status": "ok",
+  "charged_units": 16343,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:22:19.971560+00:00",
+  "source_sha256": "d872d8e359b7c48d5dbc6db60d91d2b50b91a1c0e7642aa66b388ab4c75794ef",
+  "evaluation_classification": "stable_no_detection"
+}

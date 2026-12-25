@@ -1,0 +1,19 @@
+{
+  "case": "Cli-30",
+  "project": "Cli",
+  "bug_id": "30",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "7dbac87c5bee03bed7e33f9065d61f6475d6ab0193cfbfc690780fb5fb55fb81",
+  "revision_buggy": "5560a086886c4d6dba2c30eb75e57e3167765c6e",
+  "revision_fixed": "324b7f901b91614927926a5bab1d9e0e2325f018",
+  "modified_classes": [
+    "org.apache.commons.cli.DefaultParser",
+    "org.apache.commons.cli.Parser"
+  ],
+  "started_utc": "2026-11-27T03:41:20.583182+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:41:20.583583+00:00"
+}

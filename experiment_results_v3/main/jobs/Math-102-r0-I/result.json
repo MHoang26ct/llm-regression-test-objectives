@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-102-r0-I",
+  "case": "Math-102",
+  "repetition": 0,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:30:19.790685+00:00",
+  "status": "ok",
+  "charged_units": 15676,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:30:32.488391+00:00",
+  "source_sha256": "679f59185a5341fe82d7bb5f70b566707139302c6100bd6b2116b67e45c36904",
+  "evaluation_classification": "fixed_failing"
+}

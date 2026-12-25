@@ -1,0 +1,10 @@
+{
+  "unit": "R08_AccountLockout",
+  "repeat": 1,
+  "condition": "B2",
+  "job_id": "job-000051",
+  "quality": null,
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000075.json"
+}

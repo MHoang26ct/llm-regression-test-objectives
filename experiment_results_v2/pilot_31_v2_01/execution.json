@@ -1,0 +1,1402 @@
+{
+  "schema_version": "v2-generated-execution",
+  "source_sha256": {
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/dtt/CreditApprovalService.java": "a9fbd08ba42a21972331226a5aaf462f06e83f5408b79871133ee430a488be16",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/dtt/DiscountShippingService.java": "2f491230f653883904d47d87b80a520b53c8631748b5baa5d2c0759ebaeaae15",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/dtt/InsuranceRiskService.java": "e6401a68e6679264f1000806a484d1cdc91c16d4b6b7b4b8d41714a8cffb5200",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/epbva/PaginationService.java": "462bd026510079bf12d683a4d6affb8945e87f8bedeb63810c54ab67a8edc909",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/epbva/PetAgeValidator.java": "c230273b9fb801bfe5f1c9eae8ae530f95702182b120398f279edd9a8c41ca94",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/epbva/PhoneValidator.java": "a1ed88a81468e0591781dfb4369137670c1732a95376d7de69e7e53c3066e2b7",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/hybrid/AtmWithdrawalService.java": "955945adadcd17947983c40e725832299be4b780bc35603ab3881c150a147acd",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/hybrid/EcommerceCheckoutService.java": "8ec83738d087c9fae02d1c77037d2ae0a4904481e80320f28fdb74d4464dceff",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/hybrid/FlightReservationService.java": "3789c55e2bb46e8854c73dc27df51908c20cdd954fc34f8a04761888197ef666",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/stt/AccountSecurityStateMachine.java": "595e916d46bb9a5d79cb8a3a8adf99292ecf860f9faa564a7397eb48c3494ade",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/stt/OrderStateMachine.java": "fb4be47c58b2eff4199e9340a533b205d1340123de6d4e78cd6568c3880083c2",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/main/java/org/research/testdesign/stt/SubscriptionStateMachine.java": "a170e6965b3a5742202d63029ef2ded4d00aed89301175b197c5d4be9bfd846c",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/bridge/StructuredTestBridge.java": "2e5ed0120642fc7958b8d12f994e6fe22bd06a2078e5b82edb6ad18a897abbd3",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/dtt/CreditApprovalServiceTest.java": "a90c4d42da26706e009552f98b2250f8afd622c4dd72a18c068b462fb764332d",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/dtt/DiscountShippingServiceTest.java": "f8010d82babe0ac312515f704d46789f1e39d7bd3cc3765422634e49070acd62",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/dtt/InsuranceRiskServiceTest.java": "7052207d35e8c4f65d66b3eb9ab87d47bfce78431084a1f8c6e936b0d4b4efb5",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/epbva/PaginationServiceTest.java": "dd3e92c8c72177b571e2632be5519e00f82a4ff5c1f65741348cfaa549491dd3",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/epbva/PetAgeValidatorTest.java": "019c163ab65cde4ab7f19ab55efb01436b93338b1f7e941c2b609cd46a8dfbfd",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/epbva/PhoneValidatorTest.java": "bec6fd371ee7801f63dc1c1c57fc83ef16ece854b67f669b49e5d14555663b2f",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/hybrid/AtmWithdrawalServiceTest.java": "ac7cbbfff65b8d7e5ac15c36ab24d0fb9bf9f6de3b27ecc20778d3095964c25e",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/hybrid/EcommerceCheckoutServiceTest.java": "287695d840e93bdef270972f2327b4d1be9ea35d7062cda9bb7d2a886e40a21b",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/hybrid/FlightReservationServiceTest.java": "ea09327d5c65890dc68630284429d3f0f6211235545f0a498e2e9da43f2c579a",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/stt/AccountSecurityStateMachineTest.java": "4029506ab91e98dbbc1d6a1d5e28dfd09fd40976247f2116b48248c33d4e73b8",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/stt/OrderStateMachineTest.java": "1a319a420092092ac35c2a9c1782b55ce1891e784a0a50fe61ef0d7ff466fdb6",
+    "/Users/mhoang26ct/My Project/Testing Paper/benchmark/src/test/java/org/research/testdesign/stt/SubscriptionStateMachineTest.java": "ebcffa97286d590d90c5f1ca5836f7a752a09fd16cbffcd55d0a904da46f78e6"
+  },
+  "suites": [
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000001",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R07_OrderLifecycle",
+        "total": 6,
+        "executed": 6,
+        "oracle_matches": 6,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "FULFILLED",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "REFUNDED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "REFUNDED",
+                "snapshot": {
+                  "currentState": "REFUNDED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CREATED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CREATED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              },
+              {
+                "state": "CANCELLED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000002",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R07_OrderLifecycle",
+        "total": 5,
+        "executed": 5,
+        "oracle_matches": 5,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "FULFILLED",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "REFUNDED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "REFUNDED",
+                "snapshot": {
+                  "currentState": "REFUNDED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CREATED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CREATED"
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000003",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R07_OrderLifecycle",
+        "total": 6,
+        "executed": 6,
+        "oracle_matches": 6,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "FULFILLED",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "REFUNDED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "REFUNDED",
+                "snapshot": {
+                  "currentState": "REFUNDED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CREATED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CREATED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              },
+              {
+                "state": "CANCELLED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "FULFILLED",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000004",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R07_OrderLifecycle",
+        "total": 6,
+        "executed": 6,
+        "oracle_matches": 6,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "FULFILLED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "FULFILLED",
+                "snapshot": {
+                  "currentState": "FULFILLED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PAID",
+                "exception": null
+              },
+              {
+                "state": "REFUNDED",
+                "exception": null
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "PAID",
+                "snapshot": {
+                  "currentState": "PAID"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "result": "REFUNDED",
+                "snapshot": {
+                  "currentState": "REFUNDED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CREATED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CREATED"
+                }
+              }
+            ]
+          },
+          {
+            "index": 5,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "CANCELLED",
+                "exception": null
+              },
+              {
+                "state": "CANCELLED",
+                "exception": "IllegalStateException"
+              }
+            ],
+            "trace": [
+              {
+                "method": "handleEvent",
+                "result": "CANCELLED",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              },
+              {
+                "method": "handleEvent",
+                "exception": "IllegalStateException",
+                "snapshot": {
+                  "currentState": "CANCELLED"
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000005",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R10_ATMWithdrawal",
+        "total": 3,
+        "executed": 3,
+        "oracle_matches": 3,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 500.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 400.0,
+                "dailyLimitRemaining": 400.0,
+                "exception": null,
+                "status": "SUCCESS",
+                "dispensedAmount": 100.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 500.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "SUCCESS",
+                  "dispensedAmount": 100.0,
+                  "remainingBalance": 400.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 400.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 400.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "INSERTED",
+                "pinAttempts": 1,
+                "balance": 100.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "INSERTED",
+                "pinAttempts": 2,
+                "balance": 100.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_BLOCKED",
+                "pinAttempts": 3,
+                "balance": 100.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 1,
+                  "dailyLimitRemaining": 100.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 2,
+                  "dailyLimitRemaining": 100.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "PIN_BLOCKED",
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "PIN_BLOCKED",
+                  "pinAttempts": 3,
+                  "dailyLimitRemaining": 100.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 20.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 20.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": "INSUFFICIENT_FUNDS",
+                "dispensedAmount": 0.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 20.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 100.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "INSUFFICIENT_FUNDS",
+                  "dispensedAmount": 0.0,
+                  "remainingBalance": 20.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 20.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 100.0
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000006",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R10_ATMWithdrawal",
+        "total": 4,
+        "executed": 4,
+        "oracle_matches": 4,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 500.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 400.0,
+                "dailyLimitRemaining": 400.0,
+                "exception": null,
+                "status": "SUCCESS",
+                "dispensedAmount": 100.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 500.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "SUCCESS",
+                  "dispensedAmount": 100.0,
+                  "remainingBalance": 400.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 400.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 400.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "INSERTED",
+                "pinAttempts": 1,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 1000.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "INSERTED",
+                "pinAttempts": 2,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 1000.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_BLOCKED",
+                "pinAttempts": 3,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 1000.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 1,
+                  "dailyLimitRemaining": 1000.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 2,
+                  "dailyLimitRemaining": 1000.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "PIN_BLOCKED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_BLOCKED",
+                  "pinAttempts": 3,
+                  "dailyLimitRemaining": 1000.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 100.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 100.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": "INSUFFICIENT_FUNDS",
+                "dispensedAmount": 0.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "INSUFFICIENT_FUNDS",
+                  "dispensedAmount": 0.0,
+                  "remainingBalance": 100.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "INSERTED",
+                "pinAttempts": 0,
+                "balance": 100.0,
+                "dailyLimitRemaining": 100.0,
+                "exception": null,
+                "status": "CARD_NOT_VERIFIED",
+                "dispensedAmount": 0.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "CARD_NOT_VERIFIED",
+                  "dispensedAmount": 0.0,
+                  "remainingBalance": 100.0,
+                  "cardState": "INSERTED"
+                },
+                "snapshot": {
+                  "balance": 100.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 100.0
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000007",
+      "generation_status": "ok",
+      "execution": {
+        "unit_id": "R10_ATMWithdrawal",
+        "total": 5,
+        "executed": 5,
+        "oracle_matches": 5,
+        "results": [
+          {
+            "index": 0,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 980.0,
+                "dailyLimitRemaining": 480.0,
+                "exception": null,
+                "status": "SUCCESS",
+                "dispensedAmount": 20.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "SUCCESS",
+                  "dispensedAmount": 20.0,
+                  "remainingBalance": 980.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 980.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 480.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 1,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 500.0,
+                "dailyLimitRemaining": 0.0,
+                "exception": null,
+                "status": "SUCCESS",
+                "dispensedAmount": 500.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "SUCCESS",
+                  "dispensedAmount": 500.0,
+                  "remainingBalance": 500.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 500.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 2,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 50.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 50.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": "INSUFFICIENT_FUNDS",
+                "dispensedAmount": 0.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 50.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "INSUFFICIENT_FUNDS",
+                  "dispensedAmount": 0.0,
+                  "remainingBalance": 50.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 50.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 3,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_VERIFIED",
+                "pinAttempts": 0,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": "INVALID_AMOUNT",
+                "dispensedAmount": 0.0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "PIN_VERIFIED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "requestWithdrawal",
+                "result": {
+                  "status": "INVALID_AMOUNT",
+                  "dispensedAmount": 0.0,
+                  "remainingBalance": 1000.0,
+                  "cardState": "PIN_VERIFIED"
+                },
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_VERIFIED",
+                  "pinAttempts": 0,
+                  "dailyLimitRemaining": 500.0
+                }
+              }
+            ]
+          },
+          {
+            "index": 4,
+            "executed": true,
+            "oracle_match": true,
+            "actual": [
+              {
+                "state": "INSERTED",
+                "pinAttempts": 1,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "INSERTED",
+                "pinAttempts": 2,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              },
+              {
+                "state": "PIN_BLOCKED",
+                "pinAttempts": 3,
+                "balance": 1000.0,
+                "dailyLimitRemaining": 500.0,
+                "exception": null,
+                "status": null,
+                "dispensedAmount": 0
+              }
+            ],
+            "trace": [
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 1,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "INSERTED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "INSERTED",
+                  "pinAttempts": 2,
+                  "dailyLimitRemaining": 500.0
+                }
+              },
+              {
+                "method": "enterPin",
+                "result": "PIN_BLOCKED",
+                "snapshot": {
+                  "balance": 1000.0,
+                  "cardState": "PIN_BLOCKED",
+                  "pinAttempts": 3,
+                  "dailyLimitRemaining": 500.0
+                }
+              }
+            ]
+          }
+        ],
+        "mutation_testing": "not_run"
+      }
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000008",
+      "generation_status": "stage1_artifact_validation_error",
+      "execution": null
+    }
+  ]
+}

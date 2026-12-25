@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify solving a simple linear function with different signs at endpoints",
+      "inputs": "f(x) = x - 2, min = 0, max = 4",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify Exception when initial guess is outside the interval [min, max]",
+      "inputs": "f(x) = x - 2, min = 0, max = 1, initial = 5",
+      "oracle": "IllegalArgumentException should be thrown"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify solving when initial guess is exactly the root",
+      "inputs": "f(x) = x - 2, min = 0, max = 4, initial = 2",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify solving when min endpoint is the root",
+      "inputs": "f(x) = x - 2, min = 2, max = 4",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify Exception when endpoint values have same sign",
+      "inputs": "f(x) = x^2 + 1, min = 0, max = 1",
+      "oracle": "IllegalArgumentException should be thrown"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify solving for a quadratic function with root in interval",
+      "inputs": "f(x) = x^2 - 4, min = 0, max = 3",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify behavior when max endpoint is the root",
+      "inputs": "f(x) = x - 2, min = 0, max = 2",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify solving when initial guess leads to left sub-interval",
+      "inputs": "f(x) = x - 2, min = 0, max = 4, initial = 1",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify solving when initial guess leads to right sub-interval",
+      "inputs": "f(x) = x - 2, min = 0, max = 4, initial = 3",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify solving for a cubic function",
+      "inputs": "f(x) = x^3 - 1, min = 0, max = 2",
+      "oracle": "result should be 1.0"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify MaxIterationsExceededException for non-converging function",
+      "inputs": "f(x) = 1/x (undefined), min = -1, max = 1",
+      "oracle": "MaxIterationsExceededException should be thrown"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify solving for a function with root at negative value",
+      "inputs": "f(x) = x + 5, min = -10, max = 0",
+      "oracle": "result should be -5.0"
+    }
+  ]
+}

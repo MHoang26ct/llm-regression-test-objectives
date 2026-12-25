@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify hasOption returns true for an existing option",
+      "inputs": "Create CommandLine instance, add an Option 'a', call hasOption('a')",
+      "oracle": "return true"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify hasOption returns false for a non-existent option",
+      "inputs": "Create CommandLine instance, call hasOption('b')",
+      "oracle": "return false"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getOptionValue returns the first value of an option with multiple values",
+      "inputs": "Create Option 'a' with values ['val1', 'val2'], add to CommandLine, call getOptionValue('a')",
+      "oracle": "return 'val1'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify getOptionValue returns the default value when option is not present",
+      "inputs": "Create CommandLine instance, call getOptionValue('a', 'default')",
+      "oracle": "return 'default'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify getOptionValues returns all values for an option",
+      "inputs": "Create Option 'a' with values ['v1', 'v2'], add to CommandLine, call getOptionValues('a')",
+      "oracle": "return ['v1', 'v2']"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getArgs returns the list of added arguments",
+      "inputs": "Create CommandLine, add 'arg1', 'arg2' via addArg, call getArgs()",
+      "oracle": "return ['arg1', 'arg2']"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify getOptionObject returns null for non-existent option",
+      "inputs": "Create CommandLine, call getOptionObject('a')",
+      "oracle": "return null"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify getOptionObject returns null when option exists but has no value",
+      "inputs": "Create Option 'a' with no value, add to CommandLine, call getOptionObject('a')",
+      "oracle": "return null"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify resolveOption handles stripped hyphens",
+      "inputs": "Create Option with opt 'a', add to CommandLine, call hasOption('--a')",
+      "oracle": "return true"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getOptions returns all added options",
+      "inputs": "Create CommandLine, add Option 'a' and 'b', call getOptions()",
+      "oracle": "return array containing both Option objects"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getOptionValue with char input",
+      "inputs": "Create Option 'a' with value 'v1', add to CommandLine, call getOptionValue('a')",
+      "oracle": "return 'v1'"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify getArgList returns the underlying list",
+      "inputs": "Create CommandLine, add 'a', check getArgList() size",
+      "oracle": "return list of size 1 containing 'a'"
+    }
+  ]
+}

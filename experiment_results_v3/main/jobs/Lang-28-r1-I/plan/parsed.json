@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test decimal numeric entity unescaping",
+      "inputs": "&#65;",
+      "oracle": "out.write('A'); return 4"
+    },
+    {
+      "id": "R2",
+      "goal": "Test hexadecimal numeric entity unescaping with 'x'",
+      "inputs": "&#x41;",
+      "oracle": "out.write('A'); return 5"
+    },
+    {
+      "id": "R3",
+      "goal": "Test hexadecimal numeric entity unescaping with 'X'",
+      "inputs": "&#X41;",
+      "oracle": "out.write('A'); return 5"
+    },
+    {
+      "id": "R4",
+      "goal": "Test supplementary character (above 0xFFFF) unescaping",
+      "inputs": "&#x1F600;",
+      "oracle": "out.write(0xD83D); out.write(0xDE00); return 8"
+    },
+    {
+      "id": "R5",
+      "goal": "Test invalid number format handling",
+      "inputs": "&#abc;",
+      "oracle": "return 0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test input not starting with &#",
+      "inputs": "abc",
+      "oracle": "return 0"
+    },
+    {
+      "id": "R7",
+      "goal": "Test input starting with & but not #",
+      "inputs": "&amp;",
+      "oracle": "return 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test decimal value 0",
+      "inputs": "&#0;",
+      "oracle": "out.write(0); return 3"
+    },
+    {
+      "id": "R9",
+      "goal": "Test boundary value for single plane character",
+      "inputs": "&#65535;",
+      "oracle": "out.write(65535); return 7"
+    },
+    {
+      "id": "R10",
+      "goal": "Test input missing terminating semicolon",
+      "inputs": "&#65",
+      "oracle": "Throws StringIndexOutOfBoundsException"
+    }
+  ]
+}

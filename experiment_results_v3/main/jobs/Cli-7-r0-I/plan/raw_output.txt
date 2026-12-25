@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify pattern with a single simple option creates a single option group",
+      "inputs": "pattern = 'a'",
+      "oracle": "create() returns an instance of DefaultOption with short name 'a' and no argument"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify pattern with multiple simple options creates a group with multiple options",
+      "inputs": "pattern = 'ab'",
+      "oracle": "create() returns a Group containing two DefaultOptions with names 'a' and 'b'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify required flag '!' correctly sets the option as required",
+      "inputs": "pattern = '!a'",
+      "oracle": "create() returns an option where isRequired() is true"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify NumberValidator is correctly assigned for '%' type",
+      "inputs": "pattern = 'a%'",
+      "oracle": "create() returns an option with an argument that uses NumberValidator"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify DateValidator is correctly assigned for '#' type",
+      "inputs": "pattern = 'a#'",
+      "oracle": "create() returns an option with an argument that uses DateValidator"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify UrlValidator is correctly assigned for '/' type",
+      "inputs": "pattern = 'a/'",
+      "oracle": "create() returns an option with an argument that uses UrlValidator"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify ClassValidator is correctly assigned for '@' type",
+      "inputs": "pattern = 'a@'",
+      "oracle": "create() returns an option with an argument using ClassValidator with instance set to true"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify FileValidator is correctly assigned for '<' type (existing file)",
+      "inputs": "pattern = 'a<'",
+      "oracle": "create() returns an option with an argument using FileValidator with existing set to true"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify argument maximum cardinality is 1 when type is not '*'",
+      "inputs": "pattern = 'a%'",
+      "oracle": "create() returns an option with an argument having maximum cardinality 1"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify argument maximum cardinality is infinite (default) when type is '*'",
+      "inputs": "pattern = 'a*'",
+      "oracle": "create() returns an option with an argument where maximum cardinality is not restricted to 1"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify required flag on argument is set when '!' is combined with a type",
+      "inputs": "pattern = '!a%'",
+      "oracle": "create() returns an option where option is required and argument minimum is 1"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify reset() clears the builder state",
+      "inputs": "withPattern('a'); reset(); create()",
+      "oracle": "create() throws an exception or returns null/empty group because state was cleared"
+    }
+  ]
+}

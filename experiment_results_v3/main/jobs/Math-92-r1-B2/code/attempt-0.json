@@ -1,0 +1,76 @@
+{
+  "attempt": 193,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:32:44.157294+00:00",
+  "input_token_estimate": 5447,
+  "max_output_tokens": 9049,
+  "reserved_cost_units": 59997,
+  "request_sha256": "321c28280b36d1706f45e9230f9028b5c19c385e0abdd3c2bb2de34a22d47e44",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.util;import org.junit.Test;import org.junit.Assert;import java.math.BigDecimal;public class GeneratedRegressionTest {@Test public void testAddAndCheckInt() {Assert.assertEquals(10, MathUtils.addAndCheck(5, 5));Assert.assertEquals(Integer.MAX_VALUE, MathUtils.addAndCheck(Integer.MAX_VALUE - 1, 1));}@Test(expected = ArithmeticException.class) public void testAddAndCheckIntOverflow() {MathUtils.addAndCheck(Integer.MAX_VALUE, 1);}@Test public void testBinomialCoefficient() {Assert.assertEquals(10, MathUtils.binomialCoefficient(5, 2));Assert.assertEquals(1, MathUtils.binomialCoefficient(5, 0));Assert.assertEquals(5, MathUtils.binomialCoefficient(5, 4));}@Test public void testGcd() {Assert.assertEquals(5, MathUtils.gcd(10, 5));Assert.assertEquals(1, MathUtils.gcd(7, 3));Assert.assertEquals(0, MathUtils.gcd(0, 0));Assert.assertEquals(12, MathUtils.gcd(-24, -36));}@Test public void testIndicatorDouble() {Assert.assertEquals(1.0, MathUtils.indicator(5.0), 0.0);Assert.assertEquals(-1.0, MathUtils.indicator(-5.0), 0.0);Assert.assertEquals(Double.NaN, MathUtils.indicator(Double.NaN), 0.0);}@Test public void testFactorial() {Assert.assertEquals(1, MathUtils.factorial(0));Assert.assertEquals(120, MathUtils.factorial(5));}@Test public void testCoshSinh() {double x = 1.0;double expectedCosh = (Math.exp(x) + Math.exp(-x)) / 2.0;double expectedSinh = (Math.exp(x) - Math.exp(-x)) / 2.0;Assert.assertEquals(expectedCosh, MathUtils.cosh(x), 1e-15);Assert.assertEquals(expectedSinh, MathUtils.sinh(x), 1e-15);}@Test public void testEqualsDoubleArray() {double[] a = {1.0, 2.0};double[] b = {1.0, 2.0};double[] c = {1.0, 3.0};Assert.assertTrue(MathUtils.equals(a, b));Assert.assertFalse(MathUtils.equals(a, c));Assert.assertFalse(MathUtils.equals(a, null));}@Test public void testNormalizeAngle() {double angle = 7.0;double center = 0.0;double normalized = MathUtils.normalizeAngle(angle, center);Assert.assertTrue(normalized >= -Math.PI && normalized < Math.PI);}@Test public void testRoundDouble() {Assert.assertEquals(1.23, MathUtils.round(1.234, 2, BigDecimal.ROUND_HALF_UP), 1e-15);Assert.assertEquals(1.24, MathUtils.round(1.236, 2, BigDecimal.ROUND_HALF_UP), 1e-15);}@Test public void testSignInt() {Assert.assertEquals(1, MathUtils.sign(10));Assert.assertEquals(-1, MathUtils.sign(-10));Assert.assertEquals(0, MathUtils.sign(0));}@Test public void testSubAndCheckLong() {Assert.assertEquals(5L, MathUtils.subAndCheck(10L, 5L));Assert.assertEquals(-15L, MathUtils.subAndCheck(-10L, 5L));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uAAzqtXurMwNZXZNHFAQmFBfDy6bsxlvuTeD8Z/2XHO87WxOfuy+BLeHH/UHbrLyDNtfjm3Mse9L+vmZ874jTZY0lpb3vB5MhdB9XTMo+3kENqbzgE+g5UVGxQuz0iTVlvFs6176LfX/7CmU1QvzKPmDJF2mIeeLUxzgt+sxNpFW0N2CKiASfc4kyUVc6UY1w0ZccffSuShcqinnzjxBCT7g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5447,
+        "candidatesTokenCount": 844,
+        "totalTokenCount": 6291,
+        "cachedContentTokenCount": 1981,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5447
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1981
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "7AcJa_6oKJCD2roP2Iqn0Ak"
+    }
+  },
+  "latency_seconds": 2.794904833000146,
+  "finished_utc": "2026-11-27T04:32:46.954275+00:00",
+  "usage": {
+    "promptTokenCount": 5447,
+    "candidatesTokenCount": 844,
+    "totalTokenCount": 6291,
+    "cachedContentTokenCount": 1981,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5447
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1981
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10511,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

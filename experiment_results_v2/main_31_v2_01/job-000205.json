@@ -1,0 +1,73 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000205",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R12_BVA_01",
+          "technique": "BVA",
+          "description": "Test booking with 0 seats requested.",
+          "expected_outcome": "Invalid input or error as seatsRequested must be 1 to 9.",
+          "evidence": "seatsRequested must be 1 to 9."
+        },
+        {
+          "id": "R12_BVA_02",
+          "technique": "BVA",
+          "description": "Test booking with 1 seat requested.",
+          "expected_outcome": "Booking proceeds if seats available.",
+          "evidence": "seatsRequested must be 1 to 9."
+        },
+        {
+          "id": "R12_BVA_03",
+          "technique": "BVA",
+          "description": "Test booking with 9 seats requested.",
+          "expected_outcome": "Booking proceeds if seats available.",
+          "evidence": "seatsRequested must be 1 to 9."
+        },
+        {
+          "id": "R12_BVA_04",
+          "technique": "BVA",
+          "description": "Test booking with 10 seats requested.",
+          "expected_outcome": "Invalid input or error as seatsRequested must be 1 to 9.",
+          "evidence": "seatsRequested must be 1 to 9."
+        },
+        {
+          "id": "R12_STT_01",
+          "technique": "STT",
+          "description": "Transition checkIn from CONFIRMED state.",
+          "expected_outcome": "Transition to CHECKED_IN.",
+          "evidence": "only valid in CONFIRMED state, transitions to CHECKED_IN."
+        },
+        {
+          "id": "R12_STT_02",
+          "technique": "STT",
+          "description": "Transition checkIn from HOLD state.",
+          "expected_outcome": "Invalid operation error.",
+          "evidence": "only valid in CONFIRMED state"
+        },
+        {
+          "id": "R12_STT_03",
+          "technique": "STT",
+          "description": "Cancel booking with 7 days before departure.",
+          "expected_outcome": "Transition to CANCELLED_WITH_REFUND.",
+          "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+        },
+        {
+          "id": "R12_STT_04",
+          "technique": "STT",
+          "description": "Cancel booking with 6 days before departure.",
+          "expected_outcome": "Transition to CANCELLED_NO_REFUND.",
+          "evidence": "if < 7 -> CANCELLED_NO_REFUND."
+        }
+      ]
+    },
+    "last_attempt": "attempt-000259.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

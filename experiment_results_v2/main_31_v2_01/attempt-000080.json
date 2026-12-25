@@ -1,0 +1,117 @@
+{
+  "call": 80,
+  "job_id": "job-000056",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R12_FlightReservation: Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "artifact_validation_error",
+  "quality": null,
+  "started_utc": "2026-11-20T03:38:49.217292+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R12_EP_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Test valid number of seats requested for booking\\\",\\n      \\\"expected_outcome\\\": \\\"Booking proceeds if seats available\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Check boundary for booking seats requested\\\",\\n      \\\"expected_outcome\\\": \\\"Booking rejected if seatsRequested is 0\\\",\\n      \\\"evidence\\\": \\\"seatsRequested must be 1 to 9\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_STT_01\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Verify transition from CONFIRMED to CHECKED_IN\\\",\\n      \\\"expected_outcome\\\": \\\"State becomes CHECKED_IN\\\",\\n      \\\"evidence\\\": \\\"only valid in CONFIRMED state, transitions to CHECKED_IN\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_DTT_01\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Verify refund eligibility based on cancellation timing\\\",\\n      \\\"expected_outcome\\\": \\\"CANCELLED_WITH_REFUND if daysBeforeDeparture \\u003e= 7\\\",\\n      \\\"evidence\\\": \\\"if daysBeforeDeparture \\u003e= 7 -\\u003e CANCELLED_WITH_REFUND\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R12_DTT_02\\\",\\n      \\\"technique\\\": \\\"DTT\\\",\\n      \\\"description\\\": \\\"Verify no refund eligibility based on cancellation timing\\\",\\n      \\\"expected_outcome\\\": \\\"CANCELLED_NO_REFUND if daysBeforeDeparture \\u003c 7\\\",\\n      \\\"evidence\\\": \\\"if \\u003c 7 -\\u003e CANCELLED_NO_REFUND\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRO2bI6IQxpdsO2FIQBVqOTPGTadx71x2YJUWyK57HPgVocDVSEbP4IkBEdeIgPlsTgn8Hn5AX7Q9BPt3M+U8R1vm+TUZjDz4OdglhzE8h/l3vDW/JRbR37LZPIcDdALTRtlVd/p+MR/OEg/L+B76jBOv1Ks8j3mvTEbjNGrr/hcDM8Xfkmm6Dg=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 454,\n    \"candidatesTokenCount\": 433,\n    \"totalTokenCount\": 887,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 454\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"y8D_arGFLuvz2roPkIfi4Ag\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.1728654590000005,
+  "usage": {
+    "promptTokenCount": 454,
+    "candidatesTokenCount": 433,
+    "totalTokenCount": 887,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 454
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R12_EP_01",
+        "technique": "EP",
+        "description": "Test valid number of seats requested for booking",
+        "expected_outcome": "Booking proceeds if seats available",
+        "evidence": "seatsRequested must be 1 to 9"
+      },
+      {
+        "id": "R12_BVA_01",
+        "technique": "BVA",
+        "description": "Check boundary for booking seats requested",
+        "expected_outcome": "Booking rejected if seatsRequested is 0",
+        "evidence": "seatsRequested must be 1 to 9"
+      },
+      {
+        "id": "R12_STT_01",
+        "technique": "STT",
+        "description": "Verify transition from CONFIRMED to CHECKED_IN",
+        "expected_outcome": "State becomes CHECKED_IN",
+        "evidence": "only valid in CONFIRMED state, transitions to CHECKED_IN"
+      },
+      {
+        "id": "R12_DTT_01",
+        "technique": "DTT",
+        "description": "Verify refund eligibility based on cancellation timing",
+        "expected_outcome": "CANCELLED_WITH_REFUND if daysBeforeDeparture >= 7",
+        "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+      },
+      {
+        "id": "R12_DTT_02",
+        "technique": "DTT",
+        "description": "Verify no refund eligibility based on cancellation timing",
+        "expected_outcome": "CANCELLED_NO_REFUND if daysBeforeDeparture < 7",
+        "evidence": "if < 7 -> CANCELLED_NO_REFUND"
+      }
+    ]
+  },
+  "error_detail": "Rule evidence is not a verbatim requirement substring",
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

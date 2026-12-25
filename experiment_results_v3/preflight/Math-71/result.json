@@ -1,0 +1,19 @@
+{
+  "case": "Math-71",
+  "project": "Math",
+  "bug_id": "71",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "42d6204ed4c2ec66103fade85e8f0bbe17bb64a9309a1ed44987692e78cf9b61",
+  "revision_buggy": "7d81702ace2819d326bbe49c8249cae60850cc0c",
+  "revision_fixed": "061f50175cf7047856a934f9a827dbe6fd818334",
+  "modified_classes": [
+    "org.apache.commons.math.ode.nonstiff.EmbeddedRungeKuttaIntegrator",
+    "org.apache.commons.math.ode.nonstiff.RungeKuttaIntegrator"
+  ],
+  "started_utc": "2026-11-27T03:46:30.822439+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "reason": "not_exactly_one_modified_class",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:46:30.822721+00:00"
+}

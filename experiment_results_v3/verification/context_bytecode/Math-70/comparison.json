@@ -1,0 +1,18 @@
+{
+  "case": "Math-70",
+  "raw_sha256": "8b2934e15a764b2d7c271f94f7632b38b80bfef9312a2498630534c1559a354a",
+  "sanitized_sha256": "bc98ea4fbc13d2e79e539c1db4952121b11fdd8b9bd806bb697fd46366ab6189",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/analysis/solvers/BisectionSolver.class": "a3e97d6202bc84370058848db21627728644dc43a5bcdcb85c05a77493435e3a"
+    },
+    "sanitized": {
+      "org/apache/commons/math/analysis/solvers/BisectionSolver.class": "a3e97d6202bc84370058848db21627728644dc43a5bcdcb85c05a77493435e3a"
+    }
+  },
+  "identical_bytecode": true
+}

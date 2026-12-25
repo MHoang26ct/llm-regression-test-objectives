@@ -1,0 +1,62 @@
+{
+  "attempt": 339,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:59:32.830032+00:00",
+  "input_token_estimate": 659,
+  "max_output_tokens": 9847,
+  "reserved_cost_units": 59997,
+  "request_sha256": "5ccb1d8365b268ab450299098990b5a69e5b177f6f5321b6e1bbe848d789582f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate; import org.junit.Assert; import org.junit.Test; import java.io.StringWriter; import java.io.IOException; public class GeneratedRegressionTest { @Test public void testLookupTranslatorBasic() throws IOException { CharSequence[][] data = {{\\\"a\\\", \\\"1\\\"}, {\\\"b\\\", \\\"2\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"ab\\\", 0, writer); Assert.assertEquals(1, consumed); Assert.assertEquals(\\\"1\\\", writer.toString()); } @Test public void testLookupTranslatorLongestMatch() throws IOException { CharSequence[][] data = {{\\\"a\\\", \\\"1\\\"}, {\\\"ab\\\", \\\"3\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"ab\\\", 0, writer); Assert.assertEquals(2, consumed); Assert.assertEquals(\\\"3\\\", writer.toString()); } @Test public void testLookupTranslatorShortestMatch() throws IOException { CharSequence[][] data = {{\\\"a\\\", \\\"1\\\"}, {\\\"ab\\\", \\\"3\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"a\\\", 0, writer); Assert.assertEquals(1, consumed); Assert.assertEquals(\\\"1\\\", writer.toString()); } @Test public void testLookupTranslatorNoMatch() throws IOException { CharSequence[][] data = {{\\\"a\\\", \\\"1\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"b\\\", 0, writer); Assert.assertEquals(0, consumed); Assert.assertEquals(\\\"\\\", writer.toString()); } @Test public void testLookupTranslatorEmptyInput() throws IOException { CharSequence[][] data = {{\\\"a\\\", \\\"1\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"\\\", 0, writer); Assert.assertEquals(0, consumed); } @Test public void testLookupTranslatorNullLookup() throws IOException { LookupTranslator translator = new LookupTranslator((CharSequence[][]) null); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"a\\\", 0, writer); Assert.assertEquals(0, consumed); } @Test public void testLookupTranslatorBoundaryLongest() throws IOException { CharSequence[][] data = {{\\\"abc\\\", \\\"X\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"ab\\\", 0, writer); Assert.assertEquals(0, consumed); } @Test public void testLookupTranslatorPartialMatchAtEnd() throws IOException { CharSequence[][] data = {{\\\"abc\\\", \\\"X\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"abc\\\", 0, writer); Assert.assertEquals(3, consumed); Assert.assertEquals(\\\"X\\\", writer.toString()); } @Test public void testLookupTranslatorMultipleEntries() throws IOException { CharSequence[][] data = {{\\\"cat\\\", \\\"dog\\\"}, {\\\"bird\\\", \\\"fish\\\"}}; LookupTranslator translator = new LookupTranslator(data); StringWriter writer = new StringWriter(); int consumed = translator.translate(\\\"bird\\\", 0, writer); Assert.assertEquals(4, consumed); Assert.assertEquals(\\\"fish\\\", writer.toString()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3stS0pGGJb0ptx5XVGFVja5u5WRslJytxV6ICjl6Z7eGwpPWyKz0+/LQ+BIYEp/W7aGFu+DNB5h8Ikj6nGGbg35+BY3Q6T2CQqKD8rVNEYCdTUDFj6N1mFijbAEw9mYTEn0pibaCtnKkzt43LqdSVSgxi5HiP0chSDUEb52JeAh7AP/m/yOvW9JKGGCx0S867WSM79oS/QIf0NlFWnykAyDJA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 659,
+        "candidatesTokenCount": 764,
+        "totalTokenCount": 1423,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 659
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "NQ4Ja8DJB8LC0-kPiZ7SgQQ"
+    }
+  },
+  "latency_seconds": 5.152926541999932,
+  "finished_utc": "2026-11-27T04:59:37.980757+00:00",
+  "usage": {
+    "promptTokenCount": 659,
+    "candidatesTokenCount": 764,
+    "totalTokenCount": 1423,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 659
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5243,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

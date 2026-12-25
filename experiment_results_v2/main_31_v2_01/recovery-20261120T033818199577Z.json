@@ -1,0 +1,12 @@
+{
+  "reason": "server restart cancelled original shell",
+  "policy": "completed attempts immutable; interrupted stages stay missing; circuit-blocked unsent jobs may continue",
+  "transport_amendment": "minimum 5 seconds between requests, including retries; honor JSON RetryInfo on HTTP 429",
+  "continue_circuit": true,
+  "retained_attempts": 75,
+  "remaining_jobs": 189,
+  "global_reserved_before": 161,
+  "recovery_code_sha256": "402a6ec012ac4ec449db62520b8f6a2ba0841f252d87c31f06f44dd4af6f1c21",
+  "pid": 83292,
+  "started_utc": "2026-11-20T03:38:18.199954+00:00"
+}

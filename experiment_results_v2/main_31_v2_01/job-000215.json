@@ -1,0 +1,333 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 2,
+  "condition": "I",
+  "job_id": "job-000215",
+  "quality": {
+    "unit_id": "R01_Pagination",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 7,
+    "covered_rule_ids": [
+      "G-R01-P-LOW",
+      "G-R01-P-MIN",
+      "G-R01-S-HIGH",
+      "G-R01-S-LOW",
+      "G-R01-S-MAX",
+      "G-R01-S-MIN"
+    ],
+    "uncovered_rule_ids": [
+      "G-R01-DEF"
+    ],
+    "coverage": 0.8571428571428571,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_PAGE_NEGATIVE",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-LOW"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_PAGE_MIN",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-MIN"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_SIZE_BELOW_MIN",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-LOW"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_SIZE_MIN",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-MIN",
+          "G-R01-S-MIN"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_SIZE_MAX",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-P-MIN",
+          "G-R01-S-MAX"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06_SIZE_ABOVE_MAX",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R01-S-HIGH"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R01_Pagination",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 7,
+      "covered_rule_ids": [
+        "G-R01-P-LOW",
+        "G-R01-P-MIN",
+        "G-R01-S-HIGH",
+        "G-R01-S-LOW",
+        "G-R01-S-MAX",
+        "G-R01-S-MIN"
+      ],
+      "uncovered_rule_ids": [
+        "G-R01-DEF"
+      ],
+      "coverage": 0.8571428571428571,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_PAGE_NEGATIVE",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-LOW"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_PAGE_MIN",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-MIN"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_SIZE_BELOW_MIN",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-LOW"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_SIZE_MIN",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-MIN",
+            "G-R01-S-MIN"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_SIZE_MAX",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-P-MIN",
+            "G-R01-S-MAX"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06_SIZE_ABOVE_MAX",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R01-S-HIGH"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 7
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "structural_traceability": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R01_BVA_01",
+          "technique": "BVA",
+          "description": "Test page parameter with value -1",
+          "expected_outcome": "400 Bad Request",
+          "evidence": "page < 0"
+        },
+        {
+          "id": "R01_BVA_02",
+          "technique": "BVA",
+          "description": "Test page parameter with value 0",
+          "expected_outcome": "200 OK",
+          "evidence": "minimum: 0"
+        },
+        {
+          "id": "R01_BVA_03",
+          "technique": "BVA",
+          "description": "Test size parameter with value 0",
+          "expected_outcome": "400 Bad Request",
+          "evidence": "size < 1"
+        },
+        {
+          "id": "R01_BVA_04",
+          "technique": "BVA",
+          "description": "Test size parameter with value 1",
+          "expected_outcome": "200 OK",
+          "evidence": "minimum: 1"
+        },
+        {
+          "id": "R01_BVA_05",
+          "technique": "BVA",
+          "description": "Test size parameter with value 100",
+          "expected_outcome": "200 OK",
+          "evidence": "maximum: 100"
+        },
+        {
+          "id": "R01_BVA_06",
+          "technique": "BVA",
+          "description": "Test size parameter with value 101",
+          "expected_outcome": "400 Bad Request",
+          "evidence": "size > 100"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000271.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_PAGE_NEGATIVE",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_01"
+        ],
+        "rule_basis": "page < 0",
+        "inputs": {
+          "page": -1,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T02_PAGE_MIN",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_02"
+        ],
+        "rule_basis": "minimum: 0",
+        "inputs": {
+          "page": 0,
+          "size": 20
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T03_SIZE_BELOW_MIN",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_03"
+        ],
+        "rule_basis": "size < 1",
+        "inputs": {
+          "page": 0,
+          "size": 0
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T04_SIZE_MIN",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_04"
+        ],
+        "rule_basis": "minimum: 1",
+        "inputs": {
+          "page": 0,
+          "size": 1
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T05_SIZE_MAX",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_05"
+        ],
+        "rule_basis": "maximum: 100",
+        "inputs": {
+          "page": 0,
+          "size": 100
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T06_SIZE_ABOVE_MAX",
+        "requirement_id": "R01_Pagination",
+        "rule_ids": [
+          "R01_BVA_06"
+        ],
+        "rule_basis": "size > 100",
+        "inputs": {
+          "page": 0,
+          "size": 101
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000272.json"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 120,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:03.545957+00:00",
+  "input_token_estimate": 1418,
+  "max_output_tokens": 9721,
+  "reserved_cost_units": 60000,
+  "request_sha256": "5d53021c449e909f112819a46b206575a48b1772a3dc93ca17d63ec60dbbd74a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math3.geometry.euclidean.threed;import org.junit.Test;import org.junit.Assert;import org.apache.commons.math3.exception.MathIllegalArgumentException;import org.apache.commons.math3.geometry.euclidean.oned.Vector1D;public class GeneratedRegressionTest { @Test public void testLineConstructionAndRevert() { Vector3D p1 = new Vector3D(0, 0, 0); Vector3D p2 = new Vector3D(1, 0, 0); Line line = new Line(p1, p2); Assert.assertEquals(0.0, line.getAbscissa(p1), 1.0e-15); Assert.assertEquals(1.0, line.getAbscissa(new Vector3D(1, 0, 0)), 1.0e-15); Line reverted = line.revert(); Assert.assertEquals(-1.0, reverted.getAbscissa(new Vector3D(1, 0, 0)), 1.0e-15); } @Test public void testPointAtAndToSubSpace() { Line line = new Line(new Vector3D(1, 1, 1), new Vector3D(2, 2, 2)); Vector3D p = line.pointAt(5.0); Assert.assertEquals(5.0, line.toSubSpace(p).getX(), 1.0e-15); } @Test public void testContainsAndDistance() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(0, 1, 0)); Assert.assertTrue(line.contains(new Vector3D(0, 5, 0))); Assert.assertFalse(line.contains(new Vector3D(1, 0, 0))); Assert.assertEquals(1.0, line.distance(new Vector3D(1, 0, 0)), 1.0e-15); } @Test public void testDistanceBetweenLines() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line l2 = new Line(new Vector3D(0, 1, 0), new Vector3D(1, 1, 0)); Assert.assertEquals(1.0, l1.distance(l2), 1.0e-15); } @Test public void testIntersection() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line l2 = new Line(new Vector3D(0, 0, 0), new Vector3D(0, 1, 0)); Vector3D intersection = l1.intersection(l2); Assert.assertEquals(0.0, intersection.getX(), 1.0e-15); Assert.assertEquals(0.0, intersection.getY(), 1.0e-15); Assert.assertEquals(0.0, intersection.getZ(), 1.0e-15); } @Test public void testParallelLinesNoIntersection() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line l2 = new Line(new Vector3D(0, 1, 0), new Vector3D(1, 1, 0)); Assert.assertNull(l1.intersection(l2)); } @Test public void testIsSimilarTo() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line l2 = new Line(new Vector3D(0, 0, 0), new Vector3D(2, 0, 0)); Assert.assertTrue(l1.isSimilarTo(l2)); } @Test(expected = MathIllegalArgumentException.class) public void testZeroNormException() { new Line(new Vector3D(0, 0, 0), new Vector3D(0, 0, 0)); } @Test public void testToSpace() { Line line = new Line(new Vector3D(0, 0, 0), new Vector3D(0, 0, 1)); Vector3D p = line.toSpace(new Vector1D(5.0)); Assert.assertEquals(5.0, p.getZ(), 1.0e-15); } @Test public void testClosestPoint() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 0, 0)); Line l2 = new Line(new Vector3D(0, 1, 0), new Vector3D(0, 1, 1)); Vector3D cp = l1.closestPoint(l2); Assert.assertEquals(0.0, cp.getX(), 1.0e-15); Assert.assertEquals(0.0, cp.getY(), 1.0e-15); Assert.assertEquals(0.0, cp.getZ(), 1.0e-15); } @Test public void testCopyConstructor() { Line l1 = new Line(new Vector3D(0, 0, 0), new Vector3D(1, 1, 1)); Line l2 = new Line(l1); Assert.assertTrue(l1.isSimilarTo(l2)); } }\"}",
+                "thoughtSignature": "EqkBCqYBAWkUfRP0zi+0lhRpaVXVszTzhOHS390XCkT/AmC83S4BK4d7kSsXTDk/xv5Y63E2RJB994xpzyH1dNsBmLQ0QqO2Vbyyy63icGrbZXzGefAj8xELaL3iu86XZEmDAw+uVl5Z8dOMt2svOt6vPadGN+K0iE/fRDQf4j+M0vv5tzlYi5i5Q48PXW2Mgcd7886F9MOs+9obO5GJAAWTv5qya/JyBGXiaw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1418,
+        "candidatesTokenCount": 1251,
+        "totalTokenCount": 2669,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1418
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "bAUJa5W2AYPRosUPk8C7iAc"
+    }
+  },
+  "latency_seconds": 3.6949242499999855,
+  "finished_utc": "2026-11-27T04:22:07.242776+00:00",
+  "usage": {
+    "promptTokenCount": 1418,
+    "candidatesTokenCount": 1251,
+    "totalTokenCount": 2669,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1418
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8924,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,45 @@
+{
+  "verified_utc": "2026-11-27T04:06:00.757499+00:00",
+  "records": [
+    {
+      "name": "Defects4J-author",
+      "url": "https://homes.cs.washington.edu/~rjust/publ/defects4j_issta_2014.pdf",
+      "file": ".tools/literature_v3/Defects4J-author.pdf",
+      "bytes": 229419,
+      "sha256": "2657bfb61d8bfce84c125fc22af53f208b168bba5cb7dc472fb25334a3716e51",
+      "http_status": 200
+    },
+    {
+      "name": "Gemini-pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "file": ".tools/literature_v3/Gemini-pricing.html",
+      "bytes": 157004,
+      "sha256": "c21a9b6922eb0b4abc7c03db17fe697a0021760006d23cbb1cb0514e652e2a8d",
+      "http_status": 200
+    },
+    {
+      "name": "TestAgent-metadata",
+      "url": "https://arxiv.org/abs/2607.09101",
+      "file": ".tools/literature_v3/TestAgent-metadata.html",
+      "bytes": 44328,
+      "sha256": "d97eaeb7ea8aa059f1447426087c9ec78e594d24181d67de9fcb5c7b269bd921",
+      "http_status": 200
+    },
+    {
+      "name": "IntUT-publisher",
+      "url": "https://ieeexplore.ieee.org/document/11029762",
+      "file": ".tools/literature_v3/IntUT-publisher.html",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http_status": 202
+    },
+    {
+      "name": "Hoeffding-metadata",
+      "url": "https://api.crossref.org/works/10.1080%2F01621459.1963.10500830",
+      "file": ".tools/literature_v3/Hoeffding-metadata.json",
+      "bytes": 4987,
+      "sha256": "2c49358be4f273a62dbebe14df01e856c2e6b0ee55a5df47a03ab57ab6106599",
+      "http_status": 200
+    }
+  ]
+}

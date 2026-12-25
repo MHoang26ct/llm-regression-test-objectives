@@ -1,0 +1,18 @@
+{
+  "case": "Cli-15",
+  "raw_sha256": "4ea9f82a2d181f2d48fc046c140754a7783866056016d259a818bade1be1b9fd",
+  "sanitized_sha256": "4a40f27e06c4135a44f03b6e202173cd83dd05194722994b31fd6c01ab38e594",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/cli2/commandline/WriteableCommandLineImpl.class": "fa28f5dc28a864ebacb7d9922c3c1fc0551a60ca27b5d87a754c39551e2a8c5c"
+    },
+    "sanitized": {
+      "org/apache/commons/cli2/commandline/WriteableCommandLineImpl.class": "fa28f5dc28a864ebacb7d9922c3c1fc0551a60ca27b5d87a754c39551e2a8c5c"
+    }
+  },
+  "identical_bytecode": true
+}

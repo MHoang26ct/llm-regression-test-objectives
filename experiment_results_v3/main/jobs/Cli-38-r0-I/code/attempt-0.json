@@ -1,0 +1,62 @@
+{
+  "attempt": 256,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:44:07.616171+00:00",
+  "input_token_estimate": 3976,
+  "max_output_tokens": 7914,
+  "reserved_cost_units": 51716,
+  "request_sha256": "f737fa5c68cb5aac4ed4c90361b66b692071b7c54912ac9552c4d7c2df1e517d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { @Test public void testSimpleFlag() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", \\\"alpha\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--alpha\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); } @Test public void testLongOptionWithEquals() throws ParseException { Options options = new Options(); options.addOption(\\\"f\\\", \\\"file\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--file=test.txt\\\"}); Assert.assertEquals(\\\"test.txt\\\", cmd.getOptionValue(\\\"file\\\")); } @Test public void testStopParsing() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--\\\", \\\"-a\\\"}); Assert.assertFalse(cmd.hasOption(\\\"a\\\")); Assert.assertArrayEquals(new String[]{\\\"-a\\\"}, cmd.getArgs()); } @Test(expected = MissingOptionException.class) public void testMissingRequiredOption() throws ParseException { Options options = new Options(); options.addOption(Option.builder(\\\"r\\\").required().build()); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{}); } @Test public void testConcatenatedShortOptions() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"desc\\\"); options.addOption(\\\"b\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-ab\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertTrue(cmd.hasOption(\\\"b\\\")); } @Test public void testPropertyHandling() throws ParseException { Options options = new Options(); options.addOption(\\\"p\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); java.util.Properties props = new java.util.Properties(); props.setProperty(\\\"p\\\", \\\"value\\\"); CommandLine cmd = parser.parse(options, new String[]{}, props); Assert.assertEquals(\\\"value\\\", cmd.getOptionValue(\\\"p\\\")); } @Test public void testStopAtNonOption() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-a\\\", \\\"arg\\\", \\\"-b\\\"}, true); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertArrayEquals(new String[]{\\\"arg\\\", \\\"-b\\\"}, cmd.getArgs()); } @Test public void testNegativeNumberArgument() throws ParseException { Options options = new Options(); options.addOption(\\\"n\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-n\\\", \\\"-1.5\\\"}); Assert.assertEquals(\\\"-1.5\\\", cmd.getOptionValue(\\\"n\\\")); } @Test(expected = AmbiguousOptionException.class) public void testAmbiguousOption() throws ParseException { Options options = new Options(); options.addOption(\\\"file\\\", false, \\\"desc\\\"); options.addOption(\\\"filename\\\", false, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"--fil\\\"}); } @Test(expected = MissingArgumentException.class) public void testMissingArgument() throws ParseException { Options options = new Options(); options.addOption(\\\"f\\\", true, \\\"desc\\\"); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"-f\\\"}); } @Test(expected = UnrecognizedOptionException.class) public void testUnrecognizedOption() throws ParseException { Options options = new Options(); DefaultParser parser = new DefaultParser(); parser.parse(options, new String[]{\\\"-z\\\"}); } @Test public void testOptionGroupExclusivity() throws ParseException { Options options = new Options(); OptionGroup group = new OptionGroup(); group.addOption(new Option(\\\"a\\\", \\\"desc\\\")); group.addOption(new Option(\\\"b\\\", \\\"desc\\\")); options.addOptionGroup(group); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-b\\\"}); Assert.assertTrue(cmd.hasOption(\\\"b\\\")); Assert.assertFalse(cmd.hasOption(\\\"a\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROpNCehLBlOZm3zmhcnCBdJBLS0TdMkqmPx0mbdPS3G8OJj1vvfKI8APbM+VlOzWY4DKQ8K5S+UPWAUJSDcvB0KKbWub/HtJ8MhfeIl1mIHBUIUjbuMFe/Qf++xeD/Twh8IpYXSQNP7CaDuSLt9UX2I6BSI02bCBFW3Ic1rLye1PhXe96cnZCcXAWgKwTh3N3tgwdif8XdwSAttJ6ZnOV4u3w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3976,
+        "candidatesTokenCount": 1061,
+        "totalTokenCount": 5037,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3976
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "mQoJa-SlC_DQ2roPxNaY0As"
+    }
+  },
+  "latency_seconds": 4.096637083000132,
+  "finished_utc": "2026-11-27T04:44:11.716474+00:00",
+  "usage": {
+    "promptTokenCount": 3976,
+    "candidatesTokenCount": 1061,
+    "totalTokenCount": 5037,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3976
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10342,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

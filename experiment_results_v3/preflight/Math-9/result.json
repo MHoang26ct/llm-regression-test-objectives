@@ -1,0 +1,49 @@
+{
+  "case": "Math-9",
+  "project": "Math",
+  "bug_id": "9",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3d0cfa4f573a2f48829c9f5b1be1f8af95a8cd573c3c8da4bdd6c58dd3be0a6d",
+  "revision_buggy": "43a6f15a1af977d6bf950dca17ab248e72ad8e95",
+  "revision_fixed": "73605560b9f0205ac641ec602145756305a41f79",
+  "modified_classes": [
+    "org.apache.commons.math3.geometry.euclidean.threed.Line"
+  ],
+  "started_utc": "2026-11-27T03:45:34.216919+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math3.geometry.euclidean.threed.Line",
+  "source_relative": "src/main/java/org/apache/commons/math3/geometry/euclidean/threed/Line.java",
+  "context_chars": 7619,
+  "source_sha256": "2f8cbc637627c2e2252e59be43891450d56a8b74be2a57a7b0fde9fd11b3416e",
+  "package": "org.apache.commons.math3.geometry.euclidean.threed",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9f/target/classes",
+    "tests.trigger": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9b/target/classes",
+    "tests.trigger": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math3.geometry.euclidean.threed.LineTest::testRevert",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-9b"
+  },
+  "finished_utc": "2026-11-27T03:46:04.043084+00:00"
+}

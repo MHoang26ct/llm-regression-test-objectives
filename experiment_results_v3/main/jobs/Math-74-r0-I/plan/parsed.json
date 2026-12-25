@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getter and setter for safety parameter",
+      "inputs": "setSafety(0.85); getSafety()",
+      "oracle": "return 0.85"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getter and setter for minReduction parameter",
+      "inputs": "setMinReduction(0.3); getMinReduction()",
+      "oracle": "return 0.3"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getter and setter for maxGrowth parameter",
+      "inputs": "setMaxGrowth(15.0); getMaxGrowth()",
+      "oracle": "return 15.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Test integration with invalid input dimensions",
+      "inputs": "equations with dimension 2, initial state y0 with dimension 1",
+      "oracle": "throw IntegratorException"
+    },
+    {
+      "id": "R5",
+      "goal": "Test integration where t0 equals t",
+      "inputs": "t0 = 0.0, t = 0.0",
+      "oracle": "return 0.0, y remains unchanged"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify fsal property handling during derivative computation",
+      "inputs": "fsal = true, perform single integration step",
+      "oracle": "yDotK[0] is updated from yDotK[stages-1] of previous step"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify error estimation logic when error is within tolerance",
+      "inputs": "error <= 1.0",
+      "oracle": "step is accepted, interpolator stores new time"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify error estimation logic when error exceeds tolerance",
+      "inputs": "error > 1.0",
+      "oracle": "step is rejected, hNew is recalculated using factor"
+    },
+    {
+      "id": "R9",
+      "goal": "Test initialization of step size with scalar tolerances",
+      "inputs": "scalAbsoluteTolerance = 1e-6, scalRelativeTolerance = 1e-6",
+      "oracle": "scale array correctly initialized for step initialization"
+    },
+    {
+      "id": "R10",
+      "goal": "Test integration behavior when events are present",
+      "inputs": "add an event handler that triggers at t = 0.5",
+      "oracle": "integrator stops or adjusts step size at the event time"
+    },
+    {
+      "id": "R11",
+      "goal": "Test forward integration direction",
+      "inputs": "t0 = 0.0, t = 1.0",
+      "oracle": "forward flag is true, step size filter uses forward logic"
+    },
+    {
+      "id": "R12",
+      "goal": "Test backward integration direction",
+      "inputs": "t0 = 1.0, t = 0.0",
+      "oracle": "forward flag is false, step size filter uses backward logic"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 348,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:33.434976+00:00",
+  "input_token_estimate": 1375,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8831,
+  "request_sha256": "b89ec52ab79fc0b13aee685fa6856cb949fb82a72c5d1e401b27643ccfb6e1c3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test clone method with a standard Serializable object\",\n      \"inputs\": \"String object = 'testString'\",\n      \"oracle\": \"result equals 'testString' and is not the same reference\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test clone method with null input\",\n      \"inputs\": \"null\",\n      \"oracle\": \"result is null\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test serialize to byte array with valid object\",\n      \"inputs\": \"Integer object = 123\",\n      \"oracle\": \"result is a non-empty byte array\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test deserialize from byte array\",\n      \"inputs\": \"byte array created from Integer 123\",\n      \"oracle\": \"result equals 123\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test deserialize from null byte array\",\n      \"inputs\": \"null\",\n      \"oracle\": \"IllegalArgumentException is thrown\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test serialize with null output stream\",\n      \"inputs\": \"obj = 'test', outputStream = null\",\n      \"oracle\": \"IllegalArgumentException is thrown\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test deserialize from null input stream\",\n      \"inputs\": \"inputStream = null\",\n      \"oracle\": \"IllegalArgumentException is thrown\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test ClassLoaderAwareObjectInputStream resolves primitive types\",\n      \"inputs\": \"Serialized byte array of a primitive type class name\",\n      \"oracle\": \"The corresponding primitive class is returned\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test clone method with a complex custom Serializable object\",\n      \"inputs\": \"CustomObject with nested fields\",\n      \"oracle\": \"Deep copy is created and fields are equal\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test serialize/deserialize of an empty object\",\n      \"inputs\": \"new Object()\",\n      \"oracle\": \"NotSerializableException is thrown as Object is not Serializable\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3siBVa4edsDmG1e2OM7hQW/PjMRchi+UNGExf1F4wUWXFnDgIKwz9BvghYcP+aKmcRpmtucgIA11YvDQTEKLESlFYQAK9S6sTsUzrxXHt5kWePcYxph6rlttiY8OGnD4p5wf3r1pU53L71pdW0YC6II+9FLh3gytcQeymj5Sbjmvd1e7U21XHpSk1jFo4y1s+ueii0K8DLskQTXaiYRQPNoFw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1375,
+        "candidatesTokenCount": 562,
+        "totalTokenCount": 1937,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1375
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "cQ4Ja8HbNPWz1e8Prcil6Ag"
+    }
+  },
+  "latency_seconds": 2.7344733340000857,
+  "finished_utc": "2026-11-27T05:00:36.174083+00:00",
+  "usage": {
+    "promptTokenCount": 1375,
+    "candidatesTokenCount": 562,
+    "totalTokenCount": 1937,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1375
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4747,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

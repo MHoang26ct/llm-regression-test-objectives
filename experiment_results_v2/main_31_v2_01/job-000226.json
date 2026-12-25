@@ -1,0 +1,270 @@
+{
+  "unit": "R05_DiscountShipping",
+  "repeat": 4,
+  "condition": "B0",
+  "job_id": "job-000226",
+  "quality": {
+    "unit_id": "R05_DiscountShipping",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R05-R1-GOLD-HIGH",
+      "G-R05-R2-GOLD-LOW",
+      "G-R05-R3-SILVER-HIGH",
+      "G-R05-R4-SILVER-COUPON",
+      "G-R05-R5-BRONZE-HIGH",
+      "G-R05-R6-DEFAULT"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T001",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R1-GOLD-HIGH"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T002",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R2-GOLD-LOW"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T003",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R3-SILVER-HIGH"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T004",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R4-SILVER-COUPON"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T005",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R5-BRONZE-HIGH"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T006",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R05-R6-DEFAULT"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R05_DiscountShipping",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R05-R1-GOLD-HIGH",
+        "G-R05-R2-GOLD-LOW",
+        "G-R05-R3-SILVER-HIGH",
+        "G-R05-R4-SILVER-COUPON",
+        "G-R05-R5-BRONZE-HIGH",
+        "G-R05-R6-DEFAULT"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T001",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R1-GOLD-HIGH"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T002",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R2-GOLD-LOW"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T003",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R3-SILVER-HIGH"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T004",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R4-SILVER-COUPON"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T005",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R5-BRONZE-HIGH"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T006",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R05-R6-DEFAULT"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T001",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 50,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 20,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T002",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "GOLD",
+          "orderAmount": 49.99,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 15,
+          "shippingType": "STANDARD"
+        }
+      },
+      {
+        "id": "T003",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "SILVER",
+          "orderAmount": 75,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 10,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T004",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "SILVER",
+          "orderAmount": 50,
+          "couponCode": "SAVE5"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 5,
+          "shippingType": "STANDARD"
+        }
+      },
+      {
+        "id": "T005",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "BRONZE",
+          "orderAmount": 100,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 0,
+          "shippingType": "FREE"
+        }
+      },
+      {
+        "id": "T006",
+        "requirement_id": "R05_DiscountShipping",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "tier": "BRONZE",
+          "orderAmount": 10,
+          "couponCode": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "discountPercentage": 0,
+          "shippingType": "STANDARD"
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000284.json"
+}

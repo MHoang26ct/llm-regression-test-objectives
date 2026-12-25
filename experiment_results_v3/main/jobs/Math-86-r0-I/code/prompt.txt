@@ -1,0 +1,204 @@
+Focal production class: org.apache.commons.math.linear.CholeskyDecompositionImpl
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.linear;
+import org.apache.commons.math.MathRuntimeException;
+public class CholeskyDecompositionImpl implements CholeskyDecomposition {
+    public static final double DEFAULT_RELATIVE_SYMMETRY_THRESHOLD = 1.0e-15;
+    public static final double DEFAULT_ABSOLUTE_POSITIVITY_THRESHOLD = 1.0e-10;
+    private double[][] lTData;
+    private RealMatrix cachedL;
+    private RealMatrix cachedLT;
+    public CholeskyDecompositionImpl(final RealMatrix matrix)
+        throws NonSquareMatrixException,
+               NotSymmetricMatrixException, NotPositiveDefiniteMatrixException {
+        this(matrix, DEFAULT_RELATIVE_SYMMETRY_THRESHOLD,
+             DEFAULT_ABSOLUTE_POSITIVITY_THRESHOLD);
+    }
+    public CholeskyDecompositionImpl(final RealMatrix matrix,
+                                     final double relativeSymmetryThreshold,
+                                     final double absolutePositivityThreshold)
+        throws NonSquareMatrixException,
+               NotSymmetricMatrixException, NotPositiveDefiniteMatrixException {
+        if (!matrix.isSquare()) {
+            throw new NonSquareMatrixException(matrix.getRowDimension(),
+                                               matrix.getColumnDimension());
+        }
+        final int order = matrix.getRowDimension();
+        lTData   = matrix.getData();
+        cachedL  = null;
+        cachedLT = null;
+        for (int i = 0; i < order; ++i) {
+            final double[] lI = lTData[i];
+            for (int j = i + 1; j < order; ++j) {
+                final double[] lJ = lTData[j];
+                final double lIJ = lI[j];
+                final double lJI = lJ[i];
+                final double maxDelta =
+                    relativeSymmetryThreshold * Math.max(Math.abs(lIJ), Math.abs(lJI));
+                if (Math.abs(lIJ - lJI) > maxDelta) {
+                    throw new NotSymmetricMatrixException();
+                }
+                lJ[i] = 0;
+           }
+        }
+        for (int i = 0; i < order; ++i) {
+            final double[] ltI = lTData[i];
+            if (ltI[i] < absolutePositivityThreshold) {
+                throw new NotPositiveDefiniteMatrixException();
+            }
+            ltI[i] = Math.sqrt(ltI[i]);
+            final double inverse = 1.0 / ltI[i];
+            for (int q = order - 1; q > i; --q) {
+                ltI[q] *= inverse;
+                final double[] ltQ = lTData[q];
+                for (int p = q; p < order; ++p) {
+                    ltQ[p] -= ltI[q] * ltI[p];
+                }
+            }
+        }
+    }
+    public RealMatrix getL() {
+        if (cachedL == null) {
+            cachedL = getLT().transpose();
+        }
+        return cachedL;
+    }
+    public RealMatrix getLT() {
+        if (cachedLT == null) {
+            cachedLT = MatrixUtils.createRealMatrix(lTData);
+        }
+        return cachedLT;
+    }
+    public double getDeterminant() {
+        double determinant = 1.0;
+        for (int i = 0; i < lTData.length; ++i) {
+            double lTii = lTData[i][i];
+            determinant *= lTii * lTii;
+        }
+        return determinant;
+    }
+    public DecompositionSolver getSolver() {
+        return new Solver(lTData);
+    }
+    private static class Solver implements DecompositionSolver {
+        private final double[][] lTData;
+        private Solver(final double[][] lTData) {
+            this.lTData = lTData;
+        }
+        public boolean isNonSingular() {
+            return true;
+        }
+        public double[] solve(double[] b)
+            throws IllegalArgumentException, InvalidMatrixException {
+            final int m = lTData.length;
+            if (b.length != m) {
+                throw MathRuntimeException.createIllegalArgumentException(
+                        "vector length mismatch: got {0} but expected {1}",
+                        b.length, m);
+            }
+            final double[] x = b.clone();
+            for (int j = 0; j < m; j++) {
+                final double[] lJ = lTData[j];
+                x[j] /= lJ[j];
+                final double xJ = x[j];
+                for (int i = j + 1; i < m; i++) {
+                    x[i] -= xJ * lJ[i];
+                }
+            }
+            for (int j = m - 1; j >= 0; j--) {
+                x[j] /= lTData[j][j];
+                final double xJ = x[j];
+                for (int i = 0; i < j; i++) {
+                    x[i] -= xJ * lTData[i][j];
+                }
+            }
+            return x;
+        }
+        public RealVector solve(RealVector b)
+            throws IllegalArgumentException, InvalidMatrixException {
+            try {
+                return solve((RealVectorImpl) b);
+            } catch (ClassCastException cce) {
+                final int m = lTData.length;
+                if (b.getDimension() != m) {
+                    throw MathRuntimeException.createIllegalArgumentException(
+                            "vector length mismatch: got {0} but expected {1}",
+                            b.getDimension(), m);
+                }
+                final double[] x = b.getData();
+                for (int j = 0; j < m; j++) {
+                    final double[] lJ = lTData[j];
+                    x[j] /= lJ[j];
+                    final double xJ = x[j];
+                    for (int i = j + 1; i < m; i++) {
+                        x[i] -= xJ * lJ[i];
+                    }
+                }
+                for (int j = m - 1; j >= 0; j--) {
+                    x[j] /= lTData[j][j];
+                    final double xJ = x[j];
+                    for (int i = 0; i < j; i++) {
+                        x[i] -= xJ * lTData[i][j];
+                    }
+                }
+                return new RealVectorImpl(x, false);
+            }
+        }
+        public RealVectorImpl solve(RealVectorImpl b)
+            throws IllegalArgumentException, InvalidMatrixException {
+            return new RealVectorImpl(solve(b.getDataRef()), false);
+        }
+        public RealMatrix solve(RealMatrix b)
+            throws IllegalArgumentException, InvalidMatrixException {
+            final int m = lTData.length;
+            if (b.getRowDimension() != m) {
+                throw MathRuntimeException.createIllegalArgumentException(
+                        "dimensions mismatch: got {0}x{1} but expected {2}x{3}",
+                        b.getRowDimension(), b.getColumnDimension(), m, "n");
+            }
+            final int nColB = b.getColumnDimension();
+            double[][] x = b.getData();
+            for (int j = 0; j < m; j++) {
+                final double[] lJ = lTData[j];
+                final double lJJ = lJ[j];
+                final double[] xJ = x[j];
+                for (int k = 0; k < nColB; ++k) {
+                    xJ[k] /= lJJ;
+                }
+                for (int i = j + 1; i < m; i++) {
+                    final double[] xI = x[i];
+                    final double lJI = lJ[i];
+                    for (int k = 0; k < nColB; ++k) {
+                        xI[k] -= xJ[k] * lJI;
+                    }
+                }
+            }
+            for (int j = m - 1; j >= 0; j--) {
+                final double lJJ = lTData[j][j];
+                final double[] xJ = x[j];
+                for (int k = 0; k < nColB; ++k) {
+                    xJ[k] /= lJJ;
+                }
+                for (int i = 0; i < j; i++) {
+                    final double[] xI = x[i];
+                    final double lIJ = lTData[i][j];
+                    for (int k = 0; k < nColB; ++k) {
+                        xI[k] -= xJ[k] * lIJ;
+                    }
+                }
+            }
+            return new RealMatrixImpl(x, false);
+        }
+        public RealMatrix getInverse() throws InvalidMatrixException {
+            return solve(MatrixUtils.createRealIdentityMatrix(lTData.length));
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.linear; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify constructor throws NonSquareMatrixException for non-square input", "inputs": "Matrix with dimensions 2x3", "oracle": "Throws NonSquareMatrixException"}, {"id": "R2", "goal": "Verify constructor throws NotSymmetricMatrixException for asymmetric input", "inputs": "2x2 Matrix where matrix[0][1] != matrix[1][0]", "oracle": "Throws NotSymmetricMatrixException"}, {"id": "R3", "goal": "Verify constructor throws NotPositiveDefiniteMatrixException for non-positive definite input", "inputs": "2x2 Identity matrix with a negative diagonal element", "oracle": "Throws NotPositiveDefiniteMatrixException"}, {"id": "R4", "goal": "Test getDeterminant for a valid positive definite matrix", "inputs": "2x2 Identity matrix", "oracle": "Returns 1.0"}, {"id": "R5", "goal": "Test solver solve(double[]) for a basic system", "inputs": "Cholesky decomposition of [[4, 12], [12, 37]] and vector [1, 1]", "oracle": "Returns solution vector [0.25, 0.0]"}, {"id": "R6", "goal": "Verify solver throws IllegalArgumentException if vector length mismatches", "inputs": "Cholesky of 2x2 matrix, input vector length 3", "oracle": "Throws IllegalArgumentException"}, {"id": "R7", "goal": "Test getL() returns the lower triangular matrix", "inputs": "2x2 Identity matrix", "oracle": "Returns identity matrix"}, {"id": "R8", "goal": "Test getLT() returns the transpose of the lower triangular matrix", "inputs": "2x2 Identity matrix", "oracle": "Returns identity matrix"}, {"id": "R9", "goal": "Verify getInverse() for a simple matrix", "inputs": "2x2 matrix [[4, 0], [0, 4]]", "oracle": "Returns inverse matrix [[0.25, 0], [0, 0.25]]"}, {"id": "R10", "goal": "Test solve(RealMatrix) with valid inputs", "inputs": "2x2 matrix [[4, 0], [0, 4]] and identity matrix", "oracle": "Returns inverse matrix [[0.25, 0], [0, 0.25]]"}, {"id": "R11", "goal": "Verify solve(RealMatrix) throws IllegalArgumentException on dimension mismatch", "inputs": "Cholesky of 2x2 matrix, input matrix is 3x3", "oracle": "Throws IllegalArgumentException"}, {"id": "R12", "goal": "Test determinant of a 3x3 matrix", "inputs": "3x3 matrix [[1, 0, 0], [0, 1, 0], [0, 0, 1]]", "oracle": "Returns 1.0"}]}

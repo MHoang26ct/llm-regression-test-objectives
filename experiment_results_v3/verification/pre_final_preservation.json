@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-27T04:16:26.715654+00:00",
+  "scope": "Read-only baseline before final V3 rendering; earlier user changes remain authoritative",
+  "hashes": {
+    "export_ieee.py": "4046cc26b159013ce4411830e4acf0c6dc5c3d0426856a81ab4ef724f011e38b",
+    "manuscript_draft.md": "e379e5821af93ed4d7eaaa8ecc17e5e8d3a4a0c40dbe757c8d1466c0c9e862ec",
+    "manuscript_draft.pdf": "a459302fec544ba5cb04f5aa57793e1da431d5a68ef03577c1f2412d9c5ff5a9",
+    "manuscript_draft.tex": "2b7d4344ded5353b051872716604c5b0f34dfcd875433a943e70c3ead6381f76"
+  }
+}

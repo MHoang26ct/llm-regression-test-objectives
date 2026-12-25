@@ -1,0 +1,62 @@
+{
+  "attempt": 75,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:08:41.792204+00:00",
+  "input_token_estimate": 3795,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11251,
+  "request_sha256": "ed675d1b476765531b9e84e5911cdf7214e95271f38ec216582d0341bfa27461",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getWidth and setWidth functionality\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100);\",\n      \"oracle\": \"formatter.getWidth() == 100\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify setOptionComparator with null resets to default\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setOptionComparator(null);\",\n      \"oracle\": \"formatter.getOptionComparator() != null\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify rtrim removes trailing whitespace\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); String result = formatter.rtrim('abc   ');\",\n      \"oracle\": \"result.equals('abc')\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify createPadding generates correct length string\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); String result = formatter.createPadding(5);\",\n      \"oracle\": \"result.length() == 5 && result.equals('     ')\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify printHelp throws exception when syntax is null\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); Options opts = new Options(); formatter.printHelp(null, opts);\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify getSyntaxPrefix and setSyntaxPrefix\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix('cmd: ');\",\n      \"oracle\": \"formatter.getSyntaxPrefix().equals('cmd: ')\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify getLeftPadding and setLeftPadding\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(10);\",\n      \"oracle\": \"formatter.getLeftPadding() == 10\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify getArgName and setArgName\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setArgName('customArg');\",\n      \"oracle\": \"formatter.getArgName().equals('customArg')\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify findWrapPos returns -1 for short text\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); int pos = formatter.findWrapPos('short', 20, 0);\",\n      \"oracle\": \"pos == -1\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify setOptPrefix and getOptPrefix\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix('+');\",\n      \"oracle\": \"formatter.getOptPrefix().equals('+')\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify setLongOptPrefix and getLongOptPrefix\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix('---');\",\n      \"oracle\": \"formatter.getLongOptPrefix().equals('---')\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify getNewLine and setNewLine\",\n      \"inputs\": \"HelpFormatter formatter = new HelpFormatter(); formatter.setNewLine('\\\\n');\",\n      \"oracle\": \"formatter.getNewLine().equals('\\\\n')\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vycHCSS/0YuiFQPC39t55E2KS8CV1kmarHHB+gG8dnyuN4RPK7BNDs9zk94vWsdQpcfi0rnIkw0Go1IrxUiNKEE89jy6BDntWxxrD/ZCfU/amnMmZoEQgzSD2TWYNt9X7Typ3qAy1qlzLwCLHrkm9ybPW+9TVc4BHRGOhNoeDo0wLYMiRTnkW9LgmQWWeKyGFPclKLi/iy5M4rplMtkXSDOA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3795,
+        "candidatesTokenCount": 857,
+        "totalTokenCount": 4652,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3795
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "SwIJa9XqI_DN0-kPgN3s4Qc"
+    }
+  },
+  "latency_seconds": 4.951606416000004,
+  "finished_utc": "2026-11-27T04:08:46.748528+00:00",
+  "usage": {
+    "promptTokenCount": 3795,
+    "candidatesTokenCount": 857,
+    "totalTokenCount": 4652,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3795
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8937,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 346,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:20.407160+00:00",
+  "input_token_estimate": 3101,
+  "max_output_tokens": 8243,
+  "reserved_cost_units": 52815,
+  "request_sha256": "be24ab61f1e84c398effcb1f12586166879f94dcca358161111cfa994bbda1b5",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.ode.nonstiff; import org.apache.commons.math.ode.DerivativeException; import org.apache.commons.math.ode.FirstOrderDifferentialEquations; import org.apache.commons.math.ode.IntegratorException; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { private static class TestEquations implements FirstOrderDifferentialEquations { private final int dim; public TestEquations(int dim) { this.dim = dim; } public int getDimension() { return dim; } public void computeDerivatives(double t, double[] y, double[] yDot) { for (int i = 0; i < dim; i++) yDot[i] = 1.0; } } private static class DummyEmbeddedRK extends EmbeddedRungeKuttaIntegrator { public DummyEmbeddedRK(boolean fsal) { super(\\\"Dummy\\\", fsal, new double[]{0.5}, new double[][]{{0.5}}, new double[]{0.0, 1.0}, new RungeKuttaStepInterpolator(), 1.0e-10, 1.0, 1.0e-6, 1.0e-6); } public int getOrder() { return 1; } protected double estimateError(double[][] yDotK, double[] y0, double[] y1, double h) { return 0.1; } } @Test public void testSafetyGetterSetter() { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); rk.setSafety(0.85); Assert.assertEquals(0.85, rk.getSafety(), 1e-15); } @Test public void testMinReductionGetterSetter() { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); rk.setMinReduction(0.3); Assert.assertEquals(0.3, rk.getMinReduction(), 1e-15); } @Test public void testMaxGrowthGetterSetter() { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); rk.setMaxGrowth(15.0); Assert.assertEquals(15.0, rk.getMaxGrowth(), 1e-15); } @Test(expected = IntegratorException.class) public void testInvalidDimensions() throws Exception { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); TestEquations eqs = new TestEquations(2); rk.integrate(eqs, 0.0, new double[1], 1.0, new double[1]); } @Test public void testZeroIntegrationTime() throws Exception { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); TestEquations eqs = new TestEquations(1); double[] y = {1.0}; double result = rk.integrate(eqs, 0.0, y, 0.0, y); Assert.assertEquals(0.0, result, 1e-15); Assert.assertEquals(1.0, y[0], 1e-15); } @Test public void testForwardIntegration() throws Exception { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); TestEquations eqs = new TestEquations(1); double[] y = {0.0}; double result = rk.integrate(eqs, 0.0, y, 1.0, new double[1]); Assert.assertTrue(result >= 1.0); } @Test public void testBackwardIntegration() throws Exception { DummyEmbeddedRK rk = new DummyEmbeddedRK(true); TestEquations eqs = new TestEquations(1); double[] y = {0.0}; double result = rk.integrate(eqs, 1.0, y, 0.0, new double[1]); Assert.assertTrue(result <= 0.0); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uG6b3Kow/mWo4u3ka+O/SKqCNAi8hCnuy5wwHJ5sEENlZkR/hlqxhaTWb033Ib3TYErNq+t/eYt8AiZaLOomM44dUvvM4Vy6ICaCWhIG2cGIz0UayBXYz7mNXWKzOqTipwFHWcuCqmWRYlOZFwNvKi8m9jV24kAIH2YpmLGJdOue0ZWFlkr+anst7CejhnKOM4hUor8oC8C3xCP9DKr6wreA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3101,
+        "candidatesTokenCount": 840,
+        "totalTokenCount": 3941,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3101
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ZA4Ja6i4NpG31e8P1_ibgQs"
+    }
+  },
+  "latency_seconds": 3.0567513750002036,
+  "finished_utc": "2026-11-27T05:00:23.467065+00:00",
+  "usage": {
+    "promptTokenCount": 3101,
+    "candidatesTokenCount": 840,
+    "totalTokenCount": 3941,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3101
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8141,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,19 @@
+{
+  "attempt": 267,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:45:20.918846+00:00",
+  "input_token_estimate": 1855,
+  "max_output_tokens": 8539,
+  "reserved_cost_units": 53345,
+  "request_sha256": "c28411c2378eaaeafe626fb65f8508fdcde00ec9531478c4bcc6345ee3b6f68a",
+  "status": "api_or_network_failure",
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "latency_seconds": 6.618131083999742,
+  "finished_utc": "2026-11-27T04:45:27.543938+00:00",
+  "charged_units": 53345
+}

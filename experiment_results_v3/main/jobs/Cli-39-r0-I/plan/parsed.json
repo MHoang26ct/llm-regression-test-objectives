@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test string value conversion",
+      "inputs": "str = 'test', clazz = PatternOptionBuilder.STRING_VALUE",
+      "oracle": "return 'test'"
+    },
+    {
+      "id": "R2",
+      "goal": "Test number conversion with integer",
+      "inputs": "str = '123'",
+      "oracle": "return 123L"
+    },
+    {
+      "id": "R3",
+      "goal": "Test number conversion with double",
+      "inputs": "str = '12.3'",
+      "oracle": "return 12.3"
+    },
+    {
+      "id": "R4",
+      "goal": "Test number conversion with invalid format",
+      "inputs": "str = 'abc'",
+      "oracle": "throws ParseException"
+    },
+    {
+      "id": "R5",
+      "goal": "Test class conversion with valid class name",
+      "inputs": "str = 'java.lang.String'",
+      "oracle": "return java.lang.String.class"
+    },
+    {
+      "id": "R6",
+      "goal": "Test class conversion with non-existent class",
+      "inputs": "str = 'invalid.Class'",
+      "oracle": "throws ParseException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test URL conversion with valid URL",
+      "inputs": "str = 'http://www.google.com'",
+      "oracle": "return new URL('http://www.google.com')"
+    },
+    {
+      "id": "R8",
+      "goal": "Test URL conversion with invalid URL",
+      "inputs": "str = 'invalid-url'",
+      "oracle": "throws ParseException"
+    },
+    {
+      "id": "R9",
+      "goal": "Test file creation",
+      "inputs": "str = 'test.txt'",
+      "oracle": "return new File('test.txt')"
+    },
+    {
+      "id": "R10",
+      "goal": "Test existing file open with non-existent file",
+      "inputs": "str = 'missing.txt'",
+      "oracle": "throws ParseException"
+    },
+    {
+      "id": "R11",
+      "goal": "Test object creation with valid class",
+      "inputs": "str = 'java.util.Date'",
+      "oracle": "return instance of Date"
+    },
+    {
+      "id": "R12",
+      "goal": "Test unsupported date conversion",
+      "inputs": "str = '2023-01-01'",
+      "oracle": "throws UnsupportedOperationException"
+    }
+  ]
+}

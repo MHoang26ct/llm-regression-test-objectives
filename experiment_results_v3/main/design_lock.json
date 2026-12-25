@@ -1,0 +1,70 @@
+{
+  "frozen_utc": "2026-11-27T03:57:12.343737+00:00",
+  "jobs": 240,
+  "bugs": 60,
+  "repetitions": 2,
+  "project_bug_counts": {
+    "Lang": 20,
+    "Math": 20,
+    "Cli": 20
+  },
+  "project_source_family_counts": {
+    "Lang": 14,
+    "Math": 18,
+    "Cli": 11
+  },
+  "nominal_generation_calls": 360,
+  "request_ledger_at_freeze": {
+    "created_utc": "2026-11-27T03:32:27.290523+00:00",
+    "scope": "fresh V3 only; excludes historical V2 ledger",
+    "authorization": "User requested running the V3 experiments; numeric limits are conservative operator-selected caps, not a user-quoted amount.",
+    "max_generation_attempts": 450,
+    "max_reserved_cost_units": 20000000,
+    "generation_attempts": 19,
+    "reserved_cost_units": 743235
+  },
+  "practical_margin": 0.05,
+  "config": {
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.7,
+    "thinking_level": "minimal",
+    "job_cost_units": 60000,
+    "output_token_weight": 6,
+    "plan_max_output_tokens": 1200,
+    "max_test_methods": 12,
+    "transport_retries": 2,
+    "min_generation_interval_seconds": 6.5,
+    "stage_timeout_seconds": 120,
+    "job_generation_timeout_seconds": 360,
+    "max_generation_attempts": 450,
+    "max_reserved_cost_units": 20000000,
+    "global_paid_equivalent_usd_ceiling": 5.0,
+    "input_usd_per_million": 0.25,
+    "output_usd_per_million": 1.5,
+    "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "pricing_checked_date": "2026-11-27",
+    "stability_repeats": 3
+  },
+  "source_hashes": {
+    "run_experiment_v3.py": "007cf9a5f4affba25154fb0d001fe5940b75795e8e7489b0cb17844e3993d40c",
+    "evaluate_v3.py": "429e97281d83eb27de6d2d28d6d4fcd683ee8ae3d72cb4f761ac5b4d281b9818",
+    "v3_common.py": "5c6fbd8ead22d7547f28a4b75335571fdc3d02cc2441bc7ad62f563e08d5a75a",
+    "v3_junit_runner.java": "075c5aa50bb5a11b6b96ed08952174a3e670dee32c2321f5f77593cf7f469d1e",
+    "prepare_v3.py": "ee2eecbf22e867729b43a5832181a55a10a78d3091b67fd638d8b4238b13539a",
+    "screen_v3.py": "a10a340bba407dade420c976e91732612ebab186220d2ec94a625fb14f924af2",
+    "stats_v3.py": "7e648c2561280b693f37edc7ddc812031b6eebc6c865f718f1dbe2e9115e9a3b",
+    "analyze_results_v3.py": "b56860390960a6c3569731e5e54e39abf862b3e5f961d85c7a9bbfcb905678ad",
+    "simulate_design_v3.py": "f543c38da1cd9d362c29e635fa3aee52c2c1647a9405dedac954d088c0f75685",
+    "freeze_main_v3.py": "5f3271a7d7d534eb3f7069c75e1aa70132ae5d1405244d9d776929895a2ac32d",
+    "EXPERIMENT_PROTOCOL_V3.md": "f1eb3e75307cc51058b27b14872af3f7afb9fde2995fab7ed1aae0d60a009bf1",
+    "PROTOCOL_AMENDMENTS_V3.md": "92cd6280659a251b44515c246c49a6db910dd5e7eac19a2600e77e543fa659f8"
+  },
+  "manifest_sha256": "d1dc0097a3183426374f4c4bd89eb8804706d3b0378e568f34e23ed28fbd20f9",
+  "power_simulation_sha256": "9152231f6e12feddb964b8bdbac70065a5c0bc4d8bc735e4b87ddc0f520d2a52",
+  "protocol_sha256": "f1eb3e75307cc51058b27b14872af3f7afb9fde2995fab7ed1aae0d60a009bf1",
+  "endpoint": "stable historical detection with recorded automated relevance audit",
+  "estimator": "equal-project mean of bug-averaged paired I-minus-B2",
+  "interval": "source-family cluster bootstrap within fixed project; conservative independent-family guard",
+  "main_outcomes_used_to_design": false,
+  "no_new_model_request": true
+}

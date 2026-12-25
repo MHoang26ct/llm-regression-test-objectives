@@ -1,0 +1,49 @@
+{
+  "case": "Math-104",
+  "project": "Math",
+  "bug_id": "104",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "434c61285d33885035208cf0cf07ac72d2a66f587ae7f43453c4df88466f8f96",
+  "revision_buggy": "5bc120c5dff3cdc44f9168800a9d0a1fa538e44d",
+  "revision_fixed": "35414bc4f4ef03ef12e99c027398e5dc84682a9e",
+  "modified_classes": [
+    "org.apache.commons.math.special.Gamma"
+  ],
+  "started_utc": "2026-11-27T03:46:30.828208+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.special.Gamma",
+  "source_relative": "src/java/org/apache/commons/math/special/Gamma.java",
+  "context_chars": 8526,
+  "source_sha256": "caf27af2589742e8b2f2bc8c483928c1499245dce4f781f9a83b04cbfdd810e4",
+  "package": "org.apache.commons.math.special",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.special.GammaTest::testRegularizedGammaPositivePositive",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-104b"
+  },
+  "finished_utc": "2026-11-27T03:46:55.596341+00:00"
+}

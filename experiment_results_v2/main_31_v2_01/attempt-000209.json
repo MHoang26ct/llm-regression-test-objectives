@@ -1,0 +1,369 @@
+{
+  "call": 209,
+  "job_id": "job-000163",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R04_CreditApproval: Borrower evaluation requires creditScore (300-850), debtToIncome (0.0-1.0), and employmentYears (>= 0). Rules: (1) creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate); (2) creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate); (3) creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW; (4) creditScore < 650 or DTI > 0.45 -> REJECTED; (5) otherwise REJECTED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. interestRate is expressed in percentage points (4.5, not 0.045); it is 0 for MANUAL_REVIEW and REJECTED. To avoid a known spec-implementation disagreement, do not use DTI strictly between 0.35 and 0.36 or creditScore>=720 with DTI in (0.35,0.45].\nDesign tests using exclusively DTT (primary technique). Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"decision\": {\"enum\": [\"APPROVED_TIER_1\", \"APPROVED_TIER_2\", \"MANUAL_REVIEW\", \"REJECTED\"], \"type\": \"string\"}, \"interestRate\": {\"enum\": [0, 4.5, 6.5], \"type\": \"number\"}}, \"required\": [\"decision\", \"interestRate\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"creditScore\": {\"maximum\": 850, \"minimum\": 300, \"type\": \"integer\"}, \"debtToIncome\": {\"maximum\": 1, \"minimum\": 0, \"type\": \"number\"}, \"employmentYears\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"creditScore\", \"debtToIncome\", \"employmentYears\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R04_CreditApproval\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R04_CreditApproval",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "creditScore": {
+                  "type": "integer",
+                  "minimum": 300,
+                  "maximum": 850
+                },
+                "debtToIncome": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "employmentYears": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "creditScore",
+                "debtToIncome",
+                "employmentYears"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "APPROVED_TIER_1",
+                    "APPROVED_TIER_2",
+                    "MANUAL_REVIEW",
+                    "REJECTED"
+                  ],
+                  "type": "string"
+                },
+                "interestRate": {
+                  "enum": [
+                    0,
+                    4.5,
+                    6.5
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "decision",
+                "interestRate"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R04_CreditApproval",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R04-R1-PRIME",
+      "G-R04-R2-STD",
+      "G-R04-R3-MANUAL",
+      "G-R04-R4-LOWSCORE",
+      "G-R04-R5-HIGHDTI"
+    ],
+    "uncovered_rule_ids": [
+      "G-R04-R6-LOWEMP"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_Tier1_Approval",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R1-PRIME"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_Tier2_Approval",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R2-STD"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_Manual_Review",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R3-MANUAL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_Rejected_Low_Score",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R4-LOWSCORE"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_Rejected_High_DTI",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R5-HIGHDTI"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R04_CreditApproval",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R04-R1-PRIME",
+        "G-R04-R2-STD",
+        "G-R04-R3-MANUAL",
+        "G-R04-R4-LOWSCORE",
+        "G-R04-R5-HIGHDTI"
+      ],
+      "uncovered_rule_ids": [
+        "G-R04-R6-LOWEMP"
+      ],
+      "coverage": 0.8333333333333334,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_Tier1_Approval",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R1-PRIME"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_Tier2_Approval",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R2-STD"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_Manual_Review",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R3-MANUAL"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_Rejected_Low_Score",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R4-LOWSCORE"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_Rejected_High_DTI",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R5-HIGHDTI"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:49:48.671052+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01_Tier1_Approval\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 750,\\n        \\\"debtToIncome\\\": 0.3,\\n        \\\"employmentYears\\\": 5\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"APPROVED_TIER_1\\\",\\n        \\\"interestRate\\\": 4.5\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T02_Tier2_Approval\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 680,\\n        \\\"debtToIncome\\\": 0.3,\\n        \\\"employmentYears\\\": 3\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"APPROVED_TIER_2\\\",\\n        \\\"interestRate\\\": 6.5\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T03_Manual_Review\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 700,\\n        \\\"debtToIncome\\\": 0.4,\\n        \\\"employmentYears\\\": 4\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"MANUAL_REVIEW\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T04_Rejected_Low_Score\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 600,\\n        \\\"debtToIncome\\\": 0.2,\\n        \\\"employmentYears\\\": 10\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"REJECTED\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T05_Rejected_High_DTI\\\",\\n      \\\"requirement_id\\\": \\\"R04_CreditApproval\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"creditScore\\\": 750,\\n        \\\"debtToIncome\\\": 0.5,\\n        \\\"employmentYears\\\": 5\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"decision\\\": \\\"REJECTED\\\",\\n        \\\"interestRate\\\": 0\\n      }\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRO4Bj0gWsdTI/fWcvbBdXSdoG+p3NpCLeLbsG0dSlrNM0vJLbrxhNpLH2O8Wz/eb+AzBMwc6dNhcPOo7PrVC/Xpzxwd0L53EorHDHfwUSyZ1wtezA5aXvvsTdZfh3qVlCaNtrbsNQy+z7LSTJPM9NqGPNwpNwmOVhW8DC9DsqKVTvabUYX/R34=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 765,\n    \"candidatesTokenCount\": 671,\n    \"totalTokenCount\": 1436,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 765\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"X8P_ar7KI8SY0-kP46jDqAc\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.978279416999953,
+  "usage": {
+    "promptTokenCount": 765,
+    "candidatesTokenCount": 671,
+    "totalTokenCount": 1436,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 765
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_Tier1_Approval",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.3,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_1",
+          "interestRate": 4.5
+        }
+      },
+      {
+        "id": "T02_Tier2_Approval",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 680,
+          "debtToIncome": 0.3,
+          "employmentYears": 3
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_2",
+          "interestRate": 6.5
+        }
+      },
+      {
+        "id": "T03_Manual_Review",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 700,
+          "debtToIncome": 0.4,
+          "employmentYears": 4
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "MANUAL_REVIEW",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T04_Rejected_Low_Score",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 600,
+          "debtToIncome": 0.2,
+          "employmentYears": 10
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T05_Rejected_High_DTI",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.5,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify basic translation of a single mapping",
+      "inputs": "lookup = {{'a', 'b'}}, input = 'a', index = 0",
+      "oracle": "result is 1, output is 'b'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify translation when no match is found",
+      "inputs": "lookup = {{'a', 'b'}}, input = 'c', index = 0",
+      "oracle": "result is 0, output is ''"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify longest match preference",
+      "inputs": "lookup = {{'a', '1'}, {'ab', '2'}}, input = 'ab', index = 0",
+      "oracle": "result is 2, output is '2'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify shortest match boundary",
+      "inputs": "lookup = {{'a', '1'}}, input = 'a', index = 0",
+      "oracle": "result is 1, output is '1'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify behavior with null lookup map",
+      "inputs": "lookup = null, input = 'a', index = 0",
+      "oracle": "result is 0, output is ''"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify translation at the end of string",
+      "inputs": "lookup = {{'a', 'b'}}, input = 'ca', index = 1",
+      "oracle": "result is 1, output is 'b'"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify behavior when index exceeds string length",
+      "inputs": "lookup = {{'a', 'b'}}, input = 'a', index = 5",
+      "oracle": "result is 0, output is ''"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify translation with empty lookup array",
+      "inputs": "lookup = {}, input = 'a', index = 0",
+      "oracle": "result is 0, output is ''"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify lookup with multiple non-overlapping mappings",
+      "inputs": "lookup = {{'a', '1'}, {'b', '2'}}, input = 'b', index = 0",
+      "oracle": "result is 1, output is '2'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify translation when input substring is shorter than shortest key",
+      "inputs": "lookup = {{'abc', '1'}}, input = 'ab', index = 0",
+      "oracle": "result is 0, output is ''"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify lookup map handles special characters",
+      "inputs": "lookup = {{'\\n', 'newline'}}, input = '\\n', index = 0",
+      "oracle": "result is 1, output is 'newline'"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify index boundary when remaining input length is less than longest key",
+      "inputs": "lookup = {{'abc', '1'}}, input = 'ab', index = 0",
+      "oracle": "result is 0, output is ''"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "legacy pilot; substring coverage invalid, not confirmatory evidence",
+  "files": {
+    "conference_results/20261115T064722Z/R01_Pagination_results.json": "891ef9b7e8af56ea46b806fb1f0a986fe2ab1927aecc3cb1a492b4092321fcf7",
+    "conference_results/20261115T064722Z/R02_PetAgeValidation_results.json": "0d5ef094c590fe50461311616d43bf67884f71e2cdef06aa40ad56a53b696767",
+    "conference_results/20261115T064722Z/R03_PhoneValidation_results.json": "c08c3bc1a3e4673da9ad4396c843f10f50ba9b104e31dee591bd15ceb5033061",
+    "conference_results/20261115T064722Z/R04_CreditApproval_results.json": "fe543f96e94a2064c0624768345a9cfc20105027e68e6e1c0450edb04a3f3295",
+    "conference_results/20261115T064722Z/R05_DiscountShipping_results.json": "d121cc5278d42ca9115754b20c09abd07b535f948d99cb9c2932df64edfb927a",
+    "conference_results/20261115T064722Z/R06_InsurancePremium_results.json": "2642f4716d101cdc174a4feef4e679859da2e0a668345e1cd43c0f0d8b4387db",
+    "conference_results/20261115T064722Z/R07_OrderLifecycle_results.json": "9b1562310134578636b1e88aa07925ebcb78aadda3808edb6d73121306a9f1ad",
+    "conference_results/20261115T064722Z/R08_AccountLockout_results.json": "9038a545fb6593baab948b1365fde62a8166303f145b1462191ba4b4156505c3",
+    "conference_results/20261115T064722Z/R09_SubscriptionLifecycle_results.json": "5875591ad49712ba53d2b146899f19a8f7488e20a9b7c0e84fe7616f2a616dfb",
+    "conference_results/20261115T064722Z/R10_ATMWithdrawal_results.json": "b98b8edc6a33428780b830b6e66c2d03942472ce8d923a1a6f754a3e71aaa8a9",
+    "conference_results/20261115T064722Z/R11_EcommerceCheckout_results.json": "759c32fa7eaea155b02e3e3f668c8b88253ed10a1d9bd2f0f00fc49091862110",
+    "conference_results/20261115T064722Z/R12_FlightReservation_results.json": "2d2c399a051952844e07f6b798e17bfb6cd8ae829f287054070518abb402eec0",
+    "conference_results/20261115T064722Z/summary_metrics.csv": "ee2d25590f37cc74811bc8265f3cbfda77830dfbeb46ce5ea7cd523fc9778dfa",
+    "conference_results/20261115T064722Z/summary_metrics.json": "2936c7c8bf9041be6cc52ce095436d5c213f1833c16e9927f1b80558f289d788"
+  }
+}

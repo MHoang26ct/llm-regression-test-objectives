@@ -1,0 +1,62 @@
+{
+  "attempt": 300,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:52:36.124734+00:00",
+  "input_token_estimate": 3079,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10535,
+  "request_sha256": "18787ad157bfd7e243a7c74bea8d04d99790ec671da4d2bbdf3db8b29bc4fa2c",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test stringToInt with valid integer string\",\n      \"inputs\": \"stringToInt(\\\"123\\\")\",\n      \"oracle\": \"123\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test stringToInt with invalid string and default value\",\n      \"inputs\": \"stringToInt(\\\"abc\\\", 5)\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test createNumber with valid Integer representation\",\n      \"inputs\": \"createNumber(\\\"100\\\")\",\n      \"oracle\": \"100\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test createNumber with hexadecimal string\",\n      \"inputs\": \"createNumber(\\\"0x10\\\")\",\n      \"oracle\": \"16\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test createNumber with null input\",\n      \"inputs\": \"createNumber(null)\",\n      \"oracle\": \"null\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test createNumber with empty string throwing exception\",\n      \"inputs\": \"createNumber(\\\"\\\")\",\n      \"oracle\": \"throws NumberFormatException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test isDigits with valid numeric string\",\n      \"inputs\": \"isDigits(\\\"12345\\\")\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test isDigits with non-numeric string\",\n      \"inputs\": \"isDigits(\\\"12a45\\\")\",\n      \"oracle\": \"false\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test minimum with three integers\",\n      \"inputs\": \"minimum(10, 5, 20)\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test maximum with three longs\",\n      \"inputs\": \"maximum(10L, 50L, 20L)\",\n      \"oracle\": \"50L\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test compare with two doubles\",\n      \"inputs\": \"compare(1.5, 2.5)\",\n      \"oracle\": \"-1\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test isNumber with a valid decimal string\",\n      \"inputs\": \"isNumber(\\\"12.34\\\")\",\n      \"oracle\": \"true\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vlLDJavNIg4lj420MJHFS8n1myWIjQ737TY2ryL/1oE/+fwgxv1mA72TKJHA+AsfAc9CYJdMBTnirUZZ3+O9gxTa24rnI6tFaQZ/xxyVuMSO8FX73CmrlMIjmLxJDyfVtg4nHYhQ5qsGfHNYYptAEHW12J/vMF/cCtAzGy+WYrIlJeymxA+3nCiLWIRhFhCc64JVsd8Z3kUe+3NeEzCbAY3A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3079,
+        "candidatesTokenCount": 657,
+        "totalTokenCount": 3736,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3079
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "lAwJa-2-JPWz1e8P2IOlkAU"
+    }
+  },
+  "latency_seconds": 2.565788832999715,
+  "finished_utc": "2026-11-27T04:52:38.695368+00:00",
+  "usage": {
+    "promptTokenCount": 3079,
+    "candidatesTokenCount": 657,
+    "totalTokenCount": 3736,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3079
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7021,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

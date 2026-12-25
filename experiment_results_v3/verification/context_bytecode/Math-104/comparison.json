@@ -1,0 +1,20 @@
+{
+  "case": "Math-104",
+  "raw_sha256": "caf27af2589742e8b2f2bc8c483928c1499245dce4f781f9a83b04cbfdd810e4",
+  "sanitized_sha256": "d4af89cf3c7659d9f8cb0abd5e6e73f37c10c33acec802fb35d801804b699e77",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/special/Gamma$1.class": "787a22cae1b88ef017b657975dd6d2e2048bd8feafb98de46183fda6f8c21682",
+      "org/apache/commons/math/special/Gamma.class": "a5ce35b836fabb1b8b47f57cf36cf0160188949a6df4e4066b9345bcea1c9588"
+    },
+    "sanitized": {
+      "org/apache/commons/math/special/Gamma$1.class": "787a22cae1b88ef017b657975dd6d2e2048bd8feafb98de46183fda6f8c21682",
+      "org/apache/commons/math/special/Gamma.class": "a5ce35b836fabb1b8b47f57cf36cf0160188949a6df4e4066b9345bcea1c9588"
+    }
+  },
+  "identical_bytecode": true
+}

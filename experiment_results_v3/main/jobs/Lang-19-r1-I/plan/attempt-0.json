@@ -1,0 +1,62 @@
+{
+  "attempt": 64,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:05:42.587873+00:00",
+  "input_token_estimate": 840,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8296,
+  "request_sha256": "be57ee689594e34cd426b369f43a6a55545921f5e80277c48635ec2769ffa2e3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test decimal numeric entity unescaping\",\n      \"inputs\": \"input: \\\"&#65;\\\", index: 0\",\n      \"oracle\": \"out: 'A', return: 5\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test hexadecimal numeric entity unescaping\",\n      \"inputs\": \"input: \\\"&#x41;\\\", index: 0\",\n      \"oracle\": \"out: 'A', return: 6\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test supplementary character unescaping (> 0xFFFF)\",\n      \"inputs\": \"input: \\\"&#x1D306;\\\", index: 0\",\n      \"oracle\": \"out: \\\"\\\\uD834\\\\uDF06\\\", return: 8\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test input without semicolon at the end\",\n      \"inputs\": \"input: \\\"&#65\\\", index: 0\",\n      \"oracle\": \"out: 'A', return: 4\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test invalid character sequence (non-hex)\",\n      \"inputs\": \"input: \\\"&#xG;\\\", index: 0\",\n      \"oracle\": \"out: empty, return: 0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test index pointing to non-entity\",\n      \"inputs\": \"input: \\\"abc\\\", index: 0\",\n      \"oracle\": \"out: empty, return: 0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test short input sequence that cannot be an entity\",\n      \"inputs\": \"input: \\\"&#\\\", index: 0\",\n      \"oracle\": \"out: empty, return: 0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test hex entity missing digits\",\n      \"inputs\": \"input: \\\"&#x;\\\", index: 0\",\n      \"oracle\": \"out: empty, return: 0\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test uppercase hex prefix\",\n      \"inputs\": \"input: \\\"&#X41;\\\", index: 0\",\n      \"oracle\": \"out: 'A', return: 6\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test numeric entity at non-zero index\",\n      \"inputs\": \"input: \\\"test&#65;\\\", index: 4\",\n      \"oracle\": \"out: 'A', return: 5\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test hex entity with mixed case letters\",\n      \"inputs\": \"input: \\\"&#x1aF;\\\", index: 0\",\n      \"oracle\": \"out: 431, return: 7\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test numeric entity with trailing non-semicolon char\",\n      \"inputs\": \"input: \\\"&#65a\\\", index: 0\",\n      \"oracle\": \"out: 'A', return: 4\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPbkQ0dyq+joacFMbJoVnjNj00d50B2OfL98Kzl/2ltLToesQmxk+oTPnf2jHAwNXbMl8sG8OyrIfKmcpg+7XKbpNS4jyIW3S5Ij20hrbhvkB3ZfORMvC/NksEo8Ss+N7agHn7yUXexSUw6WTdQ37kroPUFtte797SNLlnRXor+BBuvticAXjcVN28zt7Szxqo4GL/xrdctvBeE8cmDtRaIOA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 840,
+        "candidatesTokenCount": 796,
+        "totalTokenCount": 1636,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 840
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "lwEJa6PCLZWh1e8Puci3iAs"
+    }
+  },
+  "latency_seconds": 18.83194462499995,
+  "finished_utc": "2026-11-27T04:06:01.421322+00:00",
+  "usage": {
+    "promptTokenCount": 840,
+    "candidatesTokenCount": 796,
+    "totalTokenCount": 1636,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 840
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5616,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

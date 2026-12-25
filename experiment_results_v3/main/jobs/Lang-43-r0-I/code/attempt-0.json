@@ -1,0 +1,62 @@
+{
+  "attempt": 238,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:39:20.061497+00:00",
+  "input_token_estimate": 3375,
+  "max_output_tokens": 8181,
+  "reserved_cost_units": 52717,
+  "request_sha256": "c11fba1a4c813f29f18c7a6271ff18c2eb47a60b9cb53b210da8f51a814f1aff",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.text; import java.text.Format; import java.text.FieldPosition; import java.text.ParsePosition; import java.util.HashMap; import java.util.Locale; import java.util.Map; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testBasicPatternApplication() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0,number,integer}\\\"); Assert.assertEquals(\\\"{0,number,integer}\\\", emf.toPattern()); } @Test public void testConstructorNullRegistry() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"test\\\", (Map) null); Assert.assertEquals(\\\"test\\\", emf.toPattern()); } @Test(expected = UnsupportedOperationException.class) public void testSetFormatThrowsException() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0}\\\"); emf.setFormat(0, null); } @Test public void testEscapedQuotes() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"''{0}''\\\"); Assert.assertEquals(\\\"''{0}''\\\", emf.toPattern()); } @Test(expected = IllegalArgumentException.class) public void testInvalidFormatElementIndex() { new ExtendedMessageFormat(\\\"{abc}\\\"); } @Test(expected = IllegalArgumentException.class) public void testUnterminatedFormatElement() { new ExtendedMessageFormat(\\\"{0\\\"); } @Test(expected = IllegalArgumentException.class) public void testUnterminatedQuotedString() { new ExtendedMessageFormat(\\\"'{0}\\\"); } @Test public void testRegistryLookupSuccess() { Map registry = new HashMap(); registry.put(\\\"myFormat\\\", new FormatFactory() { public Format getFormat(String name, String args, Locale loc) { return new Format() { public StringBuffer format(Object obj, StringBuffer toAppendTo, FieldPosition pos) { return toAppendTo.append(\\\"custom\\\"); } public Object parseObject(String source, ParsePosition pos) { return null; } }; } }); ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0,myFormat}\\\", registry); Assert.assertEquals(\\\"{0,myFormat}\\\", emf.toPattern()); } @Test public void testRegistryLookupFailure() { Map registry = new HashMap(); ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0,unknownFormat}\\\", registry); Assert.assertEquals(\\\"{0,unknownFormat}\\\", emf.toPattern()); } @Test public void testWhitespaceHandling() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{ 0 , number }\\\"); Assert.assertEquals(\\\"{0,number}\\\", emf.toPattern()); } @Test(expected = UnsupportedOperationException.class) public void testSetFormatsByArgumentIndexThrowsException() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0}\\\"); emf.setFormatsByArgumentIndex(new Format[0]); } @Test public void testMultipleFormatElements() { ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0} {1}\\\"); Assert.assertEquals(\\\"{0} {1}\\\", emf.toPattern()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uP5nshSEDSs5O8W/dxguPo/y9HoMI59HdE57zumWKpBNA7RvQkY7wjkea2j8HI++g4+WmKCnPRWipkbJ5kUkSV94qAZ6qZzQ08Tw/msPEgxjV4RJ28VyMGei6tAXmExd3H9sRhK81flLhTz1d50QRv7ErGLx1bIegsK2uZYjOKRtvbSvgSCE0zYfzcqXW0herNFTYubFtZlLBF8n9tL8QJxA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3375,
+        "candidatesTokenCount": 675,
+        "totalTokenCount": 4050,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3375
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "eAkJa7WhJpWh1e8P6ZyoiA4"
+    }
+  },
+  "latency_seconds": 6.75956158300005,
+  "finished_utc": "2026-11-27T04:39:26.825832+00:00",
+  "usage": {
+    "promptTokenCount": 3375,
+    "candidatesTokenCount": 675,
+    "totalTokenCount": 4050,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3375
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7425,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

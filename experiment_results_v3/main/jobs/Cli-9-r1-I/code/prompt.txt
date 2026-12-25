@@ -1,0 +1,234 @@
+Focal production class: org.apache.commons.cli.Parser
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+import java.util.Arrays;
+import java.util.Enumeration;
+import java.util.Iterator;
+import java.util.List;
+import java.util.ListIterator;
+import java.util.Properties;
+public abstract class Parser implements CommandLineParser {
+    protected CommandLine cmd;
+    private Options options;
+    private List requiredOptions;
+    protected void setOptions(final Options options) {
+        this.options = options;
+        this.requiredOptions = options.getRequiredOptions();
+    }
+    protected Options getOptions() {
+        return options;
+    }
+    protected List getRequiredOptions() {
+        return requiredOptions;
+    }
+    protected abstract String[] flatten(Options opts, String[] arguments,
+                                        boolean stopAtNonOption);
+    public CommandLine parse(Options options, String[] arguments)
+                      throws ParseException
+    {
+        return parse(options, arguments, null, false);
+    }
+    public CommandLine parse(Options options, String[] arguments,
+                             Properties properties)
+        throws ParseException
+    {
+        return parse(options, arguments, properties, false);
+    }
+    public CommandLine parse(Options options, String[] arguments,
+                             boolean stopAtNonOption)
+        throws ParseException
+    {
+        return parse(options, arguments, null, stopAtNonOption);
+    }
+    public CommandLine parse(Options options, String[] arguments,
+                             Properties properties, boolean stopAtNonOption)
+        throws ParseException
+    {
+        for (Iterator it = options.helpOptions().iterator(); it.hasNext();) {
+            Option opt = (Option) it.next();
+            opt.clearValues();
+        }
+        setOptions(options);
+        cmd = new CommandLine();
+        boolean eatTheRest = false;
+        if (arguments == null)
+        {
+            arguments = new String[0];
+        }
+        List tokenList = Arrays.asList(flatten(getOptions(),
+                                               arguments,
+                                               stopAtNonOption));
+        ListIterator iterator = tokenList.listIterator();
+        while (iterator.hasNext())
+        {
+            String t = (String) iterator.next();
+            if ("--".equals(t))
+            {
+                eatTheRest = true;
+            }
+            else if ("-".equals(t))
+            {
+                if (stopAtNonOption)
+                {
+                    eatTheRest = true;
+                }
+                else
+                {
+                    cmd.addArg(t);
+                }
+            }
+            else if (t.startsWith("-"))
+            {
+                if (stopAtNonOption && !getOptions().hasOption(t))
+                {
+                    eatTheRest = true;
+                    cmd.addArg(t);
+                }
+                else
+                {
+                    processOption(t, iterator);
+                }
+            }
+            else
+            {
+                cmd.addArg(t);
+                if (stopAtNonOption)
+                {
+                    eatTheRest = true;
+                }
+            }
+            if (eatTheRest)
+            {
+                while (iterator.hasNext())
+                {
+                    String str = (String) iterator.next();
+                    if (!"--".equals(str))
+                    {
+                        cmd.addArg(str);
+                    }
+                }
+            }
+        }
+        processProperties(properties);
+        checkRequiredOptions();
+        return cmd;
+    }
+    protected void processProperties(Properties properties)
+    {
+        if (properties == null)
+        {
+            return;
+        }
+        for (Enumeration e = properties.propertyNames(); e.hasMoreElements();)
+        {
+            String option = e.nextElement().toString();
+            if (!cmd.hasOption(option))
+            {
+                Option opt = getOptions().getOption(option);
+                String value = properties.getProperty(option);
+                if (opt.hasArg())
+                {
+                    if ((opt.getValues() == null)
+                        || (opt.getValues().length == 0))
+                    {
+                        try
+                        {
+                            opt.addValueForProcessing(value);
+                        }
+                        catch (RuntimeException exp)
+                        {
+                        }
+                    }
+                }
+                else if (!("yes".equalsIgnoreCase(value)
+                           || "true".equalsIgnoreCase(value)
+                           || "1".equalsIgnoreCase(value)))
+                {
+                    break;
+                }
+                cmd.addOption(opt);
+            }
+        }
+    }
+    protected void checkRequiredOptions()
+        throws MissingOptionException
+    {
+        if (getRequiredOptions().size() > 0)
+        {
+            Iterator iter = getRequiredOptions().iterator();
+            StringBuffer buff = new StringBuffer("Missing required option");
+            buff.append(getRequiredOptions().size() == 1 ? "" : "s");
+            buff.append(": ");
+            while (iter.hasNext())
+            {
+                buff.append(iter.next());
+                buff.append(", ");
+            }
+            throw new MissingOptionException(buff.substring(0, buff.length() - 2));
+        }
+    }
+    public void processArgs(Option opt, ListIterator iter)
+        throws ParseException
+    {
+        while (iter.hasNext())
+        {
+            String str = (String) iter.next();
+            if (getOptions().hasOption(str) && str.startsWith("-"))
+            {
+                iter.previous();
+                break;
+            }
+            try
+            {
+                opt.addValueForProcessing( Util.stripLeadingAndTrailingQuotes(str) );
+            }
+            catch (RuntimeException exp)
+            {
+                iter.previous();
+                break;
+            }
+        }
+        if ((opt.getValues() == null) && !opt.hasOptionalArg())
+        {
+            throw new MissingArgumentException("Missing argument for option:"
+                                               + opt.getKey());
+        }
+    }
+    protected void processOption(String arg, ListIterator iter)
+        throws ParseException
+    {
+        boolean hasOption = getOptions().hasOption(arg);
+        if (!hasOption)
+        {
+            throw new UnrecognizedOptionException("Unrecognized option: "
+                                                  + arg);
+        }
+        final Option opt = getOptions().getOption(arg);
+        if (opt.isRequired())
+        {
+            getRequiredOptions().remove(opt.getKey());
+        }
+        if (getOptions().getOptionGroup(opt) != null)
+        {
+            OptionGroup group = getOptions().getOptionGroup(opt);
+            if (group.isRequired())
+            {
+                getRequiredOptions().remove(group);
+            }
+            group.setSelected(opt);
+        }
+        if (opt.hasArg())
+        {
+            processArgs(opt, iter);
+        }
+        cmd.addOption(opt);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify parsing of null arguments list", "inputs": "options = new Options(), arguments = null", "oracle": "CommandLine object returned with no options and no arguments"}, {"id": "R2", "goal": "Verify parsing stops at non-option when stopAtNonOption is true", "inputs": "options = new Options(), arguments = {'-a', 'arg1', 'extra'}, stopAtNonOption = true", "oracle": "CommandLine contains '-a', 'arg1' as arguments but not 'extra' as an option"}, {"id": "R3", "goal": "Verify handling of -- terminator", "inputs": "options = new Options(), arguments = {'-a', '--', 'arg1', 'arg2'}", "oracle": "CommandLine contains '-a' as option, 'arg1' and 'arg2' as remaining arguments"}, {"id": "R4", "goal": "Verify MissingOptionException when required option is not provided", "inputs": "options = new Options().addOption(Option.builder('r').required(true).build()), arguments = {}", "oracle": "Throws MissingOptionException"}, {"id": "R5", "goal": "Verify UnrecognizedOptionException for unknown option", "inputs": "options = new Options(), arguments = {'-unknown'}", "oracle": "Throws UnrecognizedOptionException"}, {"id": "R6", "goal": "Verify MissingArgumentException when required argument is missing", "inputs": "options = new Options().addOption(Option.builder('a').hasArg().build()), arguments = {'-a'}", "oracle": "Throws MissingArgumentException"}, {"id": "R7", "goal": "Verify processing properties when option is not present in command line", "inputs": "options = new Options().addOption('p', true, 'desc'), properties = {'p': 'val'}", "oracle": "CommandLine object contains option 'p' with value 'val'"}, {"id": "R8", "goal": "Verify processing properties for boolean flag", "inputs": "options = new Options().addOption('f', false, 'desc'), properties = {'f': 'true'}", "oracle": "CommandLine object contains option 'f'"}, {"id": "R9", "goal": "Verify that processing properties does not overwrite existing command line options", "inputs": "options = new Options().addOption('p', true, 'desc'), arguments = {'-p', 'cmdVal'}, properties = {'p': 'propVal'}", "oracle": "CommandLine object contains option 'p' with value 'cmdVal', ignoring 'propVal'"}, {"id": "R10", "goal": "Verify that multiple arguments are correctly consumed", "inputs": "options = new Options().addOption(Option.builder('a').hasArgs().build()), arguments = {'-a', 'val1', 'val2'}", "oracle": "CommandLine option 'a' has values ['val1', 'val2']"}, {"id": "R11", "goal": "Verify that argument processing stops at next option", "inputs": "options = new Options().addOption('a', true, 'desc').addOption('b', false, 'desc'), arguments = {'-a', 'val1', '-b'}", "oracle": "Option 'a' has value 'val1', Option 'b' is present"}, {"id": "R12", "goal": "Verify that OptionGroup requirement is correctly tracked", "inputs": "options = new Options().addOptionGroup(new OptionGroup().setRequired(true).addOption(new Option('a', 'a')).addOption(new Option('b', 'b'))), arguments = {'-a'}", "oracle": "CommandLine contains 'a', no MissingOptionException thrown"}]}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify Line construction and basic getters",
+      "inputs": "p1 = (0,0,0), p2 = (1,0,0)",
+      "oracle": "getDirection returns (1,0,0), getOrigin returns (0,0,0)"
+    },
+    {
+      "id": "R2",
+      "goal": "Test pointAt and getAbscissa consistency",
+      "inputs": "Line(0,0,0 to 1,0,0), abscissa = 5.0",
+      "oracle": "pointAt(5.0) returns (5,0,0), getAbscissa((5,0,0)) returns 5.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify revert flips direction",
+      "inputs": "Line(0,0,0 to 1,0,0)",
+      "oracle": "revert().getDirection() returns (-1,0,0)"
+    },
+    {
+      "id": "R4",
+      "goal": "Check distance from point to line",
+      "inputs": "Line(0,0,0 to 1,0,0), point = (0,1,0)",
+      "oracle": "distance(point) returns 1.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Check contains method for point on line",
+      "inputs": "Line(0,0,0 to 1,0,0), point = (0.5,0,0)",
+      "oracle": "contains(point) returns true"
+    },
+    {
+      "id": "R6",
+      "goal": "Check contains method for point off line",
+      "inputs": "Line(0,0,0 to 1,0,0), point = (0,0,1)",
+      "oracle": "contains(point) returns false"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify distance between parallel lines",
+      "inputs": "line1 = Line((0,0,0), (1,0,0)), line2 = Line((0,1,0), (1,1,0))",
+      "oracle": "line1.distance(line2) returns 1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify intersection of non-parallel lines",
+      "inputs": "line1 = Line((0,0,0), (1,0,0)), line2 = Line((0,0,0), (0,1,0))",
+      "oracle": "intersection(line2) returns (0,0,0)"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify intersection returns null for skew lines",
+      "inputs": "line1 = Line((0,0,0), (1,0,0)), line2 = Line((0,1,0), (0,1,1))",
+      "oracle": "intersection(line2) returns null"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify similarity check for identical lines",
+      "inputs": "line1 = Line((0,0,0), (1,0,0)), line2 = Line((0,0,0), (2,0,0))",
+      "oracle": "line1.isSimilarTo(line2) returns true"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify similarity check for parallel distinct lines",
+      "inputs": "line1 = Line((0,0,0), (1,0,0)), line2 = Line((0,1,0), (1,1,0))",
+      "oracle": "line1.isSimilarTo(line2) returns false"
+    },
+    {
+      "id": "R12",
+      "goal": "Test exception for zero norm in constructor",
+      "inputs": "p1 = (0,0,0), p2 = (0,0,0)",
+      "oracle": "throws MathIllegalArgumentException"
+    }
+  ]
+}

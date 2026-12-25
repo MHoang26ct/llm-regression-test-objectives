@@ -1,0 +1,272 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 1,
+  "condition": "B2",
+  "job_id": "job-000005",
+  "quality": {
+    "unit_id": "R10_ATMWithdrawal",
+    "total_tests": 3,
+    "valid_tests": 3,
+    "invalid_tests": 0,
+    "total_gold_rules": 9,
+    "covered_rule_ids": [
+      "G-R10-DTT-FUNDS",
+      "G-R10-STT-PIN-BLOCK",
+      "G-R10-STT-PIN-SUCC"
+    ],
+    "uncovered_rule_ids": [
+      "G-R10-BVA-ABOVE-MAX",
+      "G-R10-BVA-BELOW-MIN",
+      "G-R10-BVA-MAX",
+      "G-R10-BVA-MIN",
+      "G-R10-BVA-MULTIPLE",
+      "G-R10-DTT-LIMIT"
+    ],
+    "coverage": 0.3333333333333333,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T1_ValidWithdrawal",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R10-STT-PIN-SUCC"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T2_PinBlocked",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R10-STT-PIN-BLOCK"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T3_InsufficientFunds",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R10-DTT-FUNDS",
+          "G-R10-STT-PIN-SUCC"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R10_ATMWithdrawal",
+      "total_tests": 3,
+      "valid_tests": 3,
+      "invalid_tests": 0,
+      "total_gold_rules": 9,
+      "covered_rule_ids": [
+        "G-R10-DTT-FUNDS",
+        "G-R10-STT-PIN-BLOCK",
+        "G-R10-STT-PIN-SUCC"
+      ],
+      "uncovered_rule_ids": [
+        "G-R10-BVA-ABOVE-MAX",
+        "G-R10-BVA-BELOW-MIN",
+        "G-R10-BVA-MAX",
+        "G-R10-BVA-MIN",
+        "G-R10-BVA-MULTIPLE",
+        "G-R10-DTT-LIMIT"
+      ],
+      "coverage": 0.3333333333333333,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T1_ValidWithdrawal",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R10-STT-PIN-SUCC"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T2_PinBlocked",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R10-STT-PIN-BLOCK"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T3_InsufficientFunds",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R10-DTT-FUNDS",
+            "G-R10-STT-PIN-SUCC"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 3,
+        "denominator": 9
+      },
+      "valid_test_rate": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "strict_artifact_validity": {
+        "numerator": 3,
+        "denominator": 3
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T1_ValidWithdrawal",
+        "requirement_id": "R10_ATMWithdrawal",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 100
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 500,
+          "dailyLimitRemaining": 500,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 500,
+            "dailyLimitRemaining": 500,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 400,
+            "dailyLimitRemaining": 400,
+            "status": "SUCCESS",
+            "dispensedAmount": 100,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T2_PinBlocked",
+        "requirement_id": "R10_ATMWithdrawal",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            },
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            },
+            {
+              "action": "enterPin",
+              "pin": "0000"
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 100,
+          "dailyLimitRemaining": 100,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "INSERTED",
+            "pinAttempts": 1,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "INSERTED",
+            "pinAttempts": 2,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_BLOCKED",
+            "pinAttempts": 3,
+            "balance": 100,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T3_InsufficientFunds",
+        "requirement_id": "R10_ATMWithdrawal",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "enterPin",
+              "pin": "1234"
+            },
+            {
+              "action": "withdraw",
+              "amount": 50
+            }
+          ]
+        },
+        "precondition": {
+          "balance": 20,
+          "dailyLimitRemaining": 100,
+          "correctPin": "1234"
+        },
+        "expected_outcome": [
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 20,
+            "dailyLimitRemaining": 100,
+            "status": null,
+            "dispensedAmount": 0,
+            "exception": null
+          },
+          {
+            "state": "PIN_VERIFIED",
+            "pinAttempts": 0,
+            "balance": 20,
+            "dailyLimitRemaining": 100,
+            "status": "INSUFFICIENT_FUNDS",
+            "dispensedAmount": 0,
+            "exception": null
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000006.json"
+}

@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getValue returns the correct initialized value",
+      "inputs": "new ConcreteValuedEnum(\"test\", 100)",
+      "oracle": "getValue() should return 100"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getEnum throws IllegalArgumentException for null class",
+      "inputs": "getEnum(null, 100)",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getEnum returns null for non-existent value",
+      "inputs": "getEnum(ConcreteValuedEnum.class, 999)",
+      "oracle": "return null"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify compareTo returns 0 for same object",
+      "inputs": "enumInstance.compareTo(enumInstance)",
+      "oracle": "returns 0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify compareTo throws ClassCastException for incompatible classes",
+      "inputs": "enumInstance.compareTo(new Object())",
+      "oracle": "throws ClassCastException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify compareTo returns negative value for smaller enum",
+      "inputs": "enumA.compareTo(enumB) where enumA.value=100, enumB.value=200",
+      "oracle": "returns -100"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify compareTo returns positive value for larger enum",
+      "inputs": "enumA.compareTo(enumB) where enumA.value=200, enumB.value=100",
+      "oracle": "returns 100"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify toString returns correct format",
+      "inputs": "new ConcreteValuedEnum(\"Name\", 50)",
+      "oracle": "returns 'ConcreteValuedEnum[Name=50]'"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getEnum finds the correct instance by value",
+      "inputs": "getEnum(ConcreteValuedEnum.class, 100)",
+      "oracle": "returns the instance with value 100"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify compareTo handles different class loaders with same name",
+      "inputs": "enumInstance.compareTo(proxyFromDifferentClassLoader)",
+      "oracle": "returns the difference of values based on reflection"
+    }
+  ]
+}

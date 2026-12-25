@@ -1,0 +1,238 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 2,
+  "condition": "B1",
+  "job_id": "job-000230",
+  "quality": {
+    "unit_id": "R04_CreditApproval",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R04-R1-PRIME",
+      "G-R04-R2-STD",
+      "G-R04-R3-MANUAL",
+      "G-R04-R4-LOWSCORE",
+      "G-R04-R5-HIGHDTI"
+    ],
+    "uncovered_rule_ids": [
+      "G-R04-R6-LOWEMP"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T001",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R1-PRIME"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T002",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R2-STD"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T003",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R3-MANUAL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T004",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R4-LOWSCORE"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T005",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R04-R5-HIGHDTI"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R04_CreditApproval",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R04-R1-PRIME",
+        "G-R04-R2-STD",
+        "G-R04-R3-MANUAL",
+        "G-R04-R4-LOWSCORE",
+        "G-R04-R5-HIGHDTI"
+      ],
+      "uncovered_rule_ids": [
+        "G-R04-R6-LOWEMP"
+      ],
+      "coverage": 0.8333333333333334,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T001",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R1-PRIME"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T002",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R2-STD"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T003",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R3-MANUAL"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T004",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R4-LOWSCORE"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T005",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R04-R5-HIGHDTI"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T001",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.3,
+          "employmentYears": 5
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_1",
+          "interestRate": 4.5
+        }
+      },
+      {
+        "id": "T002",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 700,
+          "debtToIncome": 0.3,
+          "employmentYears": 3
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "APPROVED_TIER_2",
+          "interestRate": 6.5
+        }
+      },
+      {
+        "id": "T003",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 700,
+          "debtToIncome": 0.4,
+          "employmentYears": 4
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "MANUAL_REVIEW",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T004",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 600,
+          "debtToIncome": 0.2,
+          "employmentYears": 10
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      },
+      {
+        "id": "T005",
+        "requirement_id": "R04_CreditApproval",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "creditScore": 750,
+          "debtToIncome": 0.5,
+          "employmentYears": 10
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "decision": "REJECTED",
+          "interestRate": 0
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000288.json"
+}

@@ -1,0 +1,8 @@
+{
+  "unit": "R02_PetAgeValidation",
+  "repeat": 1,
+  "condition": "B0",
+  "job_id": "job-000096",
+  "quality": null,
+  "status": "service_circuit_open"
+}

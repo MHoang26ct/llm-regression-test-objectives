@@ -1,0 +1,49 @@
+{
+  "case": "Cli-8",
+  "project": "Cli",
+  "bug_id": "8",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "6baa0223c41cf7f5d17644d0d424978455af11c3498a2ce63e8d5b89ca08d90f",
+  "revision_buggy": "6a6bb48840aa0043200a5d9f6fffea47aea1a8db",
+  "revision_fixed": "4f407378c93b9e2a8e24c855e8bed5eb12bf7a06",
+  "modified_classes": [
+    "org.apache.commons.cli.HelpFormatter"
+  ],
+  "started_utc": "2026-11-27T03:40:24.901531+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.HelpFormatter",
+  "source_relative": "src/java/org/apache/commons/cli/HelpFormatter.java",
+  "context_chars": 28669,
+  "source_sha256": "008c8417fc6c5bb83aae5f10d165f96fa312d41c02bf4d1789e5311cbd527cf9",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.HelpFormatterTest::testPrintWrapped",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-8b"
+  },
+  "finished_utc": "2026-11-27T03:40:37.682055+00:00"
+}

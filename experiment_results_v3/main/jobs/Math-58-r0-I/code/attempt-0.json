@@ -1,0 +1,62 @@
+{
+  "attempt": 373,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:06:04.898130+00:00",
+  "input_token_estimate": 2839,
+  "max_output_tokens": 8245,
+  "reserved_cost_units": 52565,
+  "request_sha256": "127054f8d523e7675f3f3f46f6ccee65fb5e4524d03f6b327eac1eaf6cc63541",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.optimization.fitting; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.exception.NullArgumentException; import org.apache.commons.math.exception.NumberIsTooSmallException; import org.apache.commons.math.exception.OutOfRangeException; import org.apache.commons.math.optimization.general.LevenbergMarquardtOptimizer; public class GeneratedRegressionTest { @Test(expected = NumberIsTooSmallException.class) public void testR1() { new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1)}); } @Test(expected = NullArgumentException.class) public void testR2() { new GaussianFitter.ParameterGuesser(null); } @Test public void testR3() { WeightedObservedPoint[] pts = new WeightedObservedPoint[]{new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 0.5)}; double[] guess = new GaussianFitter.ParameterGuesser(pts).guess(); Assert.assertEquals(3, guess.length); Assert.assertEquals(0.0, guess[1], 1e-6); } @Test public void testR4() { WeightedObservedPoint[] pts = new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, 1, 5.0), new WeightedObservedPoint(1, 2, 2.0)}; GaussianFitter.ParameterGuesser pg = new GaussianFitter.ParameterGuesser(pts); double[] guess = pg.guess(); Assert.assertEquals(5.0, guess[0], 1e-6); Assert.assertEquals(1.0, guess[1], 1e-6); } @Test(expected = OutOfRangeException.class) public void testR10() { WeightedObservedPoint[] pts = new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1), new WeightedObservedPoint(1, 2, 0)}; new GaussianFitter.ParameterGuesser(pts).guess(); } @Test public void testR12() { WeightedObservedPoint[] pts = new WeightedObservedPoint[]{new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1), new WeightedObservedPoint(1, 2, 0)}; GaussianFitter.ParameterGuesser pg = new GaussianFitter.ParameterGuesser(pts); double[] g1 = pg.guess(); double[] g2 = pg.guess(); Assert.assertNotSame(g1, g2); } @Test public void testR9() { GaussianFitter gf = new GaussianFitter(new LevenbergMarquardtOptimizer()); gf.addObservedPoint(1, -1, 0.5); gf.addObservedPoint(1, 0, 1); gf.addObservedPoint(1, 1, 0.5); double[] fit = gf.fit(); Assert.assertEquals(3, fit.length); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uRAyIHRhwxU0yuZXnnznfC9wuXiGwqOuo5CMOmDVklnZGUcqCo7VoIcz4TXWB6BzcqM3D2obkHfetM5zbfPA5vdy7lF3o0KYgtkST6n2mx8zCc4k7wus9X4Jyp2q/2ElB9f06wU53LourFHcFJn0+B1XlVCAgYsaZYIV4qquphFr7CG6i2YWGbcvYZ6mVG8BRp/xFW9mrHW3dLxeaGozRb3A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2839,
+        "candidatesTokenCount": 755,
+        "totalTokenCount": 3594,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2839
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "vg8Ja9SoGcL81e8P5aPEuQI"
+    }
+  },
+  "latency_seconds": 43.561763542000335,
+  "finished_utc": "2026-11-27T05:06:48.462120+00:00",
+  "usage": {
+    "promptTokenCount": 2839,
+    "candidatesTokenCount": 755,
+    "totalTokenCount": 3594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2839
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7369,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

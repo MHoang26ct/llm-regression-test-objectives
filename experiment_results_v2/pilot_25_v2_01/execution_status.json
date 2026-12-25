@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-11-19T17:03:26.373988+00:00",
+  "request_reservations": 16,
+  "planned_jobs": 16,
+  "job_statuses": {
+    "http_error": 12,
+    "stage1_http_error": 4
+  },
+  "all_jobs_successful": false
+}

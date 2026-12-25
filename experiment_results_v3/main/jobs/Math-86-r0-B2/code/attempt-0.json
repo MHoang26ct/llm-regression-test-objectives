@@ -1,0 +1,62 @@
+{
+  "attempt": 310,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:53:41.418503+00:00",
+  "input_token_estimate": 2367,
+  "max_output_tokens": 9562,
+  "reserved_cost_units": 59995,
+  "request_sha256": "0ba565984ebd4a123127a3fc6b06a598614b7d14954fe1073c3cb100c6622d32",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.linear; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testDecompositionPositiveDefinite() { double[][] data = { {4, 12, -16}, {12, 37, -43}, {-16, -43, 98} }; RealMatrix matrix = new RealMatrixImpl(data); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); Assert.assertEquals(1.0, cd.getDeterminant(), 1e-12); RealMatrix l = cd.getL(); Assert.assertNotNull(l); } @Test(expected = NonSquareMatrixException.class) public void testNonSquareMatrix() { double[][] data = {{1, 2}, {3, 4}, {5, 6}}; new CholeskyDecompositionImpl(new RealMatrixImpl(data)); } @Test(expected = NotSymmetricMatrixException.class) public void testNotSymmetricMatrix() { double[][] data = {{1, 2}, {3, 1}}; new CholeskyDecompositionImpl(new RealMatrixImpl(data)); } @Test(expected = NotPositiveDefiniteMatrixException.class) public void testNotPositiveDefiniteMatrix() { double[][] data = {{1, 2}, {2, 1}}; new CholeskyDecompositionImpl(new RealMatrixImpl(data)); } @Test public void testSolver() { double[][] data = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}; RealMatrix matrix = new RealMatrixImpl(data); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); DecompositionSolver solver = cd.getSolver(); double[] b = {1, 2, 3}; double[] x = solver.solve(b); Assert.assertEquals(3, x.length); double[] res = matrix.operate(new RealVectorImpl(x)).getData(); Assert.assertArrayEquals(b, res, 1e-12); } @Test public void testDeterminantIdentity() { RealMatrix id = MatrixUtils.createRealIdentityMatrix(3); CholeskyDecomposition cd = new CholeskyDecompositionImpl(id); Assert.assertEquals(1.0, cd.getDeterminant(), 1e-12); } @Test public void testSolverMatrix() { double[][] data = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}; RealMatrix matrix = new RealMatrixImpl(data); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); RealMatrix b = new RealMatrixImpl(new double[][]{{1, 0}, {0, 1}, {1, 1}}); RealMatrix x = cd.getSolver().solve(b); RealMatrix res = matrix.multiply(x); for(int i=0; i<3; i++) { for(int j=0; j<2; j++) { Assert.assertEquals(b.getEntry(i, j), res.getEntry(i, j), 1e-12); } } } @Test public void testGetLT() { double[][] data = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}; RealMatrix matrix = new RealMatrixImpl(data); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); RealMatrix lt = cd.getLT(); Assert.assertEquals(3, lt.getRowDimension()); Assert.assertEquals(3, lt.getColumnDimension()); } @Test public void testInverse() { double[][] data = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}; RealMatrix matrix = new RealMatrixImpl(data); CholeskyDecomposition cd = new CholeskyDecompositionImpl(matrix); RealMatrix inv = cd.getSolver().getInverse(); RealMatrix prod = matrix.multiply(inv); for(int i=0; i<3; i++) { for(int j=0; j<3; j++) { Assert.assertEquals(i == j ? 1.0 : 0.0, prod.getEntry(i, j), 1e-12); } } } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uFl5VmGjO9/26TSoQk9DNMtMw0OHW1Jxifje9SSDggBe4KexcKN5Nkqb8ujAHSjBM3TtghuClaDWwYXi1WiRoJ0h1Y+lRlCzTr3FP1+oRBQAoSsBoOIhLXu6/4cLU/dYXmRFnJHN1mjp8zqFRKNWDtWhfTir9hwQ1SKypV5jxHIanBqXjsxSzXB2wDZYo10JrRfrLqrXG8hreluL+xTrkoAw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2367,
+        "candidatesTokenCount": 1005,
+        "totalTokenCount": 3372,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2367
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "1QwJa63CN-T11e8Pkv-16QU"
+    }
+  },
+  "latency_seconds": 23.743173000000297,
+  "finished_utc": "2026-11-27T04:54:05.165292+00:00",
+  "usage": {
+    "promptTokenCount": 2367,
+    "candidatesTokenCount": 1005,
+    "totalTokenCount": 3372,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2367
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8397,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

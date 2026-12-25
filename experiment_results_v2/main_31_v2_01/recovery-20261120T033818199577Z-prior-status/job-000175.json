@@ -1,0 +1,8 @@
+{
+  "unit": "R05_DiscountShipping",
+  "repeat": 3,
+  "condition": "B2",
+  "job_id": "job-000175",
+  "quality": null,
+  "status": "service_circuit_open"
+}

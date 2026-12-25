@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of basic long options without arguments",
+      "inputs": "Options options = new Options().addOption(\"a\", \"apple\", false, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"--apple\"};",
+      "oracle": "cmd.hasOption(\"apple\") is true"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify parsing of long options with equals sign",
+      "inputs": "Options options = new Options().addOption(\"b\", \"banana\", true, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"--banana=yellow\"};",
+      "oracle": "cmd.getOptionValue(\"banana\") equals \"yellow\""
+    },
+    {
+      "id": "R3",
+      "goal": "Verify parsing of concatenated short options",
+      "inputs": "Options options = new Options().addOption(\"x\", false, \"desc\").addOption(\"y\", false, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"-xy\"};",
+      "oracle": "cmd.hasOption(\"x\") is true and cmd.hasOption(\"y\") is true"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify handling of stopAtNonOption flag",
+      "inputs": "Options options = new Options(); DefaultParser parser = new DefaultParser(); String[] args = {\"-a\", \"non-option\", \"-b\"}; boolean stopAtNonOption = true;",
+      "oracle": "cmd.getArgList() contains \"non-option\" and \"-b\" is treated as an argument"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception thrown for unrecognized option",
+      "inputs": "Options options = new Options(); DefaultParser parser = new DefaultParser(); String[] args = {\"--unknown\"};",
+      "oracle": "Throws UnrecognizedOptionException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify parsing of short option with argument concatenated",
+      "inputs": "Options options = new Options().addOption(\"f\", \"file\", true, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"-fvalue\"};",
+      "oracle": "cmd.getOptionValue(\"f\") equals \"value\""
+    },
+    {
+      "id": "R7",
+      "goal": "Verify parsing of required options check",
+      "inputs": "Options options = new Options().addOption(Option.builder(\"r\").required(true).build()); DefaultParser parser = new DefaultParser(); String[] args = {};",
+      "oracle": "Throws MissingOptionException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify double dash stops parsing options",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"--\", \"-a\"};",
+      "oracle": "cmd.hasOption(\"a\") is false and cmd.getArgList() contains \"-a\""
+    },
+    {
+      "id": "R9",
+      "goal": "Verify parsing of java properties style options",
+      "inputs": "Options options = new Options().addOption(Option.builder(\"D\").hasArgs().build()); DefaultParser parser = new DefaultParser(); String[] args = {\"-Dkey=value\"};",
+      "oracle": "cmd.getOptionValues(\"D\")[0] equals \"key\" and cmd.getOptionValues(\"D\")[1] equals \"value\""
+    },
+    {
+      "id": "R10",
+      "goal": "Verify missing argument exception",
+      "inputs": "Options options = new Options().addOption(\"a\", true, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"-a\"};",
+      "oracle": "Throws MissingArgumentException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify ambiguous option exception",
+      "inputs": "Options options = new Options().addOption(\"apple\", false, \"desc\").addOption(\"apply\", false, \"desc\"); DefaultParser parser = new DefaultParser(); String[] args = {\"--app\"};",
+      "oracle": "Throws AmbiguousOptionException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify properties injection into command line",
+      "inputs": "Options options = new Options().addOption(\"p\", true, \"desc\"); DefaultParser parser = new DefaultParser(); Properties props = new Properties(); props.setProperty(\"p\", \"val\");",
+      "oracle": "parser.parse(options, new String[]{}, props).getOptionValue(\"p\") equals \"val\""
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 380,
+  "stage": "plan",
+  "retry": 1,
+  "started_utc": "2026-11-27T05:09:00.961386+00:00",
+  "input_token_estimate": 5465,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 12921,
+  "request_sha256": "d2f682d3c52b7b837918916839ff598431b0995673838d93d011bad19eb1c927",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test addAndCheck for integer overflow\",\n      \"inputs\": \"x = 2147483647, y = 1\",\n      \"oracle\": \"ArithmeticException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test binomialCoefficient boundary condition n < k\",\n      \"inputs\": \"n = 5, k = 6\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test binomialCoefficient for known values\",\n      \"inputs\": \"n = 5, k = 2\",\n      \"oracle\": \"10\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test equals for double arrays\",\n      \"inputs\": \"x = {1.0, 2.0}, y = {1.0, 2.0}\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test factorial for value exceeding long capacity\",\n      \"inputs\": \"n = 21\",\n      \"oracle\": \"ArithmeticException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test gcd with zero inputs\",\n      \"inputs\": \"u = 0, v = 5\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test indicator for negative double\",\n      \"inputs\": \"x = -1.5\",\n      \"oracle\": \"-1.0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test lcm for standard inputs\",\n      \"inputs\": \"a = 4, b = 6\",\n      \"oracle\": \"12\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test normalizeAngle for pi range\",\n      \"inputs\": \"a = 3.5 * Math.PI, center = 0.0\",\n      \"oracle\": \"-0.5 * Math.PI (using Math.abs for comparison)\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test round with scale and rounding mode\",\n      \"inputs\": \"x = 1.255, scale = 2, roundingMethod = BigDecimal.ROUND_HALF_UP\",\n      \"oracle\": \"1.26\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test sign for zero float\",\n      \"inputs\": \"x = 0.0F\",\n      \"oracle\": \"0.0F\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test subAndCheck for long overflow\",\n      \"inputs\": \"a = Long.MIN_VALUE, b = 1\",\n      \"oracle\": \"ArithmeticException\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vTc1CyiiOCpATT0XH2inxIFJZAKkDooGxHlaix8ETeRVa/rQJKFnfiAnJEoXUyS+Tzv/WGicHOQvgIpawdwFXftXLiToF+EU5X52gHJiEdXVU7I83SxLesoo9SHlOmZqESf+auOm2IBxACrmnTwoerJa896p0LVYrUIOqCx94+w3qjsTC3JtRNAXNwGMMEjlzklJ58d75ZqPTeB0tW/axfEA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5465,
+        "candidatesTokenCount": 707,
+        "totalTokenCount": 6172,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5465
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "bhAJa7j8JpG31e8P1_ibgQs"
+    }
+  },
+  "latency_seconds": 4.608889790999456,
+  "finished_utc": "2026-11-27T05:09:05.573377+00:00",
+  "usage": {
+    "promptTokenCount": 5465,
+    "candidatesTokenCount": 707,
+    "totalTokenCount": 6172,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5465
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9707,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

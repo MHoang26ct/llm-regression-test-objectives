@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "export",
+    "-p",
+    "tests.trigger",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.7609012089999965,
+  "stdout": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+  "stderr": "Running ant (export.tests.trigger)......................................... OK\n\n",
+  "finished_utc": "2026-11-27T03:44:49.521968+00:00"
+}

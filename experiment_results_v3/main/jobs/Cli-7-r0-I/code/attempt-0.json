@@ -1,0 +1,62 @@
+{
+  "attempt": 98,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:15:44.612543+00:00",
+  "input_token_estimate": 1985,
+  "max_output_tokens": 8590,
+  "reserved_cost_units": 53781,
+  "request_sha256": "e8811a96670b0cb35887ef6f6b7fbc172fb1d3c8b827b879188962c852dc0fd4",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli2.builder; import org.junit.Assert; import org.junit.Test; import org.apache.commons.cli2.Option; import org.apache.commons.cli2.Group; import org.apache.commons.cli2.DefaultOption; import org.apache.commons.cli2.Argument; public class GeneratedRegressionTest { @Test public void testSingleSimpleOption() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a\\\"); Option option = builder.create(); Assert.assertTrue(option instanceof DefaultOption); Assert.assertEquals(\\\"a\\\", ((DefaultOption) option).getPreferredName()); } @Test public void testMultipleSimpleOptions() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"ab\\\"); Option option = builder.create(); Assert.assertTrue(option instanceof Group); Assert.assertEquals(2, ((Group) option).getOptions().size()); } @Test public void testRequiredFlag() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"!a\\\"); Option option = builder.create(); Assert.assertTrue(option.isRequired()); } @Test public void testNumberValidator() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a%\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertNotNull(arg); } @Test public void testDateValidator() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a#\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertNotNull(arg); } @Test public void testUrlValidator() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a/\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertNotNull(arg); } @Test public void testClassValidator() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a@\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertNotNull(arg); } @Test public void testFileValidator() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a<\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertNotNull(arg); } @Test public void testArgumentMaximumCardinalityNotStar() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a%\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertEquals(1, arg.getMaximum()); } @Test public void testArgumentMaximumCardinalityStar() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a*\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertEquals(Integer.MAX_VALUE, arg.getMaximum()); } @Test public void testArgumentRequiredWithFlag() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"!a%\\\"); Option option = builder.create(); Argument arg = ((DefaultOption) option).getArgument(); Assert.assertEquals(1, arg.getMinimum()); } @Test public void testResetClearsBuilder() { PatternBuilder builder = new PatternBuilder(); builder.withPattern(\\\"a\\\"); builder.reset(); try { builder.create(); Assert.fail(\\\"Should have thrown exception or returned empty\\\"); } catch (Exception e) {} } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRO6G7ehUT/AO9pbRWjSEz988Dj6xNG1/wTD6EQ4HBOSqkt5NnqdWuk2thHAMBgFQP2SBWVoP1fIxXiecVphpFTcwRRypdDe1spDiY8UQkB+DZFIphdxinaXV79yexOidGTlBuCO6Koegawz+YVq6AgdvbFyc1Kt7WAQDT1HIEkVP6GMg0Ks1WA5RU7a6r8o8ty4TCzJPYWeEuxVlM+axCApcg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1985,
+        "candidatesTokenCount": 765,
+        "totalTokenCount": 2750,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1985
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "8QMJa_-KBKaj9tMPs4CbsAM"
+    }
+  },
+  "latency_seconds": 77.23345287500001,
+  "finished_utc": "2026-11-27T04:17:01.848804+00:00",
+  "usage": {
+    "promptTokenCount": 1985,
+    "candidatesTokenCount": 765,
+    "totalTokenCount": 2750,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1985
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6575,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

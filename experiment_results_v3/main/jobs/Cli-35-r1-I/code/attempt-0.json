@@ -1,0 +1,62 @@
+{
+  "attempt": 253,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:43:42.148345+00:00",
+  "input_token_estimate": 2231,
+  "max_output_tokens": 8305,
+  "reserved_cost_units": 52317,
+  "request_sha256": "83d5060f0582373a0f3b5043edbd71e5ab964b317b28dd55a7108ebcf16f3448",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.util.Arrays; import java.util.List; public class GeneratedRegressionTest { @Test public void testAddOptionSimple() { Options options = new Options(); options.addOption(\\\"a\\\", \\\"description\\\"); Assert.assertTrue(options.hasOption(\\\"a\\\")); Assert.assertTrue(options.hasShortOption(\\\"a\\\")); } @Test public void testAddOptionLong() { Options options = new Options(); options.addOption(\\\"a\\\", \\\"apple\\\", false, \\\"desc\\\"); Assert.assertTrue(options.hasOption(\\\"apple\\\")); Assert.assertTrue(options.hasLongOption(\\\"apple\\\")); } @Test public void testGetOption() { Options options = new Options(); Option opt = new Option(\\\"f\\\", \\\"foo\\\", false, \\\"desc\\\"); options.addOption(opt); Assert.assertEquals(opt, options.getOption(\\\"f\\\")); Assert.assertEquals(opt, options.getOption(\\\"foo\\\")); } @Test public void testStripLeadingHyphens() { Options options = new Options(); options.addOption(\\\"a\\\", \\\"desc\\\"); Assert.assertTrue(options.hasOption(\\\"-a\\\")); } @Test public void testGetMatchingOptionsExact() { Options options = new Options(); options.addOption(null, \\\"apple\\\", false, \\\"desc\\\"); List<String> matches = options.getMatchingOptions(\\\"apple\\\"); Assert.assertTrue(matches.contains(\\\"apple\\\")); } @Test public void testGetMatchingOptionsPartial() { Options options = new Options(); options.addOption(null, \\\"apple\\\", false, \\\"desc\\\"); options.addOption(null, \\\"apply\\\", false, \\\"desc\\\"); List<String> matches = options.getMatchingOptions(\\\"app\\\"); Assert.assertTrue(matches.containsAll(Arrays.asList(\\\"apple\\\", \\\"apply\\\"))); } @Test public void testAddOptionGroupRequired() { Options options = new Options(); OptionGroup group = new OptionGroup(); group.setRequired(true); group.addOption(new Option(\\\"a\\\", \\\"desc\\\")); options.addOptionGroup(group); Assert.assertTrue(options.getRequiredOptions().contains(group)); } @Test public void testGetRequiredOptions() { Options options = new Options(); Option opt = new Option(\\\"a\\\", \\\"desc\\\"); opt.setRequired(true); options.addOption(opt); Assert.assertTrue(options.getRequiredOptions().contains(\\\"a\\\")); } @Test public void testGetOptionsSize() { Options options = new Options(); options.addOption(\\\"a\\\", \\\"desc\\\"); options.addOption(\\\"b\\\", \\\"desc\\\"); Assert.assertEquals(2, options.getOptions().size()); } @Test public void testGetOptionGroup() { Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option(\\\"a\\\", \\\"desc\\\"); group.addOption(opt); options.addOptionGroup(group); Assert.assertEquals(group, options.getOptionGroup(opt)); } @Test public void testOptionGroupResetsRequired() { Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option(\\\"a\\\", \\\"desc\\\"); opt.setRequired(true); group.addOption(opt); options.addOptionGroup(group); Assert.assertFalse(opt.isRequired()); } @Test public void testToString() { Options options = new Options(); Assert.assertTrue(options.toString().contains(\\\"[ Options:\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROSSs29XtyD6eLbSWNkE5xYU5joVYEG8KDN5w0xyo9NrJe3Xqx8tl1QOTp9VoGVzs7ga8S4ipYAuiMpo6H1kL/CzG2HrDgD9MVtkI9pik6kxLtV20L0fhG/xJwj602puOPtTbf9W3B1kmdddgLu4LHGAt4ydiLCaEe9pwOoIuGIxLMJ9QmVJj8WCYxul7z8Z3lDCMopHBgsB4FnT/QWi6wD0w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2231,
+        "candidatesTokenCount": 785,
+        "totalTokenCount": 3016,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2231
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "fwoJa5zPItjY9tMP-IrVwQ0"
+    }
+  },
+  "latency_seconds": 3.5567545830003837,
+  "finished_utc": "2026-11-27T04:43:45.709978+00:00",
+  "usage": {
+    "promptTokenCount": 2231,
+    "candidatesTokenCount": 785,
+    "totalTokenCount": 3016,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2231
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6941,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

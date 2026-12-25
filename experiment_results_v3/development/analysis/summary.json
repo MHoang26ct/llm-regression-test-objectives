@@ -1,0 +1,136 @@
+{
+  "analyzed_utc": "2026-11-27T03:42:40.988216+00:00",
+  "phase": "development",
+  "status": "development_only",
+  "scheduled_jobs": 12,
+  "bugs": 3,
+  "projects": [
+    "Lang"
+  ],
+  "endpoint": "candidate stable historical differences (development only)",
+  "relevance_audit_metadata": {},
+  "pending_relevance_audits": [],
+  "margin": 0.05,
+  "point_estimate_I_minus_B2": 0,
+  "bootstrap": {
+    "estimate": 0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "ci90": [
+      0.0,
+      0.0
+    ],
+    "draws": 20000,
+    "seed": 20261127,
+    "resampling_unit": "focal class within fixed project",
+    "project_count": 1,
+    "bug_count": 3,
+    "class_count": 3,
+    "classes_per_project": {
+      "Lang": 3
+    },
+    "warning": "Percentile intervals with few independent classes can under-cover; interpret with sensitivity bounds and no universal project claim."
+  },
+  "independent_class_conservative_bound": {
+    "estimate": 0,
+    "ci95": [
+      -1,
+      1
+    ],
+    "radius": 1.5682005513993709,
+    "alpha": 0.05,
+    "assumption": "independent focal-class clusters; fixed projects"
+  },
+  "decision": "insufficient_precision",
+  "strong_claim_requires_both_intervals": true,
+  "summaries": {
+    "overall": {
+      "B2": {
+        "scheduled": 6,
+        "generated_suites": 5,
+        "detections": 0,
+        "candidate_detections": 0,
+        "compiled_fixed": 5,
+        "stable_fixed_pass": 4,
+        "conditional_branch_coverage_mean": 0.8222402597402597,
+        "coverage_observed_suites": 4,
+        "failure_breakdown": {
+          "stable_no_detection": 4,
+          "harness_interrupted": 1,
+          "fixed_failing": 1
+        },
+        "api_attempts": 6,
+        "observed_price_equivalent_usd": 0.008043249999999998,
+        "conservative_price_equivalent_usd": 0.023042,
+        "api_latency_seconds": 31.584343125000004
+      },
+      "I": {
+        "scheduled": 6,
+        "generated_suites": 6,
+        "detections": 0,
+        "candidate_detections": 0,
+        "compiled_fixed": 5,
+        "stable_fixed_pass": 4,
+        "conditional_branch_coverage_mean": 0.7386363636363636,
+        "coverage_observed_suites": 4,
+        "failure_breakdown": {
+          "stable_no_detection": 4,
+          "fixed_failing": 1,
+          "compile_failure_fixed": 1
+        },
+        "api_attempts": 12,
+        "observed_price_equivalent_usd": 0.0179785,
+        "conservative_price_equivalent_usd": 0.0179785,
+        "api_latency_seconds": 88.22563783099997
+      }
+    },
+    "Lang": {
+      "B2": {
+        "scheduled": 6,
+        "generated_suites": 5,
+        "detections": 0,
+        "candidate_detections": 0,
+        "compiled_fixed": 5,
+        "stable_fixed_pass": 4,
+        "conditional_branch_coverage_mean": 0.8222402597402597,
+        "coverage_observed_suites": 4,
+        "failure_breakdown": {
+          "stable_no_detection": 4,
+          "harness_interrupted": 1,
+          "fixed_failing": 1
+        },
+        "api_attempts": 6,
+        "observed_price_equivalent_usd": 0.008043249999999998,
+        "conservative_price_equivalent_usd": 0.023042,
+        "api_latency_seconds": 31.584343125000004
+      },
+      "I": {
+        "scheduled": 6,
+        "generated_suites": 6,
+        "detections": 0,
+        "candidate_detections": 0,
+        "compiled_fixed": 5,
+        "stable_fixed_pass": 4,
+        "conditional_branch_coverage_mean": 0.7386363636363636,
+        "coverage_observed_suites": 4,
+        "failure_breakdown": {
+          "stable_no_detection": 4,
+          "fixed_failing": 1,
+          "compile_failure_fixed": 1
+        },
+        "api_attempts": 12,
+        "observed_price_equivalent_usd": 0.0179785,
+        "conservative_price_equivalent_usd": 0.0179785,
+        "api_latency_seconds": 88.22563783099997
+      }
+    }
+  },
+  "source_hashes": {
+    "manifest": "78a614f67e61caee3e287d8010029e8de39bac9428b45abf9692a49c7593c5e0",
+    "schedule": "ba1693da256d41f554cb2559e8f65fbfdafe579597a7564805fd9e8a96cebb91",
+    "analysis_code": "e8f5356881bf747f97637ca8a71d475b5e8bcfef2596cf29a51e477c0e7643f0",
+    "statistics_code": "318d134f3c10e34ebb081f5e59ddf23e353d5fb3effa568e27371548aadf1306"
+  }
+}

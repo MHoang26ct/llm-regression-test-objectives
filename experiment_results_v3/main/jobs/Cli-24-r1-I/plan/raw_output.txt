@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getWidth and setWidth functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100);",
+      "oracle": "formatter.getWidth() == 100"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify default option prefix is '-'",
+      "inputs": "HelpFormatter formatter = new HelpFormatter();",
+      "oracle": "formatter.getOptPrefix().equals(\"-\")"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify setArgName and getArgName functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setArgName(\"value\");",
+      "oracle": "formatter.getArgName().equals(\"value\")"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception thrown when printHelp is called with null syntax",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.printHelp(null, new Options());",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception thrown when printHelp is called with empty syntax",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.printHelp(\"\", new Options());",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getLeftPadding and setLeftPadding functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(5);",
+      "oracle": "formatter.getLeftPadding() == 5"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify setDescPadding and getDescPadding functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setDescPadding(10);",
+      "oracle": "formatter.getDescPadding() == 10"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify setSyntaxPrefix and getSyntaxPrefix functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix(\"cmd: \");",
+      "oracle": "formatter.getSyntaxPrefix().equals(\"cmd: \")"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify setLongOptPrefix and getLongOptPrefix functionality",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix(\"++\");",
+      "oracle": "formatter.getLongOptPrefix().equals(\"++\")"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify custom option comparator can be set",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); java.util.Comparator comp = (o1, o2) -> 0; formatter.setOptionComparator(comp);",
+      "oracle": "formatter.getOptionComparator() == comp"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify setOptionComparator resets to default when null is passed",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setOptionComparator(null);",
+      "oracle": "formatter.getOptionComparator() != null"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify default newline property reflects system property",
+      "inputs": "HelpFormatter formatter = new HelpFormatter();",
+      "oracle": "formatter.getNewLine().equals(System.getProperty(\"line.separator\"))"
+    }
+  ]
+}

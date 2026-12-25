@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-97-r0-B2",
+  "case": "Math-97",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:34:22.382375+00:00",
+  "status": "ok",
+  "charged_units": 6033,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:34:26.421540+00:00",
+  "source_sha256": "afd3a3f0104a7a4a13f04b200befd697d27dd84194374d77eddf5644a1134346",
+  "evaluation_classification": "candidate_detection"
+}

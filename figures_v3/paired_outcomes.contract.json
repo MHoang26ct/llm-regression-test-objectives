@@ -1,0 +1,14 @@
+{
+  "claim": "Observed paired detection differences retain bug-level replication and project identity.",
+  "archetype": "single-panel quantitative comparison",
+  "backend": "Python matplotlib",
+  "dimensions_inches": [
+    3.4869240348692405,
+    2.05
+  ],
+  "unit": "bug with two paired repetitions",
+  "uncertainty": "None: complete observed category counts; primary intervals are reported in the manuscript.",
+  "category_definition": "I minus B2 accepted-detection count across two repetitions; ties need not be successful suites or equivalence.",
+  "excluded_bugs": 0,
+  "source": "main/analysis/paired_bugs.json"
+}

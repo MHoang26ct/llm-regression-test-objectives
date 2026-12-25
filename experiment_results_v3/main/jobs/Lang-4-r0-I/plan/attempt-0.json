@@ -1,0 +1,62 @@
+{
+  "attempt": 317,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:55:48.440530+00:00",
+  "input_token_estimate": 674,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8130,
+  "request_sha256": "7d417a1b6a184e7db7eca4827754483912647f9a74a99fc64977228af82378d3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify translation of a single character match\",\n      \"inputs\": \"lookup: [['a', '1']], input: 'a', index: 0\",\n      \"oracle\": \"translate returns 1, output written is '1'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify translation of a multi-character match\",\n      \"inputs\": \"lookup: [['abc', '123']], input: 'abc', index: 0\",\n      \"oracle\": \"translate returns 3, output written is '123'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify behavior when no match exists\",\n      \"inputs\": \"lookup: [['a', '1']], input: 'b', index: 0\",\n      \"oracle\": \"translate returns 0, output written is empty\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify longest match preference\",\n      \"inputs\": \"lookup: [['a', '1'], ['ab', '2']], input: 'ab', index: 0\",\n      \"oracle\": \"translate returns 2, output written is '2'\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify translation at a non-zero index\",\n      \"inputs\": \"lookup: [['b', '2']], input: 'abc', index: 1\",\n      \"oracle\": \"translate returns 1, output written is '2'\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify handling of null lookup array\",\n      \"inputs\": \"lookup: null, input: 'abc', index: 0\",\n      \"oracle\": \"translate returns 0, output written is empty\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify partial match at end of string\",\n      \"inputs\": \"lookup: [['abc', '1']], input: 'ab', index: 0\",\n      \"oracle\": \"translate returns 0, output written is empty\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify shortest matching sequence boundary\",\n      \"inputs\": \"lookup: [['aa', '1']], input: 'a', index: 0\",\n      \"oracle\": \"translate returns 0, output written is empty\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify exact match at boundary of string length\",\n      \"inputs\": \"lookup: [['abc', '1']], input: 'abc', index: 0\",\n      \"oracle\": \"translate returns 3, output written is '1'\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify multiple possible matches with same length\",\n      \"inputs\": \"lookup: [['a', '1'], ['a', '2']], input: 'a', index: 0\",\n      \"oracle\": \"translate returns 1, output written is '2' (last one provided in lookup overrides)\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3t6z3Lb/VSIEXDRP6FhmF3IBalskF1orr68GGC7ygRKcwrfS+OHhvWYxez1n5KKOmQIqpAibZTz79kgpMiXRPHgauSx+LxmEECtHmzs5aq9GDw+RtAnFQ+/0jCKQyxTGiT+xZS/YUTEOzc1KM8cPO5Hawzx96IjVjpr9JuKS6tRGfssAWHx+Qh9q1gABlaLRnsrf8Rc+iRNqOI/KZVL7hrrxQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 674,
+        "candidatesTokenCount": 725,
+        "totalTokenCount": 1399,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 674
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "VQ0Ja7_XIuPR2roPv4mx6AU"
+    }
+  },
+  "latency_seconds": 31.970784707999883,
+  "finished_utc": "2026-11-27T04:56:20.412716+00:00",
+  "usage": {
+    "promptTokenCount": 674,
+    "candidatesTokenCount": 725,
+    "totalTokenCount": 1399,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 674
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5024,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

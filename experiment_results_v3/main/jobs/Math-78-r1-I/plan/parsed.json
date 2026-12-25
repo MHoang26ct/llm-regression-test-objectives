@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor initializes fields correctly",
+      "inputs": "handler=mockHandler, maxCheckInterval=10.0, convergence=0.1, maxIterationCount=100",
+      "oracle": "getEventHandler() returns mockHandler, getMaxCheckInterval() returns 10.0, getConvergence() returns 0.1, getMaxIterationCount() returns 100"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify reinitializeBegin sets internal state g0Positive based on g(tStart, yStart)",
+      "inputs": "handler.g returns 5.0, tStart=0.0, yStart={0.0}",
+      "oracle": "g0Positive is true"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify reinitializeBegin sets internal state g0Positive to false for negative g value",
+      "inputs": "handler.g returns -5.0, tStart=0.0, yStart={0.0}",
+      "oracle": "g0Positive is false"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify evaluateStep returns false when no event is detected in the interval",
+      "inputs": "interpolator simulates steady state where g(t) does not change sign",
+      "oracle": "evaluateStep returns false and pendingEvent is false"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify evaluateStep detects a sign change and sets pendingEvent to true",
+      "inputs": "interpolator simulates g crossing zero within [t0, t1]",
+      "oracle": "evaluateStep returns true and pendingEvent is true"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify stepAccepted updates g0Positive correctly after an event occurs",
+      "inputs": "pendingEvent=true, increasing=true, forward=true",
+      "oracle": "g0Positive becomes true and nextAction is updated via handler.eventOccurred"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify stop() returns true when nextAction is STOP",
+      "inputs": "simulate eventOccurred returning EventHandler.STOP, then stepAccepted",
+      "oracle": "stop() returns true"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify reset() returns false if no pending event",
+      "inputs": "pendingEvent=false",
+      "oracle": "reset() returns false"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify reset() returns true and triggers resetState when nextAction is RESET_STATE",
+      "inputs": "pendingEvent=true, nextAction=EventHandler.RESET_STATE",
+      "oracle": "reset() returns true and handler.resetState is called"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify evaluateStep throws EventException when g function evaluation fails",
+      "inputs": "handler.g throws EventException",
+      "oracle": "evaluateStep throws EventException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify evaluateStep handles root finding convergence failure",
+      "inputs": "g0 and gb have same sign but logic triggers iteration, ga*gb > 0",
+      "oracle": "MathRuntimeException is thrown"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify evaluateStep ignores events very close to previousEventTime",
+      "inputs": "root is within convergence distance of previousEventTime",
+      "oracle": "evaluateStep continues searching rather than returning true"
+    }
+  ]
+}

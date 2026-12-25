@@ -1,0 +1,62 @@
+{
+  "attempt": 281,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:50:28.725704+00:00",
+  "input_token_estimate": 840,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8296,
+  "request_sha256": "be57ee689594e34cd426b369f43a6a55545921f5e80277c48635ec2769ffa2e3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test basic decimal numeric entity unescaping\",\n      \"inputs\": \"input=\\\"&#65;\\\", index=0\",\n      \"oracle\": \"out.write('A'), returns 4\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test hex numeric entity unescaping\",\n      \"inputs\": \"input=\\\"&#x41;\\\", index=0\",\n      \"oracle\": \"out.write('A'), returns 5\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test unescaping with supplementary characters (> 0xFFFF)\",\n      \"inputs\": \"input=\\\"&#x1D11E;\\\", index=0\",\n      \"oracle\": \"out.write(0xD834), out.write(0xDD1E), returns 8\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test input without semicolon terminator\",\n      \"inputs\": \"input=\\\"&#65\\\", index=0\",\n      \"oracle\": \"out.write('A'), returns 3\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test invalid input format (no digits after &#)\",\n      \"inputs\": \"input=\\\"&#;\\\", index=0\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test invalid hex format (x without digits)\",\n      \"inputs\": \"input=\\\"&#x;\\\", index=0\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test out of bounds index handling\",\n      \"inputs\": \"input=\\\"&\\\", index=0\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test non-numeric character immediately after &#\",\n      \"inputs\": \"input=\\\"&#A;\\\", index=0\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test case sensitivity of hex prefix\",\n      \"inputs\": \"input=\\\"&#X41;\\\", index=0\",\n      \"oracle\": \"out.write('A'), returns 5\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test mixed case hex digits\",\n      \"inputs\": \"input=\\\"&#xAb;\\\", index=0\",\n      \"oracle\": \"out.write(171), returns 5\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test parsing failure due to integer overflow\",\n      \"inputs\": \"input=\\\"&#9999999999999999999;\\\", index=0\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test input not starting with &\",\n      \"inputs\": \"input=\\\"A&#65;\\\", index=1\",\n      \"oracle\": \"returns 0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vmFraxhNgPkW14QHJTBl4MEFFB+iz9gUqLUgeBZLtL9Lbg1a/QgZAno0bHZghJiYtRNAay9ouprTiWhWNhuNtnyY865yj1zwrWdSTayckI6mpcP8iZjSFQwk9qyTg0k/HARsxtI37dAk2XMERX/dD8U2NbF6oQejnNx7dGKgX07Ke7NgHbyBFndsxpLhV18I4LPxBFmFc+27PQ5PsK1TNaBA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 840,
+        "candidatesTokenCount": 754,
+        "totalTokenCount": 1594,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 840
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "FQwJa6uhNMP11e8Pn5vQkAs"
+    }
+  },
+  "latency_seconds": 3.399644083000112,
+  "finished_utc": "2026-11-27T04:50:32.126898+00:00",
+  "usage": {
+    "promptTokenCount": 840,
+    "candidatesTokenCount": 754,
+    "totalTokenCount": 1594,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 840
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5364,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

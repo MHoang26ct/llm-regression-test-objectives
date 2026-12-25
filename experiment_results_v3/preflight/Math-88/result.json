@@ -1,0 +1,49 @@
+{
+  "case": "Math-88",
+  "project": "Math",
+  "bug_id": "88",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "2997d5816505e93a866c9e3bc5e02fb3a7ac0b99fa80b93d7035bd9878cdd77b",
+  "revision_buggy": "ca9d46257a9d4026d790adec555096d453e3f629",
+  "revision_fixed": "ed813abf79e11a2c7ab7f2368acf8f3174db80e5",
+  "modified_classes": [
+    "org.apache.commons.math.optimization.linear.SimplexTableau"
+  ],
+  "started_utc": "2026-11-27T03:42:44.798703+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.optimization.linear.SimplexTableau",
+  "source_relative": "src/java/org/apache/commons/math/optimization/linear/SimplexTableau.java",
+  "context_chars": 19180,
+  "source_sha256": "e1061556c2638ecb6759de8652af87020162fc853dcbcbaf79c690d4989cc8cc",
+  "package": "org.apache.commons.math.optimization.linear",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88f/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88b/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.linear.SimplexSolverTest::testMath272",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-88b"
+  },
+  "finished_utc": "2026-11-27T03:43:10.466482+00:00"
+}

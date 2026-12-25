@@ -1,0 +1,73 @@
+{
+  "unit": "R01_Pagination",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000011",
+  "quality": null,
+  "stage1": {
+    "status": "evaluation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R01_EP_01",
+          "technique": "EP",
+          "description": "Valid page parameter within the allowed range (page >= 0) with default or valid size.",
+          "expected_outcome": "Valid requests return 200 with a page of pets.",
+          "evidence": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0) and integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets."
+        },
+        {
+          "id": "R01_BVA_01",
+          "technique": "BVA",
+          "description": "Page parameter set to the lower boundary value of 0.",
+          "expected_outcome": "Valid requests return 200 with a page of pets.",
+          "evidence": "GET /v2/pets accepts optional zero-based integer parameter 'page' (minimum: 0, default: 0)... Valid requests return 200 with a page of pets."
+        },
+        {
+          "id": "R01_BVA_02",
+          "technique": "BVA",
+          "description": "Page parameter set below the lower boundary (page < 0).",
+          "expected_outcome": "Return 400 Bad Request.",
+          "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+        },
+        {
+          "id": "R01_EP_02",
+          "technique": "EP",
+          "description": "Valid size parameter within the allowed range (1 <= size <= 100).",
+          "expected_outcome": "Valid requests return 200 with a page of pets.",
+          "evidence": "GET /v2/pets accepts... integer parameter 'size' (minimum: 1, maximum: 100, default: 20). Valid requests return 200 with a page of pets."
+        },
+        {
+          "id": "R01_BVA_03",
+          "technique": "BVA",
+          "description": "Size parameter set to the lower boundary value of 1.",
+          "expected_outcome": "Valid requests return 200 with a page of pets.",
+          "evidence": "GET /v2/pets accepts... integer parameter 'size' (minimum: 1, maximum: 100, default: 20)... Valid requests return 200 with a page of pets."
+        },
+        {
+          "id": "R01_BVA_04",
+          "technique": "BVA",
+          "description": "Size parameter set below the lower boundary (size < 1).",
+          "expected_outcome": "Return 400 Bad Request.",
+          "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+        },
+        {
+          "id": "R01_BVA_05",
+          "technique": "BVA",
+          "description": "Size parameter set to the upper boundary value of 100.",
+          "expected_outcome": "Valid requests return 200 with a page of pets.",
+          "evidence": "GET /v2/pets accepts... integer parameter 'size' (minimum: 1, maximum: 100, default: 20)... Valid requests return 200 with a page of pets."
+        },
+        {
+          "id": "R01_BVA_06",
+          "technique": "BVA",
+          "description": "Size parameter set above the upper boundary (size > 100).",
+          "expected_outcome": "Return 400 Bad Request.",
+          "evidence": "If page < 0 or size < 1 or size > 100, return 400 Bad Request."
+        }
+      ]
+    },
+    "last_attempt": "attempt-000012.json"
+  },
+  "status": "stage1_evaluation_error"
+}

@@ -1,0 +1,50 @@
+{
+  "original": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)\n(deny default)\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin\"))\n(allow sysctl-read)\n(allow mach-lookup)\n(allow process-info*)\n(allow file-read-metadata)\n(allow file-read* (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/private/var/db/timezone\") (subpath \"/dev\") (literal \"/private/etc/localtime\") (literal \"/private/etc/passwd\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\"))\n(allow file-read* file-write* (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": -6,
+    "timeout": false,
+    "duration_seconds": 0.010182499999999997,
+    "stdout": "",
+    "stderr": "",
+    "finished_utc": "2026-11-27T03:30:03.896979+00:00"
+  },
+  "map_exec": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)\n(deny default)\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin\"))\n(allow sysctl-read)\n(allow mach-lookup)\n(allow process-info*)\n(allow file-read-metadata)\n(allow file-read* (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/private/var/db/timezone\") (subpath \"/dev\") (literal \"/private/etc/localtime\") (literal \"/private/etc/passwd\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\"))\n(allow file-read* file-write* (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))\n(allow file-map-executable)",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": -6,
+    "timeout": false,
+    "duration_seconds": 0.009826292,
+    "stdout": "",
+    "stderr": "",
+    "finished_utc": "2026-11-27T03:30:03.907203+00:00"
+  },
+  "permissive_runtime": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)\n(allow default)\n(deny network*)\n(deny file-read-data file-write* (subpath \"/\"))\n(allow process-fork)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin\"))\n(allow sysctl-read)\n(allow mach-lookup)\n(allow process-info*)\n(allow file-read-metadata)\n(allow file-read* (subpath \"/System\") (subpath \"/usr/lib\") (subpath \"/private/var/db/timezone\") (subpath \"/dev\") (literal \"/private/etc/localtime\") (literal \"/private/etc/passwd\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\"))\n(allow file-read* file-write* (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": -6,
+    "timeout": false,
+    "duration_seconds": 0.009575875000000005,
+    "stdout": "",
+    "stderr": "",
+    "finished_utc": "2026-11-27T03:30:03.916965+00:00"
+  }
+}

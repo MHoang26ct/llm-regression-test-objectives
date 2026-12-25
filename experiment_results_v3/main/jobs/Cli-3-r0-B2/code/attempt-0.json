@@ -1,0 +1,62 @@
+{
+  "attempt": 316,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:54:43.086341+00:00",
+  "input_token_estimate": 1185,
+  "max_output_tokens": 9759,
+  "reserved_cost_units": 59995,
+  "request_sha256": "ed5a15066c33d99089667d995b369a2406fb6f1c05bc1b978bf4993d5add4871",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.io.File; import java.net.URL; import java.util.Date; public class GeneratedRegressionTest { @Test public void testCreateValueString() { Assert.assertEquals(\\\"test\\\", TypeHandler.createValue(\\\"test\\\", PatternOptionBuilder.STRING_VALUE)); } @Test public void testCreateValueNumber() { Assert.assertEquals(Long.valueOf(123), TypeHandler.createValue(\\\"123\\\", PatternOptionBuilder.NUMBER_VALUE)); Assert.assertEquals(Double.valueOf(1.23), TypeHandler.createValue(\\\"1.23\\\", PatternOptionBuilder.NUMBER_VALUE)); } @Test public void testCreateValueClass() { Assert.assertEquals(String.class, TypeHandler.createValue(\\\"java.lang.String\\\", PatternOptionBuilder.CLASS_VALUE)); } @Test public void testCreateValueFile() { File f = (File) TypeHandler.createValue(\\\"test.txt\\\", PatternOptionBuilder.FILE_VALUE); Assert.assertEquals(\\\"test.txt\\\", f.getName()); } @Test public void testCreateValueURL() throws Exception { URL u = (URL) TypeHandler.createValue(\\\"http://www.apache.org\\\", PatternOptionBuilder.URL_VALUE); Assert.assertEquals(\\\"http\\\", u.getProtocol()); } @Test public void testCreateNumberInvalid() { Assert.assertNull(TypeHandler.createNumber(\\\"abc\\\")); Assert.assertNull(TypeHandler.createNumber(null)); } @Test public void testCreateClassInvalid() { Assert.assertNull(TypeHandler.createClass(\\\"non.existent.Class\\\")); } @Test public void testCreateURLInvalid() { Assert.assertNull(TypeHandler.createURL(\\\"not-a-url\\\")); } @Test public void testCreateDate() { Assert.assertNull(TypeHandler.createDate(\\\"2023-01-01\\\")); } @Test public void testCreateFiles() { Assert.assertNull(TypeHandler.createFiles(\\\"file1,file2\\\")); } @Test public void testCreateObjectInvalid() { Assert.assertNull(TypeHandler.createObject(\\\"non.existent.Class\\\")); } @Test public void testCreateValueUnknown() { Assert.assertNull(TypeHandler.createValue(\\\"test\\\", Object.class)); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRM3wBQXfhQny4QKS082IP2vW68DQKLu7Tqnt7TS674lrexgUDAmsrut2vVV2lHFWHA0H9DG1L/EsI4rii2/dgyL6HSA3D9yI/MW8W1ZBV0lu1IGu6JQvwbQjl4hNC30dC74fR2MFjcAZj+23n1jAhBiQnIV8nJaB0QBGgr8JdSghijqQa6QZGDYJIdNvPcxSnVsVUoB2vh7br800Dryc+XCFQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1185,
+        "candidatesTokenCount": 536,
+        "totalTokenCount": 1721,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1185
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Ew0Ja7CAJefD0-kP3I7u0Q8"
+    }
+  },
+  "latency_seconds": 62.38306608399989,
+  "finished_utc": "2026-11-27T04:55:45.474733+00:00",
+  "usage": {
+    "promptTokenCount": 1185,
+    "candidatesTokenCount": 536,
+    "totalTokenCount": 1721,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1185
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4401,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

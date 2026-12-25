@@ -1,0 +1,62 @@
+{
+  "attempt": 6,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:35:43.983971+00:00",
+  "input_token_estimate": 1740,
+  "max_output_tokens": 8847,
+  "reserved_cost_units": 55078,
+  "request_sha256": "97447426ed61e2ee85268f5ba6de7a7abf32ee73547ed81d1f2bee632c6c9ce7",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate;import java.io.IOException;import java.io.StringWriter;import java.io.Writer;import org.junit.Test;import org.junit.Assert;public class GeneratedRegressionTest {private static class TestTranslator extends CharSequenceTranslator {@Override public int translate(CharSequence input, int index, Writer out) throws IOException {return 0;}}@Test public void testTranslateNullInput() {Assert.assertNull(new TestTranslator().translate((String) null));} @Test public void testTranslateEmptyString() {Assert.assertEquals(\\\"\\\", new TestTranslator().translate(\\\"\\\"));} @Test public void testTranslateNullWriter() throws IOException {try {new TestTranslator().translate(\\\"test\\\", null);Assert.fail();} catch (IllegalArgumentException e) {}} @Test public void testTranslateNullInputWithWriter() throws IOException {StringWriter writer = new StringWriter();new TestTranslator().translate(null, writer);Assert.assertEquals(\\\"\\\", writer.toString());} @Test public void testHex255() {Assert.assertEquals(\\\"FF\\\", CharSequenceTranslator.hex(255));} @Test public void testHex10() {Assert.assertEquals(\\\"A\\\", CharSequenceTranslator.hex(10));} @Test public void testTranslateConsumedZero() throws IOException {StringWriter writer = new StringWriter();new TestTranslator().translate(\\\"a\\\", writer);Assert.assertEquals(\\\"a\\\", writer.toString());} @Test public void testWithReturnsAggregateTranslator() {CharSequenceTranslator t = new TestTranslator();CharSequenceTranslator result = t.with(new TestTranslator());Assert.assertTrue(result instanceof AggregateTranslator);} @Test public void testTranslateNonEmptyString() {Assert.assertEquals(\\\"abc\\\", new TestTranslator().translate(\\\"abc\\\"));} @Test public void testHexZero() {Assert.assertEquals(\\\"0\\\", CharSequenceTranslator.hex(0));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNK4j4xfV39X9+HXu5RdSK/rzOrim4fVbBF5mcG5p3lKjcZpdXBDQ2n8xN0jOMC0MhBQ3ZdCaLAD7hkFXe6qbFID5xpmd2/+I0EZ0i22tknkj86kzcYlRe3W/qtFtRPie+U7ixytMf4q3vDBOPQ9JHuEg+nP/LDbGu0lhk5kJ8Fr7G0IyDmvWgPDC+lrDo2xI3imTUxVD40pA3+YtWB5bFxnA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1740,
+        "candidatesTokenCount": 423,
+        "totalTokenCount": 2163,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1740
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "kPoIa9zsFob62roPqsuS0QU"
+    }
+  },
+  "latency_seconds": 2.347813916,
+  "finished_utc": "2026-11-27T03:35:46.332708+00:00",
+  "usage": {
+    "promptTokenCount": 1740,
+    "candidatesTokenCount": 423,
+    "totalTokenCount": 2163,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1740
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4278,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

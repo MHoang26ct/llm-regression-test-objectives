@@ -1,0 +1,62 @@
+{
+  "attempt": 17,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:40:35.394531+00:00",
+  "input_token_estimate": 2361,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9817,
+  "request_sha256": "752ce3a65a88e501b16b390c418d0451b2f6f46e2ad75189b21fd051366c275a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getValue returns the correct initialized value\",\n      \"inputs\": \"new ConcreteValuedEnum(\\\"test\\\", 100)\",\n      \"oracle\": \"getValue() should return 100\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify getEnum throws IllegalArgumentException for null class\",\n      \"inputs\": \"getEnum(null, 100)\",\n      \"oracle\": \"throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify getEnum returns null for non-existent value\",\n      \"inputs\": \"getEnum(ConcreteValuedEnum.class, 999)\",\n      \"oracle\": \"return null\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify compareTo returns 0 for same object\",\n      \"inputs\": \"enumInstance.compareTo(enumInstance)\",\n      \"oracle\": \"returns 0\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify compareTo throws ClassCastException for incompatible classes\",\n      \"inputs\": \"enumInstance.compareTo(new Object())\",\n      \"oracle\": \"throws ClassCastException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify compareTo returns negative value for smaller enum\",\n      \"inputs\": \"enumA.compareTo(enumB) where enumA.value=100, enumB.value=200\",\n      \"oracle\": \"returns -100\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify compareTo returns positive value for larger enum\",\n      \"inputs\": \"enumA.compareTo(enumB) where enumA.value=200, enumB.value=100\",\n      \"oracle\": \"returns 100\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify toString returns correct format\",\n      \"inputs\": \"new ConcreteValuedEnum(\\\"Name\\\", 50)\",\n      \"oracle\": \"returns 'ConcreteValuedEnum[Name=50]'\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify getEnum finds the correct instance by value\",\n      \"inputs\": \"getEnum(ConcreteValuedEnum.class, 100)\",\n      \"oracle\": \"returns the instance with value 100\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify compareTo handles different class loaders with same name\",\n      \"inputs\": \"enumInstance.compareTo(proxyFromDifferentClassLoader)\",\n      \"oracle\": \"returns the difference of values based on reflection\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRO4s2nufiGd+B2tSCkyp06Sd/j7FYryuSXLWOWgJ6qEJxzwiSZZrtHkj7d88BmQTu/sXabIzZLm7aKytO4FR8Hw2FDv9HLVgifRss5orTo7EIiZKfSRtLHJ4bfIQsth++nt7pTCCjJai/bHROFoHh2cbrYBkFazgOBl7MdupsAPnH18pxMjcxfQa985Hj8jgYKghrsJWGQFVpZtU8ue4t9h7g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2361,
+        "candidatesTokenCount": 657,
+        "totalTokenCount": 3018,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2361
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "tfsIa4a-CZrcvr0PsKvksQ0"
+    }
+  },
+  "latency_seconds": 4.392734832999992,
+  "finished_utc": "2026-11-27T03:40:39.787728+00:00",
+  "usage": {
+    "promptTokenCount": 2361,
+    "candidatesTokenCount": 657,
+    "totalTokenCount": 3018,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2361
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6303,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

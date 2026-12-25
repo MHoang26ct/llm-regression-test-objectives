@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-104-r1-B2",
+  "case": "Math-104",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:19:30.464897+00:00",
+  "status": "ok",
+  "charged_units": 6159,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:19:33.972018+00:00",
+  "source_sha256": "d88c921f39a97bd8532977b0204b7a89c00e8aff0d1a3782837caae650502c49",
+  "evaluation_classification": "candidate_detection"
+}

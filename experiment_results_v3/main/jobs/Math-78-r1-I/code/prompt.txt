@@ -1,0 +1,172 @@
+Focal production class: org.apache.commons.math.ode.events.EventState
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.ode.events;
+import org.apache.commons.math.ConvergenceException;
+import org.apache.commons.math.FunctionEvaluationException;
+import org.apache.commons.math.MathRuntimeException;
+import org.apache.commons.math.analysis.UnivariateRealFunction;
+import org.apache.commons.math.analysis.solvers.BrentSolver;
+import org.apache.commons.math.ode.DerivativeException;
+import org.apache.commons.math.ode.sampling.StepInterpolator;
+public class EventState {
+    private final EventHandler handler;
+    private final double maxCheckInterval;
+    private final double convergence;
+    private final int maxIterationCount;
+    private double t0;
+    private double g0;
+    private boolean g0Positive;
+    private boolean pendingEvent;
+    private double pendingEventTime;
+    private double previousEventTime;
+    private boolean forward;
+    private boolean increasing;
+    private int nextAction;
+    public EventState(final EventHandler handler, final double maxCheckInterval,
+                      final double convergence, final int maxIterationCount) {
+        this.handler           = handler;
+        this.maxCheckInterval  = maxCheckInterval;
+        this.convergence       = Math.abs(convergence);
+        this.maxIterationCount = maxIterationCount;
+        t0                = Double.NaN;
+        g0                = Double.NaN;
+        g0Positive        = true;
+        pendingEvent      = false;
+        pendingEventTime  = Double.NaN;
+        previousEventTime = Double.NaN;
+        increasing        = true;
+        nextAction        = EventHandler.CONTINUE;
+    }
+    public EventHandler getEventHandler() {
+        return handler;
+    }
+    public double getMaxCheckInterval() {
+        return maxCheckInterval;
+    }
+    public double getConvergence() {
+        return convergence;
+    }
+    public int getMaxIterationCount() {
+        return maxIterationCount;
+    }
+    public void reinitializeBegin(final double tStart, final double[] yStart)
+        throws EventException {
+        t0 = tStart;
+        g0 = handler.g(tStart, yStart);
+        g0Positive = g0 >= 0;
+    }
+    public boolean evaluateStep(final StepInterpolator interpolator)
+        throws DerivativeException, EventException, ConvergenceException {
+        try {
+            forward = interpolator.isForward();
+            final double t1 = interpolator.getCurrentTime();
+            final int    n  = Math.max(1, (int) Math.ceil(Math.abs(t1 - t0) / maxCheckInterval));
+            final double h  = (t1 - t0) / n;
+            double ta = t0;
+            double ga = g0;
+            double tb = t0 + (interpolator.isForward() ? convergence : -convergence);
+            for (int i = 0; i < n; ++i) {
+                tb += h;
+                interpolator.setInterpolatedTime(tb);
+                final double gb = handler.g(tb, interpolator.getInterpolatedState());
+                if (g0Positive ^ (gb >= 0)) {
+                    if (ga * gb > 0) {
+                        final double epsilon = (forward ? 0.25 : -0.25) * convergence;
+                        for (int k = 0; (k < 4) && (ga * gb > 0); ++k) {
+                            ta += epsilon;
+                            interpolator.setInterpolatedTime(ta);
+                            ga = handler.g(ta, interpolator.getInterpolatedState());
+                        }
+                        if (ga * gb > 0) {
+                            throw MathRuntimeException.createInternalError(null);
+                        }
+                    }
+                    increasing = gb >= ga;
+                    final UnivariateRealFunction f = new UnivariateRealFunction() {
+                        public double value(final double t) throws FunctionEvaluationException {
+                            try {
+                                interpolator.setInterpolatedTime(t);
+                                return handler.g(t, interpolator.getInterpolatedState());
+                            } catch (DerivativeException e) {
+                                throw new FunctionEvaluationException(e, t);
+                            } catch (EventException e) {
+                                throw new FunctionEvaluationException(e, t);
+                            }
+                        }
+                    };
+                    final BrentSolver solver = new BrentSolver();
+                    solver.setAbsoluteAccuracy(convergence);
+                    solver.setMaximalIterationCount(maxIterationCount);
+                    final double root = (ta <= tb) ? solver.solve(f, ta, tb) : solver.solve(f, tb, ta);
+                    if ((Math.abs(root - ta) <= convergence) &&
+                         (Math.abs(root - previousEventTime) <= convergence)) {
+                        ta = tb;
+                        ga = gb;
+                    } else if (Double.isNaN(previousEventTime) ||
+                               (Math.abs(previousEventTime - root) > convergence)) {
+                        pendingEventTime = root;
+                        if (pendingEvent && (Math.abs(t1 - pendingEventTime) <= convergence)) {
+                            return false;
+                        }
+                        pendingEvent = true;
+                        return true;
+                    }
+                } else {
+                    ta = tb;
+                    ga = gb;
+                }
+            }
+            pendingEvent     = false;
+            pendingEventTime = Double.NaN;
+            return false;
+        } catch (FunctionEvaluationException e) {
+            final Throwable cause = e.getCause();
+            if ((cause != null) && (cause instanceof DerivativeException)) {
+                throw (DerivativeException) cause;
+            } else if ((cause != null) && (cause instanceof EventException)) {
+                throw (EventException) cause;
+            }
+            throw new EventException(e);
+        }
+    }
+    public double getEventTime() {
+        return pendingEventTime;
+    }
+    public void stepAccepted(final double t, final double[] y)
+        throws EventException {
+        t0 = t;
+        g0 = handler.g(t, y);
+        if (pendingEvent) {
+            previousEventTime = t;
+            g0Positive        = increasing;
+            nextAction        = handler.eventOccurred(t, y, !(increasing ^ forward));
+        } else {
+            g0Positive = g0 >= 0;
+            nextAction = EventHandler.CONTINUE;
+        }
+    }
+    public boolean stop() {
+        return nextAction == EventHandler.STOP;
+    }
+    public boolean reset(final double t, final double[] y)
+        throws EventException {
+        if (! pendingEvent) {
+            return false;
+        }
+        if (nextAction == EventHandler.RESET_STATE) {
+            handler.resetState(t, y);
+        }
+        pendingEvent      = false;
+        pendingEventTime  = Double.NaN;
+        return (nextAction == EventHandler.RESET_STATE) ||
+               (nextAction == EventHandler.RESET_DERIVATIVES);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.ode.events; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify constructor initializes fields correctly", "inputs": "handler=mockHandler, maxCheckInterval=10.0, convergence=0.1, maxIterationCount=100", "oracle": "getEventHandler() returns mockHandler, getMaxCheckInterval() returns 10.0, getConvergence() returns 0.1, getMaxIterationCount() returns 100"}, {"id": "R2", "goal": "Verify reinitializeBegin sets internal state g0Positive based on g(tStart, yStart)", "inputs": "handler.g returns 5.0, tStart=0.0, yStart={0.0}", "oracle": "g0Positive is true"}, {"id": "R3", "goal": "Verify reinitializeBegin sets internal state g0Positive to false for negative g value", "inputs": "handler.g returns -5.0, tStart=0.0, yStart={0.0}", "oracle": "g0Positive is false"}, {"id": "R4", "goal": "Verify evaluateStep returns false when no event is detected in the interval", "inputs": "interpolator simulates steady state where g(t) does not change sign", "oracle": "evaluateStep returns false and pendingEvent is false"}, {"id": "R5", "goal": "Verify evaluateStep detects a sign change and sets pendingEvent to true", "inputs": "interpolator simulates g crossing zero within [t0, t1]", "oracle": "evaluateStep returns true and pendingEvent is true"}, {"id": "R6", "goal": "Verify stepAccepted updates g0Positive correctly after an event occurs", "inputs": "pendingEvent=true, increasing=true, forward=true", "oracle": "g0Positive becomes true and nextAction is updated via handler.eventOccurred"}, {"id": "R7", "goal": "Verify stop() returns true when nextAction is STOP", "inputs": "simulate eventOccurred returning EventHandler.STOP, then stepAccepted", "oracle": "stop() returns true"}, {"id": "R8", "goal": "Verify reset() returns false if no pending event", "inputs": "pendingEvent=false", "oracle": "reset() returns false"}, {"id": "R9", "goal": "Verify reset() returns true and triggers resetState when nextAction is RESET_STATE", "inputs": "pendingEvent=true, nextAction=EventHandler.RESET_STATE", "oracle": "reset() returns true and handler.resetState is called"}, {"id": "R10", "goal": "Verify evaluateStep throws EventException when g function evaluation fails", "inputs": "handler.g throws EventException", "oracle": "evaluateStep throws EventException"}, {"id": "R11", "goal": "Verify evaluateStep handles root finding convergence failure", "inputs": "g0 and gb have same sign but logic triggers iteration, ga*gb > 0", "oracle": "MathRuntimeException is thrown"}, {"id": "R12", "goal": "Verify evaluateStep ignores events very close to previousEventTime", "inputs": "root is within convergence distance of previousEventTime", "oracle": "evaluateStep continues searching rather than returning true"}]}

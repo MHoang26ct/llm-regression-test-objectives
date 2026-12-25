@@ -1,0 +1,164 @@
+{
+  "call": 1,
+  "job_id": "probe",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Schema compatibility probe. Return one test for R07_OrderLifecycle. A new CREATED order receives PAY, succeeds and enters PAID with exception null. Use empty rule_ids, null rule_basis, empty precondition. Do not generate any other cases.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R07_OrderLifecycle",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "PAY",
+                      "CANCEL",
+                      "FULFILL"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "CREATED",
+                      "PAID",
+                      "FULFILLED",
+                      "CANCELLED",
+                      "REFUNDED"
+                    ],
+                    "type": "string"
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": null,
+  "started_utc": "2026-11-19T16:43:11.744644+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01\\\",\\n      \\\"requirement_id\\\": \\\"R07_OrderLifecycle\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          \\\"PAY\\\"\\n        ]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"PAID\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnsKeQFpFH0TYt++MJ++Y1nwIxu6naA6Q5WtfogVx4wlTz8a4uTwAJIW/n6PMgPe+Ow3Sm0Osaki3EJhbYYe1BE6noP+Z0sHM4mqOG2Z3rT2vo6CYUpnXvM7hJYKs7TPazqwu6itAmq2azLHm+AOHpAs8XUZAtYANyaSUMM=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 53,\n    \"candidatesTokenCount\": 122,\n    \"totalTokenCount\": 175,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 53\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"ICf_ar6lOPb92roPgoCTsAY\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 9.957461624999999,
+  "usage": {
+    "promptTokenCount": 53,
+    "candidatesTokenCount": 122,
+    "totalTokenCount": 175,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 53
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

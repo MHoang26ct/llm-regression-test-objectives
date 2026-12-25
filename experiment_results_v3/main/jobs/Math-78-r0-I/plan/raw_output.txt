@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getter methods return correct initial values",
+      "inputs": "new EventState(handler, 1.0, 1e-6, 100)",
+      "oracle": "getEventHandler() == handler, getMaxCheckInterval() == 1.0, getConvergence() == 1e-6, getMaxIterationCount() == 100"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify reinitializeBegin sets g0Positive correctly when g >= 0",
+      "inputs": "t0=0.0, y0={0.0}, handler.g returns 1.0",
+      "oracle": "g0Positive should be true"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify reinitializeBegin sets g0Positive correctly when g < 0",
+      "inputs": "t0=0.0, y0={0.0}, handler.g returns -1.0",
+      "oracle": "g0Positive should be false"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify evaluateStep returns false when no event occurs in interval",
+      "inputs": "StepInterpolator with constant g sign throughout interval",
+      "oracle": "evaluateStep returns false and pendingEvent is false"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify evaluateStep detects an event when g changes sign",
+      "inputs": "StepInterpolator where g(t0) > 0 and g(t1) < 0",
+      "oracle": "evaluateStep returns true and pendingEvent becomes true"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify stop() returns true when nextAction is STOP",
+      "inputs": "stepAccepted called after eventOccurred returns STOP",
+      "oracle": "stop() returns true"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify reset() triggers resetState when action is RESET_STATE",
+      "inputs": "pendingEvent is true, nextAction is RESET_STATE",
+      "oracle": "reset() returns true and handler.resetState is called"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify reset() returns false when no pending event exists",
+      "inputs": "pendingEvent is false",
+      "oracle": "reset() returns false"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify stepAccepted updates previousEventTime on event",
+      "inputs": "pendingEvent is true, call stepAccepted(t, y)",
+      "oracle": "previousEventTime matches t"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify evaluateStep throws exception when root finding fails (ga * gb > 0)",
+      "inputs": "StepInterpolator with sign change but solver unable to converge",
+      "oracle": "Throws MathRuntimeException or EventException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getEventTime returns NaN when no event is pending",
+      "inputs": "New EventState instance",
+      "oracle": "getEventTime() returns Double.NaN"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify reset() returns true when nextAction is RESET_DERIVATIVES",
+      "inputs": "pendingEvent is true, nextAction is RESET_DERIVATIVES",
+      "oracle": "reset() returns true"
+    }
+  ]
+}

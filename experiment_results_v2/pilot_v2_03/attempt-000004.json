@@ -1,0 +1,230 @@
+{
+  "call": 4,
+  "job_id": "job-000003",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts with INSERTED card and pinAttempts 0, balance/dailyLimitRemaining/correctPin from explicit precondition. One snapshot per step. For PIN/eject events status is null and dispensedAmount is 0; withdrawal uses a status and dispensedAmount (0 on rejection). exception is null unless an illegal PIN event throws IllegalStateException, preserving state. Withdrawal validation priority is card verification, amount validity, funds, then daily limit. eject sets EJECTED. Both balances are observable.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R10_ATM_01\", \"technique\": \"EP\", \"description\": \"Entering correct PIN transitions to PIN_VERIFIED\", \"expected_outcome\": \"transitions to PIN_VERIFIED\", \"evidence\": \"matching PIN transitions to PIN_VERIFIED\"}, {\"id\": \"R10_ATM_02\", \"technique\": \"EP\", \"description\": \"At 3 failed attempts, transitions to PIN_BLOCKED\", \"expected_outcome\": \"transitions to PIN_BLOCKED\", \"evidence\": \"at 3 failed attempts, transitions to PIN_BLOCKED\"}, {\"id\": \"R10_ATM_03\", \"technique\": \"BVA\", \"description\": \"Withdrawal amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500\", \"expected_outcome\": \"Validates amount multiples and limits\", \"evidence\": \"amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500\"}, {\"id\": \"R10_ATM_04\", \"technique\": \"EP\", \"description\": \"If amount greater than balance, returns INSUFFICIENT_FUNDS\", \"expected_outcome\": \"INSUFFICIENT_FUNDS\", \"evidence\": \"If amount > balance -> INSUFFICIENT_FUNDS\"}, {\"id\": \"R10_ATM_05\", \"technique\": \"EP\", \"description\": \"If amount greater than dailyLimitRemaining, returns DAILY_LIMIT_EXCEEDED\", \"expected_outcome\": \"DAILY_LIMIT_EXCEEDED\", \"evidence\": \"if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED\"}, {\"id\": \"R10_ATM_06\", \"technique\": \"EP\", \"description\": \"If valid, deducts from balance and dailyLimitRemaining and returns SUCCESS\", \"expected_outcome\": \"SUCCESS\", \"evidence\": \"if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS\"}, {\"id\": \"R10_ATM_07\", \"technique\": \"STT\", \"description\": \"In other card states, withdrawal returns CARD_NOT_VERIFIED\", \"expected_outcome\": \"CARD_NOT_VERIFIED\", \"evidence\": \"In other card states, withdrawal returns CARD_NOT_VERIFIED\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"dispensedAmount\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"pinAttempts\": {\"maximum\": 3, \"minimum\": 0, \"type\": \"integer\"}, \"state\": {\"enum\": [\"INSERTED\", \"PIN_VERIFIED\", \"PIN_BLOCKED\", \"EJECTED\"], \"type\": \"string\"}, \"status\": {\"enum\": [null, \"SUCCESS\", \"INVALID_AMOUNT\", \"INSUFFICIENT_FUNDS\", \"DAILY_LIMIT_EXCEEDED\", \"CARD_NOT_VERIFIED\"], \"type\": [\"null\", \"string\"]}}, \"required\": [\"state\", \"pinAttempts\", \"balance\", \"dailyLimitRemaining\", \"status\", \"dispensedAmount\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"enterPin\", \"type\": \"string\"}, \"pin\": {\"type\": \"string\"}}, \"required\": [\"action\", \"pin\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"withdraw\", \"type\": \"string\"}, \"amount\": {\"maximum\": 1000000000000, \"minimum\": -1000000000000, \"type\": \"number\"}}, \"required\": [\"action\", \"amount\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"eject\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"balance\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}, \"correctPin\": {\"type\": \"string\"}, \"dailyLimitRemaining\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"balance\", \"dailyLimitRemaining\", \"correctPin\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R10_ATMWithdrawal\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R10_ATMWithdrawal",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "enterPin",
+                            "type": "string"
+                          },
+                          "pin": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "pin"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "withdraw",
+                            "type": "string"
+                          },
+                          "amount": {
+                            "type": "number",
+                            "minimum": -1000000000000,
+                            "maximum": 1000000000000
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "amount"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "eject",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {
+                "balance": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "dailyLimitRemaining": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000000000
+                },
+                "correctPin": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "balance",
+                "dailyLimitRemaining",
+                "correctPin"
+              ],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "INSERTED",
+                      "PIN_VERIFIED",
+                      "PIN_BLOCKED",
+                      "EJECTED"
+                    ],
+                    "type": "string"
+                  },
+                  "pinAttempts": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "balance": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "dailyLimitRemaining": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "status": {
+                    "enum": [
+                      null,
+                      "SUCCESS",
+                      "INVALID_AMOUNT",
+                      "INSUFFICIENT_FUNDS",
+                      "DAILY_LIMIT_EXCEEDED",
+                      "CARD_NOT_VERIFIED"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  },
+                  "dispensedAmount": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "pinAttempts",
+                  "balance",
+                  "dailyLimitRemaining",
+                  "status",
+                  "dispensedAmount",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "http_error",
+  "quality": null,
+  "started_utc": "2026-11-19T16:44:53.521000+00:00",
+  "response": {
+    "http_status": 503,
+    "body": "{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 57.245454,
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

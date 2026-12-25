@@ -1,0 +1,106 @@
+{
+  "created_utc": "2026-11-27T03:35:10.569058+00:00",
+  "phase": "development",
+  "config": {
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.7,
+    "thinking_level": "minimal",
+    "job_cost_units": 60000,
+    "output_token_weight": 6,
+    "plan_max_output_tokens": 1200,
+    "max_test_methods": 12,
+    "transport_retries": 2,
+    "min_generation_interval_seconds": 6.5,
+    "stage_timeout_seconds": 120,
+    "job_generation_timeout_seconds": 360,
+    "max_generation_attempts": 450,
+    "max_reserved_cost_units": 20000000,
+    "global_paid_equivalent_usd_ceiling": 5.0,
+    "input_usd_per_million": 0.25,
+    "output_usd_per_million": 1.5,
+    "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "pricing_checked_date": "2026-11-27",
+    "stability_repeats": 3
+  },
+  "manifest_sha256": "78a614f67e61caee3e287d8010029e8de39bac9428b45abf9692a49c7593c5e0",
+  "jobs": [
+    {
+      "job_id": "Lang-54-r1-B2",
+      "case": "Lang-54",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-54-r1-I",
+      "case": "Lang-54",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-17-r0-I",
+      "case": "Lang-17",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-17-r0-B2",
+      "case": "Lang-17",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-54-r0-I",
+      "case": "Lang-54",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-54-r0-B2",
+      "case": "Lang-54",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-64-r0-B2",
+      "case": "Lang-64",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-64-r0-I",
+      "case": "Lang-64",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-17-r1-I",
+      "case": "Lang-17",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-17-r1-B2",
+      "case": "Lang-17",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-64-r1-I",
+      "case": "Lang-64",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-64-r1-B2",
+      "case": "Lang-64",
+      "repetition": 1,
+      "condition": "B2"
+    }
+  ],
+  "source_hashes": {
+    "run_experiment_v3.py": "e3d3defa4e326de15a543c4a5e249c2336738528b58ca12a5b1c756e01a9c493",
+    "evaluate_v3.py": "44704c7c562fca59e8c29f8ed6855ee22503523bf53da772d69bd45448f4d097",
+    "v3_junit_runner.java": "075c5aa50bb5a11b6b96ed08952174a3e670dee32c2321f5f77593cf7f469d1e",
+    "v3_common.py": "c3997b7d6531db45916c460249c20ccbf6c718ac32cc4269c1c2520df2b15588"
+  }
+}

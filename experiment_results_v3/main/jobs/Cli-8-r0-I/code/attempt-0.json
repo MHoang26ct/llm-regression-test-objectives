@@ -1,0 +1,62 @@
+{
+  "attempt": 276,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:47:37.950771+00:00",
+  "input_token_estimate": 4256,
+  "max_output_tokens": 7922,
+  "reserved_cost_units": 52044,
+  "request_sha256": "e7ce3bc0c651d7b326112c743987e7ce3a5de26ab63f119e5317277fc3549118",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; import java.io.PrintWriter; import java.io.StringWriter; public class GeneratedRegressionTest { @Test public void testDefaultWidth() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(74, hf.getWidth()); } @Test public void testSetWidth() { HelpFormatter hf = new HelpFormatter(); hf.setWidth(80); Assert.assertEquals(80, hf.getWidth()); } @Test public void testRtrimWhitespace() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(\\\"  test\\\", hf.rtrim(\\\"  test  \\\")); } @Test public void testRtrimNull() { HelpFormatter hf = new HelpFormatter(); Assert.assertNull(hf.rtrim(null)); } @Test public void testCreatePaddingZero() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(\\\"\\\", hf.createPadding(0)); } @Test public void testCreatePaddingPositive() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(\\\"   \\\", hf.createPadding(3)); } @Test public void testFindWrapPosNoWrap() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(-1, hf.findWrapPos(\\\"short text\\\", 20, 0)); } @Test public void testFindWrapPosExact() { HelpFormatter hf = new HelpFormatter(); Assert.assertEquals(4, hf.findWrapPos(\\\"long text\\\", 4, 0)); } @Test(expected = IllegalArgumentException.class) public void testPrintHelpThrows() { HelpFormatter hf = new HelpFormatter(); hf.printHelp(null, new Options()); } @Test public void testArgNamePersistence() { HelpFormatter hf = new HelpFormatter(); hf.setArgName(\\\"myArg\\\"); Assert.assertEquals(\\\"myArg\\\", hf.getArgName()); } @Test public void testSetLeftPadding() { HelpFormatter hf = new HelpFormatter(); hf.setLeftPadding(5); Assert.assertEquals(5, hf.getLeftPadding()); } @Test public void testSetDescPadding() { HelpFormatter hf = new HelpFormatter(); hf.setDescPadding(10); Assert.assertEquals(10, hf.getDescPadding()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vDcHSNKIzobfrM/ZB/qL9o2w5PfscqLO7wAYTZV3s4Y/FGbYPRKvCsYTd1Re2dKBpSg1qznjv35vEbfTZ6NEzIHW79gO2NhZ5nKXljrtD4VfpKOqCwz27RPrFOnX4WUdm6ZI8XMoXAJOO8E8Bnjyu+LRcHOkHO15e8GeTy2bhcrIk6Zk6WE5tRa3X+gL/IopKZOa9S7fcwZixfGNLpVZoFPQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4256,
+        "candidatesTokenCount": 529,
+        "totalTokenCount": 4785,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4256
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "awsJa7WiJufD0-kP9-W58AM"
+    }
+  },
+  "latency_seconds": 4.080555209000067,
+  "finished_utc": "2026-11-27T04:47:42.040379+00:00",
+  "usage": {
+    "promptTokenCount": 4256,
+    "candidatesTokenCount": 529,
+    "totalTokenCount": 4785,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4256
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7430,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

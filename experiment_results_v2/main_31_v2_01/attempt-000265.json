@@ -1,0 +1,548 @@
+{
+  "call": 265,
+  "job_id": "job-000209",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R11_EcommerceCheckout: Cart checkout manages SessionState (CART -> AWAITING_PAYMENT -> COMPLETED or ABANDONED). (1) preparePayment(quantity, unitPrice, isVipMember, couponCode): quantity must be between 1 and 50 inclusive. If quantity > stock -> OUT_OF_STOCK. Subtotal = quantity * unitPrice. Discount: VIP gets +15%, coupon 'DISCOUNT10' gets +10%, subtotal >= $100 gets +5%. State transitions to AWAITING_PAYMENT. (2) confirmPayment(paymentSuccess, quantity): in AWAITING_PAYMENT, if paymentSuccess is true -> stock deducted, transitions to COMPLETED; if paymentSuccess is false -> transitions to ABANDONED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test constructs CART with precondition.stock. List every step and snapshot. Invalid quantity/stock/state returns corresponding schema status with finalPrice 0, preserving state/stock. Successful preparation returns discounted finalPrice, moves to AWAITING_PAYMENT, and does not deduct stock. Confirmation returns finalPrice 0 and SUCCESS or PAYMENT_REJECTED. Confirmation quantity must equal prepared quantity. Coupon DISCOUNT10 is case-sensitive in the supported domain. Discounts add. Avoid negative stock/prices.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"BVA_01\", \"technique\": \"BVA\", \"description\": \"Check quantity boundary minimum of 1\", \"expected_outcome\": \"Valid preparation of payment\", \"evidence\": \"quantity must be between 1 and 50 inclusive\"}, {\"id\": \"BVA_02\", \"technique\": \"BVA\", \"description\": \"Check quantity boundary maximum of 50\", \"expected_outcome\": \"Valid preparation of payment\", \"evidence\": \"quantity must be between 1 and 50 inclusive\"}, {\"id\": \"EP_01\", \"technique\": \"EP\", \"description\": \"Check behavior when quantity exceeds available stock\", \"expected_outcome\": \"Return OUT_OF_STOCK\", \"evidence\": \"If quantity > stock -> OUT_OF_STOCK\"}, {\"id\": \"DTT_01\", \"technique\": \"DTT\", \"description\": \"Calculate discount for VIP member\", \"expected_outcome\": \"Apply 15% discount\", \"evidence\": \"VIP gets +15%\"}, {\"id\": \"DTT_02\", \"technique\": \"DTT\", \"description\": \"Calculate discount for coupon DISCOUNT10\", \"expected_outcome\": \"Apply 10% discount\", \"evidence\": \"coupon 'DISCOUNT10' gets +10%\"}, {\"id\": \"DTT_03\", \"technique\": \"DTT\", \"description\": \"Calculate discount for subtotal >= $100\", \"expected_outcome\": \"Apply 5% discount\", \"evidence\": \"subtotal >= $100 gets +5%\"}, {\"id\": \"STT_01\", \"technique\": \"STT\", \"description\": \"Transition from CART to AWAITING_PAYMENT after preparePayment\", \"expected_outcome\": \"State is AWAITING_PAYMENT\", \"evidence\": \"State transitions to AWAITING_PAYMENT\"}, {\"id\": \"STT_02\", \"technique\": \"STT\", \"description\": \"Transition from AWAITING_PAYMENT to COMPLETED upon successful payment\", \"expected_outcome\": \"State is COMPLETED and stock is deducted\", \"evidence\": \"if paymentSuccess is true -> stock deducted, transitions to COMPLETED\"}, {\"id\": \"STT_03\", \"technique\": \"STT\", \"description\": \"Transition from AWAITING_PAYMENT to ABANDONED upon failed payment\", \"expected_outcome\": \"State is ABANDONED\", \"evidence\": \"if paymentSuccess is false -> transitions to ABANDONED\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"finalPrice\": {\"minimum\": 0, \"type\": \"number\"}, \"state\": {\"enum\": [\"CART\", \"AWAITING_PAYMENT\", \"COMPLETED\", \"ABANDONED\"], \"type\": \"string\"}, \"status\": {\"enum\": [\"SUCCESS\", \"OUT_OF_STOCK\", \"INVALID_QUANTITY\", \"INVALID_STATE\", \"PAYMENT_REJECTED\"], \"type\": \"string\"}, \"stock\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"state\", \"stock\", \"status\", \"finalPrice\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"preparePayment\", \"type\": \"string\"}, \"couponCode\": {\"type\": [\"string\", \"null\"]}, \"isVipMember\": {\"type\": \"boolean\"}, \"quantity\": {\"maximum\": 2147483647, \"minimum\": -2147483648, \"type\": \"integer\"}, \"unitPrice\": {\"maximum\": 1000000000000, \"minimum\": 0, \"type\": \"number\"}}, \"required\": [\"action\", \"quantity\", \"unitPrice\", \"isVipMember\", \"couponCode\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"confirmPayment\", \"type\": \"string\"}, \"paymentSuccess\": {\"type\": \"boolean\"}, \"quantity\": {\"maximum\": 2147483647, \"minimum\": -2147483648, \"type\": \"integer\"}}, \"required\": [\"action\", \"paymentSuccess\", \"quantity\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"stock\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"stock\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R11_EcommerceCheckout\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R11_EcommerceCheckout",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "preparePayment",
+                            "type": "string"
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                          },
+                          "unitPrice": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000000000
+                          },
+                          "isVipMember": {
+                            "type": "boolean"
+                          },
+                          "couponCode": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "quantity",
+                          "unitPrice",
+                          "isVipMember",
+                          "couponCode"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "confirmPayment",
+                            "type": "string"
+                          },
+                          "paymentSuccess": {
+                            "type": "boolean"
+                          },
+                          "quantity": {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "paymentSuccess",
+                          "quantity"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {
+                "stock": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "stock"
+              ],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "CART",
+                      "AWAITING_PAYMENT",
+                      "COMPLETED",
+                      "ABANDONED"
+                    ],
+                    "type": "string"
+                  },
+                  "stock": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "status": {
+                    "enum": [
+                      "SUCCESS",
+                      "OUT_OF_STOCK",
+                      "INVALID_QUANTITY",
+                      "INVALID_STATE",
+                      "PAYMENT_REJECTED"
+                    ],
+                    "type": "string"
+                  },
+                  "finalPrice": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "state",
+                  "stock",
+                  "status",
+                  "finalPrice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R11_EcommerceCheckout",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 8,
+    "covered_rule_ids": [
+      "G-R11-BVA-QMIN",
+      "G-R11-DTT-DISCOUNT-COMBO",
+      "G-R11-DTT-STOCK",
+      "G-R11-STT-PAY-FAIL",
+      "G-R11-STT-PAY-OK"
+    ],
+    "uncovered_rule_ids": [
+      "G-R11-BVA-QMAX",
+      "G-R11-BVA-QOVER",
+      "G-R11-BVA-QZERO"
+    ],
+    "coverage": 0.625,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R11-BVA-QMIN"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R11-DTT-STOCK"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R11-DTT-DISCOUNT-COMBO"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R11-STT-PAY-OK"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R11-STT-PAY-FAIL"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R11_EcommerceCheckout",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 8,
+      "covered_rule_ids": [
+        "G-R11-BVA-QMIN",
+        "G-R11-DTT-DISCOUNT-COMBO",
+        "G-R11-DTT-STOCK",
+        "G-R11-STT-PAY-FAIL",
+        "G-R11-STT-PAY-OK"
+      ],
+      "uncovered_rule_ids": [
+        "G-R11-BVA-QMAX",
+        "G-R11-BVA-QOVER",
+        "G-R11-BVA-QZERO"
+      ],
+      "coverage": 0.625,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R11-BVA-QMIN"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R11-DTT-STOCK"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R11-DTT-DISCOUNT-COMBO"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R11-STT-PAY-OK"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R11-STT-PAY-FAIL"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 8
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "structural_traceability": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:54:30.359711+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01\\\",\\n      \\\"requirement_id\\\": \\\"R11_EcommerceCheckout\\\",\\n      \\\"rule_ids\\\": [\\\"BVA_01\\\", \\\"STT_01\\\"],\\n      \\\"rule_basis\\\": \\\"Valid preparation with minimum boundary quantity\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"preparePayment\\\",\\n            \\\"quantity\\\": 1,\\n            \\\"unitPrice\\\": 50,\\n            \\\"isVipMember\\\": false,\\n            \\\"couponCode\\\": null\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"stock\\\": 10\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"AWAITING_PAYMENT\\\",\\n          \\\"stock\\\": 10,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"finalPrice\\\": 50\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T02\\\",\\n      \\\"requirement_id\\\": \\\"R11_EcommerceCheckout\\\",\\n      \\\"rule_ids\\\": [\\\"EP_01\\\"],\\n      \\\"rule_basis\\\": \\\"Quantity exceeds stock\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"preparePayment\\\",\\n            \\\"quantity\\\": 20,\\n            \\\"unitPrice\\\": 10,\\n            \\\"isVipMember\\\": false,\\n            \\\"couponCode\\\": null\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"stock\\\": 5\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CART\\\",\\n          \\\"stock\\\": 5,\\n          \\\"status\\\": \\\"OUT_OF_STOCK\\\",\\n          \\\"finalPrice\\\": 0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T03\\\",\\n      \\\"requirement_id\\\": \\\"R11_EcommerceCheckout\\\",\\n      \\\"rule_ids\\\": [\\\"DTT_01\\\", \\\"DTT_02\\\", \\\"DTT_03\\\", \\\"STT_01\\\"],\\n      \\\"rule_basis\\\": \\\"Accumulated discounts application\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"preparePayment\\\",\\n            \\\"quantity\\\": 10,\\n            \\\"unitPrice\\\": 10,\\n            \\\"isVipMember\\\": true,\\n            \\\"couponCode\\\": \\\"DISCOUNT10\\\"\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"stock\\\": 20\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"AWAITING_PAYMENT\\\",\\n          \\\"stock\\\": 20,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"finalPrice\\\": 70\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T04\\\",\\n      \\\"requirement_id\\\": \\\"R11_EcommerceCheckout\\\",\\n      \\\"rule_ids\\\": [\\\"STT_02\\\"],\\n      \\\"rule_basis\\\": \\\"Successful payment transition\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"preparePayment\\\",\\n            \\\"quantity\\\": 5,\\n            \\\"unitPrice\\\": 10,\\n            \\\"isVipMember\\\": false,\\n            \\\"couponCode\\\": null\\n          },\\n          {\\n            \\\"action\\\": \\\"confirmPayment\\\",\\n            \\\"paymentSuccess\\\": true,\\n            \\\"quantity\\\": 5\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"stock\\\": 10\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"AWAITING_PAYMENT\\\",\\n          \\\"stock\\\": 10,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"finalPrice\\\": 50\\n        },\\n        {\\n          \\\"state\\\": \\\"COMPLETED\\\",\\n          \\\"stock\\\": 5,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"finalPrice\\\": 0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T05\\\",\\n      \\\"requirement_id\\\": \\\"R11_EcommerceCheckout\\\",\\n      \\\"rule_ids\\\": [\\\"STT_03\\\"],\\n      \\\"rule_basis\\\": \\\"Failed payment transition\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"preparePayment\\\",\\n            \\\"quantity\\\": 2,\\n            \\\"unitPrice\\\": 10,\\n            \\\"isVipMember\\\": false,\\n            \\\"couponCode\\\": null\\n          },\\n          {\\n            \\\"action\\\": \\\"confirmPayment\\\",\\n            \\\"paymentSuccess\\\": false,\\n            \\\"quantity\\\": 2\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"stock\\\": 10\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"AWAITING_PAYMENT\\\",\\n          \\\"stock\\\": 10,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"finalPrice\\\": 20\\n        },\\n        {\\n          \\\"state\\\": \\\"ABANDONED\\\",\\n          \\\"stock\\\": 10,\\n          \\\"status\\\": \\\"PAYMENT_REJECTED\\\",\\n          \\\"finalPrice\\\": 0\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROjapsnWhf+HwaQR2FZiz8/evLAkhRDqwXQO3Gi5z0dMiNss6X87NYg9sYitEMBNaSQxxUTgpJMr1g6cz2fseSq5eyM7Hlk1UMNr2wHNneeFBvcvSF60BNIET10J3tdU//VVNp/S/fqq3DtEgPBxCoRBik36SxmMOBdP7UPwPrIM39XdlCss/8=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1590,\n    \"candidatesTokenCount\": 1187,\n    \"totalTokenCount\": 2777,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1590\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"ecT_apLVFdjY9tMPmvK9uQE\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 5.931137541999988,
+  "usage": {
+    "promptTokenCount": 1590,
+    "candidatesTokenCount": 1187,
+    "totalTokenCount": 2777,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1590
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R11_EcommerceCheckout",
+        "rule_ids": [
+          "BVA_01",
+          "STT_01"
+        ],
+        "rule_basis": "Valid preparation with minimum boundary quantity",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 1,
+              "unitPrice": 50,
+              "isVipMember": false,
+              "couponCode": null
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 10,
+            "status": "SUCCESS",
+            "finalPrice": 50
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R11_EcommerceCheckout",
+        "rule_ids": [
+          "EP_01"
+        ],
+        "rule_basis": "Quantity exceeds stock",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 20,
+              "unitPrice": 10,
+              "isVipMember": false,
+              "couponCode": null
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CART",
+            "stock": 5,
+            "status": "OUT_OF_STOCK",
+            "finalPrice": 0
+          }
+        ]
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R11_EcommerceCheckout",
+        "rule_ids": [
+          "DTT_01",
+          "DTT_02",
+          "DTT_03",
+          "STT_01"
+        ],
+        "rule_basis": "Accumulated discounts application",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 10,
+              "unitPrice": 10,
+              "isVipMember": true,
+              "couponCode": "DISCOUNT10"
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 20
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 20,
+            "status": "SUCCESS",
+            "finalPrice": 70
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R11_EcommerceCheckout",
+        "rule_ids": [
+          "STT_02"
+        ],
+        "rule_basis": "Successful payment transition",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 5,
+              "unitPrice": 10,
+              "isVipMember": false,
+              "couponCode": null
+            },
+            {
+              "action": "confirmPayment",
+              "paymentSuccess": true,
+              "quantity": 5
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 10,
+            "status": "SUCCESS",
+            "finalPrice": 50
+          },
+          {
+            "state": "COMPLETED",
+            "stock": 5,
+            "status": "SUCCESS",
+            "finalPrice": 0
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R11_EcommerceCheckout",
+        "rule_ids": [
+          "STT_03"
+        ],
+        "rule_basis": "Failed payment transition",
+        "inputs": {
+          "steps": [
+            {
+              "action": "preparePayment",
+              "quantity": 2,
+              "unitPrice": 10,
+              "isVipMember": false,
+              "couponCode": null
+            },
+            {
+              "action": "confirmPayment",
+              "paymentSuccess": false,
+              "quantity": 2
+            }
+          ]
+        },
+        "precondition": {
+          "stock": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "AWAITING_PAYMENT",
+            "stock": 10,
+            "status": "SUCCESS",
+            "finalPrice": 20
+          },
+          {
+            "state": "ABANDONED",
+            "stock": 10,
+            "status": "PAYMENT_REJECTED",
+            "finalPrice": 0
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

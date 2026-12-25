@@ -1,0 +1,76 @@
+{
+  "attempt": 213,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:35:50.778579+00:00",
+  "input_token_estimate": 5204,
+  "max_output_tokens": 7497,
+  "reserved_cost_units": 50442,
+  "request_sha256": "ba513471d18e58adc2e58a28eeadea9dd55d2479ce9977558fc749ade063aefe",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.math; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testReducedFraction() { Fraction f = Fraction.getReducedFraction(2, 4); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test(expected = ArithmeticException.class) public void testZeroDenominator() { Fraction.getFraction(1, 0); } @Test public void testDoubleToFraction() { Fraction f = Fraction.getFraction(0.5); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testMultiplication() { Fraction f1 = Fraction.getFraction(1, 2); Fraction f2 = Fraction.getFraction(2, 3); Fraction res = f1.multiplyBy(f2); Assert.assertEquals(1, res.getNumerator()); Assert.assertEquals(3, res.getDenominator()); } @Test public void testAddition() { Fraction f1 = Fraction.getFraction(1, 3); Fraction f2 = Fraction.getFraction(1, 3); Fraction res = f1.add(f2); Assert.assertEquals(2, res.getNumerator()); Assert.assertEquals(3, res.getDenominator()); } @Test public void testInversion() { Fraction f = Fraction.getFraction(2, 3); Fraction res = f.invert(); Assert.assertEquals(3, res.getNumerator()); Assert.assertEquals(2, res.getDenominator()); } @Test public void testEquality() { Fraction f1 = Fraction.getFraction(1, 2); Fraction f2 = Fraction.getFraction(2, 4); Assert.assertFalse(f1.equals(f2)); } @Test public void testToProperString() { Fraction f = Fraction.getFraction(5, 2); Assert.assertEquals(\\\"2 1/2\\\", f.toProperString()); } @Test public void testPower() { Fraction f = Fraction.getFraction(1, 2); Fraction res = f.pow(3); Assert.assertEquals(1, res.getNumerator()); Assert.assertEquals(8, res.getDenominator()); } @Test public void testNegate() { Fraction f = Fraction.getFraction(1, 2); Fraction res = f.negate(); Assert.assertEquals(-1, res.getNumerator()); Assert.assertEquals(2, res.getDenominator()); } @Test public void testStringParsing() { Fraction f = Fraction.getFraction(\\\"1 1/2\\\"); Assert.assertEquals(3, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testCompareTo() { Fraction f1 = Fraction.getFraction(1, 3); Fraction f2 = Fraction.getFraction(1, 2); Assert.assertEquals(-1, f1.compareTo(f2)); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uZGNRQTYo66nh2SYml5kCj3Eit5b9bddTcQNPksc1kZiI1aX9Wtz/DAGdqgQUKHqHpo7DCzzz+32kvvVwKBEUzyrEcAOJ7JZ15bsYDwO/AErjj4dQ8PIm+d+77VOcf/Faaz4G5+oITnL/9uGE7WBxJYvVGshjlECac+82Y3mr8Vnj0W5qt44St+X/vyhqj1TDQF1hh3AFXKeTwUdmn44u9Cg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5204,
+        "candidatesTokenCount": 654,
+        "totalTokenCount": 5858,
+        "cachedContentTokenCount": 1978,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5204
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1978
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "pwgJa7fpGcCw2roPk6m3gAs"
+    }
+  },
+  "latency_seconds": 3.044138374999875,
+  "finished_utc": "2026-11-27T04:35:53.827243+00:00",
+  "usage": {
+    "promptTokenCount": 5204,
+    "candidatesTokenCount": 654,
+    "totalTokenCount": 5858,
+    "cachedContentTokenCount": 1978,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5204
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1978
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9128,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

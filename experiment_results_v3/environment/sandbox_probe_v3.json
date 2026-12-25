@@ -1,0 +1,50 @@
+{
+  "3": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)(deny network*)\n(deny file-read* (subpath \"/Users\") (subpath \"/private/var/folders\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\") (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.055220083,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:58.182468+00:00"
+  },
+  "5": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)(deny network*)\n(deny file-read* (subpath \"/Users\") (subpath \"/private/var/folders\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\") (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))\n(deny file-write* (subpath \"/\"))\n(allow file-write* (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\") (literal \"/dev/null\"))",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.05144845899999999,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:58.234435+00:00"
+  },
+  "7": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)(deny network*)\n(deny file-read* (subpath \"/Users\") (subpath \"/private/var/folders\"))\n(allow file-read* (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home\") (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\"))\n(deny file-write* (subpath \"/\"))\n(allow file-write* (subpath \"/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe\") (literal \"/dev/null\"))\n(deny process-exec)\n(allow process-exec (subpath \"/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin\"))",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.049535667000000005,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:58.284161+00:00"
+  }
+}

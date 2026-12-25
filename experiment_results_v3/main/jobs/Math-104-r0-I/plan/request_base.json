@@ -1,0 +1,57 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Focal production class: org.apache.commons.math.special.Gamma\nThe following is the complete production class with comments removed uniformly.\n<source>\npackage org.apache.commons.math.special;\nimport java.io.Serializable;\nimport org.apache.commons.math.MathException;\nimport org.apache.commons.math.MaxIterationsExceededException;\nimport org.apache.commons.math.util.ContinuedFraction;\npublic class Gamma implements Serializable {\n    private static final long serialVersionUID = -6587513359895466954L;\n    private static final double DEFAULT_EPSILON = 10e-15;\n    private static double[] lanczos =\n    {\n        0.99999999999999709182,\n        57.156235665862923517,\n        -59.597960355475491248,\n        14.136097974741747174,\n        -0.49191381609762019978,\n        .33994649984811888699e-4,\n        .46523628927048575665e-4,\n        -.98374475304879564677e-4,\n        .15808870322491248884e-3,\n        -.21026444172410488319e-3,\n        .21743961811521264320e-3,\n        -.16431810653676389022e-3,\n        .84418223983852743293e-4,\n        -.26190838401581408670e-4,\n        .36899182659531622704e-5,\n    };\n    private static final double HALF_LOG_2_PI = 0.5 * Math.log(2.0 * Math.PI);\n    private Gamma() {\n        super();\n    }\n    public static double logGamma(double x) {\n        double ret;\n        if (Double.isNaN(x) || (x <= 0.0)) {\n            ret = Double.NaN;\n        } else {\n            double g = 607.0 / 128.0;\n            double sum = 0.0;\n            for (int i = lanczos.length - 1; i > 0; --i) {\n                sum = sum + (lanczos[i] / (x + i));\n            }\n            sum = sum + lanczos[0];\n            double tmp = x + g + .5;\n            ret = ((x + .5) * Math.log(tmp)) - tmp +\n                HALF_LOG_2_PI + Math.log(sum / x);\n        }\n        return ret;\n    }\n    public static double regularizedGammaP(double a, double x)\n        throws MathException\n    {\n        return regularizedGammaP(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);\n    }\n    public static double regularizedGammaP(double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)\n        throws MathException\n    {\n        double ret;\n        if (Double.isNaN(a) || Double.isNaN(x) || (a <= 0.0) || (x < 0.0)) {\n            ret = Double.NaN;\n        } else if (x == 0.0) {\n            ret = 0.0;\n        } else if (a >= 1.0 && x > a) {\n            ret = 1.0 - regularizedGammaQ(a, x, epsilon, maxIterations);\n        } else {\n            double n = 0.0;\n            double an = 1.0 / a;\n            double sum = an;\n            while (Math.abs(an) > epsilon && n < maxIterations) {\n                n = n + 1.0;\n                an = an * (x / (a + n));\n                sum = sum + an;\n            }\n            if (n >= maxIterations) {\n                throw new MaxIterationsExceededException(maxIterations);\n            } else {\n                ret = Math.exp(-x + (a * Math.log(x)) - logGamma(a)) * sum;\n            }\n        }\n        return ret;\n    }\n    public static double regularizedGammaQ(double a, double x)\n        throws MathException\n    {\n        return regularizedGammaQ(a, x, DEFAULT_EPSILON, Integer.MAX_VALUE);\n    }\n    public static double regularizedGammaQ(final double a,\n                                           double x,\n                                           double epsilon,\n                                           int maxIterations)\n        throws MathException\n    {\n        double ret;\n        if (Double.isNaN(a) || Double.isNaN(x) || (a <= 0.0) || (x < 0.0)) {\n            ret = Double.NaN;\n        } else if (x == 0.0) {\n            ret = 1.0;\n        } else if (x < a || a < 1.0) {\n            ret = 1.0 - regularizedGammaP(a, x, epsilon, maxIterations);\n        } else {\n            ContinuedFraction cf = new ContinuedFraction() {\n                private static final long serialVersionUID = 5378525034886164398L;\n                protected double getA(int n, double x) {\n                    return ((2.0 * n) + 1.0) - a + x;\n                }\n                protected double getB(int n, double x) {\n                    return n * (a - n);\n                }\n            };\n            ret = 1.0 / cf.evaluate(x, epsilon, maxIterations);\n            ret = Math.exp(-x + (a * Math.log(x)) - logGamma(a)) * ret;\n        }\n        return ret;\n    }\n}\n\n</source>\nAvailable environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.\nConsider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Produce at most 12 concrete test objectives, each with a unique R1/R2/... id, goal, specific inputs, and oracle. Prioritize observable behavior of this class. Return only the requested JSON. Do not produce Java code.\nSchema: {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"rules\"], \"properties\": {\"rules\": {\"type\": \"array\", \"minItems\": 1, \"maxItems\": 12, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"goal\", \"inputs\", \"oracle\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"goal\": {\"type\": \"string\"}, \"inputs\": {\"type\": \"string\"}, \"oracle\": {\"type\": \"string\"}}}}}}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "thinkingConfig": {
+      "thinkingLevel": "minimal"
+    },
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rules"
+      ],
+      "properties": {
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "goal",
+              "inputs",
+              "oracle"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "goal": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "string"
+              },
+              "oracle": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

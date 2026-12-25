@@ -1,0 +1,20 @@
+{
+  "case": "Math-85",
+  "raw_sha256": "1c1f0805276d527bfc64fc0a2c8b2243abc4c1c6711e046d3fcad8439b3c0be7",
+  "sanitized_sha256": "3a73eb78044b663cafffaba146f8006af20d25c439cd2d936feaca124c275981",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils$LazyHolder.class": "9765870be5fa5d05dd1c38f9fbd04fb64c1185f3c527b0c032879bf9566e1e2f",
+      "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.class": "a6992f3a391b186bca1856b421e3b2b6e1c52fa3aef3b88e4fff79eeb9f90004"
+    },
+    "sanitized": {
+      "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils$LazyHolder.class": "9765870be5fa5d05dd1c38f9fbd04fb64c1185f3c527b0c032879bf9566e1e2f",
+      "org/apache/commons/math/analysis/solvers/UnivariateRealSolverUtils.class": "a6992f3a391b186bca1856b421e3b2b6e1c52fa3aef3b88e4fff79eeb9f90004"
+    }
+  },
+  "identical_bytecode": true
+}

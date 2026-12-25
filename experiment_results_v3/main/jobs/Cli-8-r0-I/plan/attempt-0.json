@@ -1,0 +1,62 @@
+{
+  "attempt": 275,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:47:31.439513+00:00",
+  "input_token_estimate": 3720,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11176,
+  "request_sha256": "f00a2b46bc7cfd4cecd5ebd30c4ca08935f2ae76ef8f5a4ba629e3c7750e9d4e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test default width property accessibility\",\n      \"inputs\": \"HelpFormatter instance, getWidth()\",\n      \"oracle\": \"Return 74\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test setWidth modification\",\n      \"inputs\": \"HelpFormatter instance, setWidth(80), getWidth()\",\n      \"oracle\": \"Return 80\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test rtrim with whitespace string\",\n      \"inputs\": \"HelpFormatter instance, rtrim('  test  ')\",\n      \"oracle\": \"Return '  test'\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test rtrim with null string\",\n      \"inputs\": \"HelpFormatter instance, rtrim(null)\",\n      \"oracle\": \"Return null\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test createPadding with zero length\",\n      \"inputs\": \"HelpFormatter instance, createPadding(0)\",\n      \"oracle\": \"Return ''\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test createPadding with positive length\",\n      \"inputs\": \"HelpFormatter instance, createPadding(3)\",\n      \"oracle\": \"Return '   '\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test findWrapPos when no wrapping is needed\",\n      \"inputs\": \"HelpFormatter instance, findWrapPos('short text', 20, 0)\",\n      \"oracle\": \"Return -1\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test findWrapPos with exact width break\",\n      \"inputs\": \"HelpFormatter instance, findWrapPos('long text', 4, 0)\",\n      \"oracle\": \"Return 4\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test printHelp throws exception for null syntax\",\n      \"inputs\": \"HelpFormatter instance, printHelp(null, new Options())\",\n      \"oracle\": \"Throws IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test setArgName and getArgName persistence\",\n      \"inputs\": \"HelpFormatter instance, setArgName('myArg'), getArgName()\",\n      \"oracle\": \"Return 'myArg'\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test setLeftPadding modification\",\n      \"inputs\": \"HelpFormatter instance, setLeftPadding(5), getLeftPadding()\",\n      \"oracle\": \"Return 5\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test setDescPadding modification\",\n      \"inputs\": \"HelpFormatter instance, setDescPadding(10), getDescPadding()\",\n      \"oracle\": \"Return 10\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v5ql7i181eg8WDGxXR8Xw8oh7EDWU6JMHuz7amxDuqpIwxvOV8k2EFO4W3BdMT3dxw5Uw9gzLuOOFGe4bvpPVp5i+FE88RzFTo3lHkklqqL0MrFJ6nLZzdKCiofd4q/j9O/XGNNGOUVtLDyneAF9iJy3Ud6qkgbMKr5j44QJ4HQbRKKPcl6KX5ixRAmQyoHhFiiPu3tNv5PzDUAg0NHiW/ow=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3720,
+        "candidatesTokenCount": 706,
+        "totalTokenCount": 4426,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3720
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ZQsJa4DdCsq81e8PqMeayQY"
+    }
+  },
+  "latency_seconds": 3.978248583000095,
+  "finished_utc": "2026-11-27T04:47:35.419075+00:00",
+  "usage": {
+    "promptTokenCount": 3720,
+    "candidatesTokenCount": 706,
+    "totalTokenCount": 4426,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3720
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7956,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

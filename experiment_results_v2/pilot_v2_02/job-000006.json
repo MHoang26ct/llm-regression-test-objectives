@@ -1,0 +1,10 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 1,
+  "condition": "B0",
+  "job_id": "job-000006",
+  "quality": null,
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000006.json"
+}

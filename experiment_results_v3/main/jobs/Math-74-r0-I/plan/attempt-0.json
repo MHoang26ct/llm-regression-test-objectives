@@ -1,0 +1,62 @@
+{
+  "attempt": 345,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:13.893340+00:00",
+  "input_token_estimate": 2486,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9942,
+  "request_sha256": "2372bd7cec997db1da29108420a606e55e35adf6dec1d971bd26db2b201499ad",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify getter and setter for safety parameter\",\n      \"inputs\": \"setSafety(0.85); getSafety()\",\n      \"oracle\": \"return 0.85\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify getter and setter for minReduction parameter\",\n      \"inputs\": \"setMinReduction(0.3); getMinReduction()\",\n      \"oracle\": \"return 0.3\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify getter and setter for maxGrowth parameter\",\n      \"inputs\": \"setMaxGrowth(15.0); getMaxGrowth()\",\n      \"oracle\": \"return 15.0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test integration with invalid input dimensions\",\n      \"inputs\": \"equations with dimension 2, initial state y0 with dimension 1\",\n      \"oracle\": \"throw IntegratorException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test integration where t0 equals t\",\n      \"inputs\": \"t0 = 0.0, t = 0.0\",\n      \"oracle\": \"return 0.0, y remains unchanged\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify fsal property handling during derivative computation\",\n      \"inputs\": \"fsal = true, perform single integration step\",\n      \"oracle\": \"yDotK[0] is updated from yDotK[stages-1] of previous step\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify error estimation logic when error is within tolerance\",\n      \"inputs\": \"error <= 1.0\",\n      \"oracle\": \"step is accepted, interpolator stores new time\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify error estimation logic when error exceeds tolerance\",\n      \"inputs\": \"error > 1.0\",\n      \"oracle\": \"step is rejected, hNew is recalculated using factor\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test initialization of step size with scalar tolerances\",\n      \"inputs\": \"scalAbsoluteTolerance = 1e-6, scalRelativeTolerance = 1e-6\",\n      \"oracle\": \"scale array correctly initialized for step initialization\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test integration behavior when events are present\",\n      \"inputs\": \"add an event handler that triggers at t = 0.5\",\n      \"oracle\": \"integrator stops or adjusts step size at the event time\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test forward integration direction\",\n      \"inputs\": \"t0 = 0.0, t = 1.0\",\n      \"oracle\": \"forward flag is true, step size filter uses forward logic\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test backward integration direction\",\n      \"inputs\": \"t0 = 1.0, t = 0.0\",\n      \"oracle\": \"forward flag is false, step size filter uses backward logic\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uAkjjQwjMPD3srUEpLziGOiBdpAlZnyG6uaMHF7D0H70MM+BIQBOwnNcguPLXRN7nPkA2Y/HC2I3jo4bcb4oh/eDgiKe9WxP94+DkcQPwu88eGWLxBMX9SBGWjT1Nvh9uXerDUAccFaKTxY/Zjk+0TajIndoJjImvAz9HyOc59QuXnJt1CtSEOLYlZH9gMaF+zc/w3/KzSQZR3kltz/eL++w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2486,
+        "candidatesTokenCount": 783,
+        "totalTokenCount": 3269,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2486
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Xg4Ja4zIG7nN2roPwLy-yQ0"
+    }
+  },
+  "latency_seconds": 3.2072021660001155,
+  "finished_utc": "2026-11-27T05:00:17.101551+00:00",
+  "usage": {
+    "promptTokenCount": 2486,
+    "candidatesTokenCount": 783,
+    "totalTokenCount": 3269,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2486
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7184,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

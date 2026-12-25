@@ -1,0 +1,10 @@
+{
+  "reason": "server restart cancelled original shell",
+  "policy": "completed jobs immutable; started/pending-retry stages marked interrupted without reissue",
+  "retained_attempts": 28,
+  "remaining_jobs": 223,
+  "global_reserved_before": 114,
+  "recovery_code_sha256": "35f4ebd013b562fa9f08eea078432ab245e408bcbcf591caf4190c2b8bf6ccc1",
+  "pid": 82142,
+  "started_utc": "2026-11-20T03:33:42.374640+00:00"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify formatting of a date with a simple pattern",
+      "inputs": "Pattern: 'yyyy-MM-dd', Date: 2023-10-27 10:00:00 UTC",
+      "oracle": "Expect string: '2023-10-27'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify formatting with two-digit year field",
+      "inputs": "Pattern: 'yy', Date: 2023-01-01",
+      "oracle": "Expect string: '23'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify formatting of unpadded month field",
+      "inputs": "Pattern: 'M', Date: 2023-05-01",
+      "oracle": "Expect string: '5'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify formatting of padded month field",
+      "inputs": "Pattern: 'MM', Date: 2023-05-01",
+      "oracle": "Expect string: '05'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify full month name using pattern",
+      "inputs": "Pattern: 'MMMM', Date: 2023-01-01, Locale: US",
+      "oracle": "Expect string: 'January'"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify formatting of 12-hour clock with AM/PM",
+      "inputs": "Pattern: 'hh a', Date: 2023-01-01 13:00:00",
+      "oracle": "Expect string: '01 PM'"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify formatting of 24-hour clock",
+      "inputs": "Pattern: 'HH', Date: 2023-01-01 13:00:00",
+      "oracle": "Expect string: '13'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify time zone formatting with colon",
+      "inputs": "Pattern: 'Z', TimeZone: GMT+05:30",
+      "oracle": "Expect string: '+05:30'"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify literal character escaping in pattern",
+      "inputs": "Pattern: \"'Date:' yyyy\", Date: 2023-01-01",
+      "oracle": "Expect string: 'Date: 2023'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify formatting with milliseconds",
+      "inputs": "Pattern: 'SSS', Date: 2023-01-01 00:00:00.123",
+      "oracle": "Expect string: '123'"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify behavior with invalid input class",
+      "inputs": "format(new Object(), ...)",
+      "oracle": "Expect IllegalArgumentException"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify equality of two identical printers",
+      "inputs": "Printer1: pattern 'yyyy', Printer2: pattern 'yyyy'",
+      "oracle": "Expect true"
+    }
+  ]
+}

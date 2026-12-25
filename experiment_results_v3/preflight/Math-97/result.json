@@ -1,0 +1,49 @@
+{
+  "case": "Math-97",
+  "project": "Math",
+  "bug_id": "97",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "2fd5b531e5d45a24f423a5fadaa26c806f47105d804c1e2ca8d4d0ce45dde3ed",
+  "revision_buggy": "0010754c0b2eb5a5dc490acdf4f4948330363e23",
+  "revision_fixed": "f11d7217fd977897eb3ef6c443770795f947599c",
+  "modified_classes": [
+    "org.apache.commons.math.analysis.BrentSolver"
+  ],
+  "started_utc": "2026-11-27T03:43:43.805118+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.analysis.BrentSolver",
+  "source_relative": "src/java/org/apache/commons/math/analysis/BrentSolver.java",
+  "context_chars": 9914,
+  "source_sha256": "c56dca9b6c55db56f819a5bb9f688f12ae18292e958a247a3056db999f93fea2",
+  "package": "org.apache.commons.math.analysis",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.analysis.BrentSolverTest::testRootEndpoints",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-97b"
+  },
+  "finished_utc": "2026-11-27T03:44:07.439475+00:00"
+}

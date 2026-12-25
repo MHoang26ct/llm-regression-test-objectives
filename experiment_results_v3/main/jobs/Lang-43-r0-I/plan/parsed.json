@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic pattern application without registry",
+      "inputs": "pattern = \"{0,number,integer}\"",
+      "oracle": "toPattern() returns \"{0,number,integer}\""
+    },
+    {
+      "id": "R2",
+      "goal": "Test constructor with null registry",
+      "inputs": "pattern = \"test\", registry = null",
+      "oracle": "toPattern() returns \"test\""
+    },
+    {
+      "id": "R3",
+      "goal": "Test behavior when unsupported setFormat method is called",
+      "inputs": "formatElementIndex = 0, newFormat = null",
+      "oracle": "Throws UnsupportedOperationException"
+    },
+    {
+      "id": "R4",
+      "goal": "Test handling of escaped quotes in pattern",
+      "inputs": "pattern = \"''{0}''\"",
+      "oracle": "toPattern() returns \"''{0}''\""
+    },
+    {
+      "id": "R5",
+      "goal": "Test applyPattern with invalid format element index",
+      "inputs": "pattern = \"{abc}\"",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test applyPattern with unterminated format element",
+      "inputs": "pattern = \"{0\"",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test applyPattern with unterminated quoted string",
+      "inputs": "pattern = \"'{0}\"",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R8",
+      "goal": "Test format registry lookup success",
+      "inputs": "pattern = \"{0,myFormat}\", registry = Map containing \"myFormat\" mapping to a FormatFactory",
+      "oracle": "toPattern() returns \"{0,myFormat}\" and formatted output uses the custom format"
+    },
+    {
+      "id": "R9",
+      "goal": "Test format registry lookup failure (fallback)",
+      "inputs": "pattern = \"{0,unknownFormat}\", registry = empty Map",
+      "oracle": "toPattern() returns \"{0,unknownFormat}\""
+    },
+    {
+      "id": "R10",
+      "goal": "Test whitespace handling within format element",
+      "inputs": "pattern = \"{ 0 , number }\"",
+      "oracle": "toPattern() returns \"{0,number}\""
+    },
+    {
+      "id": "R11",
+      "goal": "Test setFormatsByArgumentIndex throws exception",
+      "inputs": "newFormats = new Format[0]",
+      "oracle": "Throws UnsupportedOperationException"
+    },
+    {
+      "id": "R12",
+      "goal": "Test multiple format elements in one pattern",
+      "inputs": "pattern = \"{0} {1}\"",
+      "oracle": "toPattern() returns \"{0} {1}\""
+    }
+  ]
+}

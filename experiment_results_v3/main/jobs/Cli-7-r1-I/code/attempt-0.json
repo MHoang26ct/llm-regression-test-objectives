@@ -1,0 +1,62 @@
+{
+  "attempt": 45,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:01:40.322422+00:00",
+  "input_token_estimate": 1946,
+  "max_output_tokens": 8634,
+  "reserved_cost_units": 54006,
+  "request_sha256": "2b23bcb84e4b3d4557e9be00c79d57d0ac19045524bbdc71b328b43eab31db4e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli2.builder; import org.junit.Test; import org.junit.Assert; import org.apache.commons.cli2.Option; import org.apache.commons.cli2.Argument; import org.apache.commons.cli2.Group; public class GeneratedRegressionTest { @Test public void testSingleSimpleOption() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a\\\"); Option opt = pb.create(); Assert.assertEquals(\\\"a\\\", opt.getPreferredName()); } @Test public void testMultipleOptions() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"ab\\\"); Option opt = pb.create(); Assert.assertTrue(opt instanceof Group); } @Test public void testRequiredFlag() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"!a\\\"); Option opt = pb.create(); Assert.assertTrue(opt.isRequired()); } @Test public void testNumberValidator() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a%\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testDateValidator() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a#\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testUrlValidator() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a/\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testClassValidator() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a+\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testFileValidator() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a>\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testResetFunctionality() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a\\\"); pb.reset(); try { pb.create(); Assert.fail(\\\"Should have thrown exception\\\"); } catch (Exception e) {} } @Test public void testFileValidatorExisting() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a<\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } @Test public void testRequiredAndArgument() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"!a%\\\"); Option opt = pb.create(); Assert.assertTrue(opt.isRequired()); Assert.assertNotNull(opt.getArgument()); } @Test public void testMultiCardinality() { PatternBuilder pb = new PatternBuilder(); pb.withPattern(\\\"a*\\\"); Option opt = pb.create(); Assert.assertNotNull(opt.getArgument()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMn9UZPHZByn3ZF2/rsqmBAhCnst/56XTCJivbOTkiM1UKI3PI4XMSpuhAqrkdBi9zZyL9RvdIhdWp94oZ/NLroX3FZ/qRkJbM/at9wt1Gu2feXeNe8bI0ivwZFWmtFw+5qOjYQtYD58hqHHyRAbhh7QhqYBSyWHIb1L33xt719bfuBbsvin0Ww7V1pBC20F5k+8hUuuhYNpcmQ+dcrwBv3Vw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1946,
+        "candidatesTokenCount": 632,
+        "totalTokenCount": 2578,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1946
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "pAAJa7z_NImMvr0P-8fNsAk"
+    }
+  },
+  "latency_seconds": 2.5817667499999857,
+  "finished_utc": "2026-11-27T04:01:42.909380+00:00",
+  "usage": {
+    "promptTokenCount": 1946,
+    "candidatesTokenCount": 632,
+    "totalTokenCount": 2578,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1946
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5738,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

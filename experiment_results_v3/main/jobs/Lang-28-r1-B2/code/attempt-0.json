@@ -1,0 +1,62 @@
+{
+  "attempt": 170,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:29:40.545467+00:00",
+  "input_token_estimate": 651,
+  "max_output_tokens": 9848,
+  "reserved_cost_units": 59995,
+  "request_sha256": "536fda27d0808fb9c4314bd04d359da0f97a86400b7141b5d49c2e087a570c56",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate; import org.junit.Test; import org.junit.Assert; import java.io.StringWriter; import java.io.IOException; public class GeneratedRegressionTest { @Test public void testDecimalUnescape() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#65;\\\", 0, out); Assert.assertEquals(5, consumed); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testHexUnescape() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#x41;\\\", 0, out); Assert.assertEquals(6, consumed); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testSupplementaryCharacter() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#x1D306;\\\", 0, out); Assert.assertEquals(9, consumed); Assert.assertEquals(new String(Character.toChars(0x1D306)), out.toString()); } @Test public void testInvalidNumberFormat() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#abc;\\\", 0, out); Assert.assertEquals(0, consumed); Assert.assertEquals(\\\"\\\", out.toString()); } @Test public void testNoAmpersand() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"A&#65;\\\", 1, out); Assert.assertEquals(0, consumed); } @Test public void testHexUppercase() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#X41;\\\", 0, out); Assert.assertEquals(6, consumed); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testTrailingContent() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#65;B\\\", 0, out); Assert.assertEquals(5, consumed); Assert.assertEquals(\\\"A\\\", out.toString()); } @Test public void testMinDecimal() throws IOException { NumericEntityUnescaper unescaper = new NumericEntityUnescaper(); StringWriter out = new StringWriter(); int consumed = unescaper.translate(\\\"&#0;\\\", 0, out); Assert.assertEquals(4, consumed); Assert.assertEquals(\\\"\\\\u0000\\\", out.toString()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sZOk8Wn6j1X1Te8N7aSHNO9lcwe7msmtdqFJbijwncdNM9GX2frYaQUwia8h9uMN9wEOSzyPbQRu+o9a9nJmIzK9YEsj6tQO00n8NYwuGkWFrMK2n82nH30nm08I0uYkgQbE39GGAp3ChnRnj5aXxeaIO5iPjoS7yG8Q0XYpfaSlCfzfK5KRMY2E9isTkzxVwUg/yaFoWr2PPUbv2gViwm9A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 651,
+        "candidatesTokenCount": 678,
+        "totalTokenCount": 1329,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 651
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "NAcJa_70M52N1e8PsaqHkQI"
+    }
+  },
+  "latency_seconds": 3.2017847500001153,
+  "finished_utc": "2026-11-27T04:29:43.750745+00:00",
+  "usage": {
+    "promptTokenCount": 651,
+    "candidatesTokenCount": 678,
+    "totalTokenCount": 1329,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 651
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4719,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct tableau dimensions for a basic maximization problem",
+      "inputs": "LinearObjectiveFunction with 2 coefficients, 1 constraint, restrictToNonNegative=true",
+      "oracle": "Tableau height should be 1 + 1 = 2, width should be 2 + 1 + 0 + 1 + 1 = 5"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify constraint normalization for negative RHS",
+      "inputs": "LinearConstraint with value -5.0",
+      "oracle": "Normalized constraint should have value 5.0 and opposite relationship"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify artificial variable count calculation",
+      "inputs": "1 EQ constraint, 1 GEQ constraint",
+      "oracle": "numArtificialVariables should be 2"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify slack variable count calculation",
+      "inputs": "1 LEQ constraint, 1 GEQ constraint",
+      "oracle": "numSlackVariables should be 2"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify tableau column labels initialization",
+      "inputs": "1 objective function, 1 decision variable, restrictToNonNegative=true",
+      "oracle": "Labels list should contain Z, x0, RHS"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getBasicRow returns correct row index for a standard identity column",
+      "inputs": "Tableau with 1.0 at [1, 2], 0.0 elsewhere in column 2",
+      "oracle": "getBasicRow(2) should return 1"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify getBasicRow returns null for non-basis column",
+      "inputs": "Tableau with 0.5 at [1, 2]",
+      "oracle": "getBasicRow(2) should return null"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify dropPhase1Objective removes artificial variables",
+      "inputs": "Tableau with 2 objective functions, 1 artificial variable",
+      "oracle": "numArtificialVariables becomes 0, tableau width reduces"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify isOptimal for a standard tableau",
+      "inputs": "Tableau with all non-negative entries in the first row (excluding RHS)",
+      "oracle": "isOptimal() should return true"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify subtractRow functionality",
+      "inputs": "Row1 = [1, 2], Row2 = [1, 1], multiple = 1.0",
+      "oracle": "Row1 becomes [0, 1]"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getInvertedCoefficientSum logic",
+      "inputs": "RealVector [1.0, -2.0]",
+      "oracle": "Result should be -(1.0 + -2.0) = 1.0"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify divideRow scales the row correctly",
+      "inputs": "Row = [2.0, 4.0], divisor = 2.0",
+      "oracle": "Row becomes [1.0, 2.0]"
+    }
+  ]
+}

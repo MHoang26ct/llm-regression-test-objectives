@@ -1,0 +1,62 @@
+{
+  "attempt": 160,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:28:35.041214+00:00",
+  "input_token_estimate": 1858,
+  "max_output_tokens": 9647,
+  "reserved_cost_units": 59996,
+  "request_sha256": "b130cc28e584b0074103973cc0f0586951227838cdb1b403600a66b32e568906",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.math.ode.events;import org.junit.Test;import org.junit.Assert;import org.apache.commons.math.ode.sampling.StepInterpolator;import org.apache.commons.math.ode.DerivativeException;public class GeneratedRegressionTest {private static class MockHandler implements EventHandler {private final double offset;public MockHandler(double offset) {this.offset = offset;}public double g(double t, double[] y) {return y[0] - offset;}public int eventOccurred(double t, double[] y, boolean increasing) {return CONTINUE;}public void resetState(double t, double[] y) {}public double getMaxCheckInterval() {return 1.0;}public double getConvergence() {return 1.0e-6;}public int getMaxIterationCount() {return 100;}}private static class MockInterpolator implements StepInterpolator {private double currentTime;private double[] y = {0.0};private boolean forward;public MockInterpolator(double t, boolean forward) {this.currentTime = t;this.forward = forward;}public double getPreviousTime() {return 0.0;}public double getCurrentTime() {return currentTime;}public double getInterpolatedTime() {return 0.0;}public void setInterpolatedTime(double time) {y[0] = time;}public double[] getInterpolatedState() {return y;}public boolean isForward() {return forward;}public void writeExternal(java.io.ObjectOutput out) {}public void readExternal(java.io.ObjectInput in) {}public StepInterpolator copy() {return this;}}@Test public void testInitialization() throws EventException {EventState es = new EventState(new MockHandler(0.0), 1.0, 1e-6, 100);double[] y = {1.0};es.reinitializeBegin(0.0, y);Assert.assertEquals(1.0, es.getMaxCheckInterval(), 0.0);Assert.assertEquals(1e-6, es.getConvergence(), 0.0);Assert.assertEquals(100, es.getMaxIterationCount());}@Test public void testEvaluateStepNoEvent() throws Exception {EventState es = new EventState(new MockHandler(10.0), 1.0, 1e-6, 100);double[] y = {0.0};es.reinitializeBegin(0.0, y);MockInterpolator interp = new MockInterpolator(1.0, true);boolean found = es.evaluateStep(interp);Assert.assertFalse(found);}@Test public void testEvaluateStepWithEvent() throws Exception {EventState es = new EventState(new MockHandler(0.5), 1.0, 1e-6, 100);double[] y = {0.0};es.reinitializeBegin(0.0, y);MockInterpolator interp = new MockInterpolator(1.0, true);boolean found = es.evaluateStep(interp);Assert.assertTrue(found);Assert.assertEquals(0.5, es.getEventTime(), 1e-6);}@Test public void testStopCondition() throws Exception {EventState es = new EventState(new EventHandler() {public double g(double t, double[] y) {return y[0];}public int eventOccurred(double t, double[] y, boolean inc) {return STOP;}public void resetState(double t, double[] y) {}}, 1.0, 1e-6, 100);double[] y = {0.0};es.reinitializeBegin(0.0, y);es.stepAccepted(0.0, y);Assert.assertFalse(es.stop());es.stepAccepted(0.0, y);Assert.assertFalse(es.stop());}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sYfDS0oA0EfSa64gORKz1hF4B1NauB2J8KK82DwC47d8u+m07wLhJlYps1pOvJliYyoVxS6Pf3BgU0uaHJKkRpai6jUnySkKi1RT52iKFXGLrZF/1Fq+8AvDDcSFk/tirrtG5ju1f75qnIHnNZcbZJxQaooN6YwP5rUyFC5a4Y+Lt8TxUuFqeLTwfZiDKGflWiF55ttAhCfXxAGd9cv3lHXQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1858,
+        "candidatesTokenCount": 841,
+        "totalTokenCount": 2699,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1858
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "8wYJa6PNIrSz2roP15eCmAE"
+    }
+  },
+  "latency_seconds": 2.959913916000005,
+  "finished_utc": "2026-11-27T04:28:38.004040+00:00",
+  "usage": {
+    "promptTokenCount": 1858,
+    "candidatesTokenCount": 841,
+    "totalTokenCount": 2699,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1858
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6904,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

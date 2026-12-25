@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test HashCodeBuilder constructor validation for even initial value",
+      "inputs": "new HashCodeBuilder(16, 37)",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R2",
+      "goal": "Test HashCodeBuilder constructor validation for zero multiplier",
+      "inputs": "new HashCodeBuilder(17, 0)",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Test reflectionHashCode for a simple object with no fields",
+      "inputs": "class Empty { }, new Empty()",
+      "oracle": "17"
+    },
+    {
+      "id": "R4",
+      "goal": "Test reflectionHashCode with primitive field",
+      "inputs": "class A { int x = 1; }, new A()",
+      "oracle": "17 * 37 + 1 = 630"
+    },
+    {
+      "id": "R5",
+      "goal": "Test reflectionHashCode with excluded field",
+      "inputs": "class A { int x = 1; int y = 2; }, new A(), excludeFields = {\"y\"}",
+      "oracle": "17 * 37 + 1 = 630"
+    },
+    {
+      "id": "R6",
+      "goal": "Test append method for boolean array",
+      "inputs": "new HashCodeBuilder().append(new boolean[]{true, false}).toHashCode()",
+      "oracle": "17 * 37 * 37 + 0 * 37 + 1 = 23315"
+    },
+    {
+      "id": "R7",
+      "goal": "Test append method for null array",
+      "inputs": "new HashCodeBuilder().append((int[]) null).toHashCode()",
+      "oracle": "17 * 37 = 629"
+    },
+    {
+      "id": "R8",
+      "goal": "Test append method for double value",
+      "inputs": "new HashCodeBuilder().append(1.0).toHashCode()",
+      "oracle": "17 * 37 + (int) (Double.doubleToLongBits(1.0) ^ (Double.doubleToLongBits(1.0) >> 32)) = 17 * 37 + 1072693248 = 1072693877"
+    },
+    {
+      "id": "R9",
+      "goal": "Test reflectionHashCode with transient field (default false)",
+      "inputs": "class A { transient int x = 1; }, new A()",
+      "oracle": "17"
+    },
+    {
+      "id": "R10",
+      "goal": "Test reflectionHashCode with transient field (testTransients = true)",
+      "inputs": "class A { transient int x = 1; }, new A(), testTransients = true",
+      "oracle": "630"
+    },
+    {
+      "id": "R11",
+      "goal": "Test appendSuper functionality",
+      "inputs": "new HashCodeBuilder().appendSuper(100).toHashCode()",
+      "oracle": "17 * 37 + 100 = 729"
+    },
+    {
+      "id": "R12",
+      "goal": "Test reflectionHashCode with null input object",
+      "inputs": "reflectionHashCode(null)",
+      "oracle": "IllegalArgumentException"
+    }
+  ]
+}

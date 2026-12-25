@@ -1,0 +1,76 @@
+{
+  "attempt": 257,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:44:14.787183+00:00",
+  "input_token_estimate": 6325,
+  "max_output_tokens": 8903,
+  "reserved_cost_units": 59999,
+  "request_sha256": "fe607e219606c472fd4749be04fba49160022d444336260555a24faa1afac8ad",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang;import org.junit.Test;import org.junit.Assert;import java.io.StringWriter;import java.io.IOException;public class GeneratedRegressionTest {@Test public void testXmlEscape() {Entities xml = Entities.XML;Assert.assertEquals(\\\"&quot;&amp;&lt;&gt;\\\", xml.escape(\\\"\\\\\\\"&<>\\\"));Assert.assertEquals(\\\"&#160;\\\", xml.escape(\\\"\\\\u00A0\\\"));} @Test public void testHtml40Escape() {Entities html = Entities.HTML40;Assert.assertEquals(\\\"&copy;\\\", html.escape(\\\"\\\\u00A9\\\"));Assert.assertEquals(\\\"&euro;\\\", html.escape(\\\"\\\\u20AC\\\"));} @Test public void testUnescapeBasic() {Entities xml = Entities.XML;Assert.assertEquals(\\\"\\\\\\\"&<>\\\", xml.unescape(\\\"&quot;&amp;&lt;&gt;\\\"));} @Test public void testUnescapeNumeric() {Entities xml = Entities.XML;Assert.assertEquals(\\\"A\\\", xml.unescape(\\\"&#65;\\\"));Assert.assertEquals(\\\"\\\\u00A9\\\", xml.unescape(\\\"&#169;\\\"));Assert.assertEquals(\\\"\\\\u20AC\\\", xml.unescape(\\\"&#8364;\\\"));Assert.assertEquals(\\\"\\\\u20AC\\\", xml.unescape(\\\"&#x20AC;\\\"));} @Test public void testUnescapeInvalid() {Entities xml = Entities.XML;Assert.assertEquals(\\\"&;\\\", xml.unescape(\\\"&;\\\"));Assert.assertEquals(\\\"&invalid;\\\", xml.unescape(\\\"&invalid;\\\"));Assert.assertEquals(\\\"&#;\\\", xml.unescape(\\\"&#;\\\"));} @Test public void testUnescapeMalformed() {Entities xml = Entities.XML;Assert.assertEquals(\\\"&amp\\\", xml.unescape(\\\"&amp\\\"));Assert.assertEquals(\\\"&amp; &\\\", xml.unescape(\\\"&amp; &\\\"));} @Test public void testWriterEscape() throws IOException {Entities xml = Entities.XML;StringWriter writer = new StringWriter();xml.escape(writer, \\\"\\\\\\\"&<>\\\");Assert.assertEquals(\\\"&quot;&amp;&lt;&gt;\\\", writer.toString());} @Test public void testWriterUnescape() throws IOException {Entities xml = Entities.XML;StringWriter writer = new StringWriter();xml.unescape(writer, \\\"&quot;&amp;&lt;&gt;\\\");Assert.assertEquals(\\\"\\\\\\\"&<>\\\", writer.toString());} @Test public void testUnescapeNested() {Entities xml = Entities.XML;Assert.assertEquals(\\\"&amp;\\\", xml.unescape(\\\"&amp;amp;\\\"));} @Test public void testHtml32Entities() {Entities html32 = Entities.HTML32;Assert.assertEquals(\\\"&nbsp;\\\", html32.escape(\\\"\\\\u00A0\\\"));Assert.assertEquals(\\\"&copy;\\\", html32.escape(\\\"\\\\u00A9\\\"));} @Test public void testUnescapeHex() {Entities xml = Entities.XML;Assert.assertEquals(\\\"A\\\", xml.unescape(\\\"&#x41;\\\"));Assert.assertEquals(\\\"A\\\", xml.unescape(\\\"&#X41;\\\"));} @Test public void testLargeNumericValue() {Entities xml = Entities.XML;Assert.assertEquals(\\\"&#65536;\\\", xml.unescape(\\\"&#65536;\\\"));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tg7NIKnVHYWl2ixMW7ufAU2aUUwK1t9RAzvkzlkOYue2lhiiutMpDYsD1MWSrgehH7WekQfz7mcHHL2Qd8IuquW507IOlODeDBD6rfOBe4R7pSjnpzV9M3ObxJjUIvYr63J9Rc8E7KQG1fadcPbe10suNj6sNrpM4idteJylkTJVKQ4YHuY4yyYm2eBQYdK+xhUD7VHsuCSscn4AiNURUeKQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 6325,
+        "candidatesTokenCount": 796,
+        "totalTokenCount": 7121,
+        "cachedContentTokenCount": 3980,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6325
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3980
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "oAoJa5vSFNby2roP8vu3wAM"
+    }
+  },
+  "latency_seconds": 3.9374927499998194,
+  "finished_utc": "2026-11-27T04:44:18.725798+00:00",
+  "usage": {
+    "promptTokenCount": 6325,
+    "candidatesTokenCount": 796,
+    "totalTokenCount": 7121,
+    "cachedContentTokenCount": 3980,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6325
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3980
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11101,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

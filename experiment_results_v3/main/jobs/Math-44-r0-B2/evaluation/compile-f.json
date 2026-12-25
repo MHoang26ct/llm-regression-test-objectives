@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-44f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f",
+  "returncode": 1,
+  "timeout": false,
+  "duration_seconds": 0.421750209000038,
+  "stdout": "",
+  "stderr": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/92d88fc85649fde40722/f/GeneratedRegressionTest.java:1: error: DummyStepHandler is not abstract and does not override abstract method reset() in StepHandler\npackage org.apache.commons.math.ode;import org.junit.Assert;import org.junit.Test;import org.apache.commons.math.ode.sampling.StepHandler;import org.apache.commons.math.ode.sampling.StepInterpolator;import org.apache.commons.math.ode.events.EventHandler;import java.util.Collection;public class GeneratedRegressionTest {private static class DummyIntegrator extends AbstractIntegrator {public DummyIntegrator(String name) {super(name);}@Override public void integrate(ExpandableStatefulODE equations, double t) {}}private static class DummyStepHandler implements StepHandler {public void handleStep(StepInterpolator interpolator, boolean isLast) {}public void init(double t0, double[] y0, double t) {}}private static class DummyEventHandler implements EventHandler {public void init(double t0, double[] y0, double t) {}public double g(double t, double[] y) {return 0.0;}public Action eventOccurred(double t, double[] y, boolean increasing) {return Action.CONTINUE;}public void resetState(double t, double[] y) {}}@Test public void testNameAndHandlers() {DummyIntegrator integrator = new DummyIntegrator(\"test\");Assert.assertEquals(\"test\", integrator.getName());DummyStepHandler handler = new DummyStepHandler();integrator.addStepHandler(handler);Assert.assertEquals(1, integrator.getStepHandlers().size());integrator.clearStepHandlers();Assert.assertEquals(0, integrator.getStepHandlers().size());}@Test public void testEventHandlers() {DummyIntegrator integrator = new DummyIntegrator(\"test\");DummyEventHandler handler = new DummyEventHandler();integrator.addEventHandler(handler, 1.0, 1e-6, 100);Collection<EventHandler> handlers = integrator.getEventHandlers();Assert.assertEquals(1, handlers.size());Assert.assertTrue(handlers.contains(handler));integrator.clearEventHandlers();Assert.assertEquals(0, integrator.getEventHandlers().size());}@Test public void testEvaluations() {DummyIntegrator integrator = new DummyIntegrator(\"test\");integrator.setMaxEvaluations(10);Assert.assertEquals(10, integrator.getMaxEvaluations());integrator.setMaxEvaluations(-1);Assert.assertEquals(Integer.MAX_VALUE, integrator.getMaxEvaluations());}@Test public void testIntegrationDimensionMismatch() {DummyIntegrator integrator = new DummyIntegrator(\"test\");FirstOrderDifferentialEquations equations = new FirstOrderDifferentialEquations() {public int getDimension() {return 2;}public void computeDerivatives(double t, double[] y, double[] yDot) {}};try {integrator.integrate(equations, 0.0, new double[]{1.0}, 1.0, new double[]{1.0});Assert.fail(\"Expected DimensionMismatchException\");} catch (org.apache.commons.math.exception.DimensionMismatchException e) {Assert.assertEquals(1, e.getArgument());Assert.assertEquals(2, e.getDimension());}}}\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n1 error\n",
+  "finished_utc": "2026-11-27T04:13:08.767571+00:00"
+}

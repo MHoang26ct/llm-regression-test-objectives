@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test escapeJava for basic characters",
+      "inputs": "String input = \"a\\\"b'c\\n\";",
+      "oracle": "assertEquals(\"a\\\\\\\"b'c\\\\n\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R2",
+      "goal": "Test escapeJavaScript with single quote escaping",
+      "inputs": "String input = \"'test'\";",
+      "oracle": "assertEquals(\"\\\\'test\\\\'\", StringEscapeUtils.escapeJavaScript(input));"
+    },
+    {
+      "id": "R3",
+      "goal": "Test unescapeJava for unicode sequences",
+      "inputs": "String input = \"\\\\u0041\";",
+      "oracle": "assertEquals(\"A\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R4",
+      "goal": "Test unescapeJava for escaped special characters",
+      "inputs": "String input = \"\\\\n\\\\r\\\\t\";",
+      "oracle": "assertEquals(\"\\n\\r\\t\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R5",
+      "goal": "Test escapeSql for simple string",
+      "inputs": "String input = \"O'Reilly\";",
+      "oracle": "assertEquals(\"O''Reilly\", StringEscapeUtils.escapeSql(input));"
+    },
+    {
+      "id": "R6",
+      "goal": "Test escapeJava with null input",
+      "inputs": "String input = null;",
+      "oracle": "assertNull(StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R7",
+      "goal": "Test escapeJava with non-ASCII characters",
+      "inputs": "String input = \"\\u0100\";",
+      "oracle": "assertEquals(\"\\\\u0100\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R8",
+      "goal": "Test unescapeJava with trailing backslash",
+      "inputs": "String input = \"abc\\\\\";",
+      "oracle": "assertEquals(\"abc\\\\\", StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R9",
+      "goal": "Test escapeJava with forward slash",
+      "inputs": "String input = \"/\";",
+      "oracle": "assertEquals(\"\\\\/\", StringEscapeUtils.escapeJava(input));"
+    },
+    {
+      "id": "R10",
+      "goal": "Test unescapeJava with invalid unicode sequence",
+      "inputs": "String input = \"\\\\uZZZZ\";",
+      "oracle": "assertThrows(NestableRuntimeException.class, () -> StringEscapeUtils.unescapeJava(input));"
+    },
+    {
+      "id": "R11",
+      "goal": "Test escapeSql with empty string",
+      "inputs": "String input = \"\";",
+      "oracle": "assertEquals(\"\", StringEscapeUtils.escapeSql(input));"
+    },
+    {
+      "id": "R12",
+      "goal": "Test escapeJava with control character",
+      "inputs": "String input = \"\\u0001\";",
+      "oracle": "assertEquals(\"\\\\u0001\", StringEscapeUtils.escapeJava(input));"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "case": "Lang-9",
+  "project": "Lang",
+  "bug_id": "9",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "56c931290ae906dea3076722842fa9d2bf67d6aa29480c7e286e16c2b986de1a",
+  "revision_buggy": "ad72b9f2bf37bd61af18bde67c1622d90a5d8766",
+  "revision_fixed": "65a6458eaa2e1f88278e4bb5753a68bd825e3a80",
+  "modified_classes": [
+    "org.apache.commons.lang3.time.FastDateParser"
+  ],
+  "started_utc": "2026-11-27T03:40:14.029695+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.time.FastDateParser",
+  "source_relative": "src/main/java/org/apache/commons/lang3/time/FastDateParser.java",
+  "context_chars": 29123,
+  "source_sha256": "2953b483f14ebc42026ccdf99d69457fabfb9ce1e7b20fb3a6270cd2551d904c",
+  "package": "org.apache.commons.lang3.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832\norg.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.time.FastDateFormat_ParserTest::testLANG_832",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.lang3.time.FastDateParserTest::testLANG_832",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-9b"
+  },
+  "finished_utc": "2026-11-27T03:40:37.829759+00:00"
+}

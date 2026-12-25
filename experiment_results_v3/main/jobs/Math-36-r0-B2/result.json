@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-36-r0-B2",
+  "case": "Math-36",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:57:17.250284+00:00",
+  "status": "ok",
+  "charged_units": 9409,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:57:20.304332+00:00",
+  "source_sha256": "7d19bdd9daa2085c6c05f539aabd855f373d13ea433d23c8da1261f939e77b75",
+  "evaluation_classification": "stable_no_detection"
+}

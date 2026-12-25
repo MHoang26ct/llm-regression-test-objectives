@@ -1,0 +1,62 @@
+{
+  "attempt": 233,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:38:37.562643+00:00",
+  "input_token_estimate": 6345,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 13801,
+  "request_sha256": "9f92737be2d7d8a9eeb0406ff8b3da7ec78f44d0ba3dd502676e4e19a8b8aad2",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test basic XML entity escaping\",\n      \"inputs\": \"Entities.XML.escape(\\\"<\\\")\",\n      \"oracle\": \"return \\\"&lt;\\\"\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test unescaping of basic XML entities\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&amp;\\\")\",\n      \"oracle\": \"return \\\"&\\\"\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test unescaping of numeric decimal entities\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&#65;\\\")\",\n      \"oracle\": \"return \\\"A\\\"\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test unescaping of numeric hex entities\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&#x41;\\\")\",\n      \"oracle\": \"return \\\"A\\\"\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test behavior when entity is not found\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&unknown;\\\")\",\n      \"oracle\": \"return \\\"&unknown;\\\"\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test escaping of non-ASCII characters without entity names\",\n      \"inputs\": \"Entities.XML.escape(\\\"\\u00A0\\\")\",\n      \"oracle\": \"return \\\"&#160;\\\"\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test unescaping with malformed entity (missing semicolon)\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&amp\\\")\",\n      \"oracle\": \"return \\\"&amp\\\"\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test unescaping with nested ampersands\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&amp&lt;\\\")\",\n      \"oracle\": \"return \\\"&amp&lt;\\\"\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test HTML40 entities population\",\n      \"inputs\": \"Entities.HTML40.entityValue(\\\"euro\\\")\",\n      \"oracle\": \"return 8364\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test unescaping of empty numeric entity\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&#;\\\")\",\n      \"oracle\": \"return \\\"&#;\\\"\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test escaping of strings containing multiple entities\",\n      \"inputs\": \"Entities.XML.escape(\\\"<>\\\")\",\n      \"oracle\": \"return \\\"&lt;&gt;\\\"\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test unescaping with invalid hex format\",\n      \"inputs\": \"Entities.XML.unescape(\\\"&#xZZ;\\\")\",\n      \"oracle\": \"return \\\"&#xZZ;\\\"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sSLE5F0hlktU+ltbk7vwYRyUMpIyEXkzf06Fsi4GGYehVedkO5mZkqI/V/VQ92qaoojngde9C+5ELMLV5sOVN5k5jklOoYvv4ECcWqpWkA9kpOlbZSXGvkFbv/NU+K5b6va+nxcoFghPaeSGm/Pnfwxrelwy1NfmCAioLuDfWY7VRci4OVcpwrnsI3Vb1h6rAQajH0g6nnFanDLb6ozUo6pA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 6345,
+        "candidatesTokenCount": 749,
+        "totalTokenCount": 7094,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6345
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "TgkJa5mlCbCPvr0P37LF4A4"
+    }
+  },
+  "latency_seconds": 2.9750708329997906,
+  "finished_utc": "2026-11-27T04:38:40.540943+00:00",
+  "usage": {
+    "promptTokenCount": 6345,
+    "candidatesTokenCount": 749,
+    "totalTokenCount": 7094,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6345
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10839,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

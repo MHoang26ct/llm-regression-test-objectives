@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test stringToInt with valid integer string",
+      "inputs": "stringToInt(\"123\")",
+      "oracle": "123"
+    },
+    {
+      "id": "R2",
+      "goal": "Test stringToInt with invalid string and default value",
+      "inputs": "stringToInt(\"abc\", 5)",
+      "oracle": "5"
+    },
+    {
+      "id": "R3",
+      "goal": "Test createNumber with valid Integer representation",
+      "inputs": "createNumber(\"100\")",
+      "oracle": "100"
+    },
+    {
+      "id": "R4",
+      "goal": "Test createNumber with hexadecimal string",
+      "inputs": "createNumber(\"0x10\")",
+      "oracle": "16"
+    },
+    {
+      "id": "R5",
+      "goal": "Test createNumber with null input",
+      "inputs": "createNumber(null)",
+      "oracle": "null"
+    },
+    {
+      "id": "R6",
+      "goal": "Test createNumber with empty string throwing exception",
+      "inputs": "createNumber(\"\")",
+      "oracle": "throws NumberFormatException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test isDigits with valid numeric string",
+      "inputs": "isDigits(\"12345\")",
+      "oracle": "true"
+    },
+    {
+      "id": "R8",
+      "goal": "Test isDigits with non-numeric string",
+      "inputs": "isDigits(\"12a45\")",
+      "oracle": "false"
+    },
+    {
+      "id": "R9",
+      "goal": "Test minimum with three integers",
+      "inputs": "minimum(10, 5, 20)",
+      "oracle": "5"
+    },
+    {
+      "id": "R10",
+      "goal": "Test maximum with three longs",
+      "inputs": "maximum(10L, 50L, 20L)",
+      "oracle": "50L"
+    },
+    {
+      "id": "R11",
+      "goal": "Test compare with two doubles",
+      "inputs": "compare(1.5, 2.5)",
+      "oracle": "-1"
+    },
+    {
+      "id": "R12",
+      "goal": "Test isNumber with a valid decimal string",
+      "inputs": "isNumber(\"12.34\")",
+      "oracle": "true"
+    }
+  ]
+}

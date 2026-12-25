@@ -1,0 +1,23 @@
+[
+  {
+    "case": "Lang-54",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.LocaleUtils",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-17",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang3.text.translate.CharSequenceTranslator",
+    "difference": 0,
+    "repetitions": 2
+  },
+  {
+    "case": "Lang-64",
+    "project": "Lang",
+    "focal_class": "org.apache.commons.lang.enums.ValuedEnum",
+    "difference": 0,
+    "repetitions": 2
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test stripLeadingHyphens with null input",
+      "inputs": "str = null",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R2",
+      "goal": "Test stripLeadingHyphens with double hyphen",
+      "inputs": "str = --test",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R3",
+      "goal": "Test stripLeadingHyphens with single hyphen",
+      "inputs": "str = -test",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R4",
+      "goal": "Test stripLeadingHyphens with no hyphen",
+      "inputs": "str = test",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R5",
+      "goal": "Test stripLeadingAndTrailingQuotes with quotes on both sides",
+      "inputs": "str = \"test\"",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R6",
+      "goal": "Test stripLeadingAndTrailingQuotes with leading quote only",
+      "inputs": "str = \"test",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R7",
+      "goal": "Test stripLeadingAndTrailingQuotes with trailing quote only",
+      "inputs": "str = test\"",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R8",
+      "goal": "Test stripLeadingAndTrailingQuotes with no quotes",
+      "inputs": "str = test",
+      "oracle": "result is test"
+    },
+    {
+      "id": "R9",
+      "goal": "Test stripLeadingAndTrailingQuotes with empty string",
+      "inputs": "str = ",
+      "oracle": "result is empty string"
+    },
+    {
+      "id": "R10",
+      "goal": "Test stripLeadingHyphens with empty string",
+      "inputs": "str = ",
+      "oracle": "result is empty string"
+    },
+    {
+      "id": "R11",
+      "goal": "Test stripLeadingAndTrailingQuotes with single quote char",
+      "inputs": "str = \"",
+      "oracle": "result is empty string"
+    },
+    {
+      "id": "R12",
+      "goal": "Test stripLeadingHyphens with triple hyphen",
+      "inputs": "str = ---test",
+      "oracle": "result is -test"
+    }
+  ]
+}

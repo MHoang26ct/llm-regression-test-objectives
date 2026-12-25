@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of simple options without arguments.",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"test\"); String[] args = {\"-a\"};",
+      "oracle": "cmd.hasOption(\"a\") should be true."
+    },
+    {
+      "id": "R2",
+      "goal": "Verify handling of missing required options.",
+      "inputs": "Options options = new Options(); options.addOption(Option.builder(\"r\").required().build()); String[] args = {};",
+      "oracle": "parse() should throw MissingOptionException."
+    },
+    {
+      "id": "R3",
+      "goal": "Verify parsing of options with arguments.",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", true, \"file\"); String[] args = {\"-f\", \"test.txt\"};",
+      "oracle": "cmd.getOptionValue(\"f\") should be \"test.txt\"."
+    },
+    {
+      "id": "R4",
+      "goal": "Verify stopAtNonOption behavior.",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"\"); String[] args = {\"-a\", \"nonopt\", \"-a\"}; boolean stopAtNonOption = true;",
+      "oracle": "cmd.hasOption(\"a\") is true, cmd.getArgList() contains \"nonopt\" and \"-a\"."
+    },
+    {
+      "id": "R5",
+      "goal": "Verify processing of properties when option is not present in arguments.",
+      "inputs": "Options options = new Options(); options.addOption(\"p\", true, \"\"); Properties props = new Properties(); props.setProperty(\"p\", \"val\"); String[] args = {};",
+      "oracle": "cmd.getOptionValue(\"p\") should be \"val\"."
+    },
+    {
+      "id": "R6",
+      "goal": "Verify behavior when encountering '--' separator.",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"\"); String[] args = {\"-a\", \"--\", \"-b\"};",
+      "oracle": "cmd.hasOption(\"a\") is true, cmd.getArgList() contains \"-b\"."
+    },
+    {
+      "id": "R7",
+      "goal": "Verify UnrecognizedOptionException for unknown options.",
+      "inputs": "Options options = new Options(); String[] args = {\"-x\"};",
+      "oracle": "parse() should throw UnrecognizedOptionException."
+    },
+    {
+      "id": "R8",
+      "goal": "Verify MissingArgumentException for options requiring arguments.",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", true, \"\"); String[] args = {\"-f\"};",
+      "oracle": "parse() should throw MissingArgumentException."
+    },
+    {
+      "id": "R9",
+      "goal": "Verify that multiple occurrences of an option are handled (if supported).",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"\"); String[] args = {\"-a\", \"-a\"};",
+      "oracle": "cmd.hasOption(\"a\") should be true."
+    },
+    {
+      "id": "R10",
+      "goal": "Verify that properties do not overwrite command line arguments.",
+      "inputs": "Options options = new Options(); options.addOption(\"p\", true, \"\"); Properties props = new Properties(); props.setProperty(\"p\", \"propVal\"); String[] args = {\"-p\", \"argVal\"};",
+      "oracle": "cmd.getOptionValue(\"p\") should be \"argVal\"."
+    },
+    {
+      "id": "R11",
+      "goal": "Verify handling of single dash as a non-option.",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"};",
+      "oracle": "cmd.getArgList() should contain \"-\"."
+    },
+    {
+      "id": "R12",
+      "goal": "Verify that property values for boolean options must be valid.",
+      "inputs": "Options options = new Options(); options.addOption(\"b\", false, \"\"); Properties props = new Properties(); props.setProperty(\"b\", \"invalid\"); String[] args = {};",
+      "oracle": "cmd.hasOption(\"b\") should be false."
+    }
+  ]
+}

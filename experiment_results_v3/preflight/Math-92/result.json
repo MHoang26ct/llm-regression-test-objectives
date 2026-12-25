@@ -1,0 +1,49 @@
+{
+  "case": "Math-92",
+  "project": "Math",
+  "bug_id": "92",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "1e03e77da3b0bdc3e3628e06e5dd86a1c4d8bccad48eda6b5391f01c4a12cbdd",
+  "revision_buggy": "e8cfb4889e0bc0f9062d45068448a5e468f8203c",
+  "revision_fixed": "944446a1a8a3004ddd81298e0e922e4d47b99997",
+  "modified_classes": [
+    "org.apache.commons.math.util.MathUtils"
+  ],
+  "started_utc": "2026-11-27T03:40:06.400035+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.util.MathUtils",
+  "source_relative": "src/java/org/apache/commons/math/util/MathUtils.java",
+  "context_chars": 39561,
+  "source_sha256": "98b201b06c1bf9d541b282b3edddcd2827dd28a678a708ff000b2431779b7f45",
+  "package": "org.apache.commons.math.util",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/Math/lib/commons-discovery-0.5.jar",
+    "tests.trigger": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.util.MathUtilsTest::testBinomialCoefficientLarge",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-92b"
+  },
+  "finished_utc": "2026-11-27T03:40:32.338175+00:00"
+}

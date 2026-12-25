@@ -1,0 +1,10 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 3,
+  "condition": "B0",
+  "job_id": "job-000014",
+  "quality": null,
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000022.json"
+}

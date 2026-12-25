@@ -1,0 +1,14 @@
+{
+  "unit": "R08_AccountLockout",
+  "repeat": 3,
+  "condition": "I",
+  "job_id": "job-000047",
+  "quality": null,
+  "stage1": {
+    "status": "http_error",
+    "quality": null,
+    "parsed": null,
+    "last_attempt": "attempt-000065.json"
+  },
+  "status": "stage1_http_error"
+}

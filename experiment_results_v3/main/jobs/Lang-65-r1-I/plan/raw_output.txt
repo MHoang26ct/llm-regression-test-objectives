@@ -1,0 +1,71 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify isSameDay returns true for two different Date objects representing the same day",
+      "inputs": "Date d1 = new Date(123456789000L); Date d2 = new Date(123456789000L + 1000);",
+      "oracle": "assertTrue(DateUtils.isSameDay(d1, d2))"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify isSameDay returns false for dates on different days",
+      "inputs": "Date d1 = new Date(0); Date d2 = new Date(1000 * 60 * 60 * 25);",
+      "oracle": "assertFalse(DateUtils.isSameDay(d1, d2))"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify addDays correctly adds days to a date",
+      "inputs": "Date d = new Date(0); Date result = DateUtils.addDays(d, 1);",
+      "oracle": "assertEquals(1000 * 60 * 60 * 24, result.getTime())"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify parseDate throws ParseException for invalid date string",
+      "inputs": "String[] patterns = {\"yyyy-MM-dd\"}; DateUtils.parseDate(\"invalid\", patterns);",
+      "oracle": "assertThrows(ParseException.class, ...)"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify parseDate successfully parses a valid date string",
+      "inputs": "String[] patterns = {\"yyyy-MM-dd\"}; Date result = DateUtils.parseDate(\"2023-01-01\", patterns);",
+      "oracle": "assertNotNull(result); assertEquals(1672531200000L, result.getTime())"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify round to nearest day rounds down for times before noon",
+      "inputs": "Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1, 11, 59, 59); Date result = DateUtils.round(cal.getTime(), Calendar.DATE);",
+      "oracle": "assertEquals(new Date(2023-1900, 0, 1).getTime(), result.getTime())"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify round to nearest day rounds up for times after noon",
+      "inputs": "Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1, 12, 0, 1); Date result = DateUtils.round(cal.getTime(), Calendar.DATE);",
+      "oracle": "assertEquals(new Date(2023-1900, 0, 2).getTime(), result.getTime())"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify truncate to month removes time components",
+      "inputs": "Calendar cal = Calendar.getInstance(); cal.set(2023, 5, 15, 10, 30); Date result = DateUtils.truncate(cal.getTime(), Calendar.MONTH);",
+      "oracle": "assertEquals(new Date(2023-1900, 5, 1).getTime(), result.getTime())"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify isSameInstant returns true for same millisecond value",
+      "inputs": "Date d1 = new Date(1000L); Date d2 = new Date(1000L);",
+      "oracle": "assertTrue(DateUtils.isSameInstant(d1, d2))"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify addYears handles leap year transition",
+      "inputs": "Calendar cal = Calendar.getInstance(); cal.set(2020, 1, 29); Date result = DateUtils.addYears(cal.getTime(), 1);",
+      "oracle": "assertEquals(2021, getYear(result))"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify iterator returns correct number of days for RANGE_WEEK_SUNDAY",
+      "inputs": "Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY);",
+      "oracle": "int count = 0; while(it.hasNext()){it.next(); count++;} assertEquals(7, count)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify exception on null input for isSameDay",

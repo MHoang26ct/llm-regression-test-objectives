@@ -1,0 +1,63 @@
+{
+  "attempt": 126,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:42.598764+00:00",
+  "input_token_estimate": 4331,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11787,
+  "request_sha256": "a98d3512d16003b01b95ae109572f7f8a42cd87cab9d6878d3fac7f5b2a47e90",
+  "status": "parse_or_structure_failure",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify isSameDay returns true for two different Date objects representing the same day\",\n      \"inputs\": \"Date d1 = new Date(123456789000L); Date d2 = new Date(123456789000L + 1000);\",\n      \"oracle\": \"assertTrue(DateUtils.isSameDay(d1, d2))\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify isSameDay returns false for dates on different days\",\n      \"inputs\": \"Date d1 = new Date(0); Date d2 = new Date(1000 * 60 * 60 * 25);\",\n      \"oracle\": \"assertFalse(DateUtils.isSameDay(d1, d2))\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify addDays correctly adds days to a date\",\n      \"inputs\": \"Date d = new Date(0); Date result = DateUtils.addDays(d, 1);\",\n      \"oracle\": \"assertEquals(1000 * 60 * 60 * 24, result.getTime())\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify parseDate throws ParseException for invalid date string\",\n      \"inputs\": \"String[] patterns = {\\\"yyyy-MM-dd\\\"}; DateUtils.parseDate(\\\"invalid\\\", patterns);\",\n      \"oracle\": \"assertThrows(ParseException.class, ...)\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify parseDate successfully parses a valid date string\",\n      \"inputs\": \"String[] patterns = {\\\"yyyy-MM-dd\\\"}; Date result = DateUtils.parseDate(\\\"2023-01-01\\\", patterns);\",\n      \"oracle\": \"assertNotNull(result); assertEquals(1672531200000L, result.getTime())\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify round to nearest day rounds down for times before noon\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1, 11, 59, 59); Date result = DateUtils.round(cal.getTime(), Calendar.DATE);\",\n      \"oracle\": \"assertEquals(new Date(2023-1900, 0, 1).getTime(), result.getTime())\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify round to nearest day rounds up for times after noon\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1, 12, 0, 1); Date result = DateUtils.round(cal.getTime(), Calendar.DATE);\",\n      \"oracle\": \"assertEquals(new Date(2023-1900, 0, 2).getTime(), result.getTime())\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify truncate to month removes time components\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 5, 15, 10, 30); Date result = DateUtils.truncate(cal.getTime(), Calendar.MONTH);\",\n      \"oracle\": \"assertEquals(new Date(2023-1900, 5, 1).getTime(), result.getTime())\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify isSameInstant returns true for same millisecond value\",\n      \"inputs\": \"Date d1 = new Date(1000L); Date d2 = new Date(1000L);\",\n      \"oracle\": \"assertTrue(DateUtils.isSameInstant(d1, d2))\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify addYears handles leap year transition\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2020, 1, 29); Date result = DateUtils.addYears(cal.getTime(), 1);\",\n      \"oracle\": \"assertEquals(2021, getYear(result))\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify iterator returns correct number of days for RANGE_WEEK_SUNDAY\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 0, 1); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY);\",\n      \"oracle\": \"int count = 0; while(it.hasNext()){it.next(); count++;} assertEquals(7, count)\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify exception on null input for isSameDay\",",
+                "thoughtSignature": "EqkBCqYBAWkUfRPrvXeAmm6uDxsjmxuF7hqBnRZnjVkb9tS2+rYZLAiMkONvKhodNc457JCxcixbPNJ7FXX7kUxh3eFo6EcVs7+6UUyqmFK5tt75D6WhNnJkXQRgGWXySdS/GN1JmYBtIn3u5qKV2ea7q5uTAekTIlLpoirvqY9AeGLXdjYUZDyNOMnXi20RUTdPYWCAe9KAu2AipTcrUhwNpzGnFABJ65c+lQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "MAX_TOKENS",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4331,
+        "candidatesTokenCount": 1184,
+        "totalTokenCount": 5515,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4331
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "kwUJa_7VCouT0-kPz9C_6Ao"
+    }
+  },
+  "latency_seconds": 3.965028333000191,
+  "finished_utc": "2026-11-27T04:22:46.565274+00:00",
+  "usage": {
+    "promptTokenCount": 4331,
+    "candidatesTokenCount": 1184,
+    "totalTokenCount": 5515,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4331
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11435,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "MAX_TOKENS",
+  "error": "Expecting property name enclosed in double quotes: line 71 column 62 (char 3376)"
+}

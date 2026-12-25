@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-f",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b/sandbox.sb",
+    "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/javac",
+    "-J-Xmx512m",
+    "-proc:none",
+    "-encoding",
+    "UTF-8",
+    "-cp",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-39b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/projects/lib/junit-4.12-hamcrest-1.3.jar",
+    "-d",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b/classes",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b/GeneratedRegressionTest.java",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b/v3_junit_runner.java"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b",
+  "returncode": 1,
+  "timeout": false,
+  "duration_seconds": 0.3834192909999956,
+  "stdout": "",
+  "stderr": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/evaluations/83e84f2b05cfd587f898/b/GeneratedRegressionTest.java:1: error: cannot find symbol\npackage org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; import java.io.File; import java.net.URL; public class GeneratedRegressionTest { @Test public void testCreateValueString() throws ParseException { Assert.assertEquals(\"test\", TypeHandler.createValue(\"test\", PatternOptionBuilder.STRING_VALUE)); } @Test public void testCreateNumberInteger() throws ParseException { Assert.assertEquals(123L, TypeHandler.createNumber(\"123\")); } @Test public void testCreateNumberDouble() throws ParseException { Assert.assertEquals(12.3, TypeHandler.createNumber(\"12.3\")); } @Test public void testCreateClassValid() throws ParseException { Assert.assertEquals(String.class, TypeHandler.createClass(\"java.lang.String\")); } @Test(expected = ParseException.class) public void testCreateClassInvalid() throws ParseException { TypeHandler.createClass(\"non.existent.Class\"); } @Test public void testCreateURLValid() throws ParseException { URL url = TypeHandler.createURL(\"http://apache.org\"); Assert.assertEquals(\"http\", url.getProtocol()); } @Test(expected = ParseException.class) public void testCreateURLInvalid() throws ParseException { TypeHandler.createURL(\"://invalid\"); } @Test public void testCreateFile() { File file = TypeHandler.createFile(\"test.txt\"); Assert.assertEquals(\"test.txt\", file.getName()); } @Test(expected = ParseException.class) public void testOpenFileDoesNotExist() throws ParseException { TypeHandler.openFile(\"nonexistentfile_xyz_123.txt\"); } @Test(expected = UnsupportedOperationException.class) public void testCreateDateNotImplemented() { TypeHandler.createDate(\"2023-01-01\"); } @Test(expected = UnsupportedOperationException.class) public void testCreateFilesNotImplemented() { TypeHandler.createFiles(\"file1.txt,file2.txt\"); } @Test(expected = ParseException.class) public void testCreateObjectClassNotFound() throws ParseException { TypeHandler.createObject(\"com.nonexistent.Class\"); } }\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  symbol:   method openFile(String)\n  location: class TypeHandler\n1 error\n",
+  "finished_utc": "2026-11-27T04:08:39.587622+00:00"
+}

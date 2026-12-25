@@ -1,0 +1,138 @@
+{
+  "call": 116,
+  "job_id": "job-000086",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R10_ATMWithdrawal: An ATM card session starts with INSERTED card. (1) enterPin(pin, correctPin): matching PIN transitions to PIN_VERIFIED; incorrect PIN increments attempts (at 3 failed attempts, transitions to PIN_BLOCKED). (2) In PIN_VERIFIED, requestWithdrawal(amount): amount must be in multiples of $10, with minimum $20 and maximum single withdrawal of $500. If amount > balance -> INSUFFICIENT_FUNDS; if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED; if valid, deducts from balance and dailyLimitRemaining and returns SUCCESS. In other card states, withdrawal returns CARD_NOT_VERIFIED.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Each evidence value must be ONE contiguous, character-for-character substring of the requirement. Do not join separate clauses, paraphrase, add quote marks or use ellipses. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "artifact_validation_error",
+  "quality": null,
+  "started_utc": "2026-11-20T03:41:50.276212+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R10_STT_01\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Enter correct PIN when card is INSERTED\\\",\\n      \\\"expected_outcome\\\": \\\"Transition to PIN_VERIFIED\\\",\\n      \\\"evidence\\\": \\\"matching PIN transitions to PIN_VERIFIED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_STT_02\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Enter incorrect PIN three times\\\",\\n      \\\"expected_outcome\\\": \\\"Transition to PIN_BLOCKED\\\",\\n      \\\"evidence\\\": \\\"at 3 failed attempts, transitions to PIN_BLOCKED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_BVA_01\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Request withdrawal of $20 (minimum amount)\\\",\\n      \\\"expected_outcome\\\": \\\"SUCCESS (if funds and limits allow)\\\",\\n      \\\"evidence\\\": \\\"minimum $20\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_BVA_02\\\",\\n      \\\"technique\\\": \\\"BVA\\\",\\n      \\\"description\\\": \\\"Request withdrawal of $500 (maximum amount)\\\",\\n      \\\"expected_outcome\\\": \\\"SUCCESS (if funds and limits allow)\\\",\\n      \\\"evidence\\\": \\\"maximum single withdrawal of $500\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_EP_01\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Request withdrawal amount not in multiples of $10\\\",\\n      \\\"expected_outcome\\\": \\\"Failure\\\",\\n      \\\"evidence\\\": \\\"amount must be in multiples of $10\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_STT_03\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Request withdrawal when card is not in PIN_VERIFIED state\\\",\\n      \\\"expected_outcome\\\": \\\"Return CARD_NOT_VERIFIED\\\",\\n      \\\"evidence\\\": \\\"In other card states, withdrawal returns CARD_NOT_VERIFIED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_EP_02\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Request withdrawal where amount exceeds balance\\\",\\n      \\\"expected_outcome\\\": \\\"Return INSUFFICIENT_FUNDS\\\",\\n      \\\"evidence\\\": \\\"if amount \\u003e balance -\\u003e INSUFFICIENT_FUNDS\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R10_EP_03\\\",\\n      \\\"technique\\\": \\\"EP\\\",\\n      \\\"description\\\": \\\"Request withdrawal where amount exceeds daily limit\\\",\\n      \\\"expected_outcome\\\": \\\"Return DAILY_LIMIT_EXCEEDED\\\",\\n      \\\"evidence\\\": \\\"if amount \\u003e dailyLimitRemaining -\\u003e DAILY_LIMIT_EXCEEDED\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRMUqSnQjlAdBrRGrOOLGT2DD0YXpISo+BBwOvuwOMJm4NeaQlhhQ1SGvDb7Imp9n7yfXd5bKBYrMLY7j5UVVSXjuzD0gb3Nr3xQRxREohu5RrYIksC6rNQBI7XGuQwLDOjUgpIoHPvHDwBR4YUgjeKrzfyi68/6f71gDI9mkUN2wkwUWHWkSlM=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 401,\n    \"candidatesTokenCount\": 643,\n    \"totalTokenCount\": 1044,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 401\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"gcH_ase8B7mN1e8Ps-nzgAg\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.875949792,
+  "usage": {
+    "promptTokenCount": 401,
+    "candidatesTokenCount": 643,
+    "totalTokenCount": 1044,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 401
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R10_STT_01",
+        "technique": "STT",
+        "description": "Enter correct PIN when card is INSERTED",
+        "expected_outcome": "Transition to PIN_VERIFIED",
+        "evidence": "matching PIN transitions to PIN_VERIFIED"
+      },
+      {
+        "id": "R10_STT_02",
+        "technique": "STT",
+        "description": "Enter incorrect PIN three times",
+        "expected_outcome": "Transition to PIN_BLOCKED",
+        "evidence": "at 3 failed attempts, transitions to PIN_BLOCKED"
+      },
+      {
+        "id": "R10_BVA_01",
+        "technique": "BVA",
+        "description": "Request withdrawal of $20 (minimum amount)",
+        "expected_outcome": "SUCCESS (if funds and limits allow)",
+        "evidence": "minimum $20"
+      },
+      {
+        "id": "R10_BVA_02",
+        "technique": "BVA",
+        "description": "Request withdrawal of $500 (maximum amount)",
+        "expected_outcome": "SUCCESS (if funds and limits allow)",
+        "evidence": "maximum single withdrawal of $500"
+      },
+      {
+        "id": "R10_EP_01",
+        "technique": "EP",
+        "description": "Request withdrawal amount not in multiples of $10",
+        "expected_outcome": "Failure",
+        "evidence": "amount must be in multiples of $10"
+      },
+      {
+        "id": "R10_STT_03",
+        "technique": "STT",
+        "description": "Request withdrawal when card is not in PIN_VERIFIED state",
+        "expected_outcome": "Return CARD_NOT_VERIFIED",
+        "evidence": "In other card states, withdrawal returns CARD_NOT_VERIFIED"
+      },
+      {
+        "id": "R10_EP_02",
+        "technique": "EP",
+        "description": "Request withdrawal where amount exceeds balance",
+        "expected_outcome": "Return INSUFFICIENT_FUNDS",
+        "evidence": "if amount > balance -> INSUFFICIENT_FUNDS"
+      },
+      {
+        "id": "R10_EP_03",
+        "technique": "EP",
+        "description": "Request withdrawal where amount exceeds daily limit",
+        "expected_outcome": "Return DAILY_LIMIT_EXCEEDED",
+        "evidence": "if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED"
+      }
+    ]
+  },
+  "error_detail": "Rule evidence is not a verbatim requirement substring",
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 351,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:52.965543+00:00",
+  "input_token_estimate": 2443,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9899,
+  "request_sha256": "11a3917da34c592b8b31d90865c4ba1a1e12bb9fcfa455248d7f902d51ff4f4f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test escapeJava with special control characters\",\n      \"inputs\": \"String input = \\\"\\\\b\\\\n\\\\t\\\\f\\\\r\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\b\\\\\\\\n\\\\\\\\t\\\\\\\\f\\\\\\\\r\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test escapeJava with double quotes and backslashes\",\n      \"inputs\": \"String input = \\\"\\\\\\\"\\\\\\\\/\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\\\\\\\\"\\\\\\\\\\\\\\\\\\\\\\\\/\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test escapeJavaScript with single quotes\",\n      \"inputs\": \"String input = \\\"'\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\'\\\", StringEscapeUtils.escapeJavaScript(input));\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test unescapeJava for unicode sequences\",\n      \"inputs\": \"String input = \\\"\\\\\\\\u0041\\\";\",\n      \"oracle\": \"assertEquals(\\\"A\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test unescapeJava for escaped control characters\",\n      \"inputs\": \"String input = \\\"\\\\\\\\n\\\\\\\\t\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\n\\\\t\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test escapeSql with single quote\",\n      \"inputs\": \"String input = \\\"O'Reilly\\\";\",\n      \"oracle\": \"assertEquals(\\\"O''Reilly\\\", StringEscapeUtils.escapeSql(input));\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test null input handling for escapeJava\",\n      \"inputs\": \"String input = null;\",\n      \"oracle\": \"assertNull(StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test escapeJava with non-ASCII characters\",\n      \"inputs\": \"String input = \\\"\\\\u1234\\\";\",\n      \"oracle\": \"assertEquals(\\\"\\\\\\\\u1234\\\", StringEscapeUtils.escapeJava(input));\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test unescapeJava with trailing slash\",\n      \"inputs\": \"String input = \\\"abc\\\\\\\\\\\";\",\n      \"oracle\": \"assertEquals(\\\"abc\\\\\\\\\\\", StringEscapeUtils.unescapeJava(input));\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test illegal argument exception for writer null check\",\n      \"inputs\": \"Writer w = null; String s = \\\"test\\\";\",\n      \"oracle\": \"try { StringEscapeUtils.escapeJava(w, s); fail(); } catch (IllegalArgumentException e) { }\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tbQuNzehs5OYrSnvjFZ7z1htfWu4cWLmgl+Zxo14Cj6t0Y5o8A+kYYVbHQy19/HMSVwspdfI5GKChIXL3rHTCbSBZsGB68th3rWyWyKo4N77NY6aUHmK8lSadSg5N/xcoLNsw2+0g37oNVeRuIuedlDoI09ksw1LZ1IgEnICw3ywwdWz5lUk17Ta7oT6dtMS9Nfe8cdlyUmtkJVLIUoIralA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2443,
+        "candidatesTokenCount": 715,
+        "totalTokenCount": 3158,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2443
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "hQ4Ja8GZH6L62roPg-m5KQ"
+    }
+  },
+  "latency_seconds": 2.547763541999757,
+  "finished_utc": "2026-11-27T05:00:55.517814+00:00",
+  "usage": {
+    "promptTokenCount": 2443,
+    "candidatesTokenCount": 715,
+    "totalTokenCount": 3158,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2443
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6733,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

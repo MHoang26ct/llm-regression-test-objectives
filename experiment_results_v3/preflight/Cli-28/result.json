@@ -1,0 +1,49 @@
+{
+  "case": "Cli-28",
+  "project": "Cli",
+  "bug_id": "28",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "5ece9ca817d23720362369800d735b4a435198b468716140b00fa0f6aee7b0e7",
+  "revision_buggy": "10b14afb9ff42a3f216296f526f65d001b545e3f",
+  "revision_fixed": "3433f467554985a6bd9bf530a4810376be6fe250",
+  "modified_classes": [
+    "org.apache.commons.cli.Parser"
+  ],
+  "started_utc": "2026-11-27T03:40:11.813772+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.Parser",
+  "source_relative": "src/java/org/apache/commons/cli/Parser.java",
+  "context_chars": 12233,
+  "source_sha256": "41251924c8349af1c844e29da6fa5ac1d44cdc74686707839324db03e8f50716",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.ValueTest::testPropertyOptionFlags",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-28b"
+  },
+  "finished_utc": "2026-11-27T03:40:24.897097+00:00"
+}

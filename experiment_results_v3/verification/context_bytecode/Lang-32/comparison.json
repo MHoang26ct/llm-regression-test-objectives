@@ -1,0 +1,18 @@
+{
+  "case": "Lang-32",
+  "raw_sha256": "77fa76843c64633501580ef9090d58ecfb8d1bbec089bf3f4634b046ee8015c9",
+  "sanitized_sha256": "17d78d06133cfab9b21b2d4dccb3002320a851ae8b0c6209f16ed199a87a9fdc",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/builder/HashCodeBuilder.class": "47d338b70258bb1be0b6dc5ddf93fcad1b316f2d9f66b27479088eae7656b7ae"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/builder/HashCodeBuilder.class": "47d338b70258bb1be0b6dc5ddf93fcad1b316f2d9f66b27479088eae7656b7ae"
+    }
+  },
+  "identical_bytecode": true
+}

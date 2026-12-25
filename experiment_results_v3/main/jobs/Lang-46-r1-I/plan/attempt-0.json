@@ -1,0 +1,62 @@
+{
+  "attempt": 57,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:03:50.871554+00:00",
+  "input_token_estimate": 3097,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10553,
+  "request_sha256": "544d747df52a03f8da091c2f4e28ed2b75ba86c2f3af8b6f8e7951018d71a32e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test escapeJava with basic characters\",\n      \"inputs\": \"String input = \\\"'test' \\\\\\\\ \\\\\\\" \\\\n\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeJava(input) should be \\\"'test' \\\\\\\\\\\\\\\\ \\\\\\\" \\\\\\\\n\\\"\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test unescapeJava with unicode escapes\",\n      \"inputs\": \"String input = \\\"\\\\\\\\u0041\\\";\",\n      \"oracle\": \"StringEscapeUtils.unescapeJava(input) should be \\\"A\\\"\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test escapeJavaScript with single quotes\",\n      \"inputs\": \"String input = \\\"'test'\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeJavaScript(input) should be \\\"\\\\\\\\'test\\\\\\\\'\\\"\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test escapeSql with single quotes\",\n      \"inputs\": \"String input = \\\"O'Reilly\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeSql(input) should be \\\"O''Reilly\\\"\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test escapeCsv with special characters\",\n      \"inputs\": \"String input = \\\"test,data\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeCsv(input) should be \\\"\\\\\\\"test,data\\\\\\\"\\\"\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test unescapeCsv with quoted string\",\n      \"inputs\": \"String input = \\\"\\\\\\\"test,data\\\\\\\"\\\";\",\n      \"oracle\": \"StringEscapeUtils.unescapeCsv(input) should be \\\"test,data\\\"\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test escapeJava with null input\",\n      \"inputs\": \"String input = null;\",\n      \"oracle\": \"StringEscapeUtils.escapeJava(input) should be null\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test escapeJava with control characters\",\n      \"inputs\": \"String input = \\\"\\\\b\\\\f\\\\n\\\\r\\\\t\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeJava(input) should be \\\"\\\\\\\\b\\\\\\\\f\\\\\\\\n\\\\\\\\r\\\\\\\\t\\\"\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test unescapeJava with invalid unicode sequence\",\n      \"inputs\": \"String input = \\\"\\\\\\\\u123G\\\";\",\n      \"oracle\": \"StringEscapeUtils.unescapeJava(input) should throw NestableRuntimeException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test escapeCsv with escaped quote\",\n      \"inputs\": \"String input = \\\"\\\\\\\"test\\\\\\\"\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeCsv(input) should be \\\"\\\\\\\"\\\\\\\"\\\\\\\"test\\\\\\\"\\\\\\\"\\\\\\\"\\\"\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test escapeJava with non-ASCII characters\",\n      \"inputs\": \"String input = \\\"\\u1234\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeJava(input) should be \\\"\\\\\\\\u1234\\\"\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test escapeJava with forward slash\",\n      \"inputs\": \"String input = \\\"/\\\";\",\n      \"oracle\": \"StringEscapeUtils.escapeJava(input) should be \\\"/\\\"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfROebQ60YSLkRRTx2Jc0xX5TrYC19CL2TcuQkiTvywlGFmw2lG32rMVHFsnVbqlZsOTUOuQhkCeBxOTp4aMmJ3k+xAwioa4CuYZ8oYEd7FLegPDDptIvGCiUngX/PjR8IhMQDPz7fCGAbL0l+E8R5tIBCC+Uhji59eS7o9ecFVqPwiIYUQ2m1nKFOLQPfZaJvdTUhNOJ+RF3H9awzny40vdvhg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3097,
+        "candidatesTokenCount": 862,
+        "totalTokenCount": 3959,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3097
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "JwEJa6W8GcL81e8Pm77F6Qg"
+    }
+  },
+  "latency_seconds": 3.922889375000011,
+  "finished_utc": "2026-11-27T04:03:54.796431+00:00",
+  "usage": {
+    "promptTokenCount": 3097,
+    "candidatesTokenCount": 862,
+    "totalTokenCount": 3959,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3097
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8269,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

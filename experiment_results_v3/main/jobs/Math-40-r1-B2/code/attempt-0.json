@@ -1,0 +1,62 @@
+{
+  "attempt": 181,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:30:56.458665+00:00",
+  "input_token_estimate": 2696,
+  "max_output_tokens": 9508,
+  "reserved_cost_units": 60000,
+  "request_sha256": "e6f83868b9af59989db9459ad49665c1c7597fb32ab3fe3ae105c7a20a530514",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis.solvers;import org.apache.commons.math.analysis.UnivariateFunction;import org.apache.commons.math.exception.NoBracketingException;import org.apache.commons.math.exception.NumberIsTooSmallException;import org.junit.Assert;import org.junit.Test;public class GeneratedRegressionTest {private static final double EPS = 1e-10;@Test public void testLinearFunction() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 2.0;double root = solver.solve(100, f, 0.0, 5.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(2.0, root, EPS);}@Test public void testQuadraticFunction() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> (x - 1.0) * (x + 1.0);double root = solver.solve(100, f, 0.0, 2.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(1.0, root, EPS);}@Test public void testAllowedSideLeft() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x * x - 4.0;double root = solver.solve(100, f, 1.0, 3.0, AllowedSolution.LEFT_SIDE);Assert.assertEquals(2.0, root, 1e-6);}@Test public void testAllowedSideRight() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x * x - 4.0;double root = solver.solve(100, f, 1.0, 3.0, AllowedSolution.RIGHT_SIDE);Assert.assertEquals(2.0, root, 1e-6);}@Test(expected = NumberIsTooSmallException.class) public void testInvalidOrder() {new BracketingNthOrderBrentSolver(1e-6, 1);}@Test(expected = NoBracketingException.class) public void testNoBracketing() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-6, 5);UnivariateFunction f = x -> x * x + 1.0;solver.solve(100, f, -1.0, 1.0);}@Test public void testSinFunction() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = Math::sin;double root = solver.solve(100, f, 3.0, 4.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(Math.PI, root, 1e-9);}@Test public void testStartValueInside() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 5);UnivariateFunction f = x -> x - 3.0;double root = solver.solve(100, f, 0.0, 5.0, 2.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(3.0, root, EPS);}@Test public void testHighOrder() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 10);UnivariateFunction f = x -> Math.pow(x, 3) - 8.0;double root = solver.solve(100, f, 0.0, 4.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(2.0, root, 1e-7);}@Test public void testAbsoluteAccuracy() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-12, 5);UnivariateFunction f = x -> x - 1.0;double root = solver.solve(100, f, 0.0, 2.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(1.0, root, 1e-12);}@Test public void testMaximalOrderGetter() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-6, 7);Assert.assertEquals(7, solver.getMaximalOrder());}@Test public void testFunctionValueAccuracy() {BracketingNthOrderBrentSolver solver = new BracketingNthOrderBrentSolver(1e-10, 1e-10, 1e-10, 5);UnivariateFunction f = x -> x - 1.0;double root = solver.solve(100, f, 0.0, 2.0, AllowedSolution.ANY_SIDE);Assert.assertEquals(1.0, root, 1e-10);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vSTo86sFonqv08Hm0H43JjsovlGdVY0moECIF6oVKU6TE+jqnNeB88vxwcBig1f2Lj62sGqQ5MFRcW1mmZ2UPljVzfKW49AeT9pYjVPY/AiA/fRDRXy5AQaInbg7mKxm/Nyevny3ucvYrsYFJhHsNUQAlmEvrGgzSz1jfQTet4BiAj1qEmqBhTSWHSnj4TOnsTcqMPvwLminLHSt6nyu+Slw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2696,
+        "candidatesTokenCount": 1157,
+        "totalTokenCount": 3853,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2696
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "gAcJa-XvN-nZ9tMPg_X5gAo"
+    }
+  },
+  "latency_seconds": 6.245620415999838,
+  "finished_utc": "2026-11-27T04:31:02.704767+00:00",
+  "usage": {
+    "promptTokenCount": 2696,
+    "candidatesTokenCount": 1157,
+    "totalTokenCount": 3853,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2696
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9638,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

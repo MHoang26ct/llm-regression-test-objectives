@@ -1,0 +1,20 @@
+{
+  "case": "Math-78",
+  "raw_sha256": "2d6a49bb17034171673798b257e243dd058776734b2cef05f33587c4c32d72d3",
+  "sanitized_sha256": "ffb6d3dad2edca96340f3d134a595c06dd8a5852ad8cfa857d70f2316dd2c157",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/ode/events/EventState$1.class": "6d954c90ac161dff7516b9d1d0e729ea757622965315c1c4d5c43259b76726a9",
+      "org/apache/commons/math/ode/events/EventState.class": "7e051d6be61f7f7918b9b68b5d936e57b12f5a63a3786ec10988fdf78af0fb99"
+    },
+    "sanitized": {
+      "org/apache/commons/math/ode/events/EventState$1.class": "6d954c90ac161dff7516b9d1d0e729ea757622965315c1c4d5c43259b76726a9",
+      "org/apache/commons/math/ode/events/EventState.class": "7e051d6be61f7f7918b9b68b5d936e57b12f5a63a3786ec10988fdf78af0fb99"
+    }
+  },
+  "identical_bytecode": true
+}

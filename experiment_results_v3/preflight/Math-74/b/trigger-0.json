@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "test",
+    "-t",
+    "org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-74b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 4.025091124999989,
+  "stdout": "Failing tests: 1\n  - org.apache.commons.math.ode.nonstiff.AdamsMoultonIntegratorTest::polynomial\n",
+  "stderr": "Running ant (compile.tests)................................................ OK\nRunning ant (run.dev.tests)................................................ OK\n",
+  "finished_utc": "2026-11-27T03:42:00.180949+00:00"
+}

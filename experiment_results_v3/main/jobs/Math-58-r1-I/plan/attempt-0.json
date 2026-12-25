@@ -1,0 +1,62 @@
+{
+  "attempt": 270,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:46:35.928799+00:00",
+  "input_token_estimate": 2123,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9579,
+  "request_sha256": "b3ef76cd94394faf720914603a3bb3ea41d96e16d5a54b89541c97613448a593",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify ParameterGuesser throws NullArgumentException for null input\",\n      \"inputs\": \"new GaussianFitter.ParameterGuesser(null)\",\n      \"oracle\": \"Throws NullArgumentException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify ParameterGuesser throws NumberIsTooSmallException for less than 3 points\",\n      \"inputs\": \"new GaussianFitter.ParameterGuesser(new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 2) })\",\n      \"oracle\": \"Throws NumberIsTooSmallException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify basicGuess correctly identifies peak parameters for a simple bell curve\",\n      \"inputs\": \"new WeightedObservedPoint[] { new WeightedObservedPoint(1, -1, 0.5), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, 1, 0.5) }\",\n      \"oracle\": \"Guess returns amplitude ~1.0, mean ~0.0, sigma > 0\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify findMaxY correctly identifies the index of the highest Y value\",\n      \"inputs\": \"new WeightedObservedPoint[] { new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 5), new WeightedObservedPoint(1, 2, 2) }\",\n      \"oracle\": \"Returns index 1\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify interpolation logic throws OutOfRangeException when target Y is outside range\",\n      \"inputs\": \"Points at Y=1 and Y=2, attempt to interpolate at Y=5\",\n      \"oracle\": \"Throws OutOfRangeException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify isBetween returns true for points within bounds\",\n      \"inputs\": \"value=2.0, boundary1=1.0, boundary2=3.0\",\n      \"oracle\": \"Returns true\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify isBetween returns false for points outside bounds\",\n      \"inputs\": \"value=4.0, boundary1=1.0, boundary2=3.0\",\n      \"oracle\": \"Returns false\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify WeightedObservedPointComparator sorts by X coordinate primarily\",\n      \"inputs\": \"p1=(x=1, y=0), p2=(x=2, y=0)\",\n      \"oracle\": \"Returns negative value\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify WeightedObservedPointComparator handles nulls in array\",\n      \"inputs\": \"p1=null, p2=new WeightedObservedPoint(1, 0, 0)\",\n      \"oracle\": \"Returns -1\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify GaussianFitter fit(double[]) handles invalid parameters via try-catch blocks\",\n      \"inputs\": \"initialGuess = {0.0, 0.0, -1.0} (negative sigma)\",\n      \"oracle\": \"Returns infinity or NaN due to internal catch blocks in ParametricUnivariateRealFunction\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify basicGuess handles points not sorted by X\",\n      \"inputs\": \"new WeightedObservedPoint[] { new WeightedObservedPoint(1, 5, 0.1), new WeightedObservedPoint(1, 0, 1.0), new WeightedObservedPoint(1, -5, 0.1) }\",\n      \"oracle\": \"Guess returns mean near 0.0 despite input order\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify interpolation correctly calculates X for a specific Y\",\n      \"inputs\": \"Points at (0, 0) and (2, 2), interpolate Y=1\",\n      \"oracle\": \"Returns 1.0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sUeQkyWqpgNeLgfiahPQ94PfXNVgJ/SwkxAzPwYnrX7m01T4gEEMnHFr2LCAzkUgVziJdCvWGS3qsksqakCTGgjqYq1VfOG0MVTXqANgLzJBTqtoKRLtA+z9HcDz6ZNLIgccxuj8BqgwG1SfZDsSf8YG9o8f/0Tor0AYq6ScY30Kuaf8P/yVFO37LW6OLwTP79s30bwEoUnYOin6uRHMj3BA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2123,
+        "candidatesTokenCount": 1018,
+        "totalTokenCount": 3141,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2123
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "LQsJa6ncFbTcvr0PjMeQkQ8"
+    }
+  },
+  "latency_seconds": 5.379097000000002,
+  "finished_utc": "2026-11-27T04:46:41.309274+00:00",
+  "usage": {
+    "promptTokenCount": 2123,
+    "candidatesTokenCount": 1018,
+    "totalTokenCount": 3141,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2123
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8231,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

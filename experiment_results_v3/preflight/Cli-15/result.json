@@ -1,0 +1,57 @@
+{
+  "case": "Cli-15",
+  "project": "Cli",
+  "bug_id": "15",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "4e9055621605ebb17047f89a57dd48b09961eaa9128e9e1ce9b18a88f1d84b2a",
+  "revision_buggy": "c338c8aca40d43efda580057f6d41ba228e26ec1",
+  "revision_fixed": "a93139165b160af1c908c85a06b0af6b3dda3387",
+  "modified_classes": [
+    "org.apache.commons.cli2.commandline.WriteableCommandLineImpl"
+  ],
+  "started_utc": "2026-11-27T03:38:57.824281+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli2.commandline.WriteableCommandLineImpl",
+  "source_relative": "src/java/org/apache/commons/cli2/commandline/WriteableCommandLineImpl.java",
+  "context_chars": 8247,
+  "source_sha256": "4ea9f82a2d181f2d48fc046c140754a7783866056016d259a818bade1be1b9fd",
+  "package": "org.apache.commons.cli2.commandline",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f/target/lib/jdepend/jars/jdepend-2.5.jar",
+    "tests.trigger": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument\norg.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/junit/jars/junit-3.8.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b/target/lib/jdepend/jars/jdepend-2.5.jar",
+    "tests.trigger": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument\norg.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionSingleArgument",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.cli2.bug.BugCLI158Test::testSingleOptionMaximumNumberOfArgument",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-15b"
+  },
+  "finished_utc": "2026-11-27T03:39:13.576980+00:00"
+}

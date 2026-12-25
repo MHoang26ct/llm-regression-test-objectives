@@ -1,0 +1,282 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 2,
+  "condition": "B2",
+  "job_id": "job-000065",
+  "quality": {
+    "unit_id": "R12_FlightReservation",
+    "total_tests": 4,
+    "valid_tests": 2,
+    "invalid_tests": 2,
+    "total_gold_rules": 8,
+    "covered_rule_ids": [
+      "G-R12-BVA-SEAT1",
+      "G-R12-DTT-REFUND-YES",
+      "G-R12-STT-CONFIRM-CHECKIN"
+    ],
+    "uncovered_rule_ids": [
+      "G-R12-BVA-SEAT0",
+      "G-R12-BVA-SEAT10",
+      "G-R12-BVA-SEAT9",
+      "G-R12-DTT-FARE-DISCOUNT",
+      "G-R12-DTT-REFUND-NO"
+    ],
+    "coverage": 0.375,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_BookEconomyEliteEarly",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "wrong_oracle"
+      },
+      {
+        "index": 1,
+        "id": "T02_CheckInValid",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R12-BVA-SEAT1",
+          "G-R12-STT-CONFIRM-CHECKIN"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_CancelWithRefund",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R12-DTT-REFUND-YES"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_BookFlightFull",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "wrong_oracle"
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R12_FlightReservation",
+      "total_tests": 4,
+      "valid_tests": 2,
+      "invalid_tests": 2,
+      "total_gold_rules": 8,
+      "covered_rule_ids": [
+        "G-R12-BVA-SEAT1",
+        "G-R12-DTT-REFUND-YES",
+        "G-R12-STT-CONFIRM-CHECKIN"
+      ],
+      "uncovered_rule_ids": [
+        "G-R12-BVA-SEAT0",
+        "G-R12-BVA-SEAT10",
+        "G-R12-BVA-SEAT9",
+        "G-R12-DTT-FARE-DISCOUNT",
+        "G-R12-DTT-REFUND-NO"
+      ],
+      "coverage": 0.375,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_BookEconomyEliteEarly",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "wrong_oracle"
+        },
+        {
+          "index": 1,
+          "id": "T02_CheckInValid",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R12-BVA-SEAT1",
+            "G-R12-STT-CONFIRM-CHECKIN"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_CancelWithRefund",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R12-DTT-REFUND-YES"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_BookFlightFull",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "wrong_oracle"
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 3,
+        "denominator": 8
+      },
+      "valid_test_rate": {
+        "numerator": 2,
+        "denominator": 4
+      },
+      "strict_artifact_validity": {
+        "numerator": 2,
+        "denominator": 4
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_BookEconomyEliteEarly",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 1,
+              "cabin": "ECONOMY",
+              "isEliteMember": true,
+              "daysBeforeDeparture": 14
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 9,
+            "status": "SUCCESS",
+            "chargedPrice": 144.0
+          }
+        ]
+      },
+      {
+        "id": "T02_CheckInValid",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 1,
+              "cabin": "BUSINESS",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 10
+            },
+            {
+              "action": "checkIn"
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 4,
+            "status": "SUCCESS",
+            "chargedPrice": 600.0
+          },
+          {
+            "state": "CHECKED_IN",
+            "availableSeats": 4,
+            "status": "SUCCESS",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      {
+        "id": "T03_CancelWithRefund",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 2,
+              "cabin": "FIRST",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 10
+            },
+            {
+              "action": "cancel",
+              "daysBeforeDeparture": 7,
+              "seatsToReturn": 2
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 3,
+            "status": "SUCCESS",
+            "chargedPrice": 2400.0
+          },
+          {
+            "state": "CANCELLED",
+            "availableSeats": 5,
+            "status": "CANCELLED_WITH_REFUND",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      {
+        "id": "T04_BookFlightFull",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 10,
+              "cabin": "ECONOMY",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 1
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "HOLD",
+            "availableSeats": 5,
+            "status": "FLIGHT_FULL",
+            "chargedPrice": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000090.json"
+}

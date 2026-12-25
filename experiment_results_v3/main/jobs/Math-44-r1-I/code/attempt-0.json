@@ -1,0 +1,62 @@
+{
+  "attempt": 327,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:43.799581+00:00",
+  "input_token_estimate": 3172,
+  "max_output_tokens": 8208,
+  "reserved_cost_units": 52676,
+  "request_sha256": "a2dfa2c6929f0cc7af7c1da93185427c23586dc7fb53e3f3f621203b6f832c4e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.ode; import org.apache.commons.math.ode.events.EventHandler; import org.apache.commons.math.ode.sampling.StepHandler; import org.apache.commons.math.ode.sampling.StepInterpolator; import org.apache.commons.math.exception.DimensionMismatchException; import org.apache.commons.math.exception.NumberIsTooSmallException; import org.junit.Assert; import org.junit.Test; import java.util.Collection; public class GeneratedRegressionTest { private static class TestIntegrator extends AbstractIntegrator { public TestIntegrator(String name) { super(name); } @Override public void integrate(ExpandableStatefulODE equations, double t) { } } private static class DummyHandler implements StepHandler { public void handleStep(StepInterpolator interpolator, boolean isLast) { } } private static class DummyEventHandler implements EventHandler { public void init(double t0, double[] y0, double t) {} public double g(double t, double[] y) { return 0; } public Action eventOccurred(double t, double[] y, boolean increasing) { return Action.CONTINUE; } public void resetState(double t, double[] y) {} } @Test public void testGetName() { TestIntegrator integrator = new TestIntegrator(\\\"TestIntegrator\\\"); Assert.assertEquals(\\\"TestIntegrator\\\", integrator.getName()); } @Test public void testClearStepHandlers() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); integrator.addStepHandler(new DummyHandler()); integrator.clearStepHandlers(); Assert.assertTrue(integrator.getStepHandlers().isEmpty()); } @Test public void testMaxEvaluations() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); integrator.setMaxEvaluations(100); Assert.assertEquals(100, integrator.getMaxEvaluations()); } @Test public void testResetEvaluations() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); integrator.setMaxEvaluations(1); integrator.resetEvaluations(); Assert.assertEquals(0, integrator.getEvaluations()); } @Test(expected = DimensionMismatchException.class) public void testIntegrateDimensionMismatchY0() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); FirstOrderDifferentialEquations eq = new FirstOrderDifferentialEquations() { public int getDimension() { return 2; } public void computeDerivatives(double t, double[] y, double[] yDot) {} }; integrator.integrate(eq, 0, new double[1], 1, new double[2]); } @Test(expected = DimensionMismatchException.class) public void testIntegrateDimensionMismatchY() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); FirstOrderDifferentialEquations eq = new FirstOrderDifferentialEquations() { public int getDimension() { return 2; } public void computeDerivatives(double t, double[] y, double[] yDot) {} }; integrator.integrate(eq, 0, new double[2], 1, new double[1]); } @Test public void testClearEventHandlers() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); integrator.addEventHandler(new DummyEventHandler(), 1.0, 1e-6, 100); integrator.clearEventHandlers(); Assert.assertTrue(integrator.getEventHandlers().isEmpty()); } @Test(expected = NumberIsTooSmallException.class) public void testSanityChecks() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); ExpandableStatefulODE eq = new ExpandableStatefulODE(new FirstOrderDifferentialEquations() { public int getDimension() { return 1; } public void computeDerivatives(double t, double[] y, double[] yDot) {} }); eq.setTime(0.0); integrator.sanityChecks(eq, 1e-20); } @Test public void testGetEventHandlers() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); EventHandler h1 = new DummyEventHandler(); EventHandler h2 = new DummyEventHandler(); integrator.addEventHandler(h1, 1.0, 1e-6, 100); integrator.addEventHandler(h2, 1.0, 1e-6, 100); Collection<EventHandler> handlers = integrator.getEventHandlers(); Assert.assertEquals(2, handlers.size()); } @Test public void testGetStepHandlers() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); StepHandler h1 = new DummyHandler(); StepHandler h2 = new DummyHandler(); integrator.addStepHandler(h1); integrator.addStepHandler(h2); Collection<StepHandler> handlers = integrator.getStepHandlers(); Assert.assertEquals(2, handlers.size()); } @Test public void testNegativeMaxEvaluations() { TestIntegrator integrator = new TestIntegrator(\\\"Test\\\"); integrator.setMaxEvaluations(-1); Assert.assertEquals(Integer.MAX_VALUE, integrator.getMaxEvaluations()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vu6Ob1r0Q3d0Dk2rj2rmbdthOVfgCiFnhujpiN+B9BzvDA8h65K0CAqMM8LMLwxbSle9O2HAgTYHWlTlJoXCbt3WyNM1Va1YeVi/1e9GqAoLIj7CS4fdXVFBZzqKT6QA0Csq5AIwvmSKepfe3oTglY/M01DtGreosZm1M+dQnx1WOQsBBRZ7kJ0qATaJHDNpStmKeK8nldnuxLTXvTz/asDw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3172,
+        "candidatesTokenCount": 1100,
+        "totalTokenCount": 4272,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3172
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "yA0Ja52GGZv82roPtq6t4QM"
+    }
+  },
+  "latency_seconds": 4.143423417000122,
+  "finished_utc": "2026-11-27T04:57:47.944517+00:00",
+  "usage": {
+    "promptTokenCount": 3172,
+    "candidatesTokenCount": 1100,
+    "totalTokenCount": 4272,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3172
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9772,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

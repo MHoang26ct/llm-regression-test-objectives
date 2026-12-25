@@ -1,0 +1,239 @@
+{
+  "unit": "R06_InsurancePremium",
+  "repeat": 2,
+  "condition": "B1",
+  "job_id": "job-000169",
+  "quality": {
+    "unit_id": "R06_InsurancePremium",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [
+      "G-R06-ADULT-ACC",
+      "G-R06-ADULT-CLEAN",
+      "G-R06-SUSPENDED",
+      "G-R06-YOUNG-FAST",
+      "G-R06-YOUNG-STD"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_SuspendedLicense",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-SUSPENDED"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_YoungHighHorsepower",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-YOUNG-FAST"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_YoungLowHorsepower",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-YOUNG-STD"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_OlderWithAccidents",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-ADULT-ACC"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_StandardRisk",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-ADULT-CLEAN"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R06_InsurancePremium",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [
+        "G-R06-ADULT-ACC",
+        "G-R06-ADULT-CLEAN",
+        "G-R06-SUSPENDED",
+        "G-R06-YOUNG-FAST",
+        "G-R06-YOUNG-STD"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_SuspendedLicense",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-SUSPENDED"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_YoungHighHorsepower",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-YOUNG-FAST"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_YoungLowHorsepower",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-YOUNG-STD"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_OlderWithAccidents",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-ADULT-ACC"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_StandardRisk",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-ADULT-CLEAN"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_SuspendedLicense",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "driverAge": 30,
+          "horsepower": 100,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": true
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "DECLINED",
+          "surchargePercent": 0
+        }
+      },
+      {
+        "id": "T02_YoungHighHorsepower",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "driverAge": 20,
+          "horsepower": 250,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "HIGH",
+          "surchargePercent": 50
+        }
+      },
+      {
+        "id": "T03_YoungLowHorsepower",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "driverAge": 20,
+          "horsepower": 150,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "MODERATE",
+          "surchargePercent": 20
+        }
+      },
+      {
+        "id": "T04_OlderWithAccidents",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "driverAge": 40,
+          "horsepower": 150,
+          "hasAtFaultAccidents": true,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "MODERATE",
+          "surchargePercent": 25
+        }
+      },
+      {
+        "id": "T05_StandardRisk",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "driverAge": 40,
+          "horsepower": 150,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "STANDARD",
+          "surchargePercent": 0
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000216.json"
+}

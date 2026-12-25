@@ -1,0 +1,62 @@
+{
+  "attempt": 85,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:12:42.365901+00:00",
+  "input_token_estimate": 4435,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11891,
+  "request_sha256": "f9445f8dad2ac84bf517494539890726d9ceda22a68932ce06c38dd5180736bb",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test fraction reduction when common divisor exists\",\n      \"inputs\": \"Fraction.getReducedFraction(2, 4)\",\n      \"oracle\": \"result.getNumerator() == 1 && result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test fraction creation with negative denominator\",\n      \"inputs\": \"Fraction.getFraction(1, -2)\",\n      \"oracle\": \"result.getNumerator() == -1 && result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test addition of two fractions with different denominators\",\n      \"inputs\": \"Fraction.getFraction(1, 2).add(Fraction.getFraction(1, 3))\",\n      \"oracle\": \"result.getNumerator() == 5 && result.getDenominator() == 6\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test multiplication of two fractions\",\n      \"inputs\": \"Fraction.getFraction(1, 2).multiplyBy(Fraction.getFraction(2, 3))\",\n      \"oracle\": \"result.getNumerator() == 1 && result.getDenominator() == 3\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test fraction inversion\",\n      \"inputs\": \"Fraction.getFraction(2, 3).invert()\",\n      \"oracle\": \"result.getNumerator() == 3 && result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test parsing a string fraction in X Y/Z format\",\n      \"inputs\": \"Fraction.getFraction(\\\"1 1/2\\\")\",\n      \"oracle\": \"result.getNumerator() == 3 && result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test power function with positive exponent\",\n      \"inputs\": \"Fraction.getFraction(1, 2).pow(3)\",\n      \"oracle\": \"result.getNumerator() == 1 && result.getDenominator() == 8\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test arithmetic exception on division by zero\",\n      \"inputs\": \"Fraction.getFraction(1, 2).divideBy(Fraction.ZERO)\",\n      \"oracle\": \"ArithmeticException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test absolute value of negative fraction\",\n      \"inputs\": \"Fraction.getFraction(-1, 2).abs()\",\n      \"oracle\": \"result.getNumerator() == 1 && result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test equality of two identical fractions\",\n      \"inputs\": \"Fraction.getFraction(1, 2).equals(Fraction.getFraction(2, 4))\",\n      \"oracle\": \"false (due to current implementation comparing raw numerator/denominator)\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test proper string representation of mixed fraction\",\n      \"inputs\": \"Fraction.getFraction(3, 2).toProperString()\",\n      \"oracle\": \"result.equals(\\\"1 1/2\\\")\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test comparison of two fractions\",\n      \"inputs\": \"Fraction.getFraction(1, 3).compareTo(Fraction.getFraction(1, 2))\",\n      \"oracle\": \"result == -1\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMsipKYHmCKFYk/DEU40HElDpsyKDc/AmB4cMxh6Q7q14MOpIiGgs7kAfqq4OPcuOk0F+n5+HRG3AAqNWuqQwaeuqTVPhtPQiWU6NIQHRJpLNtbwdltasQixCZ0QYpc+8VRvD6Z0P7hSoa5ieKApSW2FhZx+nXyB+gvWXE7z6+i1luvFd5MHc0npBiYTf5ZFqiUvZ4gp/TKmOlYta2+jA+X9Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4435,
+        "candidatesTokenCount": 875,
+        "totalTokenCount": 5310,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4435
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "OwMJa-LtPP6x2roPyuHfYA"
+    }
+  },
+  "latency_seconds": 9.786452209000004,
+  "finished_utc": "2026-11-27T04:12:52.154326+00:00",
+  "usage": {
+    "promptTokenCount": 4435,
+    "candidatesTokenCount": 875,
+    "totalTokenCount": 5310,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4435
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9685,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

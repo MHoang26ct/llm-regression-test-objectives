@@ -1,0 +1,49 @@
+{
+  "case": "Cli-37",
+  "project": "Cli",
+  "bug_id": "37",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "701be0e197ff5e77eb3466555fba24eb7d7b4eee4739703e79e02d5bddf3a2da",
+  "revision_buggy": "9e51962309fac2806f5fe0e4e3df94e0e187607a",
+  "revision_fixed": "1bf9e6c551b6a2e7d37291673a1ff77c338ce131",
+  "modified_classes": [
+    "org.apache.commons.cli.DefaultParser"
+  ],
+  "started_utc": "2026-11-27T03:40:37.686409+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.DefaultParser",
+  "source_relative": "src/main/java/org/apache/commons/cli/DefaultParser.java",
+  "context_chars": 19728,
+  "source_sha256": "1a528fd469e7d17ccaaf79f82a0b266f58e6f8eb8b46a79ecbb5ab575a6734aa",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI265Test::shouldParseShortOptionWithoutValue",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-37b"
+  },
+  "finished_utc": "2026-11-27T03:40:50.907792+00:00"
+}

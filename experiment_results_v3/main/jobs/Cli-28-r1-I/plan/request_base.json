@@ -1,0 +1,57 @@
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Focal production class: org.apache.commons.cli.Parser\nThe following is the complete production class with comments removed uniformly.\n<source>\npackage org.apache.commons.cli;\nimport java.util.ArrayList;\nimport java.util.Arrays;\nimport java.util.Enumeration;\nimport java.util.Iterator;\nimport java.util.List;\nimport java.util.ListIterator;\nimport java.util.Properties;\npublic abstract class Parser implements CommandLineParser\n{\n    protected CommandLine cmd;\n    private Options options;\n    private List requiredOptions;\n    protected void setOptions(final Options options)\n    {\n        this.options = options;\n        this.requiredOptions = new ArrayList(options.getRequiredOptions());\n    }\n    protected Options getOptions()\n    {\n        return options;\n    }\n    protected List getRequiredOptions()\n    {\n        return requiredOptions;\n    }\n    protected abstract String[] flatten(Options opts, String[] arguments, boolean stopAtNonOption) throws ParseException;\n    public CommandLine parse(Options options, String[] arguments) throws ParseException\n    {\n        return parse(options, arguments, null, false);\n    }\n    public CommandLine parse(Options options, String[] arguments, Properties properties) throws ParseException\n    {\n        return parse(options, arguments, properties, false);\n    }\n    public CommandLine parse(Options options, String[] arguments, boolean stopAtNonOption) throws ParseException\n    {\n        return parse(options, arguments, null, stopAtNonOption);\n    }\n    public CommandLine parse(Options options, String[] arguments, Properties properties, boolean stopAtNonOption)\n            throws ParseException\n    {\n        for (Iterator it = options.helpOptions().iterator(); it.hasNext();)\n        {\n            Option opt = (Option) it.next();\n            opt.clearValues();\n        }\n        for (Iterator it = options.getOptionGroups().iterator(); it.hasNext();)\n        {\n            OptionGroup group = (OptionGroup) it.next();\n            group.setSelected(null);\n        }\n        setOptions(options);\n        cmd = new CommandLine();\n        boolean eatTheRest = false;\n        if (arguments == null)\n        {\n            arguments = new String[0];\n        }\n        List tokenList = Arrays.asList(flatten(getOptions(), arguments, stopAtNonOption));\n        ListIterator iterator = tokenList.listIterator();\n        while (iterator.hasNext())\n        {\n            String t = (String) iterator.next();\n            if (\"--\".equals(t))\n            {\n                eatTheRest = true;\n            }\n            else if (\"-\".equals(t))\n            {\n                if (stopAtNonOption)\n                {\n                    eatTheRest = true;\n                }\n                else\n                {\n                    cmd.addArg(t);\n                }\n            }\n            else if (t.startsWith(\"-\"))\n            {\n                if (stopAtNonOption && !getOptions().hasOption(t))\n                {\n                    eatTheRest = true;\n                    cmd.addArg(t);\n                }\n                else\n                {\n                    processOption(t, iterator);\n                }\n            }\n            else\n            {\n                cmd.addArg(t);\n                if (stopAtNonOption)\n                {\n                    eatTheRest = true;\n                }\n            }\n            if (eatTheRest)\n            {\n                while (iterator.hasNext())\n                {\n                    String str = (String) iterator.next();\n                    if (!\"--\".equals(str))\n                    {\n                        cmd.addArg(str);\n                    }\n                }\n            }\n        }\n        processProperties(properties);\n        checkRequiredOptions();\n        return cmd;\n    }\n    protected void processProperties(Properties properties)\n    {\n        if (properties == null)\n        {\n            return;\n        }\n        for (Enumeration e = properties.propertyNames(); e.hasMoreElements();)\n        {\n            String option = e.nextElement().toString();\n            if (!cmd.hasOption(option))\n            {\n                Option opt = getOptions().getOption(option);\n                String value = properties.getProperty(option);\n                if (opt.hasArg())\n                {\n                    if (opt.getValues() == null || opt.getValues().length == 0)\n                    {\n                        try\n                        {\n                            opt.addValueForProcessing(value);\n                        }\n                        catch (RuntimeException exp)\n                        {\n                        }\n                    }\n                }\n                else if (!(\"yes\".equalsIgnoreCase(value)\n                        || \"true\".equalsIgnoreCase(value)\n                        || \"1\".equalsIgnoreCase(value)))\n                {\n                    continue;\n                }\n                cmd.addOption(opt);\n            }\n        }\n    }\n    protected void checkRequiredOptions() throws MissingOptionException\n    {\n        if (!getRequiredOptions().isEmpty())\n        {\n            throw new MissingOptionException(getRequiredOptions());\n        }\n    }\n    public void processArgs(Option opt, ListIterator iter) throws ParseException\n    {\n        while (iter.hasNext())\n        {\n            String str = (String) iter.next();\n            if (getOptions().hasOption(str) && str.startsWith(\"-\"))\n            {\n                iter.previous();\n                break;\n            }\n            try\n            {\n                opt.addValueForProcessing(Util.stripLeadingAndTrailingQuotes(str));\n            }\n            catch (RuntimeException exp)\n            {\n                iter.previous();\n                break;\n            }\n        }\n        if (opt.getValues() == null && !opt.hasOptionalArg())\n        {\n            throw new MissingArgumentException(opt);\n        }\n    }\n    protected void processOption(String arg, ListIterator iter) throws ParseException\n    {\n        boolean hasOption = getOptions().hasOption(arg);\n        if (!hasOption)\n        {\n            throw new UnrecognizedOptionException(\"Unrecognized option: \" + arg, arg);\n        }\n        Option opt = (Option) getOptions().getOption(arg).clone();\n        if (opt.isRequired())\n        {\n            getRequiredOptions().remove(opt.getKey());\n        }\n        if (getOptions().getOptionGroup(opt) != null)\n        {\n            OptionGroup group = getOptions().getOptionGroup(opt);\n            if (group.isRequired())\n            {\n                getRequiredOptions().remove(group);\n            }\n            group.setSelected(opt);\n        }\n        if (opt.hasArg())\n        {\n            processArgs(opt, iter);\n        }\n        cmd.addOption(opt);\n    }\n}\n\n</source>\nAvailable environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.\nConsider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Produce at most 12 concrete test objectives, each with a unique R1/R2/... id, goal, specific inputs, and oracle. Prioritize observable behavior of this class. Return only the requested JSON. Do not produce Java code.\nSchema: {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"rules\"], \"properties\": {\"rules\": {\"type\": \"array\", \"minItems\": 1, \"maxItems\": 12, \"items\": {\"type\": \"object\", \"additionalProperties\": false, \"required\": [\"id\", \"goal\", \"inputs\", \"oracle\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"goal\": {\"type\": \"string\"}, \"inputs\": {\"type\": \"string\"}, \"oracle\": {\"type\": \"string\"}}}}}}"
+        }
+      ]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "thinkingConfig": {
+      "thinkingLevel": "minimal"
+    },
+    "responseMimeType": "application/json",
+    "responseJsonSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rules"
+      ],
+      "properties": {
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "goal",
+              "inputs",
+              "oracle"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "goal": {
+                "type": "string"
+              },
+              "inputs": {
+                "type": "string"
+              },
+              "oracle": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

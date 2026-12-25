@@ -1,0 +1,62 @@
+{
+  "attempt": 22,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:57:58.495523+00:00",
+  "input_token_estimate": 3665,
+  "max_output_tokens": 8118,
+  "reserved_cost_units": 52629,
+  "request_sha256": "698c36ff69551ebf8528da037b1f831eff00a5cab1a9c5807f97ddf061981f4d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang;import org.junit.Test;import static org.junit.Assert.*;public class GeneratedRegressionTest {@Test public void testEscapeJavaSpecialChars() {String input = \\\"\\\\b\\\\n\\\\t\\\\f\\\\r\\\";assertEquals(\\\"\\\\\\\\b\\\\\\\\n\\\\\\\\t\\\\\\\\f\\\\\\\\r\\\", StringEscapeUtils.escapeJava(input));} @Test public void testUnescapeJavaUnicode() {String input = \\\"\\\\\\\\u0041\\\";assertEquals(\\\"A\\\", StringEscapeUtils.unescapeJava(input));} @Test public void testEscapeJavaScriptSingleQuotes() {String input = \\\"'test'\\\";assertEquals(\\\"\\\\\\\\'test\\\\\\\\'\\\", StringEscapeUtils.escapeJavaScript(input));} @Test public void testEscapeSqlSingleQuote() {String input = \\\"O'Reilly\\\";assertEquals(\\\"O''Reilly\\\", StringEscapeUtils.escapeSql(input));} @Test public void testEscapeCsvSpecialChars() {String input = \\\"\\\\\\\"quoted\\\\\\\", value\\\";assertEquals(\\\"\\\\\\\"\\\\\\\"\\\\\\\"quoted\\\\\\\"\\\\\\\"\\\\\\\", value\\\\\\\"\\\", StringEscapeUtils.escapeCsv(input));} @Test public void testUnescapeCsvQuoted() {String input = \\\"\\\\\\\"val\\\\\\\"\\\\\\\"ue\\\\\\\"\\\";assertEquals(\\\"val\\\\\\\"ue\\\", StringEscapeUtils.unescapeCsv(input));} @Test public void testEscapeJavaNull() {assertNull(StringEscapeUtils.escapeJava(null));} @Test public void testEscapeJavaNonASCII() {String input = \\\"\\\\u1234\\\";assertEquals(\\\"\\\\\\\\u1234\\\", StringEscapeUtils.escapeJava(input));} @Test public void testUnescapeJavaIncompleteSlash() {assertEquals(\\\"\\\\\\\\\\\", StringEscapeUtils.unescapeJava(\\\"\\\\\\\\\\\"));} @Test public void testEscapeCsvSimple() {assertEquals(\\\"simple\\\", StringEscapeUtils.escapeCsv(\\\"simple\\\"));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPjcuMMvLG5iA6xlqzhE6V7LSjkfTYRQPtme2J+hd0uHLNllCO9UTG0jcyMhlXq0wKD6hrEBaFmx5RVWlJjn1uIsD0w/6l2Rk0/9sp6vyceNeCfXlqxlFA18wKzRM6Qukwlax9kcxa0G6fYlqrjbingfLURrrZ8Beh5Ntg4ZPkklosbqKFTZoe7rWskAKIG3lMC6HHNorbEG97kirfjxNYj7w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3665,
+        "candidatesTokenCount": 424,
+        "totalTokenCount": 4089,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3665
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "yP8Ia4mxBIud0-kPxP_egA8"
+    }
+  },
+  "latency_seconds": 3.213351583000005,
+  "finished_utc": "2026-11-27T03:58:01.710022+00:00",
+  "usage": {
+    "promptTokenCount": 3665,
+    "candidatesTokenCount": 424,
+    "totalTokenCount": 4089,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3665
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6209,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

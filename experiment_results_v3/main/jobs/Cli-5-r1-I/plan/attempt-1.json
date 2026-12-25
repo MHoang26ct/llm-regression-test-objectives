@@ -1,0 +1,63 @@
+{
+  "attempt": 250,
+  "stage": "plan",
+  "retry": 1,
+  "started_utc": "2026-11-27T04:43:19.908948+00:00",
+  "input_token_estimate": 467,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 7923,
+  "request_sha256": "a16055be5614b93de737f3d27e5cf8fb1b311758672bd7774bff0c39627471e1",
+  "status": "parse_or_structure_failure",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test stripLeadingHyphens with null input\",\n      \"inputs\": \"null\",\n      \"oracle\": \"null\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test stripLeadingHyphens with double hyphen\",\n      \"inputs\": \"--test\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test stripLeadingHyphens with single hyphen\",\n      \"inputs\": \"-test\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test stripLeadingHyphens with no hyphens\",\n      \"inputs\": \"test\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test stripLeadingAndTrailingQuotes with surrounding quotes\",\n      \"inputs\": \"\\\"test\\\"\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test stripLeadingAndTrailingQuotes with only leading quote\",\n      \"inputs\": \"\\\"test\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test stripLeadingAndTrailingQuotes with only trailing quote\",\n      \"inputs\": \"test\\\"\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test stripLeadingAndTrailingQuotes with no quotes\",\n      \"inputs\": \"test\",\n      \"oracle\": \"test\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test stripLeadingAndTrailingQuotes with empty string\",\n      \"inputs\": \"\",\n      \"oracle\": \"\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test stripLeadingHyphens with just hyphens\",\n      \"inputs\": \"--\",\n      \"oracle\": \"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3swhZBIMr8J1cOfeKe1KBsrQr33QJyNzLHHmDMBMIXYqya0kcV+6DFJnvIodz+qfrt1yZ+XBRsUYHlWIoLsz1CyIohdg4xrbs+Vk/5fYEnIP2RGJdX/+fd6npim6NsUoD2F/1qVFfAN3UExCe1OKRo6CeSH06H6K+hGyEc88TFLIiK8ko6t9c1CwghSvBvM1EWmvdFZsoopVhGluMtFIzmd5g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 467,
+        "candidatesTokenCount": 475,
+        "totalTokenCount": 942,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 467
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "aQoJa-_CBJOw2roPpYG16AE"
+    }
+  },
+  "latency_seconds": 2.741562624999915,
+  "finished_utc": "2026-11-27T04:43:22.658438+00:00",
+  "usage": {
+    "promptTokenCount": 467,
+    "candidatesTokenCount": 475,
+    "totalTokenCount": 942,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 467
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 3317,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP",
+  "error": "plan_empty_field"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 35,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:00:17.126747+00:00",
+  "input_token_estimate": 5939,
+  "max_output_tokens": 8967,
+  "reserved_cost_units": 59997,
+  "request_sha256": "6e58de027beb2632b2a5076fa4e1fd4cbe732f16837d13484b0c2fd852e36006",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.time;import org.junit.Assert;import org.junit.Test;import java.util.Calendar;import java.util.Date;import java.util.Locale;import java.util.TimeZone;public class GeneratedRegressionTest {@Test public void testSimpleFormat() {FastDatePrinter printer = new FastDatePrinter(\\\"yyyy-MM-dd\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(2023, Calendar.OCTOBER, 5);Assert.assertEquals(\\\"2023-10-05\\\", printer.format(cal));}@Test public void testTwoDigitYear() {FastDatePrinter printer = new FastDatePrinter(\\\"yy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(2023, Calendar.JANUARY, 1);Assert.assertEquals(\\\"23\\\", printer.format(cal));}@Test public void testTwelveHourField() {FastDatePrinter printer = new FastDatePrinter(\\\"hh\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(Calendar.HOUR, 0);Assert.assertEquals(\\\"12\\\", printer.format(cal));}@Test public void testTwentyFourHourField() {FastDatePrinter printer = new FastDatePrinter(\\\"kk\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(Calendar.HOUR_OF_DAY, 0);Assert.assertEquals(\\\"24\\\", printer.format(cal));}@Test public void testTimeZoneNumberRule() {FastDatePrinter printer = new FastDatePrinter(\\\"Z\\\", TimeZone.getTimeZone(\\\"GMT+05:30\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"GMT+05:30\\\"), Locale.US);Assert.assertEquals(\\\"+0530\\\", printer.format(cal));}@Test public void testLiteralFormatting() {FastDatePrinter printer = new FastDatePrinter(\\\"'Date:' yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(2023, Calendar.JANUARY, 1);Assert.assertEquals(\\\"Date: 2023\\\", printer.format(cal));}@Test public void testUnpaddedMonth() {FastDatePrinter printer = new FastDatePrinter(\\\"M\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(Calendar.MONTH, Calendar.JANUARY);Assert.assertEquals(\\\"1\\\", printer.format(cal));}@Test public void testEqualsHashCode() {FastDatePrinter p1 = new FastDatePrinter(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);FastDatePrinter p2 = new FastDatePrinter(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Assert.assertEquals(p1, p2);Assert.assertEquals(p1.hashCode(), p2.hashCode());}@Test public void testToString() {FastDatePrinter printer = new FastDatePrinter(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Assert.assertTrue(printer.toString().contains(\\\"FastDatePrinter[yyyy\\\"));}@Test public void testPaddedNumberField() {FastDatePrinter printer = new FastDatePrinter(\\\"SSS\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);cal.set(Calendar.MILLISECOND, 5);Assert.assertEquals(\\\"005\\\", printer.format(cal));}@Test public void testFormatDate() {FastDatePrinter printer = new FastDatePrinter(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Date date = new Date(1672531200000L);Assert.assertEquals(\\\"2023\\\", printer.format(date));}@Test public void testFormatLong() {FastDatePrinter printer = new FastDatePrinter(\\\"yyyy\\\", TimeZone.getTimeZone(\\\"UTC\\\"), Locale.US);Assert.assertEquals(\\\"2023\\\", printer.format(1672531200000L));}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRO9owVGQvrpR4LchWN6DzDD7Sec/3b9wfAFqt71fUZGlykGqq8ulUtggwQtc8AM+wKT0phizqA6tcadZ1ML/vD37clGvK2GXlcp/g9iAljOZgPrB7Qddvkl6A0Y/whe/Cl6jUdI4rq6MAf6js5GoH5a5hwc8H02t7hf/lxleFaJNoUEFBQ8wRgSgMBxMXm+L9Gbsb8BZlRmBZV1zxcecLTMdg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5939,
+        "candidatesTokenCount": 1056,
+        "totalTokenCount": 6995,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5939
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "UgAJa72PJ6fdvr0PicD-wA8"
+    }
+  },
+  "latency_seconds": 5.9039519170000005,
+  "finished_utc": "2026-11-27T04:00:23.032284+00:00",
+  "usage": {
+    "promptTokenCount": 5939,
+    "candidatesTokenCount": 1056,
+    "totalTokenCount": 6995,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5939
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 12275,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

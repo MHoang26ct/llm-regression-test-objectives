@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test stripLeadingHyphens with null input",
+      "inputs": "null",
+      "oracle": "null"
+    },
+    {
+      "id": "R2",
+      "goal": "Test stripLeadingHyphens with double hyphen",
+      "inputs": "--test",
+      "oracle": "test"
+    },
+    {
+      "id": "R3",
+      "goal": "Test stripLeadingHyphens with single hyphen",
+      "inputs": "-test",
+      "oracle": "test"
+    },
+    {
+      "id": "R4",
+      "goal": "Test stripLeadingHyphens with no hyphens",
+      "inputs": "test",
+      "oracle": "test"
+    },
+    {
+      "id": "R5",
+      "goal": "Test stripLeadingAndTrailingQuotes with surrounding quotes",
+      "inputs": "\"test\"",
+      "oracle": "test"
+    },
+    {
+      "id": "R6",
+      "goal": "Test stripLeadingAndTrailingQuotes with only leading quote",
+      "inputs": "\"test",
+      "oracle": "test"
+    },
+    {
+      "id": "R7",
+      "goal": "Test stripLeadingAndTrailingQuotes with only trailing quote",
+      "inputs": "test\"",
+      "oracle": "test"
+    },
+    {
+      "id": "R8",
+      "goal": "Test stripLeadingAndTrailingQuotes with no quotes",
+      "inputs": "test",
+      "oracle": "test"
+    },
+    {
+      "id": "R9",
+      "goal": "Test stripLeadingAndTrailingQuotes with empty string",
+      "inputs": "",
+      "oracle": ""
+    },
+    {
+      "id": "R10",
+      "goal": "Test stripLeadingHyphens with just hyphens",
+      "inputs": "--",
+      "oracle": ""
+    }
+  ]
+}

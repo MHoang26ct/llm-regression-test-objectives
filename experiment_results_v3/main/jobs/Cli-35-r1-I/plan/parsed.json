@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify adding a simple option and checking its existence",
+      "inputs": "Options options = new Options(); options.addOption('a', 'description');",
+      "oracle": "assertTrue(options.hasOption('a')); assertTrue(options.hasShortOption('a'));"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify adding a long option and checking its existence",
+      "inputs": "Options options = new Options(); options.addOption('a', 'apple', false, 'desc');",
+      "oracle": "assertTrue(options.hasOption('apple')); assertTrue(options.hasLongOption('apple'));"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify retrieving an option by name",
+      "inputs": "Options options = new Options(); Option opt = new Option('f', 'foo', false, 'desc'); options.addOption(opt);",
+      "oracle": "assertEquals(opt, options.getOption('f')); assertEquals(opt, options.getOption('foo'));"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify stripping leading hyphens when checking for options",
+      "inputs": "Options options = new Options(); options.addOption('a', 'desc');",
+      "oracle": "assertTrue(options.hasOption('-a'));"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify that getMatchingOptions returns exact match",
+      "inputs": "Options options = new Options(); options.addOption(null, 'apple', false, 'desc');",
+      "oracle": "assertTrue(options.getMatchingOptions('apple').contains('apple'));"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify that getMatchingOptions returns partial matches",
+      "inputs": "Options options = new Options(); options.addOption(null, 'apple', false, 'desc'); options.addOption(null, 'apply', false, 'desc');",
+      "oracle": "assertTrue(options.getMatchingOptions('app').containsAll(java.util.Arrays.asList('apple', 'apply')));"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify adding an OptionGroup and marking as required",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); group.setRequired(true); group.addOption(new Option('a', 'desc')); options.addOptionGroup(group);",
+      "oracle": "assertTrue(options.getRequiredOptions().contains(group));"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify getRequiredOptions returns list of required options",
+      "inputs": "Options options = new Options(); Option opt = new Option('a', 'desc'); opt.setRequired(true); options.addOption(opt);",
+      "oracle": "assertTrue(options.getRequiredOptions().contains('a'));"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getOptions returns all added options",
+      "inputs": "Options options = new Options(); options.addOption('a', 'desc'); options.addOption('b', 'desc');",
+      "oracle": "assertEquals(2, options.getOptions().size());"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getOptionGroup returns the correct group for an option",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option('a', 'desc'); group.addOption(opt); options.addOptionGroup(group);",
+      "oracle": "assertEquals(group, options.getOptionGroup(opt));"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify that adding an option to a group makes it not individually required",
+      "inputs": "Options options = new Options(); OptionGroup group = new OptionGroup(); Option opt = new Option('a', 'desc'); opt.setRequired(true); group.addOption(opt); options.addOptionGroup(group);",
+      "oracle": "assertFalse(opt.isRequired());"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify toString contains expected structure",
+      "inputs": "Options options = new Options();",
+      "oracle": "assertTrue(options.toString().contains('[ Options:'));"
+    }
+  ]
+}

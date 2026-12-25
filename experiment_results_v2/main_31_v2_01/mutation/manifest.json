@@ -1,0 +1,3405 @@
+{
+  "run": "/Users/mhoang26ct/My Project/Testing Paper/experiment_results_v2/main_31_v2_01",
+  "pooling": "all eligible repeats per condition",
+  "harness_sha256": "bb891a16bd613cd586d11db42c099118e450f6f2d12c69cd3b3764444ea5928e",
+  "generation_snapshot_harness_sha256": "21962a8cac15ea58fc988beefd8391c81bc966175d13c3a7c5e298b4e93ed95e",
+  "selection": "validated oracle and passing original; invalid outputs retained in quality metrics",
+  "eligible_tests": {
+    "B0": 302,
+    "B1": 271,
+    "B2": 301,
+    "I": 248
+  },
+  "eligibility": [
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000001",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000002",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000003",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000004",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000006",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000007",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000010",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000011",
+      "generated": 6,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000012",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000013",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000015",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000017",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000019",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000020",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000021",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000022",
+      "generated": 3,
+      "eligible": 2,
+      "eligibility": [
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000023",
+      "generated": 8,
+      "eligible": 8,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000024",
+      "generated": 10,
+      "eligible": 9,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000025",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000026",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000027",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000028",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000029",
+      "generated": 5,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000030",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000031",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000032",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000033",
+      "generated": 4,
+      "eligible": 2,
+      "eligibility": [
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000034",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000035",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000036",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000037",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000038",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000039",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000040",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000041",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000042",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000043",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000044",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000045",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000046",
+      "generated": 5,
+      "eligible": 2,
+      "eligibility": [
+        false,
+        true,
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000052",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000053",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000054",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000055",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000057",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000058",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000059",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000060",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000061",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000062",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000063",
+      "generated": 8,
+      "eligible": 8,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000064",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000065",
+      "generated": 4,
+      "eligible": 2,
+      "eligibility": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000066",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000067",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000068",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000069",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000070",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000071",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000073",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000074",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000075",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000076",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000077",
+      "generated": 6,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000078",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000079",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000080",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000081",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000082",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000083",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000084",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000085",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000087",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000088",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000089",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000090",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000091",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000092",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000093",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000094",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000095",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000096",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000097",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000098",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000099",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000100",
+      "generated": 9,
+      "eligible": 9,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000102",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000103",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000104",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000105",
+      "generated": 8,
+      "eligible": 8,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000106",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000107",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000108",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000109",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000110",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000111",
+      "generated": 5,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000112",
+      "generated": 5,
+      "eligible": 1,
+      "eligibility": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000113",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000114",
+      "generated": 5,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000115",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000116",
+      "generated": 8,
+      "eligible": 8,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000117",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000118",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000119",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000121",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000122",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000123",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000124",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000126",
+      "generated": 8,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000127",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000128",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000129",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000130",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000131",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000132",
+      "generated": 4,
+      "eligible": 0,
+      "eligibility": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000133",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000134",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000135",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000136",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000137",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 3,
+      "condition": "B0",
+      "job_id": "job-000138",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000139",
+      "generated": 6,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000140",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000141",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000142",
+      "generated": 6,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000143",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000144",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000145",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000146",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000147",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000148",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000149",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000150",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000151",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000152",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000153",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000154",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000155",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000156",
+      "generated": 4,
+      "eligible": 2,
+      "eligibility": [
+        false,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000157",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000158",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000159",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000160",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000161",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 5,
+      "condition": "B2",
+      "job_id": "job-000162",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000163",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000164",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000165",
+      "generated": 3,
+      "eligible": 0,
+      "eligibility": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000166",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000167",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000168",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000169",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000170",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000171",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000172",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000173",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000174",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000175",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000176",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000178",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 3,
+      "condition": "I",
+      "job_id": "job-000179",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000180",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000181",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000182",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000183",
+      "generated": 6,
+      "eligible": 2,
+      "eligibility": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000184",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000185",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000186",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000187",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000188",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000189",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000190",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000191",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000192",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R02_PetAgeValidation",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000193",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000194",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000196",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000197",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000198",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000199",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000201",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000202",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 5,
+      "condition": "I",
+      "job_id": "job-000203",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000204",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000206",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000207",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000208",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000209",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000210",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000211",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 3,
+      "condition": "B1",
+      "job_id": "job-000212",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000213",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 1,
+      "condition": "B1",
+      "job_id": "job-000214",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 2,
+      "condition": "I",
+      "job_id": "job-000215",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000216",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000217",
+      "generated": 4,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 2,
+      "condition": "B2",
+      "job_id": "job-000218",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000219",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000220",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000221",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000222",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 3,
+      "condition": "B2",
+      "job_id": "job-000223",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 4,
+      "condition": "B2",
+      "job_id": "job-000224",
+      "generated": 7,
+      "eligible": 7,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R12_FlightReservation",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000225",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R05_DiscountShipping",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000226",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R06_InsurancePremium",
+      "repeat": 4,
+      "condition": "B1",
+      "job_id": "job-000227",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R09_SubscriptionLifecycle",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000228",
+      "generated": 4,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 2,
+      "condition": "B0",
+      "job_id": "job-000229",
+      "generated": 5,
+      "eligible": 4,
+      "eligibility": [
+        true,
+        true,
+        true,
+        false,
+        true
+      ]
+    },
+    {
+      "unit": "R04_CreditApproval",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000230",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R01_Pagination",
+      "repeat": 2,
+      "condition": "B1",
+      "job_id": "job-000231",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000232",
+      "generated": 4,
+      "eligible": 2,
+      "eligibility": [
+        false,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R03_PhoneValidation",
+      "repeat": 4,
+      "condition": "I",
+      "job_id": "job-000233",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R08_AccountLockout",
+      "repeat": 5,
+      "condition": "B0",
+      "job_id": "job-000234",
+      "generated": 6,
+      "eligible": 6,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 5,
+      "condition": "B1",
+      "job_id": "job-000235",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B2",
+      "job_id": "job-000236",
+      "generated": 3,
+      "eligible": 3,
+      "eligibility": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 4,
+      "condition": "B0",
+      "job_id": "job-000237",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R10_ATMWithdrawal",
+      "repeat": 1,
+      "condition": "B0",
+      "job_id": "job-000238",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R07_OrderLifecycle",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000239",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "unit": "R11_EcommerceCheckout",
+      "repeat": 1,
+      "condition": "I",
+      "job_id": "job-000240",
+      "generated": 5,
+      "eligible": 5,
+      "eligibility": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "source_sha256": {
+    "pom.xml": "a04f54183f052fb3ce5c1bd3590bb83ab869ec0e7e39db8af1051d4248dc13aa",
+    "src/test/java/org/research/testdesign/generated/GeneratedITest.java": "6119cfc61b9fc9f54a34e8b21d05d4c2282c896ac9239a96205c26f36fd4fea7",
+    "src/test/java/org/research/testdesign/generated/GeneratedB2Test.java": "01b8b0fe022c3b6c06d8e16b6de2384027add639a5bf703cf6b800dd74faa379",
+    "src/test/java/org/research/testdesign/generated/GeneratedB0Test.java": "48a5559010001433a4718fa947049854153205a850111d1e2e634934ef1f4579",
+    "src/test/java/org/research/testdesign/generated/GeneratedB1Test.java": "4d02e4b74f6685fad9323d3bbfe1dbf699b7d9d4aaf3036fb2e9b68396bce159",
+    "src/test/java/org/research/testdesign/bridge/StructuredTestBridge.java": "2e5ed0120642fc7958b8d12f994e6fe22bd06a2078e5b82edb6ad18a897abbd3",
+    "src/main/java/org/research/testdesign/dtt/CreditApprovalService.java": "a9fbd08ba42a21972331226a5aaf462f06e83f5408b79871133ee430a488be16",
+    "src/main/java/org/research/testdesign/dtt/DiscountShippingService.java": "2f491230f653883904d47d87b80a520b53c8631748b5baa5d2c0759ebaeaae15",
+    "src/main/java/org/research/testdesign/dtt/InsuranceRiskService.java": "e6401a68e6679264f1000806a484d1cdc91c16d4b6b7b4b8d41714a8cffb5200",
+    "src/main/java/org/research/testdesign/epbva/PetAgeValidator.java": "c230273b9fb801bfe5f1c9eae8ae530f95702182b120398f279edd9a8c41ca94",
+    "src/main/java/org/research/testdesign/epbva/PhoneValidator.java": "a1ed88a81468e0591781dfb4369137670c1732a95376d7de69e7e53c3066e2b7",
+    "src/main/java/org/research/testdesign/epbva/PaginationService.java": "462bd026510079bf12d683a4d6affb8945e87f8bedeb63810c54ab67a8edc909",
+    "src/main/java/org/research/testdesign/hybrid/FlightReservationService.java": "3789c55e2bb46e8854c73dc27df51908c20cdd954fc34f8a04761888197ef666",
+    "src/main/java/org/research/testdesign/hybrid/EcommerceCheckoutService.java": "8ec83738d087c9fae02d1c77037d2ae0a4904481e80320f28fdb74d4464dceff",
+    "src/main/java/org/research/testdesign/hybrid/AtmWithdrawalService.java": "955945adadcd17947983c40e725832299be4b780bc35603ab3881c150a147acd",
+    "src/main/java/org/research/testdesign/stt/AccountSecurityStateMachine.java": "595e916d46bb9a5d79cb8a3a8adf99292ecf860f9faa564a7397eb48c3494ade",
+    "src/main/java/org/research/testdesign/stt/OrderStateMachine.java": "fb4be47c58b2eff4199e9340a533b205d1340123de6d4e78cd6568c3880083c2",
+    "src/main/java/org/research/testdesign/stt/SubscriptionStateMachine.java": "a170e6965b3a5742202d63029ef2ded4d00aed89301175b197c5d4be9bfd846c"
+  },
+  "status": "prepared"
+}

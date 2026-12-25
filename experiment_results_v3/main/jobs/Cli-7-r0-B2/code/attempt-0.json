@@ -1,0 +1,62 @@
+{
+  "attempt": 96,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:15:31.135267+00:00",
+  "input_token_estimate": 1324,
+  "max_output_tokens": 9736,
+  "reserved_cost_units": 59996,
+  "request_sha256": "de7b210ffdb701e689d315f7975342f12be603477282bc7cfd445d4d93a1c84d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli2.builder;import org.junit.Test;import org.junit.Assert;import org.apache.commons.cli2.Option;public class GeneratedRegressionTest {@Test public void testSimpleOption() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a\\\");Option o = builder.create();Assert.assertEquals(\\\"a\\\", o.getPreferredName());}@Test public void testRequiredOption() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"!a\\\");Option o = builder.create();Assert.assertTrue(o.isRequired());Assert.assertEquals(\\\"a\\\", o.getPreferredName());}@Test public void testMultipleOptions() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"ab\\\");Option o = builder.create();Assert.assertTrue(o instanceof org.apache.commons.cli2.Group);Assert.assertEquals(2, ((org.apache.commons.cli2.Group)o).getOptions().size());}@Test public void testTypeValidation() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a%\\\");Option o = builder.create();Assert.assertNotNull(o.getArgument());}@Test public void testFileValidator() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a<\\\");Option o = builder.create();Assert.assertNotNull(o.getArgument());}@Test public void testUrlValidator() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a/\\\");Option o = builder.create();Assert.assertNotNull(o.getArgument());}@Test public void testDateValidator() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a#\\\");Option o = builder.create();Assert.assertNotNull(o.getArgument());}@Test public void testClassValidator() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a+\\\");Option o = builder.create();Assert.assertNotNull(o.getArgument());}@Test public void testReset() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a\\\");builder.reset();builder.withPattern(\\\"b\\\");Option o = builder.create();Assert.assertEquals(\\\"b\\\", o.getPreferredName());}@Test public void testPatternWithMultipleTypes() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"a%b!\\\");Option o = builder.create();Assert.assertTrue(o instanceof org.apache.commons.cli2.Group);Assert.assertEquals(2, ((org.apache.commons.cli2.Group)o).getOptions().size());}@Test public void testEmptyPattern() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"\\\");Option o = builder.create();Assert.assertNull(o);}@Test public void testComplexPattern() {PatternBuilder builder = new PatternBuilder();builder.withPattern(\\\"!a%b#c<\\\");Option o = builder.create();Assert.assertTrue(o instanceof org.apache.commons.cli2.Group);Assert.assertEquals(3, ((org.apache.commons.cli2.Group)o).getOptions().size());}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPe0KvGM1BXlDSxYsDPx69qFoQIqUtfId54hiJ5H0qY5DrJJ0K2trbLbIB4kSBPBGDBDlQyERSvhCsoUstj4dV4ZAmmXvSGWT7GaLwUgsiEa5JFSjybG/y3gCDmJ+FzzPSeOEcU1W+oOkdW5E+pjqXA+24XAIz43SlVGUJG/jwKHs0NpdQwrwfmJu811fWxlXNIcdeYTXf9QFhmEA7k6AGPgg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1324,
+        "candidatesTokenCount": 700,
+        "totalTokenCount": 2024,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1324
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "4wMJa_bhJN2r0-kPnozfsAM"
+    }
+  },
+  "latency_seconds": 5.110715959000117,
+  "finished_utc": "2026-11-27T04:15:36.247078+00:00",
+  "usage": {
+    "promptTokenCount": 1324,
+    "candidatesTokenCount": 700,
+    "totalTokenCount": 2024,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1324
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5524,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getName returns the constructor-provided name",
+      "inputs": "new MockIntegrator('TestIntegrator')",
+      "oracle": "assertEquals('TestIntegrator', integrator.getName())"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify step handlers are added and retrieved correctly",
+      "inputs": "integrator.addStepHandler(handler1); integrator.addStepHandler(handler2);",
+      "oracle": "assertEquals(2, integrator.getStepHandlers().size())"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify clearStepHandlers removes all handlers",
+      "inputs": "integrator.addStepHandler(handler); integrator.clearStepHandlers();",
+      "oracle": "assertTrue(integrator.getStepHandlers().isEmpty())"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify setMaxEvaluations updates maximal count",
+      "inputs": "integrator.setMaxEvaluations(100);",
+      "oracle": "assertEquals(100, integrator.getMaxEvaluations())"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify setMaxEvaluations with -1 sets Integer.MAX_VALUE",
+      "inputs": "integrator.setMaxEvaluations(-1);",
+      "oracle": "assertEquals(Integer.MAX_VALUE, integrator.getMaxEvaluations())"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify integration throws DimensionMismatchException for invalid y0 length",
+      "inputs": "integrator.integrate(equations, 0.0, new double[2], 1.0, new double[3]);",
+      "oracle": "assertThrows(DimensionMismatchException.class, ...)"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify event handlers can be added and retrieved",
+      "inputs": "integrator.addEventHandler(handler, 1.0, 0.1, 10);",
+      "oracle": "assertEquals(1, integrator.getEventHandlers().size())"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify clearEventHandlers removes all event handlers",
+      "inputs": "integrator.addEventHandler(handler, 1.0, 0.1, 10); integrator.clearEventHandlers();",
+      "oracle": "assertTrue(integrator.getEventHandlers().isEmpty())"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify evaluations increment on computeDerivatives",
+      "inputs": "integrator.setEquations(expandable); integrator.computeDerivatives(0.0, new double[1], new double[1]);",
+      "oracle": "assertEquals(1, integrator.getEvaluations())"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify resetEvaluations resets counter to zero",
+      "inputs": "integrator.computeDerivatives(0.0, new double[1], new double[1]); integrator.resetEvaluations();",
+      "oracle": "assertEquals(0, integrator.getEvaluations())"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify sanityChecks throws NumberIsTooSmallException for very small interval",
+      "inputs": "integrator.sanityChecks(expandable, 1e-20);",
+      "oracle": "assertThrows(NumberIsTooSmallException.class, ...)"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify initial evaluation count is 0",
+      "inputs": "new MockIntegrator()",
+      "oracle": "assertEquals(0, integrator.getEvaluations())"
+    }
+  ]
+}

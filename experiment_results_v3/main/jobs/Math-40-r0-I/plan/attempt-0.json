@@ -1,0 +1,62 @@
+{
+  "attempt": 215,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:36:03.808766+00:00",
+  "input_token_estimate": 2711,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10167,
+  "request_sha256": "e2176bfe0d296c9182437cfb3b555f2e38962d7363b4418d61fe2842948904b1",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify solving a simple linear function with ANY_SIDE solution\",\n      \"inputs\": \"f(x) = x - 2, min = 0, max = 5, startValue = 2.5, allowed = ANY_SIDE\",\n      \"oracle\": \"result is approximately 2.0\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify solving a function where the root is exactly at the startValue\",\n      \"inputs\": \"f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ANY_SIDE\",\n      \"oracle\": \"result is 1.0\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify handling of LEFT_SIDE restriction for a function with a positive root\",\n      \"inputs\": \"f(x) = x - 1.5, min = 0, max = 3, startValue = 1.0, allowed = LEFT_SIDE\",\n      \"oracle\": \"result is less than or equal to 1.5 within accuracy\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify handling of RIGHT_SIDE restriction for a function with a positive root\",\n      \"inputs\": \"f(x) = x - 1.5, min = 0, max = 3, startValue = 2.0, allowed = RIGHT_SIDE\",\n      \"oracle\": \"result is greater than or equal to 1.5 within accuracy\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify exception when no bracketing is found in the interval\",\n      \"inputs\": \"f(x) = x^2 + 1 (always positive), min = 0, max = 1, startValue = 0.5\",\n      \"oracle\": \"throws NoBracketingException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify constructor throws NumberIsTooSmallException for invalid maximalOrder\",\n      \"inputs\": \"absoluteAccuracy = 1e-6, maximalOrder = 1\",\n      \"oracle\": \"throws NumberIsTooSmallException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify solving a cubic function with multiple roots\",\n      \"inputs\": \"f(x) = (x-1)(x-2)(x-3), min = 0, max = 1.5, startValue = 1.2, allowed = ANY_SIDE\",\n      \"oracle\": \"result is approximately 1.0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify BELOW_SIDE restriction with a function crossing zero\",\n      \"inputs\": \"f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = BELOW_SIDE\",\n      \"oracle\": \"result corresponds to f(x) <= 0\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify ABOVE_SIDE restriction with a function crossing zero\",\n      \"inputs\": \"f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ABOVE_SIDE\",\n      \"oracle\": \"result corresponds to f(x) >= 0\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify behavior with high maximalOrder setting\",\n      \"inputs\": \"f(x) = sin(x), min = 3, max = 4, startValue = 3.14, maximalOrder = 10\",\n      \"oracle\": \"result is approximately PI (3.14159...)\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify behavior when min equals startValue\",\n      \"inputs\": \"f(x) = x - 2, min = 2, max = 4, startValue = 2, allowed = ANY_SIDE\",\n      \"oracle\": \"result is 2.0\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify precision handling for a very small interval\",\n      \"inputs\": \"f(x) = x - 1, min = 0.999999, max = 1.000001, startValue = 1.0\",\n      \"oracle\": \"result is 1.0 within absolute accuracy\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vOOI5l7eUT3zyzDkNX6nsHHI0G0J4PhKc/TzZO2OhZ8th+I/5RME/XWA5M20BvNpTKN1HF/qpS90BL0iv1jh9sQoQf9DLZMJWok0krOPepbVL2u1NOx9VuwApy3EhphAQZto/VQvbhKfpQ0OrJbeNaJoQuSOdTwBrXd12PxSyeJ7m7gxg6MGBJvSDzcWQM49g4TwDKk7Cv12U5ZLJp0TpHAw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2711,
+        "candidatesTokenCount": 1074,
+        "totalTokenCount": 3785,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2711
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "tAgJa83YEuPR2roPv4mx6AU"
+    }
+  },
+  "latency_seconds": 3.2576022910002393,
+  "finished_utc": "2026-11-27T04:36:07.069034+00:00",
+  "usage": {
+    "promptTokenCount": 2711,
+    "candidatesTokenCount": 1074,
+    "totalTokenCount": 3785,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2711
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9155,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

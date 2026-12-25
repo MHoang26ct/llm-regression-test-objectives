@@ -1,0 +1,62 @@
+{
+  "attempt": 366,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:02:31.323508+00:00",
+  "input_token_estimate": 1265,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8721,
+  "request_sha256": "48ad54b8e4e3166c50889a728974a1a0d78a9952aa7348c51bc52f9885cced3a",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify splitting of long options with equals sign\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"--file=test.txt\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"--file\\\", \\\"test.txt\\\"]\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify processing of a single hyphen as a non-option token\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"-\\\"]\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify stopAtNonOption behavior when an unknown option is encountered\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-z\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The tokens list should be empty and eatTheRest should be true\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify burst token behavior for clustered options\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false); options.addOption(\\\"b\\\", false); String[] args = {\\\"-ab\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"-a\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify consumption of remaining arguments when stopAtNonOption is false\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"arg1\\\", \\\"arg2\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"arg1\\\", \\\"arg2\\\"]\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify burst token behavior when an option requires an argument\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"f\\\", true); String[] args = {\\\"-fvalue\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"-f\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify processing of standard short options\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"v\\\", false); String[] args = {\\\"-v\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"-v\\\"]\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify that unknown token is treated as argument when stopAtNonOption is false\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-unknown\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"-unknown\\\"]\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify that long options without equals sign are kept as single token\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"--help\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, false);\",\n      \"oracle\": \"The tokens list should contain [\\\"--help\\\"]\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify that stopAtNonOption=true causes remaining args to be prepended with --\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"f\\\", true); String[] args = {\\\"-f\\\", \\\"val1\\\", \\\"extra\\\"}; PosixParser parser = new PosixParser(); parser.flatten(options, args, true);\",\n      \"oracle\": \"The tokens list should contain [\\\"-f\\\", \\\"val1\\\", \\\"--\\\", \\\"extra\\\"]\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vaLKfHSc04fpkh34SWuL7syPVvuamiGG8QNIMl/e+lyL8PZeBHSE6eqPxdHRgu0+FdrCQ5PpfCZJlEp9y6eg6h5ToAYWEqmo/NK5yWXfj1xuqRL/8KRDti/wQRtbQZQBmsxXhk6+iHg+vhkv3HLMlP4CdK9YgVmmkyTog7Q8P/390Tdjnx0gbpZYVK+KwKPzYqK5p7ikM8uEYJ+NXKMSK8MA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1265,
+        "candidatesTokenCount": 1028,
+        "totalTokenCount": 2293,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1265
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "5w4Ja5WvNafdvr0PicD-wA8"
+    }
+  },
+  "latency_seconds": 3.98173529099995,
+  "finished_utc": "2026-11-27T05:02:35.309931+00:00",
+  "usage": {
+    "promptTokenCount": 1265,
+    "candidatesTokenCount": 1028,
+    "totalTokenCount": 2293,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1265
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7433,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,49 @@
+{
+  "case": "Cli-3",
+  "project": "Cli",
+  "bug_id": "3",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "17eafa172fa68175b08537ac01b17699291761af53a0b6996b06be657836ccca",
+  "revision_buggy": "85248e8ae52232ed75c2b4c52d4071bdf192db37",
+  "revision_fixed": "d35f2fa7a06457469a617677eeb4c1dc21484006",
+  "modified_classes": [
+    "org.apache.commons.cli.TypeHandler"
+  ],
+  "started_utc": "2026-11-27T03:36:02.110745+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.TypeHandler",
+  "source_relative": "src/java/org/apache/commons/cli/TypeHandler.java",
+  "context_chars": 6318,
+  "source_sha256": "fb70fc9f3274719ec15bb84893fc40ea09150b04fa21654401702de238663ae7",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f/target/lib/junit/jars/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/lib/commons-lang/jars/commons-lang-2.1.jar:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b/target/lib/junit/jars/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.PatternOptionBuilderTest::testSimplePattern",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-3b"
+  },
+  "finished_utc": "2026-11-27T03:36:16.412990+00:00"
+}

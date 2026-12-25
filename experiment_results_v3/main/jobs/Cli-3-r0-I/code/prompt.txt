@@ -1,0 +1,158 @@
+Focal production class: org.apache.commons.cli.TypeHandler
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.cli;
+import java.io.File;
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.util.Date;
+public class TypeHandler {
+    public static Object createValue(String str, Object obj)
+    {
+        return createValue(str, (Class) obj);
+    }
+    public static Object createValue(String str, Class clazz)
+    {
+        if (PatternOptionBuilder.STRING_VALUE == clazz)
+        {
+            return str;
+        }
+        else if (PatternOptionBuilder.OBJECT_VALUE == clazz)
+        {
+            return createObject(str);
+        }
+        else if (PatternOptionBuilder.NUMBER_VALUE == clazz)
+        {
+            return createNumber(str);
+        }
+        else if (PatternOptionBuilder.DATE_VALUE == clazz)
+        {
+            return createDate(str);
+        }
+        else if (PatternOptionBuilder.CLASS_VALUE == clazz)
+        {
+            return createClass(str);
+        }
+        else if (PatternOptionBuilder.FILE_VALUE == clazz)
+        {
+            return createFile(str);
+        }
+        else if (PatternOptionBuilder.EXISTING_FILE_VALUE == clazz)
+        {
+            return createFile(str);
+        }
+        else if (PatternOptionBuilder.FILES_VALUE == clazz)
+        {
+            return createFiles(str);
+        }
+        else if (PatternOptionBuilder.URL_VALUE == clazz)
+        {
+            return createURL(str);
+        }
+        else
+        {
+            return null;
+        }
+    }
+    public static Object createObject(String str)
+    {
+        Class cl = null;
+        try
+        {
+            cl = Class.forName(str);
+        }
+        catch (ClassNotFoundException cnfe)
+        {
+            System.err.println("Unable to find: " + str);
+            return null;
+        }
+        Object instance = null;
+        try
+        {
+            instance = cl.newInstance();
+        }
+        catch (InstantiationException cnfe)
+        {
+            System.err.println("InstantiationException; Unable to create: "
+                               + str);
+            return null;
+        }
+        catch (IllegalAccessException cnfe)
+        {
+            System.err.println("IllegalAccessException; Unable to create: "
+                               + str);
+            return null;
+        }
+        return instance;
+    }
+    public static Number createNumber(String str)
+    {
+        try
+        {
+            if( str != null )
+            {
+                if( str.indexOf('.') != -1 )
+                {
+                    return Double.valueOf(str);
+                }
+                else
+                {
+                    return Long.valueOf(str);
+                }
+            }
+        }
+        catch (NumberFormatException nfe)
+        {
+            System.err.println(nfe.getMessage());
+        }
+        return null;
+    }
+    public static Class createClass(String str)
+    {
+        try
+        {
+            return Class.forName(str);
+        }
+        catch (ClassNotFoundException cnfe)
+        {
+            System.err.println("Unable to find: " + str);
+            return null;
+        }
+    }
+    public static Date createDate(String str)
+    {
+        Date date = null;
+        if (date == null)
+        {
+            System.err.println("Unable to parse: " + str);
+        }
+        return date;
+    }
+    public static URL createURL(String str)
+    {
+        try
+        {
+            return new URL(str);
+        }
+        catch (MalformedURLException mue)
+        {
+            System.err.println("Unable to parse: " + str);
+            return null;
+        }
+    }
+    public static File createFile(String str)
+    {
+        return new File(str);
+    }
+    public static File[] createFiles(String str)
+    {
+        return null;
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.cli; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify createValue returns the same string for PatternOptionBuilder.STRING_VALUE", "inputs": "str='test', clazz=PatternOptionBuilder.STRING_VALUE", "oracle": "result equals 'test'"}, {"id": "R2", "goal": "Verify createNumber handles integer strings correctly", "inputs": "str='123'", "oracle": "result is Long with value 123"}, {"id": "R3", "goal": "Verify createNumber handles floating point strings correctly", "inputs": "str='12.3'", "oracle": "result is Double with value 12.3"}, {"id": "R4", "goal": "Verify createNumber returns null for invalid input", "inputs": "str='abc'", "oracle": "result is null"}, {"id": "R5", "goal": "Verify createClass returns the correct class object", "inputs": "str='java.lang.String'", "oracle": "result equals String.class"}, {"id": "R6", "goal": "Verify createClass returns null for non-existent class", "inputs": "str='NonExistentClass'", "oracle": "result is null"}, {"id": "R7", "goal": "Verify createURL creates a valid URL object", "inputs": "str='http://example.com'", "oracle": "result is instance of URL and matches 'http://example.com'"}, {"id": "R8", "goal": "Verify createURL returns null for malformed URL", "inputs": "str='not-a-url'", "oracle": "result is null"}, {"id": "R9", "goal": "Verify createFile returns a File object", "inputs": "str='test.txt'", "oracle": "result is instance of File and path is 'test.txt'"}, {"id": "R10", "goal": "Verify createDate always returns null as implemented", "inputs": "str='2023-01-01'", "oracle": "result is null"}, {"id": "R11", "goal": "Verify createFiles returns null as implemented", "inputs": "str='file1.txt,file2.txt'", "oracle": "result is null"}, {"id": "R12", "goal": "Verify createValue returns null for unsupported class type", "inputs": "str='test', clazz=Object.class", "oracle": "result is null"}]}

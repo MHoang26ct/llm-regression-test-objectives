@@ -1,0 +1,62 @@
+{
+  "attempt": 87,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:13:00.698119+00:00",
+  "input_token_estimate": 2529,
+  "max_output_tokens": 9535,
+  "reserved_cost_units": 59995,
+  "request_sha256": "5cda86e220f68c60a659a2b7e8df3378acce456f69fb3b51ed910959d56a84e3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.ode;import org.junit.Assert;import org.junit.Test;import org.apache.commons.math.ode.sampling.StepHandler;import org.apache.commons.math.ode.sampling.StepInterpolator;import org.apache.commons.math.ode.events.EventHandler;import java.util.Collection;public class GeneratedRegressionTest {private static class DummyIntegrator extends AbstractIntegrator {public DummyIntegrator(String name) {super(name);}@Override public void integrate(ExpandableStatefulODE equations, double t) {}}private static class DummyStepHandler implements StepHandler {public void handleStep(StepInterpolator interpolator, boolean isLast) {}public void init(double t0, double[] y0, double t) {}}private static class DummyEventHandler implements EventHandler {public void init(double t0, double[] y0, double t) {}public double g(double t, double[] y) {return 0.0;}public Action eventOccurred(double t, double[] y, boolean increasing) {return Action.CONTINUE;}public void resetState(double t, double[] y) {}}@Test public void testNameAndHandlers() {DummyIntegrator integrator = new DummyIntegrator(\\\"test\\\");Assert.assertEquals(\\\"test\\\", integrator.getName());DummyStepHandler handler = new DummyStepHandler();integrator.addStepHandler(handler);Assert.assertEquals(1, integrator.getStepHandlers().size());integrator.clearStepHandlers();Assert.assertEquals(0, integrator.getStepHandlers().size());}@Test public void testEventHandlers() {DummyIntegrator integrator = new DummyIntegrator(\\\"test\\\");DummyEventHandler handler = new DummyEventHandler();integrator.addEventHandler(handler, 1.0, 1e-6, 100);Collection<EventHandler> handlers = integrator.getEventHandlers();Assert.assertEquals(1, handlers.size());Assert.assertTrue(handlers.contains(handler));integrator.clearEventHandlers();Assert.assertEquals(0, integrator.getEventHandlers().size());}@Test public void testEvaluations() {DummyIntegrator integrator = new DummyIntegrator(\\\"test\\\");integrator.setMaxEvaluations(10);Assert.assertEquals(10, integrator.getMaxEvaluations());integrator.setMaxEvaluations(-1);Assert.assertEquals(Integer.MAX_VALUE, integrator.getMaxEvaluations());}@Test public void testIntegrationDimensionMismatch() {DummyIntegrator integrator = new DummyIntegrator(\\\"test\\\");FirstOrderDifferentialEquations equations = new FirstOrderDifferentialEquations() {public int getDimension() {return 2;}public void computeDerivatives(double t, double[] y, double[] yDot) {}};try {integrator.integrate(equations, 0.0, new double[]{1.0}, 1.0, new double[]{1.0});Assert.fail(\\\"Expected DimensionMismatchException\\\");} catch (org.apache.commons.math.exception.DimensionMismatchException e) {Assert.assertEquals(1, e.getArgument());Assert.assertEquals(2, e.getDimension());}}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNQfqHBCgZjtfd2xkiH+DmpccdAj/DoB4+sFmVe+mX6N6beD6/mUK5zSs7jzpkqFbuIdPoxKZodovLIb2EoRX+BKqxCkT3scs94gz08c+V8BEbZqjzuH4S+enBdcRyTwBlS6mvppOaU2Fz+5zWLyvvFu0M2JWUIwpONNW0gGgfzqQY4EDkfyiuP82Mf2t2+5mnBYiWwB4dWfJSrvwkn7nprPw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2529,
+        "candidatesTokenCount": 684,
+        "totalTokenCount": 3213,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2529
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "TQMJa-DcCpn-1e8P94SbMA"
+    }
+  },
+  "latency_seconds": 7.628305291999936,
+  "finished_utc": "2026-11-27T04:13:08.330591+00:00",
+  "usage": {
+    "promptTokenCount": 2529,
+    "candidatesTokenCount": 684,
+    "totalTokenCount": 3213,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2529
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6633,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor and basic property getters",
+      "inputs": "p1 = (0,0,0), p2 = (1,0,0)",
+      "oracle": "getDirection() returns (1,0,0) and getOrigin() returns (0,0,0)"
+    },
+    {
+      "id": "R2",
+      "goal": "Test distance from a point on the line",
+      "inputs": "line through (0,0,0) and (1,0,0); point = (5,0,0)",
+      "oracle": "distance(point) should be 0.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Test distance from a point off the line",
+      "inputs": "line through (0,0,0) and (1,0,0); point = (0,1,0)",
+      "oracle": "distance(point) should be 1.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Test intersection of two perpendicular lines",
+      "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (0,1,0)",
+      "oracle": "intersection(line2) should be (0,0,0)"
+    },
+    {
+      "id": "R5",
+      "goal": "Test intersection of parallel lines",
+      "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (1,1,0)",
+      "oracle": "intersection(line2) should be null"
+    },
+    {
+      "id": "R6",
+      "goal": "Test revert functionality",
+      "inputs": "line through (0,0,0) and (1,0,0)",
+      "oracle": "revert().getDirection() should be (-1,0,0)"
+    },
+    {
+      "id": "R7",
+      "goal": "Test pointAt conversion from abscissa",
+      "inputs": "line through (0,0,0) and (1,0,0); abscissa = 5.0",
+      "oracle": "pointAt(5.0) should be (5,0,0)"
+    },
+    {
+      "id": "R8",
+      "goal": "Test getAbscissa conversion from point",
+      "inputs": "line through (0,0,0) and (1,0,0); point = (3,0,0)",
+      "oracle": "getAbscissa((3,0,0)) should be 3.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Test isSimilarTo for identical lines",
+      "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,0,0) to (2,0,0)",
+      "oracle": "isSimilarTo(line2) should be true"
+    },
+    {
+      "id": "R10",
+      "goal": "Test distance between two skew lines",
+      "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)",
+      "oracle": "distance(line2) should be 1.0"
+    },
+    {
+      "id": "R11",
+      "goal": "Test closestPoint between two skew lines",
+      "inputs": "line1: (0,0,0) to (1,0,0); line2: (0,1,0) to (0,1,1)",
+      "oracle": "closestPoint(line2) should be (0,0,0)"
+    },
+    {
+      "id": "R12",
+      "goal": "Ensure constructor throws exception for zero length segment",
+      "inputs": "p1 = (1,1,1), p2 = (1,1,1)",
+      "oracle": "throws MathIllegalArgumentException"
+    }
+  ]
+}

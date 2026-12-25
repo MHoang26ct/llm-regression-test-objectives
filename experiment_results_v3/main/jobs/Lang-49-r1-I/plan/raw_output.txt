@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify fraction reduction logic for common divisors",
+      "inputs": "Fraction.getReducedFraction(10, 20)",
+      "oracle": "Fraction.getReducedFraction(10, 20).getNumerator() == 1 && Fraction.getReducedFraction(10, 20).getDenominator() == 2"
+    },
+    {
+      "id": "R2",
+      "goal": "Test exception on division by zero",
+      "inputs": "Fraction.getFraction(1, 0)",
+      "oracle": "Throws ArithmeticException"
+    },
+    {
+      "id": "R3",
+      "goal": "Test fraction addition with different denominators",
+      "inputs": "Fraction.getFraction(1, 2).add(Fraction.getFraction(1, 3))",
+      "oracle": "Result is 5/6"
+    },
+    {
+      "id": "R4",
+      "goal": "Test fraction multiplication",
+      "inputs": "Fraction.getFraction(1, 2).multiplyBy(Fraction.getFraction(2, 3))",
+      "oracle": "Result is 1/3"
+    },
+    {
+      "id": "R5",
+      "goal": "Test fraction inversion",
+      "inputs": "Fraction.getFraction(2, 3).invert()",
+      "oracle": "Result is 3/2"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify proper string representation for improper fractions",
+      "inputs": "Fraction.getFraction(5, 2).toProperString()",
+      "oracle": "Result is '2 1/2'"
+    },
+    {
+      "id": "R7",
+      "goal": "Test parsing of string fraction format",
+      "inputs": "Fraction.getFraction('1 1/2')",
+      "oracle": "Result numerator is 3 and denominator is 2"
+    },
+    {
+      "id": "R8",
+      "goal": "Test power method for positive exponent",
+      "inputs": "Fraction.getFraction(1, 2).pow(3)",
+      "oracle": "Result is 1/8"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify equality between equivalent fractions",
+      "inputs": "Fraction.getFraction(1, 2).equals(Fraction.getReducedFraction(2, 4))",
+      "oracle": "Result is true"
+    },
+    {
+      "id": "R10",
+      "goal": "Test double value conversion",
+      "inputs": "Fraction.getFraction(0.5).doubleValue()",
+      "oracle": "Result is 0.5"
+    },
+    {
+      "id": "R11",
+      "goal": "Test absolute value of negative fraction",
+      "inputs": "Fraction.getFraction(-1, 2).abs()",
+      "oracle": "Result is 1/2"
+    },
+    {
+      "id": "R12",
+      "goal": "Test comparison of two fractions",
+      "inputs": "Fraction.getFraction(1, 3).compareTo(Fraction.getFraction(1, 2))",
+      "oracle": "Result is -1"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "case": "Lang-22",
+  "project": "Lang",
+  "bug_id": "22",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "3e78129a45ad8f6bca9b2c7c56b31b8466c384c3dd8274e6eec730c83c08cf65",
+  "revision_buggy": "7e8d044b7b8c6d2786a88f416d17eed2f472445c",
+  "revision_fixed": "2270d830fda743de1ce8a61e33b9542cb39a0f4b",
+  "modified_classes": [
+    "org.apache.commons.lang3.math.Fraction"
+  ],
+  "started_utc": "2026-11-27T03:37:25.770288+00:00",
+  "status": "started",
+  "max_context_chars": 40000
+}

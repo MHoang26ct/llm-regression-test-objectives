@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify translate(CharSequence) returns null when input is null",
+      "inputs": "input = null",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify translate(CharSequence) returns empty string when input is empty",
+      "inputs": "input = \"\"",
+      "oracle": "result is \"\""
+    },
+    {
+      "id": "R3",
+      "goal": "Verify translate(CharSequence, Writer) throws IllegalArgumentException if Writer is null",
+      "inputs": "input = \"test\", out = null",
+      "oracle": "IllegalArgumentException is thrown"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify translate(CharSequence, Writer) returns silently when input is null",
+      "inputs": "input = null, out = new StringWriter()",
+      "oracle": "Writer remains empty"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify hex(int) returns correct uppercase hexadecimal string",
+      "inputs": "codepoint = 255",
+      "oracle": "result is \"FF\""
+    },
+    {
+      "id": "R6",
+      "goal": "Verify hex(int) returns correct uppercase hexadecimal for single digit",
+      "inputs": "codepoint = 10",
+      "oracle": "result is \"A\""
+    },
+    {
+      "id": "R7",
+      "goal": "Verify translate method logic when consumed is 0 (default behavior of abstract class)",
+      "inputs": "subclass implementation where translate returns 0, input = \"a\"",
+      "oracle": "result is \"a\""
+    },
+    {
+      "id": "R8",
+      "goal": "Verify with() returns an AggregateTranslator",
+      "inputs": "this = new NumericEntityEscaper(), other = new UnicodeEscaper()",
+      "oracle": "result is instance of AggregateTranslator"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify translate(CharSequence) handles non-empty string correctly",
+      "inputs": "input = \"abc\"",
+      "oracle": "result is \"abc\""
+    },
+    {
+      "id": "R10",
+      "goal": "Verify hex(int) handles zero correctly",
+      "inputs": "codepoint = 0",
+      "oracle": "result is \"0\""
+    }
+  ]
+}

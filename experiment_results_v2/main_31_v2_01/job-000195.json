@@ -1,0 +1,45 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 2,
+  "condition": "I",
+  "job_id": "job-000195",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R12-001",
+          "technique": "BVA",
+          "description": "Verify seat request boundary for booking",
+          "expected_outcome": "Valid for 1 to 9 seats, otherwise error or invalid",
+          "evidence": "seatsRequested must be 1 to 9"
+        },
+        {
+          "id": "R12-002",
+          "technique": "EP",
+          "description": "Verify flight availability check",
+          "expected_outcome": "Return FLIGHT_FULL if requested seats exceed available seats",
+          "evidence": "If seatsRequested > availableSeats -> FLIGHT_FULL"
+        },
+        {
+          "id": "R12-003",
+          "technique": "STT",
+          "description": "Verify check-in state transition",
+          "expected_outcome": "Transition to CHECKED_IN only from CONFIRMED",
+          "evidence": "only valid in CONFIRMED state, transitions to CHECKED_IN"
+        },
+        {
+          "id": "R12-004",
+          "technique": "DTT",
+          "description": "Verify cancellation refund logic based on timing",
+          "expected_outcome": "Refund if >= 7 days, no refund if < 7 days",
+          "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000247.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct tableau width calculation for standard minimization problem",
+      "inputs": "GoalType.MINIMIZE, restrictToNonNegative=true, 2 variables, 1 LEQ constraint",
+      "oracle": "Width should be 2(obj) + 2(vars) + 1(slack) + 0(artificial) + 1 = 6"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify correct tableau width calculation for artificial variables with EQ constraints",
+      "inputs": "GoalType.MINIMIZE, restrictToNonNegative=true, 1 variable, 1 EQ constraint",
+      "oracle": "Width should be 2(obj) + 1(vars) + 0(slack) + 1(artificial) + 1 = 5"
+    },
+    {
+      "id": "R3",
+      "goal": "Test normalization of constraints with negative RHS",
+      "inputs": "LinearConstraint with coefficients [1, 1], Relationship.LEQ, value -5",
+      "oracle": "Normalized constraint should have coefficients [-1, -1], Relationship.GEQ, value 5"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify objective function coefficient mapping for maximization",
+      "inputs": "GoalType.MAXIMIZE, coefficients [2.0, 3.0]",
+      "oracle": "Tableau row 0 should contain [-2.0, -3.0] as objective coefficients"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify getBasicRow returns null for ambiguous columns",
+      "inputs": "Tableau with column containing multiple non-zero values (e.g., [0, 1, 1])",
+      "oracle": "getBasicRow should return null"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify getBasicRow identifies correct basis row",
+      "inputs": "Tableau with column [0, 1, 0] at index 1",
+      "oracle": "getBasicRow(1) should return 1"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify column label generation for unrestricted variables",
+      "inputs": "restrictToNonNegative=false, 2 decision variables",
+      "oracle": "columnLabels should include 'x0', 'x1', and 'x-'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify dropPhase1Objective removes artificial variable columns",
+      "inputs": "Tableau with 1 artificial variable, call dropPhase1Objective()",
+      "oracle": "numArtificialVariables should be 0 and tableau width should decrease"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify isOptimal detects negative reduced costs",
+      "inputs": "Tableau with objective row entry -0.5 at a decision variable column",
+      "oracle": "isOptimal() should return false"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify getInvertedCoefficientSum logic",
+      "inputs": "RealVector with values [2.0, -3.0]",
+      "oracle": "Result should be -(2.0 + -3.0) = 1.0"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify divideRow performs correct scalar division across all columns",
+      "inputs": "Row [2, 4, 6], divisor 2.0",
+      "oracle": "Row values should become [1, 2, 3]"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify subtractRow performs correct row vector subtraction",
+      "inputs": "Row1 [2, 3], Row2 [1, 1], multiple 2.0",
+      "oracle": "Row1 should become [2-2*1, 3-2*1] = [0, 1]"
+    }
+  ]
+}

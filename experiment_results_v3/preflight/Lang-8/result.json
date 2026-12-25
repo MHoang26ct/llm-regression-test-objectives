@@ -1,0 +1,57 @@
+{
+  "case": "Lang-8",
+  "project": "Lang",
+  "bug_id": "8",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "9d0a9183fb82a16f5f9fbdfddcaa381cf11a3f6e5586cc257a4d008d93355ca2",
+  "revision_buggy": "cfab1e4fa19755d65de7b81206d86f9e98622d8e",
+  "revision_fixed": "04babff3798680e012646988841bcc710a9e3c54",
+  "modified_classes": [
+    "org.apache.commons.lang3.time.FastDatePrinter"
+  ],
+  "started_utc": "2026-11-27T03:43:50.465470+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.time.FastDatePrinter",
+  "source_relative": "src/main/java/org/apache/commons/lang3/time/FastDatePrinter.java",
+  "context_chars": 37638,
+  "source_sha256": "000e07569243bb116c9ccf8af48a6c2127e197c29e03a779a3c1804cb47e56aa",
+  "package": "org.apache.commons.lang3.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected\norg.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8b/target/classes",
+    "tests.trigger": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected\norg.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang3.time.FastDateFormat_PrinterTest::testCalendarTimezoneRespected",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.lang3.time.FastDatePrinterTest::testCalendarTimezoneRespected",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-8b"
+  },
+  "finished_utc": "2026-11-27T03:44:13.717726+00:00"
+}

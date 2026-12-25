@@ -1,0 +1,62 @@
+{
+  "attempt": 303,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:52:55.655376+00:00",
+  "input_token_estimate": 5253,
+  "max_output_tokens": 7297,
+  "reserved_cost_units": 49291,
+  "request_sha256": "22e6376bfcdb7549bff3525c4f43f9f9fe121d6aa3eee7c2c769504337cc3dbb",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.time; import org.junit.Test; import org.junit.Assert; import java.util.Calendar; import java.util.Date; import java.util.Iterator; import java.text.ParseException; public class GeneratedRegressionTest { @Test public void testIsSameDay() { Calendar cal1 = Calendar.getInstance(); cal1.set(2023, 9, 27); Calendar cal2 = (Calendar) cal1.clone(); Assert.assertTrue(DateUtils.isSameDay(cal1, cal2)); } @Test public void testIsSameDayNull() { try { DateUtils.isSameDay((Calendar) null, Calendar.getInstance()); Assert.fail(); } catch (IllegalArgumentException e) {} } @Test public void testParseDate() throws ParseException { Date result = DateUtils.parseDate(\\\"2023-10-27\\\", new String[]{\\\"yyyy-MM-dd\\\", \\\"dd/MM/yyyy\\\"}); Assert.assertNotNull(result); Calendar cal = Calendar.getInstance(); cal.setTime(result); Assert.assertEquals(2023, cal.get(Calendar.YEAR)); Assert.assertEquals(9, cal.get(Calendar.MONTH)); } @Test public void testAddDays() { Date date = new Date(1698412800000L); Date result = DateUtils.addDays(date, 1); Assert.assertEquals(1698499200000L, result.getTime()); } @Test public void testTruncateMonth() { Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 15, 30); Calendar result = DateUtils.truncate(cal, Calendar.MONTH); Assert.assertEquals(1, result.get(Calendar.DAY_OF_MONTH)); Assert.assertEquals(0, result.get(Calendar.HOUR_OF_DAY)); } @Test public void testRoundHourDown() { Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 10, 29); Calendar result = DateUtils.round(cal, Calendar.HOUR_OF_DAY); Assert.assertEquals(10, result.get(Calendar.HOUR_OF_DAY)); Assert.assertEquals(0, result.get(Calendar.MINUTE)); } @Test public void testRoundHourUp() { Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 10, 31); Calendar result = DateUtils.round(cal, Calendar.HOUR_OF_DAY); Assert.assertEquals(11, result.get(Calendar.HOUR_OF_DAY)); Assert.assertEquals(0, result.get(Calendar.MINUTE)); } @Test public void testIteratorRangeWeekSunday() { Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY); int count = 0; while(it.hasNext()){ it.next(); count++; } Assert.assertEquals(7, count); } @Test public void testIsSameInstant() { Date d1 = new Date(1000L); Date d2 = new Date(1000L); Assert.assertTrue(DateUtils.isSameInstant(d1, d2)); } @Test public void testAddYearsLeapYear() { Calendar cal = Calendar.getInstance(); cal.set(2024, 1, 29); Date d = cal.getTime(); Date result = DateUtils.addYears(d, 1); Calendar resCal = Calendar.getInstance(); resCal.setTime(result); Assert.assertEquals(2025, resCal.get(Calendar.YEAR)); Assert.assertEquals(28, resCal.get(Calendar.DAY_OF_MONTH)); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v8fqLJKZeOH50L9eGdtGvsuWXwMOJdZofGEkdWHwr4O4ALe3ysTszbirab6MLGoZmQYPxgH3P3ADg2nlchOnhj4cUs3/oUAeV767F4fnrCMP12ZT0ZA+8eTGEP/GTxgeltVqFnVpGA0Ef/ZkQXMwgXbJKvtd+s9rWg0Y4y31TJXqELgTu+7IfWmPg3b3jQ51GtH/V+MB2p4KeRlLGAee/sSA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5253,
+        "candidatesTokenCount": 872,
+        "totalTokenCount": 6125,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5253
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "qAwJa6O_DbeY0-kPo6ue4Ao"
+    }
+  },
+  "latency_seconds": 3.306334124999921,
+  "finished_utc": "2026-11-27T04:52:58.966783+00:00",
+  "usage": {
+    "promptTokenCount": 5253,
+    "candidatesTokenCount": 872,
+    "totalTokenCount": 6125,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5253
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10485,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

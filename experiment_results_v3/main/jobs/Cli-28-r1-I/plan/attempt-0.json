@@ -1,0 +1,62 @@
+{
+  "attempt": 168,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:29:27.527582+00:00",
+  "input_token_estimate": 1774,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 9230,
+  "request_sha256": "223b673aadbc0eb501540aab052d87a2d321b2530d76f9b1992742188d80fb01",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify parsing of simple flag options\",\n      \"inputs\": \"Options with flag 'a', args: ['-a']\",\n      \"oracle\": \"CommandLine contains option 'a'\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify parsing of options with arguments\",\n      \"inputs\": \"Options with arg 'b', args: ['-b', 'val']\",\n      \"oracle\": \"CommandLine contains option 'b' with value 'val'\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify MissingOptionException when required option is missing\",\n      \"inputs\": \"Options with required 'r', args: []\",\n      \"oracle\": \"Throws MissingOptionException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify stopAtNonOption functionality\",\n      \"inputs\": \"Options with 'a', args: ['-a', 'non-opt', '-b'], stopAtNonOption: true\",\n      \"oracle\": \"CommandLine contains 'a', remaining args ['non-opt', '-b']\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify UnrecognizedOptionException for unknown option\",\n      \"inputs\": \"Empty Options, args: ['-z']\",\n      \"oracle\": \"Throws UnrecognizedOptionException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify handling of '--' as end of options\",\n      \"inputs\": \"Options with 'a', args: ['-a', '--', '-b']\",\n      \"oracle\": \"CommandLine contains 'a', arguments list contains '-b'\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify properties injection when option is not present\",\n      \"inputs\": \"Options with 'p', Properties {'p': 'val'}, args: []\",\n      \"oracle\": \"CommandLine contains 'p' with value 'val'\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify MissingArgumentException for option requiring an argument\",\n      \"inputs\": \"Options with 'a' (hasArg), args: ['-a']\",\n      \"oracle\": \"Throws MissingArgumentException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify property boolean conversion\",\n      \"inputs\": \"Options with 'b' (noArg), Properties {'b': 'true'}, args: []\",\n      \"oracle\": \"CommandLine contains 'b'\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify OptionGroup selection\",\n      \"inputs\": \"OptionGroup with 'a' and 'b' (required), args: ['-a']\",\n      \"oracle\": \"CommandLine contains 'a', 'b' is not selected\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify handling of null arguments array\",\n      \"inputs\": \"Options, arguments: null\",\n      \"oracle\": \"Returns empty CommandLine object\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify processing of multiple values for an option\",\n      \"inputs\": \"Options with 'a' (hasArgs), args: ['-a', 'v1', 'v2']\",\n      \"oracle\": \"CommandLine option 'a' has values ['v1', 'v2']\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3t7l6jgH4bnV0jhZCAJMisklGcXKI1c/6fo9xzVT+kVswwcVyvmYRBPIdbaD1a6oH826nrdS8gJPC0oDgHvuzU2odOUbX0n0Ev+3oDbXG5/t9MjM5L4GadOgTyHSGiYKvD7onkm54bBFT0vyfHzk2mQjOkHPhkzeTcpO3G1AGc+7j1H0areL72eOXuCH3hSEHfBbSPSsB9ghKks9ceJveb/yQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1774,
+        "candidatesTokenCount": 808,
+        "totalTokenCount": 2582,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1774
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "KAcJa8KPAfWz1e8Prcil6Ag"
+    }
+  },
+  "latency_seconds": 2.965518541999927,
+  "finished_utc": "2026-11-27T04:29:30.496026+00:00",
+  "usage": {
+    "promptTokenCount": 1774,
+    "candidatesTokenCount": 808,
+    "totalTokenCount": 2582,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1774
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6622,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

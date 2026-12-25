@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-85-r1-B2",
+  "case": "Math-85",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:45:06.629354+00:00",
+  "status": "ok",
+  "charged_units": 6420,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:45:11.826031+00:00",
+  "source_sha256": "ce4472c27ef7084edfab2131e48ebacf35f6b714cf55de06b8f20cd605502f08",
+  "evaluation_classification": "fixed_failing"
+}

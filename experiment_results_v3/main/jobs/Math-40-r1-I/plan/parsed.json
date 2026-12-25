@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify solving a simple linear function with bracketing",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, allowed = ANY_SIDE",
+      "oracle": "result should be 1.0 within absolute accuracy"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify solving with LEFT_SIDE restriction",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, allowed = LEFT_SIDE",
+      "oracle": "result should be <= 1.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify solving with RIGHT_SIDE restriction",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, allowed = RIGHT_SIDE",
+      "oracle": "result should be >= 1.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception when no bracketing is found",
+      "inputs": "f(x) = x^2 + 1, min = 0, max = 2",
+      "oracle": "throw NoBracketingException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify convergence when root is at min boundary",
+      "inputs": "f(x) = x, min = 0, max = 1, allowed = ANY_SIDE",
+      "oracle": "result should be 0.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify convergence when root is at max boundary",
+      "inputs": "f(x) = x - 1, min = 0, max = 1, allowed = ANY_SIDE",
+      "oracle": "result should be 1.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify constructor validation for maximalOrder < 2",
+      "inputs": "maximalOrder = 1",
+      "oracle": "throw NumberIsTooSmallException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify solving with BELOW_SIDE restriction",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, allowed = BELOW_SIDE",
+      "oracle": "result should be <= 1.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify solving with ABOVE_SIDE restriction",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, allowed = ABOVE_SIDE",
+      "oracle": "result should be >= 1.0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior with high maximal order",
+      "inputs": "f(x) = sin(x), min = 3, max = 4, maximalOrder = 10",
+      "oracle": "result should be pi within accuracy"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify solver returns startValue if it is the root",
+      "inputs": "f(x) = x - 0.5, min = 0, max = 1, startValue = 0.5",
+      "oracle": "result should be 0.5"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify behavior when function is zero at interval start",
+      "inputs": "f(x) = x, min = 0, max = 2",
+      "oracle": "result should be 0.0"
+    }
+  ]
+}

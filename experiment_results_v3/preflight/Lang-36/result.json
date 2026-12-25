@@ -1,0 +1,20 @@
+{
+  "case": "Lang-36",
+  "project": "Lang",
+  "bug_id": "36",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "bd3097e1d2ac16b8c7d1ff646c305decd0edb6a90c9aa6aa123af0fd90ae1ce3",
+  "revision_buggy": "506bd018b3ca638cd0c9d1bdad627f6468a05bee",
+  "revision_fixed": "26bc3fe010d5154d3ccac526ec22c429fc3af499",
+  "modified_classes": [
+    "org.apache.commons.lang3.math.NumberUtils"
+  ],
+  "started_utc": "2026-11-27T03:51:27.397860+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.math.NumberUtils",
+  "context_chars": 46885,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:51:32.185824+00:00"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test toLocale with valid language code",
+      "inputs": "\"en\"",
+      "oracle": "result.getLanguage() == \"en\" && result.getCountry() == \"\""
+    },
+    {
+      "id": "R2",
+      "goal": "Test toLocale with valid language and country code",
+      "inputs": "\"en_GB\"",
+      "oracle": "result.getLanguage() == \"en\" && result.getCountry() == \"GB\""
+    },
+    {
+      "id": "R3",
+      "goal": "Test toLocale with valid language, country, and variant code",
+      "inputs": "\"en_GB_xxx\"",
+      "oracle": "result.getLanguage() == \"en\" && result.getCountry() == \"GB\" && result.getVariant() == \"xxx\""
+    },
+    {
+      "id": "R4",
+      "goal": "Test toLocale with invalid format (too short)",
+      "inputs": "\"e\"",
+      "oracle": "throws IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Test localeLookupList with standard locale",
+      "inputs": "new Locale(\"fr\", \"CA\")",
+      "oracle": "result.size() == 2 && result.get(0).equals(new Locale(\"fr\", \"CA\")) && result.get(1).equals(new Locale(\"fr\", \"\"))"
+    },
+    {
+      "id": "R6",
+      "goal": "Test localeLookupList with full locale and default",
+      "inputs": "new Locale(\"fr\", \"CA\", \"xxx\"), new Locale(\"en\")",
+      "oracle": "result.size() == 4 && result.get(0).getVariant().equals(\"xxx\") && result.get(3).getLanguage().equals(\"en\")"
+    },
+    {
+      "id": "R7",
+      "goal": "Test availableLocaleList returns non-empty list",
+      "inputs": "no arguments",
+      "oracle": "result.size() > 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test isAvailableLocale with standard system locale",
+      "inputs": "Locale.US",
+      "oracle": "result == true"
+    },
+    {
+      "id": "R9",
+      "goal": "Test languagesByCountry with valid country code",
+      "inputs": "\"US\"",
+      "oracle": "result.size() > 0 && result.get(0).getCountry() == \"US\""
+    },
+    {
+      "id": "R10",
+      "goal": "Test countriesByLanguage with valid language code",
+      "inputs": "\"en\"",
+      "oracle": "result.size() > 0 && result.get(0).getLanguage() == \"en\""
+    },
+    {
+      "id": "R11",
+      "goal": "Test toLocale with null input",
+      "inputs": "null",
+      "oracle": "result == null"
+    },
+    {
+      "id": "R12",
+      "goal": "Test languagesByCountry with null country code",
+      "inputs": "null",
+      "oracle": "result.isEmpty() == true"
+    }
+  ]
+}

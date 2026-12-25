@@ -1,0 +1,57 @@
+{
+  "case": "Cli-5",
+  "project": "Cli",
+  "bug_id": "5",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "762556f456bc2a9a6ac2704dcc6805528c80d85791a0f7941531d2f12c213500",
+  "revision_buggy": "2b0a94aee899d9e7d855c402ad40eb4e318f46e7",
+  "revision_fixed": "3880640ee6268a2ecb2912e1ae896153dc2229e5",
+  "modified_classes": [
+    "org.apache.commons.cli.Util"
+  ],
+  "started_utc": "2026-11-27T03:41:04.027340+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.Util",
+  "source_relative": "src/java/org/apache/commons/cli/Util.java",
+  "context_chars": 1385,
+  "source_sha256": "0a0bd1f4c72747282e680b248f033dcae3028b643d8043c9c9dd1458257d5d22",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens\norg.apache.commons.cli.bug.BugCLI133Test::testOrder",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI133Test::testOrder",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b/target/classes:/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b/target/lib/junit-3.8.1.jar",
+    "tests.trigger": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens\norg.apache.commons.cli.bug.BugCLI133Test::testOrder",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.UtilTest::testStripLeadingHyphens",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.cli.bug.BugCLI133Test::testOrder",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-5b"
+  },
+  "finished_utc": "2026-11-27T03:41:20.578513+00:00"
+}

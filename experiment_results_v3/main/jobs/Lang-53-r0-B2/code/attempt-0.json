@@ -1,0 +1,76 @@
+{
+  "attempt": 342,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:59:53.681617+00:00",
+  "input_token_estimate": 4313,
+  "max_output_tokens": 9238,
+  "reserved_cost_units": 59997,
+  "request_sha256": "503bd03be0fdd0ae5901af804da7b46447318d765281802d7ad748c6f25b0907",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.time; import org.junit.Test; import org.junit.Assert; import java.util.Calendar; import java.util.Date; import java.util.Iterator; import java.text.ParseException; public class GeneratedRegressionTest { @Test public void testIsSameDay() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1); Date d1 = cal.getTime(); Date d2 = cal.getTime(); Assert.assertTrue(DateUtils.isSameDay(d1, d2)); } @Test public void testAddDays() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1); Date d = cal.getTime(); Date result = DateUtils.addDays(d, 1); cal.add(Calendar.DATE, 1); Assert.assertEquals(cal.getTime(), result); } @Test public void testAddHours() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1, 10, 0); Date d = cal.getTime(); Date result = DateUtils.addHours(d, 5); cal.add(Calendar.HOUR_OF_DAY, 5); Assert.assertEquals(cal.getTime(), result); } @Test public void testParseDate() throws ParseException { String[] patterns = {\\\"yyyy-MM-dd\\\"}; String input = \\\"2023-05-20\\\"; Date date = DateUtils.parseDate(input, patterns); Calendar cal = Calendar.getInstance(); cal.setTime(date); Assert.assertEquals(2023, cal.get(Calendar.YEAR)); Assert.assertEquals(Calendar.MAY, cal.get(Calendar.MONTH)); Assert.assertEquals(20, cal.get(Calendar.DAY_OF_MONTH)); } @Test public void testTruncate() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 15, 10, 30, 45); Date date = cal.getTime(); Date truncated = DateUtils.truncate(date, Calendar.MONTH); Calendar calTrunc = Calendar.getInstance(); calTrunc.setTime(truncated); Assert.assertEquals(2023, calTrunc.get(Calendar.YEAR)); Assert.assertEquals(Calendar.JANUARY, calTrunc.get(Calendar.MONTH)); Assert.assertEquals(1, calTrunc.get(Calendar.DAY_OF_MONTH)); Assert.assertEquals(0, calTrunc.get(Calendar.HOUR_OF_DAY)); } @Test public void testRound() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 15, 12, 0, 0); Date date = cal.getTime(); Date rounded = DateUtils.round(date, Calendar.DATE); Calendar calRound = Calendar.getInstance(); calRound.setTime(rounded); Assert.assertEquals(15, calRound.get(Calendar.DAY_OF_MONTH)); } @Test public void testIterator() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1, 0, 0, 0); Iterator it = DateUtils.iterator(cal.getTime(), DateUtils.RANGE_WEEK_SUNDAY); int count = 0; while (it.hasNext()) { it.next(); count++; } Assert.assertEquals(7, count); } @Test(expected = IllegalArgumentException.class) public void testParseDateNull() throws ParseException { DateUtils.parseDate(null, new String[]{\\\"yyyy\\\"}); } @Test public void testIsSameInstant() { long time = 1672531200000L; Date d1 = new Date(time); Date d2 = new Date(time); Assert.assertTrue(DateUtils.isSameInstant(d1, d2)); } @Test public void testAddMonths() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1); Date d = cal.getTime(); Date result = DateUtils.addMonths(d, 1); cal.add(Calendar.MONTH, 1); Assert.assertEquals(cal.getTime(), result); } @Test public void testAddYears() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1); Date d = cal.getTime(); Date result = DateUtils.addYears(d, 1); cal.add(Calendar.YEAR, 1); Assert.assertEquals(cal.getTime(), result); } @Test public void testAddSeconds() { Calendar cal = Calendar.getInstance(); cal.set(2023, Calendar.JANUARY, 1, 0, 0, 0); Date d = cal.getTime(); Date result = DateUtils.addSeconds(d, 30); cal.add(Calendar.SECOND, 30); Assert.assertEquals(cal.getTime(), result); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uDfhNkVmLQiFp6H8vkXJL22Tp8DAk+cQ7RiiaxPdsitPlKSJnEjAVYS5WufQZeHONbWWDc+h5OU11GbCfcjqQvB/QEl4TAO8n+A74zAfz930vh7rM9XAFHRWahqfH6AgHSIembnkiQaKSbrWz/z1WldpLXAf+7YVLNRFDAvn51yEx7LRznXQLBn0Ve/Uo94KFhYfsROoqjGrrJas7YHze9mA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4313,
+        "candidatesTokenCount": 1111,
+        "totalTokenCount": 5424,
+        "cachedContentTokenCount": 1964,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4313
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1964
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Sg4Ja7O7EJ6w2roPy7L7sAY"
+    }
+  },
+  "latency_seconds": 5.248710332999963,
+  "finished_utc": "2026-11-27T04:59:58.930331+00:00",
+  "usage": {
+    "promptTokenCount": 4313,
+    "candidatesTokenCount": 1111,
+    "totalTokenCount": 5424,
+    "cachedContentTokenCount": 1964,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4313
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1964
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10979,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

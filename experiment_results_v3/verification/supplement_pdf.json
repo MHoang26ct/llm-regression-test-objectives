@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-01T14:02:40.328388+00:00",
+  "pages": 5,
+  "extracted_words": 2521,
+  "checks": {
+    "readable_all_pages": true,
+    "selection_98_present": true,
+    "source_families_43_present": true,
+    "all_S1_through_S7_present": true,
+    "no_scientific_placeholders": true,
+    "context_metadata_caveat_present": true,
+    "main_counts_and_uncertainty_present": true,
+    "no_text_outside_page": true
+  },
+  "all_pass": true,
+  "source_sha256": "31c269f592c4daf5770f89dfc21c4ad12bcc402fd27993e0869ecfe84fa4c849",
+  "pdf_sha256": "919c60d399ab0364bf472984948e96f4dc50b5d8db27483f548a970295d91390",
+  "clipping": []
+}

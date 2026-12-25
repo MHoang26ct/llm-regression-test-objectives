@@ -1,0 +1,62 @@
+{
+  "attempt": 18,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:40:41.896348+00:00",
+  "input_token_estimate": 2875,
+  "max_output_tokens": 8427,
+  "reserved_cost_units": 53693,
+  "request_sha256": "c691e055dc01a5e0a417ebb2ca113d9c9b4714074ce7b675b09f19c0e32f07fe",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.enums; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { private static final class ConcreteValuedEnum extends ValuedEnum { public static final ConcreteValuedEnum INSTANCE_100 = new ConcreteValuedEnum(\\\"Test1\\\", 100); public static final ConcreteValuedEnum INSTANCE_200 = new ConcreteValuedEnum(\\\"Test2\\\", 200); private ConcreteValuedEnum(String name, int value) { super(name, value); } } @Test public void testGetValue() { // R1 ConcreteValuedEnum e = ConcreteValuedEnum.INSTANCE_100; Assert.assertEquals(100, e.getValue()); } @Test(expected = IllegalArgumentException.class) public void testGetEnumNullClass() { // R2 ValuedEnum.getEnum(null, 100); } @Test public void testGetEnumNonExistent() { // R3 Assert.assertNull(ValuedEnum.getEnum(ConcreteValuedEnum.class, 999)); } @Test public void testCompareToSameObject() { // R4 Assert.assertEquals(0, ConcreteValuedEnum.INSTANCE_100.compareTo(ConcreteValuedEnum.INSTANCE_100)); } @Test(expected = ClassCastException.class) public void testCompareToIncompatibleClass() { // R5 ConcreteValuedEnum.INSTANCE_100.compareTo(new Object()); } @Test public void testCompareToSmaller() { // R6 Assert.assertTrue(ConcreteValuedEnum.INSTANCE_100.compareTo(ConcreteValuedEnum.INSTANCE_200) < 0); } @Test public void testCompareToLarger() { // R7 Assert.assertTrue(ConcreteValuedEnum.INSTANCE_200.compareTo(ConcreteValuedEnum.INSTANCE_100) > 0); } @Test public void testToString() { // R8 String str = ConcreteValuedEnum.INSTANCE_100.toString(); Assert.assertEquals(\\\"GeneratedRegressionTest$ConcreteValuedEnum[Test1=100]\\\", str); } @Test public void testGetEnumFound() { // R9 ValuedEnum e = ValuedEnum.getEnum(ConcreteValuedEnum.class, 100); Assert.assertEquals(ConcreteValuedEnum.INSTANCE_100, e); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNvzIFKurz8PcgFYh8NMaTrDbZEpDp9wSINgbugG9VyAs1gAy5m8Du+xnFpnlKxCOZARSq/xIXc4dtZNTQ0hSgXOgxMJCUEnFrNGc+epsP4AkFjykkd+DVq7W4x5rX+ZCw88CAtzo1v5qKAhTjTAFUFbNwDv/eiFLYoy8pz9OgZ9mplxhSB+lSQkKcQAmlEAyiVxD2UpV5Vk9brCkyRunI1NA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2875,
+        "candidatesTokenCount": 539,
+        "totalTokenCount": 3414,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2875
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "u_sIa6iYHcKN1e8PnurVmQQ"
+    }
+  },
+  "latency_seconds": 3.6247182079999902,
+  "finished_utc": "2026-11-27T03:40:45.521974+00:00",
+  "usage": {
+    "promptTokenCount": 2875,
+    "candidatesTokenCount": 539,
+    "totalTokenCount": 3414,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2875
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6109,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

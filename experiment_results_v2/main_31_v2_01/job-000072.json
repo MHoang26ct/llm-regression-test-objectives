@@ -1,0 +1,73 @@
+{
+  "unit": "R10_ATMWithdrawal",
+  "repeat": 5,
+  "condition": "I",
+  "job_id": "job-000072",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R10_01",
+          "technique": "STT",
+          "description": "Transition to PIN_VERIFIED upon correct PIN entry",
+          "expected_outcome": "PIN_VERIFIED",
+          "evidence": "matching PIN transitions to PIN_VERIFIED"
+        },
+        {
+          "id": "R10_02",
+          "technique": "STT",
+          "description": "Transition to PIN_BLOCKED after 3 failed PIN attempts",
+          "expected_outcome": "PIN_BLOCKED",
+          "evidence": "at 3 failed attempts, transitions to PIN_BLOCKED"
+        },
+        {
+          "id": "R10_03",
+          "technique": "BVA",
+          "description": "Withdrawal amount must be at least $20",
+          "expected_outcome": "Transaction processed if other conditions met",
+          "evidence": "minimum $20"
+        },
+        {
+          "id": "R10_04",
+          "technique": "BVA",
+          "description": "Maximum single withdrawal amount is $500",
+          "expected_outcome": "Transaction processed if other conditions met",
+          "evidence": "maximum single withdrawal of $500"
+        },
+        {
+          "id": "R10_05",
+          "technique": "EP",
+          "description": "Withdrawal amount must be a multiple of $10",
+          "expected_outcome": "Transaction processed if other conditions met",
+          "evidence": "amount must be in multiples of $10"
+        },
+        {
+          "id": "R10_06",
+          "technique": "DTT",
+          "description": "Check if withdrawal amount exceeds balance",
+          "expected_outcome": "INSUFFICIENT_FUNDS",
+          "evidence": "if amount > balance -> INSUFFICIENT_FUNDS"
+        },
+        {
+          "id": "R10_07",
+          "technique": "DTT",
+          "description": "Check if withdrawal amount exceeds remaining daily limit",
+          "expected_outcome": "DAILY_LIMIT_EXCEEDED",
+          "evidence": "if amount > dailyLimitRemaining -> DAILY_LIMIT_EXCEEDED"
+        },
+        {
+          "id": "R10_08",
+          "technique": "STT",
+          "description": "Attempt withdrawal in states other than PIN_VERIFIED",
+          "expected_outcome": "CARD_NOT_VERIFIED",
+          "evidence": "In other card states, withdrawal returns CARD_NOT_VERIFIED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000100.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

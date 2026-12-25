@@ -1,0 +1,20 @@
+{
+  "case": "Math-56",
+  "raw_sha256": "991db737e1fbad4d2030080b939b38e4c3d3e30e3c11593ceb3758320cfa3ec2",
+  "sanitized_sha256": "9b31c2c62f6483c89965f77e656dbae56366411adb98cfd9ddb790f469e34f26",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/util/MultidimensionalCounter$Iterator.class": "163f175968dcd7c6bb50099a7459afd6e3d7c041f7c762e7da60ad973e4e5be1",
+      "org/apache/commons/math/util/MultidimensionalCounter.class": "8da2d4906b6b9fe40e4cee1eb72ccd83e2d2824f27e9b830310fc4c81a52b5ce"
+    },
+    "sanitized": {
+      "org/apache/commons/math/util/MultidimensionalCounter$Iterator.class": "163f175968dcd7c6bb50099a7459afd6e3d7c041f7c762e7da60ad973e4e5be1",
+      "org/apache/commons/math/util/MultidimensionalCounter.class": "8da2d4906b6b9fe40e4cee1eb72ccd83e2d2824f27e9b830310fc4c81a52b5ce"
+    }
+  },
+  "identical_bytecode": true
+}

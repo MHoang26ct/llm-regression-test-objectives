@@ -1,0 +1,62 @@
+{
+  "attempt": 347,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:26.920708+00:00",
+  "input_token_estimate": 2472,
+  "max_output_tokens": 9545,
+  "reserved_cost_units": 59998,
+  "request_sha256": "145d15b2ad809273dbe4a03411281df6b93717253d417c1a7b8b106d1c9da405",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.ode.nonstiff;import org.apache.commons.math.ode.FirstOrderDifferentialEquations;import org.apache.commons.math.ode.DerivativeException;import org.apache.commons.math.ode.IntegratorException;import org.junit.Assert;import org.junit.Test;public class GeneratedRegressionTest {private static class TestEquation implements FirstOrderDifferentialEquations {public int getDimension() {return 1;}public void computeDerivatives(double t, double[] y, double[] yDot) {yDot[0] = y[0];}}private static class TestEmbeddedIntegrator extends EmbeddedRungeKuttaIntegrator {public TestEmbeddedIntegrator() {super(\\\"Test\\\", true, new double[] {0.5}, new double[][] {{0.5}}, new double[] {0.0, 1.0}, new DormandPrince54StepInterpolator(), 0.0, 1.0, 1.0e-6, 1.0e-6);}public int getOrder() {return 1;}protected double estimateError(double[][] yDotK, double[] y0, double[] y1, double h) {return 0.0;}}@Test public void testProperties() {TestEmbeddedIntegrator integrator = new TestEmbeddedIntegrator();integrator.setSafety(0.5);Assert.assertEquals(0.5, integrator.getSafety(), 0.0);integrator.setMinReduction(0.1);Assert.assertEquals(0.1, integrator.getMinReduction(), 0.0);integrator.setMaxGrowth(5.0);Assert.assertEquals(5.0, integrator.getMaxGrowth(), 0.0);}@Test public void testIntegration() throws DerivativeException, IntegratorException {TestEmbeddedIntegrator integrator = new TestEmbeddedIntegrator();TestEquation eq = new TestEquation();double[] y = new double[] {1.0};double res = integrator.integrate(eq, 0.0, y, 0.1, y);Assert.assertEquals(0.1, res, 1.0e-15);Assert.assertTrue(y[0] > 1.0);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3upWupTcuh/gi96tehuu1LRIHZaE7whMDM7heVRruenfamRIgxN5P7ZCTLVtuqTmRBiPuogJT4EkWR+nUe+cGvfpjmnSyw/wU5cJWB3C6pmS2rFtRp4jVXXa6P1YpyIB91H/x37zAk1JYSBaXWDfKRsTj1sQeFMb/Lq6K62MSN7yTRag++c8Yj+rLAAJavBX+GDXuscGQ73frSjX9OXw4mJ/g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2472,
+        "candidatesTokenCount": 487,
+        "totalTokenCount": 2959,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2472
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "aw4Ja4-rG-uM1e8PkM7S4QQ"
+    }
+  },
+  "latency_seconds": 2.309960958999909,
+  "finished_utc": "2026-11-27T05:00:29.234133+00:00",
+  "usage": {
+    "promptTokenCount": 2472,
+    "candidatesTokenCount": 487,
+    "totalTokenCount": 2959,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2472
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5394,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

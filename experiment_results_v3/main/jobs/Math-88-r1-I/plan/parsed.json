@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify correct tableau width calculation with decision and slack variables",
+      "inputs": "LinearObjectiveFunction(1, [1.0, 1.0]), Collection<LinearConstraint> with one LEQ constraint, GoalType.MAXIMIZE, true, 1e-6",
+      "oracle": "Tableau width equals 1 (objective) + 2 (decision) + 1 (slack) + 1 (rhs) = 5"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify tableau height with artificial variables (Phase I initiation)",
+      "inputs": "LinearObjectiveFunction(1, [1.0]), Collection<LinearConstraint> with one EQ constraint, GoalType.MAXIMIZE, true, 1e-6",
+      "oracle": "Tableau height equals 2 (one objective function + one artificial row)"
+    },
+    {
+      "id": "R3",
+      "goal": "Test normalization of constraints with negative RHS",
+      "inputs": "LinearConstraint([1.0], Relationship.GEQ, -5.0)",
+      "oracle": "Normalized constraint has coefficients [-1.0], Relationship.LEQ, and value 5.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Test getInvertedCoeffiecientSum calculation",
+      "inputs": "RealVector [1.0, -2.0, 3.0]",
+      "oracle": "Result should be - (1.0 - 2.0 + 3.0) = -2.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify tableau structure for maximization goal",
+      "inputs": "LinearObjectiveFunction(1, [2.0]), constraints=[], GoalType.MAXIMIZE, true, 1e-6",
+      "oracle": "Top-left entry (objective function) is 1.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify tableau structure for minimization goal",
+      "inputs": "LinearObjectiveFunction(1, [2.0]), constraints=[], GoalType.MINIMIZE, true, 1e-6",
+      "oracle": "Top-left entry (objective function) is -1.0"
+    },
+    {
+      "id": "R7",
+      "goal": "Test discardArtificialVariables reduces height",
+      "inputs": "SimplexTableau initialized with an EQ constraint",
+      "oracle": "After calling discardArtificialVariables, height decreases by 1 and numArtificialVariables becomes 0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test divideRow functionality",
+      "inputs": "SimplexTableau with a row [2.0, 4.0], divideRow(0, 2.0)",
+      "oracle": "Row becomes [1.0, 2.0]"
+    },
+    {
+      "id": "R9",
+      "goal": "Test subtractRow functionality",
+      "inputs": "SimplexTableau with row0 [1.0, 1.0], row1 [0.5, 0.5], subtractRow(0, 1, 2.0)",
+      "oracle": "Row0 becomes [0.0, 0.0]"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify artificial variable offset calculation",
+      "inputs": "SimplexTableau with 2 decision, 1 slack, 1 artificial variable",
+      "oracle": "Offset should be 1 (objective) + 2 (decision) + 1 (slack) = 4"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getOriginalNumDecisionVariables when restrictToNonNegative is false",
+      "inputs": "SimplexTableau initialized with restrictToNonNegative = false",
+      "oracle": "Returns numDecisionVariables - 1"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify equality check between two identical SimplexTableau instances",
+      "inputs": "Two SimplexTableau instances created with same parameters",
+      "oracle": "equals() returns true"
+    }
+  ]
+}

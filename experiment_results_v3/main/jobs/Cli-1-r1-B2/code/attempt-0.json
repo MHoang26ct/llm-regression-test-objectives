@@ -1,0 +1,62 @@
+{
+  "attempt": 268,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:45:43.735987+00:00",
+  "input_token_estimate": 1050,
+  "max_output_tokens": 9782,
+  "reserved_cost_units": 59998,
+  "request_sha256": "b2dececb7d44082980caca6095f2878b9b60d3ff2a1edc35640f906e671559ff",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli;import org.junit.Test;import org.junit.Assert;import java.util.List;import java.util.Iterator;public class GeneratedRegressionTest { @Test public void testBasicOptionHandling() { CommandLine cmd = new CommandLine(); Option opt = new Option(\\\"a\\\", \\\"apple\\\", false, \\\"test\\\"); cmd.addOption(opt); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertTrue(cmd.hasOption(\\\"apple\\\")); Assert.assertTrue(cmd.hasOption('a')); } @Test public void testGetOptionValues() { CommandLine cmd = new CommandLine(); Option opt = new Option(\\\"b\\\", \\\"banana\\\", true, \\\"test\\\"); opt.addValue(\\\"val1\\\"); opt.addValue(\\\"val2\\\"); cmd.addOption(opt); String[] values = cmd.getOptionValues(\\\"b\\\"); Assert.assertNotNull(values); Assert.assertEquals(2, values.length); Assert.assertEquals(\\\"val1\\\", values[0]); Assert.assertEquals(\\\"val2\\\", values[1]); } @Test public void testGetOptionValueWithDefault() { CommandLine cmd = new CommandLine(); Assert.assertEquals(\\\"def\\\", cmd.getOptionValue(\\\"c\\\", \\\"def\\\")); Assert.assertEquals(\\\"def\\\", cmd.getOptionValue('c', \\\"def\\\")); } @Test public void testArgsHandling() { CommandLine cmd = new CommandLine(); cmd.addArg(\\\"arg1\\\"); cmd.addArg(\\\"arg2\\\"); String[] args = cmd.getArgs(); List argList = cmd.getArgList(); Assert.assertEquals(2, args.length); Assert.assertEquals(\\\"arg1\\\", args[0]); Assert.assertEquals(2, argList.size()); } @Test public void testGetOptionsArray() { CommandLine cmd = new CommandLine(); cmd.addOption(new Option(\\\"x\\\", \\\"xray\\\", false, \\\"x\\\")); cmd.addOption(new Option(\\\"y\\\", \\\"yoyo\\\", false, \\\"y\\\")); Option[] opts = cmd.getOptions(); Assert.assertEquals(2, opts.length); } @Test public void testIterator() { CommandLine cmd = new CommandLine(); cmd.addOption(new Option(\\\"z\\\", \\\"zebra\\\", false, \\\"z\\\")); Iterator it = cmd.iterator(); Assert.assertTrue(it.hasNext()); Assert.assertEquals(\\\"z\\\", ((Option)it.next()).getOpt()); } @Test public void testNonExistentOption() { CommandLine cmd = new CommandLine(); Assert.assertFalse(cmd.hasOption(\\\"missing\\\")); Assert.assertNull(cmd.getOptionValue(\\\"missing\\\")); Assert.assertNull(cmd.getOptionValues(\\\"missing\\\")); } @Test public void testStripLeadingHyphens() { CommandLine cmd = new CommandLine(); Option opt = new Option(\\\"h\\\", \\\"help\\\", false, \\\"help\\\"); cmd.addOption(opt); Assert.assertTrue(cmd.hasOption(\\\"-h\\\")); Assert.assertTrue(cmd.hasOption(\\\"--help\\\")); } @Test public void testGetOptionValueSingle() { CommandLine cmd = new CommandLine(); Option opt = new Option(\\\"v\\\", \\\"val\\\", true, \\\"val\\\"); opt.addValue(\\\"single\\\"); cmd.addOption(opt); Assert.assertEquals(\\\"single\\\", cmd.getOptionValue(\\\"v\\\")); Assert.assertEquals(\\\"single\\\", cmd.getOptionValue('v')); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tOndm6knpDP7P2DcZYqzU/NhROTeY/n+rZBJ9YcSC8RaE2D05CMHh43tXsN94WrXOlYKNGQV8yXNLmOoVHWLOc6VVA0obWzoShh9Kiezkq16CB+1oAxhprPgnHJSUAmb79z8GEbOMoaaBuz1fvgzb6WW8uxPqZod2eBAk6PxmBj6VgCKZglrVc6tsbbJsETf3TStJXF2HlMf91c9kj3xW8eQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1050,
+        "candidatesTokenCount": 757,
+        "totalTokenCount": 1807,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1050
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "-QoJa92vDPzQosUPwP7b8A4"
+    }
+  },
+  "latency_seconds": 3.815908790999856,
+  "finished_utc": "2026-11-27T04:45:47.554046+00:00",
+  "usage": {
+    "promptTokenCount": 1050,
+    "candidatesTokenCount": 757,
+    "totalTokenCount": 1807,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1050
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5592,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

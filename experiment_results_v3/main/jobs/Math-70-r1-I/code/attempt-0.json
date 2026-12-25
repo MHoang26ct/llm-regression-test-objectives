@@ -1,0 +1,72 @@
+{
+  "attempt": 322,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:10.859086+00:00",
+  "input_token_estimate": 1371,
+  "max_output_tokens": 8889,
+  "reserved_cost_units": 54961,
+  "request_sha256": "7ee6aaaa8e7b895e84a6009cb904bbfb9f8aa032510977a8de3856674600e250",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis.solvers; import org.apache.commons.math.FunctionEvaluationException; import org.apache.commons.math.MaxIterationsExceededException; import org.apache.commons.math.analysis.UnivariateRealFunction; import org.junit.Assert; import org.junit.Test; public class GeneratedRegressionTest { @Test public void testLinearFunctionRoot() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x - 2.0; double root = solver.solve(f, 0.0, 5.0); Assert.assertEquals(2.0, root, 1e-6); } @Test(expected = Exception.class) public void testInvalidInterval() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x - 2.0; solver.solve(f, 5.0, 0.0); } @Test public void testNegativeRoot() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x + 3.0; double root = solver.solve(f, -5.0, 0.0); Assert.assertEquals(-3.0, root, 1e-6); } @Test(expected = MaxIterationsExceededException.class) public void testMaxIterationsExceeded() throws Exception { BisectionSolver solver = new BisectionSolver(); solver.setMaximalIterationCount(1); UnivariateRealFunction f = x -> x - 2.0; solver.solve(f, 0.0, 1.0); } @Test public void testNonLinearFunction() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x * x - 4.0; double root = solver.solve(f, 0.0, 3.0); Assert.assertEquals(2.0, root, 1e-6); } @Test(expected = Exception.class) public void testZeroInterval() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x; solver.solve(f, 2.0, 2.0); } @Test public void testSmallInterval() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x - 1.000000000001; double root = solver.solve(f, 1.0, 1.000000000002); Assert.assertEquals(1.000000000001, root, 1e-12); } @Test public void testInitialGuess() throws Exception { BisectionSolver solver = new BisectionSolver(); UnivariateRealFunction f = x -> x - 2.0; double root = solver.solve(f, 0.0, 4.0, 1.0); Assert.assertEquals(2.0, root, 1e-6); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3t676sGtkl9q3d3n4YUdLjtjkJG/Qp+7jiG+/100EB7VaVtYNKcqEu4oZ0RCzd+wGqVMPgVL1iHaLnGExm/vVC0Bovqin5ycGGc/GpvvwO+lHFlSrBcB5mjV9aCOlnZq+bmSsazylYzvSexrxPpdrqNQEMQlFdW+4d8ohk/4Efz2XFF0Lw1XX6ch6mEndfzt0Gi9DVmaW257ExZfConS+qQ9w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0,
+          "citationMetadata": {
+            "citationSources": [
+              {
+                "startIndex": 20,
+                "endIndex": 263,
+                "uri": "https://lists.apache.org/api/plain?thread=o0fczwv8y5yb64bq250l8fdyqs76r13r",
+                "license": ""
+              }
+            ]
+          }
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1371,
+        "candidatesTokenCount": 684,
+        "totalTokenCount": 2055,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1371
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "pw0Ja-HACfWz1e8P2IOlkAU"
+    }
+  },
+  "latency_seconds": 4.5471839159999945,
+  "finished_utc": "2026-11-27T04:57:15.407670+00:00",
+  "usage": {
+    "promptTokenCount": 1371,
+    "candidatesTokenCount": 684,
+    "totalTokenCount": 2055,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1371
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5475,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

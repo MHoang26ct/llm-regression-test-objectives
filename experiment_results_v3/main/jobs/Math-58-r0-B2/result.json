@@ -1,0 +1,11 @@
+{
+  "job_id": "Math-58-r0-B2",
+  "case": "Math-58",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T05:06:51.144246+00:00",
+  "status": "job_budget_exhausted",
+  "charged_units": 59999,
+  "model_version": null,
+  "finished_utc": "2026-11-27T05:07:10.094823+00:00"
+}

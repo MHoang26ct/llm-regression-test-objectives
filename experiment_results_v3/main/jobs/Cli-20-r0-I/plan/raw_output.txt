@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify flattening of simple long option with equals sign",
+      "inputs": "Options options = new Options(); options.addOption(\"f\", \"file\", true, \"file\"); String[] args = {\"--file=test.txt\"};",
+      "oracle": "flatten(options, args, true) should return [\"--file\", \"test.txt\"]"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify stopAtNonOption behavior when non-option encountered",
+      "inputs": "Options options = new Options(); String[] args = {\"-a\", \"non-option\"};",
+      "oracle": "flatten(options, args, true) should return [\"-a\", \"--\", \"non-option\"]"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify bursting of grouped short options",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"a\"); options.addOption(\"b\", false, \"b\"); String[] args = {\"-ab\"};",
+      "oracle": "flatten(options, args, true) should return [\"-a\", \"-b\"]"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify burst token with argument in middle of group",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"a\"); options.addOption(\"b\", true, \"b\"); String[] args = {\"-abvalue\"};",
+      "oracle": "flatten(options, args, true) should return [\"-a\", \"-b\", \"value\"]"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify handling of lone dash",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"};",
+      "oracle": "flatten(options, args, false) should return [\"-\"]"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify long option without equals sign",
+      "inputs": "Options options = new Options(); options.addOption(null, \"long\", false, \"long\"); String[] args = {\"--long\"};",
+      "oracle": "flatten(options, args, true) should return [\"--long\"]"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify stopAtNonOption is ignored when option is recognized",
+      "inputs": "Options options = new Options(); options.addOption(\"a\", false, \"a\"); String[] args = {\"-a\"};",
+      "oracle": "flatten(options, args, true) should return [\"-a\"]"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify behavior when option is not found during burst",
+      "inputs": "Options options = new Options(); String[] args = {\"-abc\"};",
+      "oracle": "flatten(options, args, false) should return [\"-abc\"]"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify long option not found with stopAtNonOption true",
+      "inputs": "Options options = new Options(); String[] args = {\"--unknown\"};",
+      "oracle": "flatten(options, args, true) should return [\"--\", \"--unknown\"]"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify multiple arguments handling with eatTheRest",
+      "inputs": "Options options = new Options(); String[] args = {\"arg1\", \"arg2\"};",
+      "oracle": "flatten(options, args, true) should return [\"--\", \"arg1\", \"arg2\"]"
+    }
+  ]
+}

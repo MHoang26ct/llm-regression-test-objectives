@@ -1,0 +1,62 @@
+{
+  "attempt": 302,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:52:49.149505+00:00",
+  "input_token_estimate": 4331,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11787,
+  "request_sha256": "44d4619786a1d9c6d96c06062c9c95ff3ffeafebba9f3106ad2b2cd363278662",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify isSameDay returns true for two different instances of the same calendar day\",\n      \"inputs\": \"Calendar cal1 = Calendar.getInstance(); Calendar cal2 = (Calendar) cal1.clone();\",\n      \"oracle\": \"assertTrue(DateUtils.isSameDay(cal1, cal2))\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify isSameDay throws IllegalArgumentException when null is provided\",\n      \"inputs\": \"DateUtils.isSameDay(null, new Date())\",\n      \"oracle\": \"assertThrows(IllegalArgumentException.class)\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify parseDate correctly parses a valid date string with one of the provided patterns\",\n      \"inputs\": \"DateUtils.parseDate(\\\"2023-10-27\\\", new String[]{\\\"yyyy-MM-dd\\\", \\\"dd/MM/yyyy\\\"})\",\n      \"oracle\": \"assertNotNull(result); assertEquals(10, result.getMonth());\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify addDays correctly adds positive amount of days to a date\",\n      \"inputs\": \"Date date = new Date(1698412800000L); DateUtils.addDays(date, 1)\",\n      \"oracle\": \"assertEquals(1698499200000L, result.getTime())\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify truncate with Calendar.MONTH correctly sets time to the beginning of the month\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 15, 30); DateUtils.truncate(cal, Calendar.MONTH)\",\n      \"oracle\": \"assertEquals(1, result.get(Calendar.DAY_OF_MONTH)); assertEquals(0, result.get(Calendar.HOUR_OF_DAY));\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify round with Calendar.HOUR_OF_DAY rounds down for 29 minutes\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 10, 29); DateUtils.round(cal, Calendar.HOUR_OF_DAY)\",\n      \"oracle\": \"assertEquals(10, result.get(Calendar.HOUR_OF_DAY)); assertEquals(0, result.get(Calendar.MINUTE));\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify round with Calendar.HOUR_OF_DAY rounds up for 31 minutes\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27, 10, 31); DateUtils.round(cal, Calendar.HOUR_OF_DAY)\",\n      \"oracle\": \"assertEquals(11, result.get(Calendar.HOUR_OF_DAY)); assertEquals(0, result.get(Calendar.MINUTE));\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify iterator returns correct number of days for RANGE_WEEK_SUNDAY\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2023, 9, 27); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY);\",\n      \"oracle\": \"int count = 0; while(it.hasNext()){ it.next(); count++; } assertEquals(7, count);\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify isSameInstant returns true for different objects representing the same millisecond\",\n      \"inputs\": \"Date d1 = new Date(1000L); Date d2 = new Date(1000L);\",\n      \"oracle\": \"assertTrue(DateUtils.isSameInstant(d1, d2))\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify addYears handles leap year correctly\",\n      \"inputs\": \"Calendar cal = Calendar.getInstance(); cal.set(2024, 1, 29); Date d = cal.getTime(); DateUtils.addYears(d, 1)\",\n      \"oracle\": \"assertEquals(2025, result.getYear() + 1900); assertEquals(28, result.getDate());\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3s/MYstM/psQJbqMRLnb9j209n3nurjQZg6cSmD4RLkK8xZYpKqxZ0Esq/hnUqB0/9CIc8Jh6bXXEEQrgLSHYNzPnKOD/70B/wCmAnas9LA+Qd/38VLqepWHk3qNyf/vnns3FrOzRxy2UnDpb+kpwWaD7/cQFzvsg5j0j2sv9ZNuEhjNgKzEiWF9OHEoNjjFmiRFDwiOYWgsYwkHSmoGVctig=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4331,
+        "candidatesTokenCount": 1063,
+        "totalTokenCount": 5394,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4331
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "oQwJa7XcKcGx2roPvMDo8Qk"
+    }
+  },
+  "latency_seconds": 3.468907124999987,
+  "finished_utc": "2026-11-27T04:52:52.622241+00:00",
+  "usage": {
+    "promptTokenCount": 4331,
+    "candidatesTokenCount": 1063,
+    "totalTokenCount": 5394,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4331
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 10709,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

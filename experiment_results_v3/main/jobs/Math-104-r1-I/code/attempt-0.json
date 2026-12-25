@@ -1,0 +1,62 @@
+{
+  "attempt": 109,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:19:24.701881+00:00",
+  "input_token_estimate": 2504,
+  "max_output_tokens": 8360,
+  "reserved_cost_units": 52920,
+  "request_sha256": "fe00c440f9567f574b4a274073b0e8a6c60e17c52bc41e02e5537641b83d984d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.special; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.MathException; import org.apache.commons.math.MaxIterationsExceededException; public class GeneratedRegressionTest { @Test public void testLogGammaNonPositive() { Assert.assertTrue(Double.isNaN(Gamma.logGamma(-1.0))); } @Test public void testLogGammaNaN() { Assert.assertTrue(Double.isNaN(Gamma.logGamma(Double.NaN))); } @Test public void testRegularizedGammaPZeroX() throws MathException { Assert.assertEquals(0.0, Gamma.regularizedGammaP(1.0, 0.0), 1e-15); } @Test public void testRegularizedGammaPInvalid() throws MathException { Assert.assertTrue(Double.isNaN(Gamma.regularizedGammaP(-1.0, 1.0))); } @Test public void testRegularizedGammaQZeroX() throws MathException { Assert.assertEquals(1.0, Gamma.regularizedGammaQ(1.0, 0.0), 1e-15); } @Test public void testRegularizedGammaQInvalid() throws MathException { Assert.assertTrue(Double.isNaN(Gamma.regularizedGammaQ(1.0, -1.0))); } @Test public void testConsistencyPQ() throws MathException { double p = Gamma.regularizedGammaP(2.0, 1.0); double q = Gamma.regularizedGammaQ(2.0, 1.0); Assert.assertEquals(1.0, p + q, 1e-15); } @Test(expected = MaxIterationsExceededException.class) public void testMaxIterationsExceeded() throws MathException { Gamma.regularizedGammaP(1.0, 1.0, 1e-20, 1); } @Test public void testLogGammaOne() { Assert.assertEquals(0.0, Gamma.logGamma(1.0), 1e-15); } @Test public void testRegularizedGammaPWithAGreaterThanOne() throws MathException { double a = 1.5; double x = 2.5; double p = Gamma.regularizedGammaP(a, x); double q = Gamma.regularizedGammaQ(a, x); Assert.assertEquals(1.0, p + q, 1e-15); } @Test public void testRegularizedGammaQBoundary() throws MathException { double a = 5.0; double x = 1.0; double p = Gamma.regularizedGammaP(a, x); double q = Gamma.regularizedGammaQ(a, x); Assert.assertEquals(1.0, p + q, 1e-15); } @Test public void testRegularizedGammaPSmallX() throws MathException { double val = Gamma.regularizedGammaP(1.0, 0.1); Assert.assertEquals(1.0 - Math.exp(-0.1), val, 1e-7); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tJxshh4fN8YUW598EbgEidtBEXqvAm/cQZQJl/5oRLX+ElHs4k1F+KvZKQTDMbV0QrIH2b4sijZYNq4rKq/75RWdEYx+mgBj6JZd7Rv+h55dJEFO6ikmIXcNTl/W+ernB7K1snVRkuBtmn9Hw1JKzbqMNzFbbl0Sh/izkq4FwshncqyFy8rgsHRxMwHBtQdWOD2uHEtvF2YuyJvs7sci7XmQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2504,
+        "candidatesTokenCount": 684,
+        "totalTokenCount": 3188,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2504
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "zQQJa6idC77Y9tMPsJC8qQ8"
+    }
+  },
+  "latency_seconds": 3.7097716660000515,
+  "finished_utc": "2026-11-27T04:19:28.414424+00:00",
+  "usage": {
+    "promptTokenCount": 2504,
+    "candidatesTokenCount": 684,
+    "totalTokenCount": 3188,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2504
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6608,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

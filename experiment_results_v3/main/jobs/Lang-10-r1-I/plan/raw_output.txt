@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of a standard date format",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"2023-10-27\"",
+      "oracle": "The returned Date object should represent October 27, 2023."
+    },
+    {
+      "id": "R2",
+      "goal": "Verify parsing of month as text",
+      "inputs": "pattern: \"MMMM dd, yyyy\", input: \"January 01, 2023\", locale: Locale.US",
+      "oracle": "The returned Date object should represent January 1, 2023."
+    },
+    {
+      "id": "R3",
+      "goal": "Verify parsing of two-digit years using adjustYear logic",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"23-01-01\" (or similar context-dependent)",
+      "oracle": "The parser should correctly map the two-digit year based on the internal thisYear field."
+    },
+    {
+      "id": "R4",
+      "goal": "Verify behavior when parsing invalid date format",
+      "inputs": "pattern: \"yyyy-MM-dd\", input: \"2023/10/27\"",
+      "oracle": "The parser should throw a ParseException."
+    },
+    {
+      "id": "R5",
+      "goal": "Verify parsing with a specific TimeZone",
+      "inputs": "pattern: \"yyyy-MM-dd HH:mm\", input: \"2023-10-27 10:00\", TimeZone: GMT",
+      "oracle": "The resulting Date object should reflect the time adjusted to the specified TimeZone."
+    },
+    {
+      "id": "R6",
+      "goal": "Verify parsing with AM/PM indicator",
+      "inputs": "pattern: \"hh:mm a\", input: \"10:30 PM\", locale: Locale.US",
+      "oracle": "The resulting Date object should represent 22:30 hours."
+    },
+    {
+      "id": "R7",
+      "goal": "Verify that equals() and hashCode() correctly compare instances",
+      "inputs": "parser1: FastDateParser(\"yyyy\", TZ, Locale.US), parser2: FastDateParser(\"yyyy\", TZ, Locale.US)",
+      "oracle": "parser1.equals(parser2) should be true and hashCode() should be equal."
+    },
+    {
+      "id": "R8",
+      "goal": "Verify behavior with Japanese Imperial locale restriction",
+      "inputs": "locale: JAPANESE_IMPERIAL, input: \"0001-01-01\"",
+      "oracle": "The parser should throw a ParseException with the specific error message regarding the 1868 AD limitation."
+    },
+    {
+      "id": "R9",
+      "goal": "Verify parsing with literal characters in pattern",
+      "inputs": "pattern: \"'Date:' yyyy-MM-dd\", input: \"Date: 2023-10-27\"",
+      "oracle": "The parser should successfully extract the date ignoring the quoted literal prefix."
+    },
+    {
+      "id": "R10",
+      "goal": "Verify parsing of day of the week",
+      "inputs": "pattern: \"EEEE, dd MMMM yyyy\", input: \"Friday, 27 October 2023\", locale: Locale.US",
+      "oracle": "The parser should correctly set the calendar fields based on the day name."
+    },
+    {
+      "id": "R11",
+      "goal": "Verify parsing with custom TimeZone string",
+      "inputs": "pattern: \"yyyy-MM-dd z\", input: \"2023-10-27 PST\"",
+      "oracle": "The parser should correctly identify and set the TimeZone from the short name."
+    },
+    {
+      "id": "R12",
+      "goal": "Verify parsing of month as number with zero-based adjustment",
+      "inputs": "pattern: \"MM\", input: \"01\"",
+      "oracle": "The Calendar object should have the MONTH field set to 0 (January)."
+    }
+  ]
+}

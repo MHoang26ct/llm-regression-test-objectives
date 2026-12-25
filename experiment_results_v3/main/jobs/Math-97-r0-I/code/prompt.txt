@@ -1,0 +1,159 @@
+Focal production class: org.apache.commons.math.analysis.BrentSolver
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.analysis;
+import org.apache.commons.math.FunctionEvaluationException;
+import org.apache.commons.math.MaxIterationsExceededException;
+public class BrentSolver extends UnivariateRealSolverImpl {
+    private static final long serialVersionUID = -2136672307739067002L;
+    public BrentSolver(UnivariateRealFunction f) {
+        super(f, 100, 1E-6);
+    }
+    public double solve(double min, double max, double initial)
+        throws MaxIterationsExceededException, FunctionEvaluationException {
+        if (((initial - min) * (max -initial)) < 0) {
+            throw new IllegalArgumentException("Initial guess is not in search" +
+                      " interval." + "  Initial: " + initial +
+                      "  Endpoints: [" + min + "," + max + "]");
+        }
+        double yInitial = f.value(initial);
+        if (Math.abs(yInitial) <= functionValueAccuracy) {
+            setResult(initial, 0);
+            return result;
+        }
+        double yMin = f.value(min);
+        if (Math.abs(yMin) <= functionValueAccuracy) {
+            setResult(yMin, 0);
+            return result;
+        }
+        if (yInitial * yMin < 0) {
+            return solve(min, yMin, initial, yInitial, min, yMin);
+        }
+        double yMax = f.value(max);
+        if (Math.abs(yMax) <= functionValueAccuracy) {
+            setResult(yMax, 0);
+            return result;
+        }
+        if (yInitial * yMax < 0) {
+            return solve(initial, yInitial, max, yMax, initial, yInitial);
+        }
+        return solve(min, yMin, max, yMax, initial, yInitial);
+    }
+    public double solve(double min, double max) throws MaxIterationsExceededException,
+        FunctionEvaluationException {
+        clearResult();
+        verifyInterval(min, max);
+        double ret = Double.NaN;
+        double yMin = f.value(min);
+        double yMax = f.value(max);
+        double sign = yMin * yMax;
+        if (sign > 0) {
+            if (Math.abs(yMin) <= functionValueAccuracy) {
+                setResult(min, 0);
+                ret = min;
+            } else if (Math.abs(yMax) <= functionValueAccuracy) {
+                setResult(max, 0);
+                ret = max;
+            } else {
+                throw new IllegalArgumentException
+                ("Function values at endpoints do not have different signs." +
+                        "  Endpoints: [" + min + "," + max + "]" +
+                        "  Values: [" + yMin + "," + yMax + "]");
+            }
+        } else if (sign < 0){
+            ret = solve(min, yMin, max, yMax, min, yMin);
+        } else {
+            if (yMin == 0.0) {
+                ret = min;
+            } else {
+                ret = max;
+            }
+        }
+        return ret;
+    }
+    private double solve(double x0, double y0,
+                         double x1, double y1,
+                         double x2, double y2)
+    throws MaxIterationsExceededException, FunctionEvaluationException {
+        double delta = x1 - x0;
+        double oldDelta = delta;
+        int i = 0;
+        while (i < maximalIterationCount) {
+            if (Math.abs(y2) < Math.abs(y1)) {
+                x0 = x1;
+                x1 = x2;
+                x2 = x0;
+                y0 = y1;
+                y1 = y2;
+                y2 = y0;
+            }
+            if (Math.abs(y1) <= functionValueAccuracy) {
+                setResult(x1, i);
+                return result;
+            }
+            double dx = (x2 - x1);
+            double tolerance =
+                Math.max(relativeAccuracy * Math.abs(x1), absoluteAccuracy);
+            if (Math.abs(dx) <= tolerance) {
+                setResult(x1, i);
+                return result;
+            }
+            if ((Math.abs(oldDelta) < tolerance) ||
+                    (Math.abs(y0) <= Math.abs(y1))) {
+                delta = 0.5 * dx;
+                oldDelta = delta;
+            } else {
+                double r3 = y1 / y0;
+                double p;
+                double p1;
+                if (x0 == x2) {
+                    p = dx * r3;
+                    p1 = 1.0 - r3;
+                } else {
+                    double r1 = y0 / y2;
+                    double r2 = y1 / y2;
+                    p = r3 * (dx * r1 * (r1 - r2) - (x1 - x0) * (r2 - 1.0));
+                    p1 = (r1 - 1.0) * (r2 - 1.0) * (r3 - 1.0);
+                }
+                if (p > 0.0) {
+                    p1 = -p1;
+                } else {
+                    p = -p;
+                }
+                if (2.0 * p >= 1.5 * dx * p1 - Math.abs(tolerance * p1) ||
+                        p >= Math.abs(0.5 * oldDelta * p1)) {
+                    delta = 0.5 * dx;
+                    oldDelta = delta;
+                } else {
+                    oldDelta = delta;
+                    delta = p / p1;
+                }
+            }
+            x0 = x1;
+            y0 = y1;
+            if (Math.abs(delta) > tolerance) {
+                x1 = x1 + delta;
+            } else if (dx > 0.0) {
+                x1 = x1 + 0.5 * tolerance;
+            } else if (dx <= 0.0) {
+                x1 = x1 - 0.5 * tolerance;
+            }
+            y1 = f.value(x1);
+            if ((y1 > 0) == (y2 > 0)) {
+                x2 = x0;
+                y2 = y0;
+                delta = x1 - x0;
+                oldDelta = delta;
+            }
+            i++;
+        }
+        throw new MaxIterationsExceededException(maximalIterationCount);
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.analysis; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Test solve(min, max, initial) when initial guess is root", "inputs": "f(x)=x-2, min=0, max=5, initial=2", "oracle": "result should be 2.0"}, {"id": "R2", "goal": "Test solve(min, max, initial) when min is root", "inputs": "f(x)=x-1, min=1, max=5, initial=3", "oracle": "result should be 1.0"}, {"id": "R3", "goal": "Test solve(min, max, initial) when max is root", "inputs": "f(x)=x-4, min=0, max=4, initial=2", "oracle": "result should be 4.0"}, {"id": "R4", "goal": "Test solve(min, max) when endpoints have same sign and no root", "inputs": "f(x)=x^2+1, min=0, max=1", "oracle": "expect IllegalArgumentException"}, {"id": "R5", "goal": "Test solve(min, max) with standard root finding", "inputs": "f(x)=x^2-4, min=0, max=5", "oracle": "result should be 2.0"}, {"id": "R6", "goal": "Test solve(min, max, initial) with invalid initial guess", "inputs": "f(x)=x, min=0, max=1, initial=5", "oracle": "expect IllegalArgumentException"}, {"id": "R7", "goal": "Test solve(min, max) when min is zero", "inputs": "f(x)=x, min=0, max=5", "oracle": "result should be 0.0"}, {"id": "R8", "goal": "Test solve(min, max) when max is zero", "inputs": "f(x)=x, min=-5, max=0", "oracle": "result should be 0.0"}, {"id": "R9", "goal": "Test solve(min, max) when root is in middle", "inputs": "f(x)=x-0.5, min=0, max=1", "oracle": "result should be 0.5"}, {"id": "R10", "goal": "Test solve(min, max) with non-linear function", "inputs": "f(x)=sin(x), min=3, max=4", "oracle": "result should be close to 3.14159"}]}

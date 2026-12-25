@@ -1,0 +1,66 @@
+{
+  "unit": "R12_FlightReservation",
+  "repeat": 4,
+  "condition": "I",
+  "job_id": "job-000177",
+  "quality": null,
+  "stage1": {
+    "status": "artifact_validation_error",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R12_01",
+          "technique": "BVA",
+          "description": "Verify seat request boundary condition of 1 seat.",
+          "expected_outcome": "Booking proceeds if seats available.",
+          "evidence": "seatsRequested must be 1 to 9"
+        },
+        {
+          "id": "R12_02",
+          "technique": "BVA",
+          "description": "Verify seat request boundary condition of 9 seats.",
+          "expected_outcome": "Booking proceeds if seats available.",
+          "evidence": "seatsRequested must be 1 to 9"
+        },
+        {
+          "id": "R12_03",
+          "technique": "EP",
+          "description": "Verify booking fails when seats requested exceed available seats.",
+          "expected_outcome": "FLIGHT_FULL",
+          "evidence": "If seatsRequested > availableSeats -> FLIGHT_FULL"
+        },
+        {
+          "id": "R12_04",
+          "technique": "STT",
+          "description": "Verify transition from CONFIRMED to CHECKED_IN via checkIn.",
+          "expected_outcome": "State transitions to CHECKED_IN.",
+          "evidence": "checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN"
+        },
+        {
+          "id": "R12_05",
+          "technique": "STT",
+          "description": "Verify transition to CANCELLED from CONFIRMED or HOLD.",
+          "expected_outcome": "State transitions to CANCELLED.",
+          "evidence": "cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED"
+        },
+        {
+          "id": "R12_06",
+          "technique": "BVA",
+          "description": "Verify refund status for cancellation at exactly 7 days before departure.",
+          "expected_outcome": "CANCELLED_WITH_REFUND",
+          "evidence": "if daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND"
+        },
+        {
+          "id": "R12_07",
+          "technique": "BVA",
+          "description": "Verify refund status for cancellation at 6 days before departure.",
+          "expected_outcome": "CANCELLED_NO_REFUND",
+          "evidence": "if < 7 -> CANCELLED_NO_REFUND"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000225.json"
+  },
+  "status": "stage1_artifact_validation_error"
+}

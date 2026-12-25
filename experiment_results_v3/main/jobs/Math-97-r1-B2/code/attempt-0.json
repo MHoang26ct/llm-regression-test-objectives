@@ -1,0 +1,62 @@
+{
+  "attempt": 227,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:37:58.497240+00:00",
+  "input_token_estimate": 1815,
+  "max_output_tokens": 9654,
+  "reserved_cost_units": 59995,
+  "request_sha256": "1b18742c41f1698ca208469367c13facabae2d4fd55e4e33bcc0b0c88a2d795e",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis;import org.junit.Test;import org.junit.Assert;import org.apache.commons.math.FunctionEvaluationException;import org.apache.commons.math.MaxIterationsExceededException;public class GeneratedRegressionTest {private static class LinearFunction implements UnivariateRealFunction {private final double slope;private final double intercept;public LinearFunction(double slope, double intercept) {this.slope = slope;this.intercept = intercept;}public double value(double x) {return slope * x + intercept;}}@Test public void testSolveInterval() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));double result = solver.solve(0.0, 4.0);Assert.assertEquals(2.0, result, 1E-6);}@Test public void testSolveWithInitial() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));double result = solver.solve(0.0, 4.0, 3.0);Assert.assertEquals(2.0, result, 1E-6);}@Test(expected = IllegalArgumentException.class) public void testInvalidInterval() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));solver.solve(4.0, 0.0);}@Test(expected = IllegalArgumentException.class) public void testInitialOutsideInterval() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));solver.solve(0.0, 1.0, 5.0);}@Test public void testRootAtMin() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, 0.0));double result = solver.solve(0.0, 5.0);Assert.assertEquals(0.0, result, 1E-6);}@Test public void testRootAtMax() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -5.0));double result = solver.solve(0.0, 5.0);Assert.assertEquals(5.0, result, 1E-6);}@Test public void testInitialIsRoot() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));double result = solver.solve(0.0, 4.0, 2.0);Assert.assertEquals(2.0, result, 1E-6);}@Test public void testQuadraticFunction() throws Exception {UnivariateRealFunction func = new UnivariateRealFunction() {public double value(double x) {return x * x - 4.0;}};BrentSolver solver = new BrentSolver(func);double result = solver.solve(0.0, 5.0);Assert.assertEquals(2.0, result, 1E-6);}@Test public void testSignChangeAtEndpoints() throws Exception {BrentSolver solver = new BrentSolver(new LinearFunction(1.0, -2.0));double result = solver.solve(1.0, 3.0);Assert.assertEquals(2.0, result, 1E-6);}@Test public void testFunctionValueAccuracy() throws Exception {UnivariateRealFunction func = new UnivariateRealFunction() {public double value(double x) {return x - 2.0000000000001;}};BrentSolver solver = new BrentSolver(func);double result = solver.solve(0.0, 4.0);Assert.assertEquals(2.0, result, 1E-6);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sDCaW31POIafAgnghWYZRySvNNf7U3I0uv7Qr27vCuFk+mGK5+lQmyjOlTnAlrZGhQEhy88oIEzrPsQEqEA8e7i6awdsxAcRXeZFibKJSOR+QnSqNZdCqfVSoWWoYStN+WUrADBsDgWHnFGWCnz5axLVmgdSONYumkVQg1+Sv/80H/zGhQdt0/9R0vZGdkAv4BlMxd6mUFYOMW27D8nbFmVQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1815,
+        "candidatesTokenCount": 825,
+        "totalTokenCount": 2640,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1815
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "JwkJa42JBujzrfcPtdrk-A8"
+    }
+  },
+  "latency_seconds": 2.822201334000056,
+  "finished_utc": "2026-11-27T04:38:01.320991+00:00",
+  "usage": {
+    "promptTokenCount": 1815,
+    "candidatesTokenCount": 825,
+    "totalTokenCount": 2640,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1815
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6765,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

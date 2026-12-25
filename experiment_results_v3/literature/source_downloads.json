@@ -1,0 +1,38 @@
+{
+  "checked_utc": "2026-11-27T03:39:05.522532+00:00",
+  "records": [
+    {
+      "name": "TestAgent",
+      "url": "https://arxiv.org/html/2607.09101v1",
+      "file": "/Users/mhoang26ct/My Project/Testing Paper/.tools/literature_v3/TestAgent.html",
+      "bytes": 275895,
+      "is_pdf": false,
+      "sha256": "f35b70e93031653f8d4fe5ff9c1b3ffe0bcf2ba440f0cc3abf5a0b22ec68107a",
+      "status": "downloaded"
+    },
+    {
+      "name": "EvalUT",
+      "url": "https://arxiv.org/html/2406.18181",
+      "file": "/Users/mhoang26ct/My Project/Testing Paper/.tools/literature_v3/EvalUT.html",
+      "bytes": 285423,
+      "is_pdf": false,
+      "sha256": "f2fa0573f06fca0b460c0962eac9440c3b44d357107bcc4d0c9096a3de484af4",
+      "status": "downloaded"
+    },
+    {
+      "name": "TestPilot",
+      "url": "https://arxiv.org/html/2302.06527",
+      "file": "/Users/mhoang26ct/My Project/Testing Paper/.tools/literature_v3/TestPilot.html",
+      "bytes": 684484,
+      "is_pdf": false,
+      "sha256": "6c5805c6a65b161b9697a8575f25ef39cbe44da69a8eb839a43f6f4de12b638c",
+      "status": "downloaded"
+    },
+    {
+      "name": "IntUT",
+      "url": "https://dlnext.acm.org/doi/pdf/10.1109/ICSE55347.2025.00243?download=true",
+      "status": "failed",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ]
+}

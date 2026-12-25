@@ -1,0 +1,49 @@
+{
+  "case": "Lang-65",
+  "project": "Lang",
+  "bug_id": "65",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "22c3663b125e6d6254a566faba81fda60e11fb4d14513e071442001ae2ec448d",
+  "revision_buggy": "c62bd307657aab6bf4be06e5c4c232195f6620f9",
+  "revision_fixed": "9cbf70d82285d7ebdd190f7cd59f2a9d82a09c61",
+  "modified_classes": [
+    "org.apache.commons.lang.time.DateUtils"
+  ],
+  "started_utc": "2026-11-27T03:36:01.612283+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang.time.DateUtils",
+  "source_relative": "src/java/org/apache/commons/lang/time/DateUtils.java",
+  "context_chars": 38624,
+  "source_sha256": "76f8035fc241e19ef4dfd4605109e86f1e73ae622ee9e1aec7543f814e4beb3b",
+  "package": "org.apache.commons.lang.time",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65f/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/tests",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b/target/classes",
+    "tests.trigger": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.lang.time.DateUtilsTest::testTruncateLang59",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-65b"
+  },
+  "finished_utc": "2026-11-27T03:36:22.983542+00:00"
+}

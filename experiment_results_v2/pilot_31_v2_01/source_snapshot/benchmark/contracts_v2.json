@@ -1,0 +1,99 @@
+{
+  "version": "2.1.0",
+  "description": "Strict JSON Schemas. Every property required unless listed otherwise. State tests replay steps from constructor state; expected_outcome contains one full observable snapshot per step. No textual oracle matching.",
+  "limitations": [
+    "Coverage is rubric coverage, not exhaustive behavioral or code coverage. Default omission does not credit an explicit page=0 boundary. Credit-rejection cause credit isolates low score from high DTI and vice versa; simultaneous violations remain valid tests but do not demonstrate either independent cause.",
+    "R01 HTTP statuses are requirement-level adapters for Java return/IllegalArgumentException, not HTTP execution. Explicit null page/size represents omitted query parameters; empty inputs are rejected.",
+    "R02 referenceDate is mandatory. Dates strictly between the 30th and 31st anniversaries are ambiguous (elapsed versus completed years) and fail closed. Leap-day anniversary mapping is not specified; relative anniversary gold credit requires identical month/day.",
+    "R03 surrounding whitespace may be trimmed by Java but rejected by prose; such nonblank inputs fail closed. Only ASCII digits earn length-rule credit.",
+    "R04 Java permits manual review outside the prose rule, including scores >=720 and DTI in (0.35,0.36). Any disagreement fails closed.",
+    "R05/R11 mixed-case recognized coupons are accepted by Java but unspecified in prose; fail closed. Other coupons are literal nonmatches.",
+    "R09 EXPIRED + UPGRADE is supported only in Java, not requirement; fails closed. No gold rule exists for CANCELED + CYCLE_END, though its transition is modeled.",
+    "R11 confirmPayment quantity must equal quantity successfully prepared; Java permits arbitrary deductions but requirement does not define mismatched quantities. Negative prices and stock are outside contract.",
+    "R12 fare gold rule is restricted to exactly two BUSINESS seats, elite, >=14 days: 840 total. Broader condition alone cannot earn this gold credit. Cancellation from HOLD or returning a different seat count fails closed: prose allows it but does not constrain inventory creation.",
+    "Numeric outcomes use absolute tolerance 1e-8 and relative tolerance 1e-12 for Java double arithmetic only; categorical values compare exactly. Nonfinite numbers rejected. No runtime Java execution or mutation score is claimed."
+  ],
+  "$defs": {
+    "integer": {"type":"integer","minimum":-2147483648,"maximum":2147483647},
+    "nonnegativeInteger": {"type":"integer","minimum":0,"maximum":2147483647},
+    "money": {"type":"number","minimum":0,"maximum":1000000000000},
+    "string": {"type":"string"},
+    "coupon": {"type":["string","null"]},
+    "boolean": {"type":"boolean"},
+    "date": {"type":"string","format":"date"},
+    "exception": {"enum":[null,"IllegalStateException"]},
+    "empty": {"type":"object","properties":{},"required":[],"additionalProperties":false},
+    "http": {"type":"object","properties":{"status":{"enum":[200,400]}},"required":["status"],"additionalProperties":false}
+  },
+  "units": {
+    "R01_Pagination": {
+      "inputs": {"type":"object","properties":{"page":{"type":["integer","null"],"minimum":-2147483648,"maximum":2147483647},"size":{"type":["integer","null"],"minimum":-2147483648,"maximum":2147483647}},"required":["page","size"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"}, "expected_outcome":{"$ref":"#/$defs/http"}
+    },
+    "R02_PetAgeValidation": {
+      "inputs":{"type":"object","properties":{"birthDate":{"type":["string","null"],"format":"date"}},"required":["birthDate"],"additionalProperties":false},
+      "precondition":{"type":"object","properties":{"referenceDate":{"$ref":"#/$defs/date"}},"required":["referenceDate"],"additionalProperties":false},
+      "expected_outcome":{"$ref":"#/$defs/http"}
+    },
+    "R03_PhoneValidation": {
+      "inputs":{"type":"object","properties":{"telephone":{"$ref":"#/$defs/coupon"}},"required":["telephone"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"}, "expected_outcome":{"$ref":"#/$defs/http"}
+    },
+    "R04_CreditApproval": {
+      "inputs":{"type":"object","properties":{"creditScore":{"type":"integer","minimum":300,"maximum":850},"debtToIncome":{"type":"number","minimum":0,"maximum":1},"employmentYears":{"$ref":"#/$defs/nonnegativeInteger"}},"required":["creditScore","debtToIncome","employmentYears"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"object","properties":{"decision":{"enum":["APPROVED_TIER_1","APPROVED_TIER_2","MANUAL_REVIEW","REJECTED"]},"interestRate":{"enum":[0,4.5,6.5]}},"required":["decision","interestRate"],"additionalProperties":false}
+    },
+    "R05_DiscountShipping": {
+      "inputs":{"type":"object","properties":{"tier":{"enum":["GOLD","SILVER","BRONZE"]},"orderAmount":{"$ref":"#/$defs/money"},"couponCode":{"$ref":"#/$defs/coupon"}},"required":["tier","orderAmount","couponCode"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"object","properties":{"discountPercentage":{"enum":[0,5,10,15,20]},"shippingType":{"enum":["FREE","STANDARD"]}},"required":["discountPercentage","shippingType"],"additionalProperties":false}
+    },
+    "R06_InsurancePremium": {
+      "inputs":{"type":"object","properties":{"driverAge":{"type":"integer","minimum":16,"maximum":100},"horsepower":{"type":"integer","minimum":1,"maximum":2147483647},"hasAtFaultAccidents":{"$ref":"#/$defs/boolean"},"licenseSuspended":{"$ref":"#/$defs/boolean"}},"required":["driverAge","horsepower","hasAtFaultAccidents","licenseSuspended"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"object","properties":{"category":{"enum":["DECLINED","HIGH","MODERATE","STANDARD"]},"surchargePercent":{"enum":[0,20,25,50]}},"required":["category","surchargePercent"],"additionalProperties":false}
+    },
+    "R07_OrderLifecycle": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"enum":["PAY","CANCEL","FULFILL"]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["CREATED","PAID","FULFILLED","CANCELLED","REFUNDED"]},"exception":{"$ref":"#/$defs/exception"}},"required":["state","exception"],"additionalProperties":false}}
+    },
+    "R08_AccountLockout": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"enum":["LOGIN_SUCCESS","LOGIN_FAILURE","REQUIRE_RESET","RESET_SUCCESS","ADMIN_UNLOCK","ADMIN_SUSPEND"]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["ACTIVE","LOCKED_FAILED_LOGINS","PASSWORD_RESET_REQUIRED","SUSPENDED"]},"failedAttempts":{"type":"integer","minimum":0,"maximum":3},"exception":{"$ref":"#/$defs/exception"}},"required":["state","failedAttempts","exception"],"additionalProperties":false}}
+    },
+    "R09_SubscriptionLifecycle": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"enum":["UPGRADE","PAYMENT_FAILS","PAYMENT_RECOVERS","USER_CANCEL","REACTIVATE","GRACE_EXCEEDED","CYCLE_END"]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"$ref":"#/$defs/empty"},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["TRIAL","ACTIVE","PAST_DUE","CANCELED","EXPIRED"]},"exception":{"$ref":"#/$defs/exception"}},"required":["state","exception"],"additionalProperties":false}}
+    },
+    "R10_ATMWithdrawal": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"oneOf":[
+        {"type":"object","properties":{"action":{"const":"enterPin"},"pin":{"$ref":"#/$defs/string"}},"required":["action","pin"],"additionalProperties":false},
+        {"type":"object","properties":{"action":{"const":"withdraw"},"amount":{"type":"number","minimum":-1000000000000,"maximum":1000000000000}},"required":["action","amount"],"additionalProperties":false},
+        {"type":"object","properties":{"action":{"const":"eject"}},"required":["action"],"additionalProperties":false}
+      ]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"type":"object","properties":{"balance":{"$ref":"#/$defs/money"},"dailyLimitRemaining":{"$ref":"#/$defs/money"},"correctPin":{"$ref":"#/$defs/string"}},"required":["balance","dailyLimitRemaining","correctPin"],"additionalProperties":false},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["INSERTED","PIN_VERIFIED","PIN_BLOCKED","EJECTED"]},"pinAttempts":{"type":"integer","minimum":0,"maximum":3},"balance":{"$ref":"#/$defs/money"},"dailyLimitRemaining":{"$ref":"#/$defs/money"},"status":{"enum":[null,"SUCCESS","INVALID_AMOUNT","INSUFFICIENT_FUNDS","DAILY_LIMIT_EXCEEDED","CARD_NOT_VERIFIED"]},"dispensedAmount":{"$ref":"#/$defs/money"},"exception":{"$ref":"#/$defs/exception"}},"required":["state","pinAttempts","balance","dailyLimitRemaining","status","dispensedAmount","exception"],"additionalProperties":false}}
+    },
+    "R11_EcommerceCheckout": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"oneOf":[
+        {"type":"object","properties":{"action":{"const":"preparePayment"},"quantity":{"$ref":"#/$defs/integer"},"unitPrice":{"$ref":"#/$defs/money"},"isVipMember":{"$ref":"#/$defs/boolean"},"couponCode":{"$ref":"#/$defs/coupon"}},"required":["action","quantity","unitPrice","isVipMember","couponCode"],"additionalProperties":false},
+        {"type":"object","properties":{"action":{"const":"confirmPayment"},"paymentSuccess":{"$ref":"#/$defs/boolean"},"quantity":{"$ref":"#/$defs/integer"}},"required":["action","paymentSuccess","quantity"],"additionalProperties":false}
+      ]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"type":"object","properties":{"stock":{"$ref":"#/$defs/nonnegativeInteger"}},"required":["stock"],"additionalProperties":false},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["CART","AWAITING_PAYMENT","COMPLETED","ABANDONED"]},"stock":{"$ref":"#/$defs/nonnegativeInteger"},"status":{"enum":["SUCCESS","OUT_OF_STOCK","INVALID_QUANTITY","INVALID_STATE","PAYMENT_REJECTED"]},"finalPrice":{"type":"number","minimum":0}},"required":["state","stock","status","finalPrice"],"additionalProperties":false}}
+    },
+    "R12_FlightReservation": {
+      "inputs":{"type":"object","properties":{"steps":{"type":"array","minItems":1,"items":{"oneOf":[
+        {"type":"object","properties":{"action":{"const":"book"},"seatsRequested":{"$ref":"#/$defs/integer"},"cabin":{"enum":["ECONOMY","BUSINESS","FIRST"]},"isEliteMember":{"$ref":"#/$defs/boolean"},"daysBeforeDeparture":{"$ref":"#/$defs/nonnegativeInteger"}},"required":["action","seatsRequested","cabin","isEliteMember","daysBeforeDeparture"],"additionalProperties":false},
+        {"type":"object","properties":{"action":{"const":"checkIn"}},"required":["action"],"additionalProperties":false},
+        {"type":"object","properties":{"action":{"const":"cancel"},"daysBeforeDeparture":{"$ref":"#/$defs/nonnegativeInteger"},"seatsToReturn":{"$ref":"#/$defs/nonnegativeInteger"}},"required":["action","daysBeforeDeparture","seatsToReturn"],"additionalProperties":false}
+      ]}}},"required":["steps"],"additionalProperties":false},
+      "precondition":{"type":"object","properties":{"availableSeats":{"$ref":"#/$defs/nonnegativeInteger"}},"required":["availableSeats"],"additionalProperties":false},
+      "expected_outcome":{"type":"array","minItems":1,"items":{"type":"object","properties":{"state":{"enum":["HOLD","CONFIRMED","CHECKED_IN","CANCELLED"]},"availableSeats":{"$ref":"#/$defs/nonnegativeInteger"},"status":{"enum":["SUCCESS","FLIGHT_FULL","INVALID_SEAT_COUNT","INVALID_STATUS","CANCELLED_WITH_REFUND","CANCELLED_NO_REFUND"]},"chargedPrice":{"type":"number","minimum":0}},"required":["state","availableSeats","status","chargedPrice"],"additionalProperties":false}}
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 263,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:44:54.867026+00:00",
+  "input_token_estimate": 1137,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8593,
+  "request_sha256": "5340da41f6d5aa46f60e9d65324bf24361790bc8a5d0c8a880c3340ff56908b5",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify bracket throws exception when function is null\",\n      \"inputs\": \"function=null, initial=0.0, lowerBound=-1.0, upperBound=1.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify bracket throws exception for invalid iterations\",\n      \"inputs\": \"function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify bracket throws exception for invalid bounds\",\n      \"inputs\": \"function=x->x, initial=0.5, lowerBound=1.0, upperBound=0.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify bracket finds valid bounds for a linear function\",\n      \"inputs\": \"function=x->x, initial=0.0, lowerBound=-2.0, upperBound=2.0\",\n      \"oracle\": \"return array where f(a)*f(b) <= 0.0\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify bracket throws convergence exception when no root bracketed\",\n      \"inputs\": \"function=x->x*x+1, initial=0.0, lowerBound=-1.0, upperBound=1.0, maxIterations=1\",\n      \"oracle\": \"ConvergenceException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify midpoint calculation\",\n      \"inputs\": \"a=1.0, b=3.0\",\n      \"oracle\": \"2.0\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify midpoint with negative values\",\n      \"inputs\": \"a=-2.0, b=0.0\",\n      \"oracle\": \"-1.0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify solve throws exception for null function\",\n      \"inputs\": \"f=null, x0=0.0, x1=1.0\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify bracket respects iteration limit\",\n      \"inputs\": \"function=x->x*x+1, initial=0.0, lowerBound=-5.0, upperBound=5.0, maxIterations=2\",\n      \"oracle\": \"ConvergenceException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify bracket returns input bounds when root is at initial\",\n      \"inputs\": \"function=x->x, initial=0.0, lowerBound=-1.0, upperBound=1.0\",\n      \"oracle\": \"array containing -1.0 and 1.0 (or smaller interval containing 0)\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify bracket handles boundary condition where initial is at lower bound\",\n      \"inputs\": \"function=x->x-0.5, initial=-1.0, lowerBound=-1.0, upperBound=1.0\",\n      \"oracle\": \"array with a=-1.0 and b=0.0 (since f(-1)=-1.5, f(0)=-0.5, f(1)=0.5)\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify bracket handles boundary condition where initial is at upper bound\",\n      \"inputs\": \"function=x->x+0.5, initial=1.0, lowerBound=-1.0, upperBound=1.0\",\n      \"oracle\": \"array with a=0.0 and b=1.0\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3s4ishEdTOTr45RIU7EFgdkRp3ZKUIkGTKPQ1efxf3YagUai/NMQyy5ih5yKbV/vw/dwXXxczqKG2duCqtLfbCUkYV0ZbYLml9ikNoBHvJga1lUpT4utyR/VivP4heA0/hladJTbvbh7iJ3VK5NHd0kGavL0kQWkWX82YTKKxlZ0OGCNGE0+gnlyyvAtcdWo02Zm26JofWXSyWaN/Kf6rpoXQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1137,
+        "candidatesTokenCount": 928,
+        "totalTokenCount": 2065,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1137
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "xwoJa8zfFK3Z9tMP9Jvv8Ao"
+    }
+  },
+  "latency_seconds": 3.496732291999706,
+  "finished_utc": "2026-11-27T04:44:58.365095+00:00",
+  "usage": {
+    "promptTokenCount": 1137,
+    "candidatesTokenCount": 928,
+    "totalTokenCount": 2065,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1137
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6705,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

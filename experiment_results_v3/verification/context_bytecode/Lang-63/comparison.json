@@ -1,0 +1,20 @@
+{
+  "case": "Lang-63",
+  "raw_sha256": "9fcc2d57e4c5470fdc7894b3a7eab6bd0387b9d67647efd8b7a57ebd7fb179f2",
+  "sanitized_sha256": "70e99ab1d2416fe10a43caa41c3a523d91343707f8b3a4f5b68e6a453312a32f",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang/time/DurationFormatUtils$Token.class": "8d49dd4ef093ada56565550c4b415af73fbf90da2244c9fa3a1a95d57b7ccd0d",
+      "org/apache/commons/lang/time/DurationFormatUtils.class": "b221ff91923709e6da33276c62332198caee2b93f7e202bc4d7aacdb1f4535a1"
+    },
+    "sanitized": {
+      "org/apache/commons/lang/time/DurationFormatUtils$Token.class": "8d49dd4ef093ada56565550c4b415af73fbf90da2244c9fa3a1a95d57b7ccd0d",
+      "org/apache/commons/lang/time/DurationFormatUtils.class": "b221ff91923709e6da33276c62332198caee2b93f7e202bc4d7aacdb1f4535a1"
+    }
+  },
+  "identical_bytecode": true
+}

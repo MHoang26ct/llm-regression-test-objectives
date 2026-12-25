@@ -1,0 +1,50 @@
+{
+  "case": "Lang-8",
+  "raw_sha256": "000e07569243bb116c9ccf8af48a6c2127e197c29e03a779a3c1804cb47e56aa",
+  "sanitized_sha256": "720300764fbe5519b2b8735cce3f22c7fe4da2943000216f087134bd80b10720",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/time/FastDatePrinter$CharacterLiteral.class": "d2957ed6acbcb0956c373bd12f933e92665cd8d8ce6cf601856cc553569be63e",
+      "org/apache/commons/lang3/time/FastDatePrinter$NumberRule.class": "7ac8449f69cb418616848801b6e41caf02d06ed4b5b3103a7eadf21a835c0a36",
+      "org/apache/commons/lang3/time/FastDatePrinter$PaddedNumberField.class": "ad2d525afde573c858c339aece6aace0095262825710699777aae39c1f2654b2",
+      "org/apache/commons/lang3/time/FastDatePrinter$Rule.class": "5310dfaba6775de40c0972a05960a2ad6bebd9dd180421bd63b2222c2d8a4acd",
+      "org/apache/commons/lang3/time/FastDatePrinter$StringLiteral.class": "def90e6e4a1fb10cddd000436cd4536f2c897a39a64aed5f75aa56f6dadbb506",
+      "org/apache/commons/lang3/time/FastDatePrinter$TextField.class": "0ba0fa24319fbedfaf97f5871d9562a7be31df7fcb60705f91692bc4e1f978ab",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneDisplayKey.class": "2ebed37ade9a772feceab8e3ba2f71367ac5654a737cdec15a953e254d345ec0",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNameRule.class": "f225f8382599b4cb19e3f3592d7da3ab311c4e7b82545583fb77592d59eda1b5",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNumberRule.class": "7c395c9e58482503c65448c26634a4cca620e64f9de5a5a284b74b8cd2ecec10",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwelveHourField.class": "256d51e08981290c14eae7680c82c984a951fba89124bf631bc15013ceb4ca54",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwentyFourHourField.class": "12daa543e6b5394308abe30bfe3e8e55a023f030938920989d25347d86b17d78",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitMonthField.class": "96b9e77c6a2720fb9405b2c46093c555abc597e47f241c0ecf589099666eaacd",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitNumberField.class": "a1285070a2588a66d0a4344f13855ffad6977775a4617a89963fb9b2d15e15b8",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitYearField.class": "e8d3fd4a3703a78b26fba59111664bf209f1bf18afb4ee0e2fab3adca3b4a6e5",
+      "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedMonthField.class": "ab3f8ec96f83b1e36be24896722204fd723fca33d3993769e57bd86d4a8df615",
+      "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedNumberField.class": "3cc7f7c15a813445f551cf64e553041867abc39cec83ccbf8a6eb7fdb3d0cbd2",
+      "org/apache/commons/lang3/time/FastDatePrinter.class": "7e00102dc93efd4376dbf3f76f8f9ebbae7cc682e2343841465c1e07f6948032"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/time/FastDatePrinter$CharacterLiteral.class": "d2957ed6acbcb0956c373bd12f933e92665cd8d8ce6cf601856cc553569be63e",
+      "org/apache/commons/lang3/time/FastDatePrinter$NumberRule.class": "7ac8449f69cb418616848801b6e41caf02d06ed4b5b3103a7eadf21a835c0a36",
+      "org/apache/commons/lang3/time/FastDatePrinter$PaddedNumberField.class": "ad2d525afde573c858c339aece6aace0095262825710699777aae39c1f2654b2",
+      "org/apache/commons/lang3/time/FastDatePrinter$Rule.class": "5310dfaba6775de40c0972a05960a2ad6bebd9dd180421bd63b2222c2d8a4acd",
+      "org/apache/commons/lang3/time/FastDatePrinter$StringLiteral.class": "def90e6e4a1fb10cddd000436cd4536f2c897a39a64aed5f75aa56f6dadbb506",
+      "org/apache/commons/lang3/time/FastDatePrinter$TextField.class": "0ba0fa24319fbedfaf97f5871d9562a7be31df7fcb60705f91692bc4e1f978ab",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneDisplayKey.class": "2ebed37ade9a772feceab8e3ba2f71367ac5654a737cdec15a953e254d345ec0",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNameRule.class": "f225f8382599b4cb19e3f3592d7da3ab311c4e7b82545583fb77592d59eda1b5",
+      "org/apache/commons/lang3/time/FastDatePrinter$TimeZoneNumberRule.class": "7c395c9e58482503c65448c26634a4cca620e64f9de5a5a284b74b8cd2ecec10",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwelveHourField.class": "256d51e08981290c14eae7680c82c984a951fba89124bf631bc15013ceb4ca54",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwentyFourHourField.class": "12daa543e6b5394308abe30bfe3e8e55a023f030938920989d25347d86b17d78",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitMonthField.class": "96b9e77c6a2720fb9405b2c46093c555abc597e47f241c0ecf589099666eaacd",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitNumberField.class": "a1285070a2588a66d0a4344f13855ffad6977775a4617a89963fb9b2d15e15b8",
+      "org/apache/commons/lang3/time/FastDatePrinter$TwoDigitYearField.class": "e8d3fd4a3703a78b26fba59111664bf209f1bf18afb4ee0e2fab3adca3b4a6e5",
+      "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedMonthField.class": "ab3f8ec96f83b1e36be24896722204fd723fca33d3993769e57bd86d4a8df615",
+      "org/apache/commons/lang3/time/FastDatePrinter$UnpaddedNumberField.class": "3cc7f7c15a813445f551cf64e553041867abc39cec83ccbf8a6eb7fdb3d0cbd2",
+      "org/apache/commons/lang3/time/FastDatePrinter.class": "7e00102dc93efd4376dbf3f76f8f9ebbae7cc682e2343841465c1e07f6948032"
+    }
+  },
+  "identical_bytecode": true
+}

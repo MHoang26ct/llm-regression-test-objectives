@@ -1,0 +1,62 @@
+{
+  "attempt": 343,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:00:00.883260+00:00",
+  "input_token_estimate": 4331,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11787,
+  "request_sha256": "44d4619786a1d9c6d96c06062c9c95ff3ffeafebba9f3106ad2b2cd363278662",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify isSameDay with same date objects\",\n      \"inputs\": \"new Date(2023, 0, 1), new Date(2023, 0, 1)\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify isSameDay with different days\",\n      \"inputs\": \"new Date(2023, 0, 1), new Date(2023, 0, 2)\",\n      \"oracle\": \"false\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify addDays functionality\",\n      \"inputs\": \"new Date(2023, 0, 1), 5\",\n      \"oracle\": \"Date representing 2023-01-06\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify truncate to month\",\n      \"inputs\": \"Date representing 2023-05-15, Calendar.MONTH\",\n      \"oracle\": \"Date representing 2023-05-01\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify round to nearest day (half-up logic)\",\n      \"inputs\": \"Date representing 2023-05-15 12:00:00, Calendar.DATE\",\n      \"oracle\": \"Date representing 2023-05-16 00:00:00\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify parseDate with valid pattern\",\n      \"inputs\": \"'2023-01-01', new String[]{'yyyy-MM-dd'}\",\n      \"oracle\": \"Date object representing 2023-01-01\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify isSameInstant with identical times\",\n      \"inputs\": \"new Date(1000), new Date(1000)\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify isSameInstant with different times\",\n      \"inputs\": \"new Date(1000), new Date(2000)\",\n      \"oracle\": \"false\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify exception for null inputs in isSameDay\",\n      \"inputs\": \"null, new Date()\",\n      \"oracle\": \"IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify iterator range for a single week\",\n      \"inputs\": \"Date representing 2023-01-01, DateUtils.RANGE_WEEK_SUNDAY\",\n      \"oracle\": \"Iterator containing 7 days starting from Sunday\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify addYears on leap year day\",\n      \"inputs\": \"new Date(120, 1, 29), 1\",\n      \"oracle\": \"Date representing 2021-02-28 (or 03-01 depending on Calendar implementation)\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify truncate to hour\",\n      \"inputs\": \"Date representing 2023-05-15 10:45:00, Calendar.HOUR_OF_DAY\",\n      \"oracle\": \"Date representing 2023-05-15 10:00:00\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3skFoL9Re7zHwsx6Nvndq5ca9S8c94SFsO2u87JWWPmgzYnJq0+4+0vGWXSAkFu3oTxhfs7QEJ9AC3kzI56ZEQkwRnG5UeohNAr7eqPMtnmMe25ThIDLw1us5F/gyX7VMLHmKbgPfMQwYMyyp0/8siLP35QX0c9MoQGwulIma9eOQz4C3hw0htxwt38t1qXaPWC50OFmvp5kFgNRVuke8NLvQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4331,
+        "candidatesTokenCount": 888,
+        "totalTokenCount": 5219,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4331
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "UQ4Ja6mFGufD0-kP3I7u0Q8"
+    }
+  },
+  "latency_seconds": 5.766662083000028,
+  "finished_utc": "2026-11-27T05:00:06.650201+00:00",
+  "usage": {
+    "promptTokenCount": 4331,
+    "candidatesTokenCount": 888,
+    "totalTokenCount": 5219,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4331
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9659,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify fraction reduction logic",
+      "inputs": "Fraction.getReducedFraction(2, 4)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify arithmetic exception for zero denominator",
+      "inputs": "Fraction.getFraction(1, 0)",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify double to fraction conversion",
+      "inputs": "Fraction.getFraction(0.5)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify fraction multiplication",
+      "inputs": "Fraction.getFraction(1, 2).multiplyBy(Fraction.getFraction(2, 3))",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 3"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify fraction addition",
+      "inputs": "Fraction.getFraction(1, 3).add(Fraction.getFraction(1, 3))",
+      "oracle": "result.getNumerator() == 2 && result.getDenominator() == 3"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify fraction inversion",
+      "inputs": "Fraction.getFraction(2, 3).invert()",
+      "oracle": "result.getNumerator() == 3 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify fraction equality",
+      "inputs": "Fraction.getFraction(1, 2).equals(Fraction.getFraction(2, 4))",
+      "oracle": "false (since 1/2 != 2/4 in internal representation)"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify proper string representation for improper fractions",
+      "inputs": "Fraction.getFraction(5, 2).toProperString()",
+      "oracle": "\"2 1/2\""
+    },
+    {
+      "id": "R9",
+      "goal": "Verify power operation",
+      "inputs": "Fraction.getFraction(1, 2).pow(3)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 8"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify fraction negation",
+      "inputs": "Fraction.getFraction(1, 2).negate()",
+      "oracle": "result.getNumerator() == -1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify string parsing of mixed fractions",
+      "inputs": "Fraction.getFraction(\"1 1/2\")",
+      "oracle": "result.getNumerator() == 3 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify comparison logic",
+      "inputs": "Fraction.getFraction(1, 3).compareTo(Fraction.getFraction(1, 2))",
+      "oracle": "-1"
+    }
+  ]
+}

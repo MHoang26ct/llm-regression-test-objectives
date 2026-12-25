@@ -1,0 +1,11 @@
+{
+  "attempt": 7,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:35:50.490064+00:00",
+  "input_token_estimate": 1257,
+  "max_output_tokens": 9747,
+  "reserved_cost_units": 59995,
+  "request_sha256": "bd0ea56182bd5382905c8e42ef5892224a2141785a94d7a8c6ada5c6594ae1d4",
+  "status": "started"
+}

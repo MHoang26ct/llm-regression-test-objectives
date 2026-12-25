@@ -1,0 +1,377 @@
+{
+  "call": 292,
+  "job_id": "job-000233",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R03_PhoneValidation: Owner contact 'telephone' must be a non-empty numeric string consisting of between 10 and 11 digits. Non-digits, null/blank strings, or strings shorter than 10 or longer than 11 digits are rejected with 400. Valid telephone numbers are accepted (200).\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. telephone is a string or null. Use ASCII digits for numeric strings. Surrounding whitespace on a nonblank phone is outside the supported unambiguous domain. Status maps accepted/rejected to 200/400.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R03-01\", \"technique\": \"BVA\", \"description\": \"Verify telephone input with 9 digits (too short)\", \"expected_outcome\": \"400\", \"evidence\": \"strings shorter than 10\"}, {\"id\": \"R03-02\", \"technique\": \"BVA\", \"description\": \"Verify telephone input with 10 digits (minimum valid)\", \"expected_outcome\": \"200\", \"evidence\": \"between 10 and 11 digits\"}, {\"id\": \"R03-03\", \"technique\": \"BVA\", \"description\": \"Verify telephone input with 11 digits (maximum valid)\", \"expected_outcome\": \"200\", \"evidence\": \"between 10 and 11 digits\"}, {\"id\": \"R03-04\", \"technique\": \"BVA\", \"description\": \"Verify telephone input with 12 digits (too long)\", \"expected_outcome\": \"400\", \"evidence\": \"longer than 11 digits\"}, {\"id\": \"R03-05\", \"technique\": \"EP\", \"description\": \"Verify telephone input with non-digit characters\", \"expected_outcome\": \"400\", \"evidence\": \"Non-digits\"}, {\"id\": \"R03-06\", \"technique\": \"EP\", \"description\": \"Verify telephone input with null or blank string\", \"expected_outcome\": \"400\", \"evidence\": \"null/blank strings\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"additionalProperties\": false, \"properties\": {\"status\": {\"enum\": [200, 400], \"type\": \"number\"}}, \"required\": [\"status\"], \"type\": \"object\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"telephone\": {\"type\": [\"string\", \"null\"]}}, \"required\": [\"telephone\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R03_PhoneValidation\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R03_PhoneValidation",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "telephone": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "telephone"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    200,
+                    400
+                  ],
+                  "type": "number"
+                }
+              },
+              "required": [
+                "status"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R03_PhoneValidation",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R03-BLANK",
+      "G-R03-LEN10",
+      "G-R03-LEN11",
+      "G-R03-LEN12",
+      "G-R03-LEN9",
+      "G-R03-NONNUM"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN9"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN10"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN11"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-LEN12"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-NONNUM"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R03-BLANK"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R03_PhoneValidation",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R03-BLANK",
+        "G-R03-LEN10",
+        "G-R03-LEN11",
+        "G-R03-LEN12",
+        "G-R03-LEN9",
+        "G-R03-NONNUM"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN9"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN10"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN11"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-LEN12"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-NONNUM"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R03-BLANK"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "structural_traceability": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:56:45.108572+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-01\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with 9 digits (too short)\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"123456789\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T02\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-02\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with 10 digits (minimum valid)\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"1234567890\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T03\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-03\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with 11 digits (maximum valid)\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"12345678901\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 200\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T04\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-04\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with 12 digits (too long)\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"123456789012\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T05\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-05\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with non-digit characters\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": \\\"12345abc90\\\"\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    },\\n    {\\n      \\\"id\\\": \\\"T06\\\",\\n      \\\"requirement_id\\\": \\\"R03_PhoneValidation\\\",\\n      \\\"rule_ids\\\": [\\\"R03-06\\\"],\\n      \\\"rule_basis\\\": \\\"Verify telephone input with null or blank string\\\",\\n      \\\"inputs\\\": {\\n        \\\"telephone\\\": null\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": {\\n        \\\"status\\\": 400\\n      }\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROjFtduXVdbhVUad/vxIOZRvFOfucIoxmJXn8gVefFsOqJA0vUGpqpa6zVW3qVp12DCnxVu1g93siH9y/1vav7HNphEQL1VCeB/u3Aob+dRNKYRAcG2xNlX4FFFhozx/Io1yV0i7dbRfGFdsfKgti45d0lwph/HlNbGBYVdW9zJIVQEnjOnu84=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 806,\n    \"candidatesTokenCount\": 708,\n    \"totalTokenCount\": 1514,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 806\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"AMX_aqnNJtGZ0-kP0snFyAg\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 5.627732832999982,
+  "usage": {
+    "promptTokenCount": 806,
+    "candidatesTokenCount": 708,
+    "totalTokenCount": 1514,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 806
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-01"
+        ],
+        "rule_basis": "Verify telephone input with 9 digits (too short)",
+        "inputs": {
+          "telephone": "123456789"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-02"
+        ],
+        "rule_basis": "Verify telephone input with 10 digits (minimum valid)",
+        "inputs": {
+          "telephone": "1234567890"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-03"
+        ],
+        "rule_basis": "Verify telephone input with 11 digits (maximum valid)",
+        "inputs": {
+          "telephone": "12345678901"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 200
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-04"
+        ],
+        "rule_basis": "Verify telephone input with 12 digits (too long)",
+        "inputs": {
+          "telephone": "123456789012"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-05"
+        ],
+        "rule_basis": "Verify telephone input with non-digit characters",
+        "inputs": {
+          "telephone": "12345abc90"
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      },
+      {
+        "id": "T06",
+        "requirement_id": "R03_PhoneValidation",
+        "rule_ids": [
+          "R03-06"
+        ],
+        "rule_basis": "Verify telephone input with null or blank string",
+        "inputs": {
+          "telephone": null
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "status": 400
+        }
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

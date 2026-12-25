@@ -1,0 +1,34 @@
+{
+  "case": "Lang-62",
+  "raw_sha256": "674cb82165a1df98e51470761bde4562dcaa0f6866e037c547809781472ffccf",
+  "sanitized_sha256": "464e7c0288c07f0e3f400518b3e7ddd0ed880533ae20823d3bde9b17f6a41dc0",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang/Entities$ArrayEntityMap.class": "a08b5e3b2f5fddc4b3504c74e1ba3ba60542c5dc4c9779caf3af6acddebd2adb",
+      "org/apache/commons/lang/Entities$BinaryEntityMap.class": "61d4f2ae8202b8b83cbf74adc220a1159319334ab626a5af738920d762689b21",
+      "org/apache/commons/lang/Entities$EntityMap.class": "3e1ab1e676effb0d1797441e5efcd780ec6210f20eaf0bc87dcfafbecec757b5",
+      "org/apache/commons/lang/Entities$HashEntityMap.class": "ebbf575cdb63abe832e25a4c1820fd6b031e690d1a43618f64bfeb89dad8321c",
+      "org/apache/commons/lang/Entities$LookupEntityMap.class": "459a9dd54366cb56171ec5516d8833c2d5403e437b12dc09bfdbe3dc0734628b",
+      "org/apache/commons/lang/Entities$MapIntMap.class": "edf79125aea7bf6caf8b308d8707ee07a9fcd5cb66396d0377fa9f097ee9c0b6",
+      "org/apache/commons/lang/Entities$PrimitiveEntityMap.class": "4155209b3ac6bac6a4aaaf4e166dab4352ee7e40ecef20662eb776b98ad1b88b",
+      "org/apache/commons/lang/Entities$TreeEntityMap.class": "b6f9369bfc0ee7a899bbd1bbf00002e58644c383cfc00e5463b3e887ffb1eadf",
+      "org/apache/commons/lang/Entities.class": "0dd54fbb8c7010b9fe4352d54b3cdc71d7f78933f5da94663771900f6b2c01b5"
+    },
+    "sanitized": {
+      "org/apache/commons/lang/Entities$ArrayEntityMap.class": "a08b5e3b2f5fddc4b3504c74e1ba3ba60542c5dc4c9779caf3af6acddebd2adb",
+      "org/apache/commons/lang/Entities$BinaryEntityMap.class": "61d4f2ae8202b8b83cbf74adc220a1159319334ab626a5af738920d762689b21",
+      "org/apache/commons/lang/Entities$EntityMap.class": "3e1ab1e676effb0d1797441e5efcd780ec6210f20eaf0bc87dcfafbecec757b5",
+      "org/apache/commons/lang/Entities$HashEntityMap.class": "ebbf575cdb63abe832e25a4c1820fd6b031e690d1a43618f64bfeb89dad8321c",
+      "org/apache/commons/lang/Entities$LookupEntityMap.class": "459a9dd54366cb56171ec5516d8833c2d5403e437b12dc09bfdbe3dc0734628b",
+      "org/apache/commons/lang/Entities$MapIntMap.class": "edf79125aea7bf6caf8b308d8707ee07a9fcd5cb66396d0377fa9f097ee9c0b6",
+      "org/apache/commons/lang/Entities$PrimitiveEntityMap.class": "4155209b3ac6bac6a4aaaf4e166dab4352ee7e40ecef20662eb776b98ad1b88b",
+      "org/apache/commons/lang/Entities$TreeEntityMap.class": "b6f9369bfc0ee7a899bbd1bbf00002e58644c383cfc00e5463b3e887ffb1eadf",
+      "org/apache/commons/lang/Entities.class": "0dd54fbb8c7010b9fe4352d54b3cdc71d7f78933f5da94663771900f6b2c01b5"
+    }
+  },
+  "identical_bytecode": true
+}

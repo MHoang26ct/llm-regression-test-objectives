@@ -1,0 +1,62 @@
+{
+  "attempt": 145,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:24:46.392964+00:00",
+  "input_token_estimate": 3853,
+  "max_output_tokens": 8029,
+  "reserved_cost_units": 52283,
+  "request_sha256": "1067276d246ac941a66ac75bd522ce3c04a5336cd4b44b60053c6b548dd46f1d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math3.fraction; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math3.exception.MathArithmeticException; public class GeneratedRegressionTest { @Test(expected = MathArithmeticException.class) public void testZeroDenominator() { new Fraction(1, 0); } @Test public void testReduction() { Fraction f = new Fraction(2, 4); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test(expected = MathArithmeticException.class) public void testNegateOverflow() { new Fraction(Integer.MIN_VALUE, 1).negate(); } @Test public void testAdd() { Fraction f = new Fraction(1, 3).add(new Fraction(1, 6)); Assert.assertEquals(1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testMultiplyByZero() { Fraction f = new Fraction(5, 7).multiply(Fraction.ZERO); Assert.assertEquals(0, f.getNumerator()); Assert.assertEquals(1, f.getDenominator()); } @Test(expected = MathArithmeticException.class) public void testDivideByZero() { new Fraction(1, 2).divide(Fraction.ZERO); } @Test public void testGetReducedFractionNegativeDenominator() { Fraction f = Fraction.getReducedFraction(1, -2); Assert.assertEquals(-1, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testDoubleValue() { Assert.assertEquals(0.3333333333333333, new Fraction(1, 3).doubleValue(), 1e-15); } @Test public void testEquals() { Assert.assertTrue(new Fraction(1, 2).equals(new Fraction(2, 4))); } @Test public void testToString() { Assert.assertEquals(\\\"1 / 3\\\", new Fraction(1, 3).toString()); } @Test public void testReciprocal() { Fraction f = new Fraction(2, 3).reciprocal(); Assert.assertEquals(3, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } @Test public void testAbs() { Fraction f = new Fraction(-5, 2).abs(); Assert.assertEquals(5, f.getNumerator()); Assert.assertEquals(2, f.getDenominator()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPp2+LFHeTq28GVuvQnenHrncuYFk2o8mc5hxkNbV3UyCgY/bgA6qKe0vZeIqXBrTNFkBNZq2hjXEFI4pv1fuFCKidA72L75Vgh6Qq5orxLaEnQy3XzQaQnJW8jArhuuJ5WQrdiY2+0DNk81cluu7zHnXYPC5YW64jqHuMATb/N7azPyQFUtkUz1ARFDFyE8U3ShqQqw3xULJuVCiU2RxRWuA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3853,
+        "candidatesTokenCount": 550,
+        "totalTokenCount": 4403,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3853
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "DgYJa-_gNoPRosUPk8C7iAc"
+    }
+  },
+  "latency_seconds": 2.3530213750000257,
+  "finished_utc": "2026-11-27T04:24:48.747633+00:00",
+  "usage": {
+    "promptTokenCount": 3853,
+    "candidatesTokenCount": 550,
+    "totalTokenCount": 4403,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3853
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7153,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify basic pattern application without custom registry",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{0,number,integer}\");",
+      "oracle": "emf.toPattern() should be \"{0,number,integer}\""
+    },
+    {
+      "id": "R2",
+      "goal": "Verify equality of two instances with identical patterns",
+      "inputs": "ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\"test\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\"test\");",
+      "oracle": "emf1.equals(emf2) should be true"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify handling of escaped quotes in pattern",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"''{0}''\");",
+      "oracle": "emf.toPattern() should be \"''{0}''\""
+    },
+    {
+      "id": "R4",
+      "goal": "Verify UnsupportedOperationException on setFormat",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{0}\");",
+      "oracle": "emf.setFormat(0, null) should throw UnsupportedOperationException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify constructor with null registry defaults to standard MessageFormat",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{0}\", (Map)null);",
+      "oracle": "emf.toPattern() should be \"{0}\""
+    },
+    {
+      "id": "R6",
+      "goal": "Verify hashCode consistency",
+      "inputs": "ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\"{0}\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\"{0}\");",
+      "oracle": "emf1.hashCode() should equal emf2.hashCode()"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify behavior when provided with an empty pattern",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"\");",
+      "oracle": "emf.toPattern() should be \"\""
+    },
+    {
+      "id": "R8",
+      "goal": "Verify exception on unterminated format element",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{0,number\");",
+      "oracle": "constructor should throw IllegalArgumentException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify exception on invalid argument index",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{a}\");",
+      "oracle": "constructor should throw IllegalArgumentException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior with multiple format elements",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"{0} {1}\");",
+      "oracle": "emf.toPattern() should be \"{0} {1}\""
+    }
+  ]
+}

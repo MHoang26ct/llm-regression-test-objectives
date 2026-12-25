@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify constructor throws NonSquareMatrixException for non-square input matrix",
+      "inputs": "matrix = {{1, 2}, {3, 4}, {5, 6}}",
+      "oracle": "NonSquareMatrixException"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify constructor throws NotSymmetricMatrixException for non-symmetric matrix",
+      "inputs": "matrix = {{1, 2}, {3, 1}}",
+      "oracle": "NotSymmetricMatrixException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify constructor throws NotPositiveDefiniteMatrixException for non-positive definite matrix",
+      "inputs": "matrix = {{1, 2}, {2, 1}}",
+      "oracle": "NotPositiveDefiniteMatrixException"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify determinant calculation for a simple positive definite matrix",
+      "inputs": "matrix = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}",
+      "oracle": "determinant equals 3600.0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify solver correctly solves a linear system Ax = b",
+      "inputs": "A = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}, b = {1, 2, 3}",
+      "oracle": "A * x equals b where x is the result of solver.solve(b)"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify solver throws IllegalArgumentException when vector size mismatch",
+      "inputs": "matrix = {{1, 0}, {0, 1}}, vector = {1, 2, 3}",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify getL returns the correct lower triangular matrix",
+      "inputs": "matrix = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}",
+      "oracle": "L * L^T equals the input matrix"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify getInverse returns the inverse of the matrix",
+      "inputs": "matrix = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}",
+      "oracle": "A * A_inverse equals Identity matrix"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify solving with RealMatrix for multiple columns",
+      "inputs": "matrix = {{4, 12}, {12, 37}}, b = {{1, 0}, {0, 1}}",
+      "oracle": "result is inverse of matrix"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify solver handles identity matrix correctly",
+      "inputs": "matrix = {{1, 0}, {0, 1}}, b = {5, 5}",
+      "oracle": "result equals {5, 5}"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify getLT returns the transpose of getL",
+      "inputs": "matrix = {{4, 12, -16}, {12, 37, -43}, {-16, -43, 98}}",
+      "oracle": "getLT() equals getL().transpose()"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify solver.solve(RealVector) handles non-RealVectorImpl inputs",
+      "inputs": "matrix = {{4, 12}, {12, 37}}, vector = custom RealVector implementation",
+      "oracle": "result is correct solution vector"
+    }
+  ]
+}

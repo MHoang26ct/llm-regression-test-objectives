@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test addAndCheck for integer overflow",
+      "inputs": "x = 2147483647, y = 1",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R2",
+      "goal": "Test binomialCoefficient boundary condition n < k",
+      "inputs": "n = 5, k = 6",
+      "oracle": "IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Test binomialCoefficient for known values",
+      "inputs": "n = 5, k = 2",
+      "oracle": "10"
+    },
+    {
+      "id": "R4",
+      "goal": "Test equals for double arrays",
+      "inputs": "x = {1.0, 2.0}, y = {1.0, 2.0}",
+      "oracle": "true"
+    },
+    {
+      "id": "R5",
+      "goal": "Test factorial for value exceeding long capacity",
+      "inputs": "n = 21",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test gcd with zero inputs",
+      "inputs": "u = 0, v = 5",
+      "oracle": "5"
+    },
+    {
+      "id": "R7",
+      "goal": "Test indicator for negative double",
+      "inputs": "x = -1.5",
+      "oracle": "-1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test lcm for standard inputs",
+      "inputs": "a = 4, b = 6",
+      "oracle": "12"
+    },
+    {
+      "id": "R9",
+      "goal": "Test normalizeAngle for pi range",
+      "inputs": "a = 3.5 * Math.PI, center = 0.0",
+      "oracle": "-0.5 * Math.PI (using Math.abs for comparison)"
+    },
+    {
+      "id": "R10",
+      "goal": "Test round with scale and rounding mode",
+      "inputs": "x = 1.255, scale = 2, roundingMethod = BigDecimal.ROUND_HALF_UP",
+      "oracle": "1.26"
+    },
+    {
+      "id": "R11",
+      "goal": "Test sign for zero float",
+      "inputs": "x = 0.0F",
+      "oracle": "0.0F"
+    },
+    {
+      "id": "R12",
+      "goal": "Test subAndCheck for long overflow",
+      "inputs": "a = Long.MIN_VALUE, b = 1",
+      "oracle": "ArithmeticException"
+    }
+  ]
+}

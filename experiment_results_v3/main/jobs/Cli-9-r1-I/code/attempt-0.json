@@ -1,0 +1,62 @@
+{
+  "attempt": 334,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:58:47.620840+00:00",
+  "input_token_estimate": 2664,
+  "max_output_tokens": 6662,
+  "reserved_cost_units": 42892,
+  "request_sha256": "0dc1e7a62161753a07ed67f1cdfe2b0136f5a083ff5ff924458e63735dcdda32",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"java_source\": \"package org.apache.commons.cli; import org.junit.Test; import org.junit.Assert; import java.util.Properties; import java.util.Arrays; public class GeneratedRegressionTest { private static class TestParser extends Parser { @Override protected String[] flatten(Options opts, String[] args, boolean stopAtNonOption) { return args; } } @Test public void testNullArguments() throws Exception { TestParser parser = new TestParser(); CommandLine cmd = parser.parse(new Options(), null); Assert.assertNotNull(cmd); Assert.assertEquals(0, cmd.getOptions().length); } @Test public void testStopAtNonOption() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"a\\\", false, \\\"desc\\\"); CommandLine cmd = parser.parse(opts, new String[]{\\\"-a\\\", \\\"arg1\\\", \\\"extra\\\"}, true); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(Arrays.asList(\\\"arg1\\\", \\\"extra\\\"), cmd.getArgList()); } @Test public void testTerminator() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"a\\\", false, \\\"desc\\\"); CommandLine cmd = parser.parse(opts, new String[]{\\\"-a\\\", \\\"--\\\", \\\"arg1\\\", \\\"arg2\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(Arrays.asList(\\\"arg1\\\", \\\"arg2\\\"), cmd.getArgList()); } @Test(expected = MissingOptionException.class) public void testMissingRequiredOption() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(Option.builder(\\\"r\\\").required(true).build()); parser.parse(opts, new String[]{}); } @Test(expected = UnrecognizedOptionException.class) public void testUnrecognizedOption() throws Exception { TestParser parser = new TestParser(); parser.parse(new Options(), new String[]{\\\"-unknown\\\"}); } @Test(expected = MissingArgumentException.class) public void testMissingArgument() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(Option.builder(\\\"a\\\").hasArg().build()); parser.parse(opts, new String[]{\\\"-a\\\"}); } @Test public void testPropertiesProcessing() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"p\\\", true, \\\"desc\\\"); Properties props = new Properties(); props.setProperty(\\\"p\\\", \\\"val\\\"); CommandLine cmd = parser.parse(opts, new String[]{}, props); Assert.assertEquals(\\\"val\\\", cmd.getOptionValue(\\\"p\\\")); } @Test public void testPropertiesBoolean() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"f\\\", false, \\\"desc\\\"); Properties props = new Properties(); props.setProperty(\\\"f\\\", \\\"true\\\"); CommandLine cmd = parser.parse(opts, new String[]{}, props); Assert.assertTrue(cmd.hasOption(\\\"f\\\")); } @Test public void testPropertiesNoOverwrite() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"p\\\", true, \\\"desc\\\"); Properties props = new Properties(); props.setProperty(\\\"p\\\", \\\"propVal\\\"); CommandLine cmd = parser.parse(opts, new String[]{\\\"-p\\\", \\\"cmdVal\\\"}, props); Assert.assertEquals(\\\"cmdVal\\\", cmd.getOptionValue(\\\"p\\\")); } @Test public void testMultipleArgs() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(Option.builder(\\\"a\\\").hasArgs().build()); CommandLine cmd = parser.parse(opts, new String[]{\\\"-a\\\", \\\"val1\\\", \\\"val2\\\"}); Assert.assertArrayEquals(new String[]{\\\"val1\\\", \\\"val2\\\"}, cmd.getOptionValues(\\\"a\\\")); } @Test public void testArgsStopAtOption() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); opts.addOption(\\\"a\\\", true, \\\"desc\\\"); opts.addOption(\\\"b\\\", false, \\\"desc\\\"); CommandLine cmd = parser.parse(opts, new String[]{\\\"-a\\\", \\\"val1\\\", \\\"-b\\\"}); Assert.assertEquals(\\\"val1\\\", cmd.getOptionValue(\\\"a\\\")); Assert.assertTrue(cmd.hasOption(\\\"b\\\")); } @Test public void testOptionGroupRequired() throws Exception { TestParser parser = new TestParser(); Options opts = new Options(); OptionGroup group = new OptionGroup(); group.setRequired(true); group.addOption(new Option(\\\"a\\\", \\\"a\\\")); group.addOption(new Option(\\\"b\\\", \\\"b\\\")); opts.addOptionGroup(group); CommandLine cmd = parser.parse(opts, new String[]{\\\"-a\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); } }\"}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uFrD2/3BWj2TZh7yxkPNk/VJtfTTbPPv8NpaMHEKKuck5btMyJLRpdaCdG6Wc/JrYqjSU98YuX1XHyd1xlzGW9Dx/Yi/hWHgOyzIgZ7TSXF59OlyE9tDtAJGRTl5LhzI97p8/JXyLimJ+oa3VZ/fkdCe56lq8AtSz1/bqP/jXjY9uCgxyvRLTcOjP0Cv4lI2T8FSUCEHrdDaHJgJx4A7q4Hw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2664,
+        "candidatesTokenCount": 1115,
+        "totalTokenCount": 3779,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2664
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "CA4Ja5ejO6fdvr0PicD-wA8"
+    }
+  },
+  "latency_seconds": 4.3264567920000445,
+  "finished_utc": "2026-11-27T04:58:51.949518+00:00",
+  "usage": {
+    "promptTokenCount": 2664,
+    "candidatesTokenCount": 1115,
+    "totalTokenCount": 3779,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2664
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9354,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,6 @@
+{
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "output": "test_duplicate_result_markers_are_rejected (test_v3.EndpointTests) ... ok\ntest_fixed_failing_is_never_detection (test_v3.EndpointTests) ... ok\ntest_intermittent_buggy_failure_is_flaky (test_v3.EndpointTests) ... ok\ntest_intermittent_fixed_failure_is_flaky (test_v3.EndpointTests) ... ok\ntest_no_detection_is_valid_negative (test_v3.EndpointTests) ... ok\ntest_positive_requires_fixed_pass_and_buggy_failure (test_v3.EndpointTests) ... ok\ntest_runtime_crash_is_not_assertion_detection (test_v3.EndpointTests) ... ok\ntest_timeout_does_not_count_as_detection (test_v3.EndpointTests) ... ok\ntest_transfer_errors_never_count_as_detection (test_v3.EndpointTests) ... ok\ntest_zero_tests_is_not_a_passing_suite (test_v3.EndpointTests) ... ok\ntest_context_removes_tracker_and_repair_comments_without_changing_literals (test_v3.PlanTests) ... ok\ntest_rejects_duplicate_empty_and_illformed_rules (test_v3.PlanTests) ... ok\ntest_schedule_keeps_pairs_and_every_scheduled_job (test_v3.PlanTests) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 0.001s\n\nOK\n"
+}

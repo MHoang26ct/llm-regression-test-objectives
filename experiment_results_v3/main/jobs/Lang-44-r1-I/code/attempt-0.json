@@ -1,0 +1,62 @@
+{
+  "attempt": 301,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:52:42.636410+00:00",
+  "input_token_estimate": 3563,
+  "max_output_tokens": 8193,
+  "reserved_cost_units": 52977,
+  "request_sha256": "9d98dafb4122eae94eeb0eaa753cfe56d33c48a3a219bdb46800cabc1ea8306d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.math.BigDecimal; import java.math.BigInteger; public class GeneratedRegressionTest { @Test public void testStringToIntValid() { Assert.assertEquals(123, NumberUtils.stringToInt(\\\"123\\\")); } @Test public void testStringToIntInvalid() { Assert.assertEquals(5, NumberUtils.stringToInt(\\\"abc\\\", 5)); } @Test public void testCreateNumberInteger() { Assert.assertEquals(Integer.valueOf(100), NumberUtils.createNumber(\\\"100\\\")); } @Test public void testCreateNumberHex() { Assert.assertEquals(Integer.valueOf(16), NumberUtils.createNumber(\\\"0x10\\\")); } @Test public void testCreateNumberNull() { Assert.assertNull(NumberUtils.createNumber(null)); } @Test(expected = NumberFormatException.class) public void testCreateNumberEmpty() { NumberUtils.createNumber(\\\"\\\"); } @Test public void testIsDigitsValid() { Assert.assertTrue(NumberUtils.isDigits(\\\"12345\\\")); } @Test public void testIsDigitsInvalid() { Assert.assertFalse(NumberUtils.isDigits(\\\"12a45\\\")); } @Test public void testMinimumThreeInts() { Assert.assertEquals(5, NumberUtils.minimum(10, 5, 20)); } @Test public void testMaximumThreeLongs() { Assert.assertEquals(50L, NumberUtils.maximum(10L, 50L, 20L)); } @Test public void testCompareDoubles() { Assert.assertEquals(-1, NumberUtils.compare(1.5, 2.5)); } @Test public void testIsNumberDecimal() { Assert.assertTrue(NumberUtils.isNumber(\\\"12.34\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3vFPPDiCnMdNtMrcnyH78IkVmq4cadT9Jl0aWGjv9RpHwPWpWuIl5pBQ9W/b1gUbR/+GK5AQpJduCRIl+ZDP2LQEwWiTYPuyU1zbKxBAuMq3VFMzJEaGUHrHtOrWjMktMGMXgr6kqBJZEeVbRO4zM/28fLWEw1M0BDuKJUKipqFWl3itoyybxMKrBsuwymzu6IFuC3CAnxuZuOUyAHlRi7g7w=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3563,
+        "candidatesTokenCount": 428,
+        "totalTokenCount": 3991,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3563
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "mwwJa9iAErKw2roPh5PlwQ0"
+    }
+  },
+  "latency_seconds": 2.3001725829999486,
+  "finished_utc": "2026-11-27T04:52:44.941351+00:00",
+  "usage": {
+    "promptTokenCount": 3563,
+    "candidatesTokenCount": 428,
+    "totalTokenCount": 3991,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3563
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6131,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

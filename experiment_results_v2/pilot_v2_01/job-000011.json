@@ -1,0 +1,220 @@
+{
+  "unit": "R07_OrderLifecycle",
+  "repeat": 1,
+  "condition": "B0",
+  "job_id": "job-000011",
+  "quality": {
+    "unit_id": "R07_OrderLifecycle",
+    "total_tests": 6,
+    "valid_tests": 1,
+    "invalid_tests": 5,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R07-INV-CREATE-FULFILL"
+    ],
+    "uncovered_rule_ids": [
+      "G-R07-INV-TERM",
+      "G-R07-T1-PAY",
+      "G-R07-T2-CANCEL",
+      "G-R07-T3-FULFILL",
+      "G-R07-T4-REFUND"
+    ],
+    "coverage": 0.16666666666666666,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-INV-CREATE-FULFILL"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": []
+      }
+    ],
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 1,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 1,
+        "denominator": 6
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          },
+          {
+            "state": "FULFILLED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY",
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          },
+          {
+            "state": "REFUNDED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CREATED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T06",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY",
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          },
+          {
+            "state": "PAID",
+            "exception": "IllegalStateException"
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000025.json"
+}

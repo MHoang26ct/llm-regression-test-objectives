@@ -1,0 +1,62 @@
+{
+  "attempt": 188,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:31:44.177389+00:00",
+  "input_token_estimate": 5337,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 12793,
+  "request_sha256": "8c5886a8226d548daf95a6f345f44e6f36f58ab9e27e0f2ec0dc5f501e082d3d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify basic date parsing with a standard pattern.\",\n      \"inputs\": \"pattern: 'yyyy-MM-dd', source: '2023-10-25', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object represents 2023-10-25 00:00:00 UTC.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test parsing of abbreviated years with the sliding window logic.\",\n      \"inputs\": \"pattern: 'yy', source: '20', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object year should be 2020 based on adjustYear logic.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify behavior when parsing an invalid date string.\",\n      \"inputs\": \"pattern: 'yyyy-MM-dd', source: 'invalid', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"Throws ParseException.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify that text-based month names are parsed correctly.\",\n      \"inputs\": \"pattern: 'MMMM', source: 'January', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object month is 0 (January).\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify parsing with literal quoted strings.\",\n      \"inputs\": \"pattern: \\\"'Date:' yyyy-MM-dd\\\", source: 'Date: 2023-01-01', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object represents 2023-01-01 00:00:00 UTC.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify that TimeZone parsing is handled correctly.\",\n      \"inputs\": \"pattern: 'yyyy-MM-dd z', source: '2023-01-01 PST', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object reflects the time in PST.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify AM/PM parsing.\",\n      \"inputs\": \"pattern: 'hh a', source: '05 PM', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object represents 17:00:00 UTC.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test equality of two FastDateParser instances.\",\n      \"inputs\": \"p1 = new FastDateParser('yyyy', UTC, US), p2 = new FastDateParser('yyyy', UTC, US)\",\n      \"oracle\": \"p1.equals(p2) is true.\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify parsing failure for non-matching patterns.\",\n      \"inputs\": \"pattern: 'dd/MM/yyyy', source: '2023-01-01', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"Throws ParseException.\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify that day of week parsing is case-insensitive.\",\n      \"inputs\": \"pattern: 'EEEE', source: 'monday', locale: Locale.US, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"The returned Date object represents a Monday.\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify handling of Japanese Imperial locale limitations.\",\n      \"inputs\": \"pattern: 'yyyy', source: '1800', locale: FastDateParser.JAPANESE_IMPERIAL, timeZone: TimeZone.getTimeZone('UTC')\",\n      \"oracle\": \"Throws ParseException with specific error message about date support.\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify that parseObject(String, ParsePosition) updates the position correctly.\",\n      \"inputs\": \"pattern: 'yyyyMMdd', source: '20230101extra', pos: new ParsePosition(0)\",\n      \"oracle\": \"The ParsePosition index is updated to 8.\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPmdbRntNptOtmjbeAvK5Ro/mMNerKjgKi7qSZ4fSsyp9uF03SFhM41vA3A8fO9Lc0dQpFF73JOu6/GmgzKy8X8HVp+MEyGvYpyC8XV3UxPAuI5nc0iQ9+xvqyvkkwje3cuf8ZpquEZq/FBgj9Oqo/YQmnsQfEG+sigtA0Ki1XTjDOQfbu3L2PsFRgpbfehyymLIasugDBKUjUUT8IYiJNJ2g=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5337,
+        "candidatesTokenCount": 1090,
+        "totalTokenCount": 6427,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5337
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "sAcJa7G7NuLs2roPpIq9UA"
+    }
+  },
+  "latency_seconds": 27.48037079100004,
+  "finished_utc": "2026-11-27T04:32:11.658778+00:00",
+  "usage": {
+    "promptTokenCount": 5337,
+    "candidatesTokenCount": 1090,
+    "totalTokenCount": 6427,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5337
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11877,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,20 @@
+{
+  "case": "Lang-35",
+  "project": "Lang",
+  "bug_id": "35",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "a5de3b4eaae8dcbeab2a3a1ca158f6ebb5028f316a0b494e24f5ac496d7d9108",
+  "revision_buggy": "a5dc7f1e68f735d0f989a10c521bbc0f6c1ef3ae",
+  "revision_fixed": "54c0f6ba9e6555146d0dad51bcb5c4ec581e21da",
+  "modified_classes": [
+    "org.apache.commons.lang3.ArrayUtils"
+  ],
+  "started_utc": "2026-11-27T03:44:39.818149+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.ArrayUtils",
+  "context_chars": 179605,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:44:44.559166+00:00"
+}

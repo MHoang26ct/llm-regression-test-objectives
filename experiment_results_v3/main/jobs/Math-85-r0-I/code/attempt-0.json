@@ -1,0 +1,62 @@
+{
+  "attempt": 24,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:58:11.507184+00:00",
+  "input_token_estimate": 1747,
+  "max_output_tokens": 8727,
+  "reserved_cost_units": 54365,
+  "request_sha256": "477843327cdbb59466a3b48c7030679b69d692541049304917a311ce0be6a930",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis.solvers; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.ConvergenceException; import org.apache.commons.math.FunctionEvaluationException; import org.apache.commons.math.analysis.UnivariateRealFunction; public class GeneratedRegressionTest { @Test(expected = IllegalArgumentException.class) public void testBracketNullFunction() { UnivariateRealSolverUtils.bracket(null, 0.0, -1.0, 1.0); } @Test(expected = IllegalArgumentException.class) public void testBracketInvalidIterations() { UnivariateRealSolverUtils.bracket(x -> x, 0.0, -1.0, 1.0, 0); } @Test(expected = IllegalArgumentException.class) public void testBracketInvalidBounds() { UnivariateRealSolverUtils.bracket(x -> x, 0.5, 1.0, 0.0, 10); } @Test public void testBracketValidInterval() throws Exception { double[] result = UnivariateRealSolverUtils.bracket(x -> x, 0.0, -2.0, 2.0, 10); Assert.assertTrue(result[0] <= 0.0); Assert.assertTrue(result[1] >= 0.0); } @Test(expected = ConvergenceException.class) public void testBracketNoRootFound() throws Exception { UnivariateRealSolverUtils.bracket(x -> x * x + 1.0, 0.0, -1.0, 1.0, 1); } @Test public void testMidpointPositive() { Assert.assertEquals(2.0, UnivariateRealSolverUtils.midpoint(1.0, 3.0), 1e-15); } @Test public void testBracketBoundaries() throws Exception { double[] result = UnivariateRealSolverUtils.bracket(x -> x - 0.5, 0.5, 0.0, 1.0, 1); Assert.assertEquals(0.0, result[0], 1e-15); Assert.assertEquals(1.0, result[1], 1e-15); } @Test(expected = IllegalArgumentException.class) public void testSolveNullFunction() throws Exception { UnivariateRealSolverUtils.solve(null, 0.0, 1.0); } @Test(expected = ConvergenceException.class) public void testBracketIterationLimit() throws Exception { UnivariateRealSolverUtils.bracket(x -> x * x + 1.0, 0.0, -10.0, 10.0, 2); } @Test public void testMidpointNegative() { Assert.assertEquals(-3.0, UnivariateRealSolverUtils.midpoint(-5.0, -1.0), 1e-15); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNDUznWuu8HUY4Cr36LOIRDrgRbRytZ/wsKQerBkq9GSCNAjRxuarelGBXy9rYRL55ccSXALNCC4PXjufRNePRDdMCq4C9Erv6C7qOdxqyf/iffFlSnJbMz0afcJHeXZjT0cUsVKH+eLnxuwTR0GzrO8NbZ9PgSdyvlD44O00n0B7SJyAQi1sVaXk+ZvrmHo+z4AcWrgpjnqHsCAaEOOKmKDQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1747,
+        "candidatesTokenCount": 644,
+        "totalTokenCount": 2391,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1747
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "1P8Ia5_SOob62roPqsuS0QU"
+    }
+  },
+  "latency_seconds": 4.956751459000003,
+  "finished_utc": "2026-11-27T03:58:16.467970+00:00",
+  "usage": {
+    "promptTokenCount": 1747,
+    "candidatesTokenCount": 644,
+    "totalTokenCount": 2391,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1747
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5611,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

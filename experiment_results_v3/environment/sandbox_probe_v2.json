@@ -1,0 +1,66 @@
+{
+  "all": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.095359292,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:30.928453+00:00"
+  },
+  "all_nonet": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(allow default)(deny network*)",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.052017999999999995,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:30.980881+00:00"
+  },
+  "read_all": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(deny default)(allow process*)(allow file-read*)(allow sysctl-read)(allow mach*)",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": 0,
+    "timeout": false,
+    "duration_seconds": 0.050693832999999994,
+    "stdout": "",
+    "stderr": "openjdk version \"11.0.33.1\" 2026-11-17\nOpenJDK Runtime Environment Homebrew (build 11.0.33.1+0)\nOpenJDK 64-Bit Server VM Homebrew (build 11.0.33.1+0, mixed mode)\n",
+    "finished_utc": "2026-11-27T03:30:31.031771+00:00"
+  },
+  "jdk_system": {
+    "command": [
+      "/usr/bin/sandbox-exec",
+      "-p",
+      "(version 1)(deny default)(allow process*)(allow file-read* (subpath \"/opt/homebrew\") (subpath \"/System\") (subpath \"/usr\") (subpath \"/private/etc\") (subpath \"/dev\") (subpath \"/Library\"))(allow sysctl-read)(allow mach*)",
+      "/opt/homebrew/Cellar/openjdk@11/11.0.33.1/libexec/openjdk.jdk/Contents/Home/bin/java",
+      "-version"
+    ],
+    "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/sandbox_probe",
+    "returncode": -6,
+    "timeout": false,
+    "duration_seconds": 0.010043625,
+    "stdout": "",
+    "stderr": "",
+    "finished_utc": "2026-11-27T03:30:31.042013+00:00"
+  }
+}

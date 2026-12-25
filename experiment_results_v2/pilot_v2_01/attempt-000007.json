@@ -1,0 +1,137 @@
+{
+  "call": 7,
+  "job_id": "job-000003",
+  "stage": "rules",
+  "retry": 0,
+  "prompt": "Requirement R07_OrderLifecycle: An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID; (2) From CREATED, CANCEL transitions to CANCELLED; (3) From PAID, FULFILL transitions to FULFILLED; (4) From PAID, CANCEL transitions to REFUNDED; (5) FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\nSelect applicable techniques among EP, BVA, DTT and STT. Derive atomic rules with unique IDs, technique, description, expected_outcome and verbatim requirement evidence. Do not invent behavior.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"rules\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"description\": {\"minLength\": 1, \"type\": \"string\"}, \"evidence\": {\"minLength\": 1, \"type\": \"string\"}, \"expected_outcome\": {\"minLength\": 1, \"type\": \"string\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"technique\": {\"minLength\": 1, \"type\": \"string\"}}, \"required\": [\"id\", \"technique\", \"description\", \"expected_outcome\", \"evidence\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"rules\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "rules"
+    ],
+    "properties": {
+      "rules": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "technique",
+            "description",
+            "expected_outcome",
+            "evidence"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "technique": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "expected_outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "status": "evaluation_error",
+  "quality": null,
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"rules\\\": [\\n    {\\n      \\\"id\\\": \\\"R07_STT_01\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition from CREATED to PAID on PAY event\\\",\\n      \\\"expected_outcome\\\": \\\"Order transitions to PAID state\\\",\\n      \\\"evidence\\\": \\\"An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_02\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition from CREATED to CANCELLED on CANCEL event\\\",\\n      \\\"expected_outcome\\\": \\\"Order transitions to CANCELLED state\\\",\\n      \\\"evidence\\\": \\\"An order starts in CREATED state. Transitions: (2) From CREATED, CANCEL transitions to CANCELLED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_03\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition from PAID to FULFILLED on FULFILL event\\\",\\n      \\\"expected_outcome\\\": \\\"Order transitions to FULFILLED state\\\",\\n      \\\"evidence\\\": \\\"(3) From PAID, FULFILL transitions to FULFILLED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_04\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Transition from PAID to REFUNDED on CANCEL event\\\",\\n      \\\"expected_outcome\\\": \\\"Order transitions to REFUNDED state\\\",\\n      \\\"evidence\\\": \\\"(4) From PAID, CANCEL transitions to REFUNDED\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_05\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Attempting any event while in FULFILLED terminal state\\\",\\n      \\\"expected_outcome\\\": \\\"Throws IllegalStateException\\\",\\n      \\\"evidence\\\": \\\"FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_06\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Attempting any event while in CANCELLED terminal state\\\",\\n      \\\"expected_outcome\\\": \\\"Throws IllegalStateException\\\",\\n      \\\"evidence\\\": \\\"FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_07\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Attempting any event while in REFUNDED terminal state\\\",\\n      \\\"expected_outcome\\\": \\\"Throws IllegalStateException\\\",\\n      \\\"evidence\\\": \\\"FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\\\"\\n    },\\n    {\\n      \\\"id\\\": \\\"R07_STT_08\\\",\\n      \\\"technique\\\": \\\"STT\\\",\\n      \\\"description\\\": \\\"Attempting illegal event FULFILL from CREATED state\\\",\\n      \\\"expected_outcome\\\": \\\"Throws IllegalStateException\\\",\\n      \\\"evidence\\\": \\\"any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException.\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnsKeQFpFH0TSQcUQRQtamBGeAyoL4P6xqPlRFg/CslMB2RWZPTawbJia+2ahJoxslFEH9H3I4sk9hezHURMyQDrlGy5Xxo2DVUfZVmvBDl3QsgbTXMUJNX5wxrYYtKvjtoJxUJV0kQy6fonELj7SfCqK2743P+cXorMOdM=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332,\n    \"candidatesTokenCount\": 788,\n    \"totalTokenCount\": 1120,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"eCP_atueLLfQ0-kPutrs0QQ\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 32.401111875,
+  "usage": {
+    "promptTokenCount": 332,
+    "candidatesTokenCount": 788,
+    "totalTokenCount": 1120,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 332
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.5-flash-lite",
+  "parsed": {
+    "rules": [
+      {
+        "id": "R07_STT_01",
+        "technique": "STT",
+        "description": "Transition from CREATED to PAID on PAY event",
+        "expected_outcome": "Order transitions to PAID state",
+        "evidence": "An order starts in CREATED state. Transitions: (1) From CREATED, PAY transitions to PAID"
+      },
+      {
+        "id": "R07_STT_02",
+        "technique": "STT",
+        "description": "Transition from CREATED to CANCELLED on CANCEL event",
+        "expected_outcome": "Order transitions to CANCELLED state",
+        "evidence": "An order starts in CREATED state. Transitions: (2) From CREATED, CANCEL transitions to CANCELLED"
+      },
+      {
+        "id": "R07_STT_03",
+        "technique": "STT",
+        "description": "Transition from PAID to FULFILLED on FULFILL event",
+        "expected_outcome": "Order transitions to FULFILLED state",
+        "evidence": "(3) From PAID, FULFILL transitions to FULFILLED"
+      },
+      {
+        "id": "R07_STT_04",
+        "technique": "STT",
+        "description": "Transition from PAID to REFUNDED on CANCEL event",
+        "expected_outcome": "Order transitions to REFUNDED state",
+        "evidence": "(4) From PAID, CANCEL transitions to REFUNDED"
+      },
+      {
+        "id": "R07_STT_05",
+        "technique": "STT",
+        "description": "Attempting any event while in FULFILLED terminal state",
+        "expected_outcome": "Throws IllegalStateException",
+        "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+      },
+      {
+        "id": "R07_STT_06",
+        "technique": "STT",
+        "description": "Attempting any event while in CANCELLED terminal state",
+        "expected_outcome": "Throws IllegalStateException",
+        "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+      },
+      {
+        "id": "R07_STT_07",
+        "technique": "STT",
+        "description": "Attempting any event while in REFUNDED terminal state",
+        "expected_outcome": "Throws IllegalStateException",
+        "evidence": "FULFILLED, CANCELLED, and REFUNDED are terminal states; any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+      },
+      {
+        "id": "R07_STT_08",
+        "technique": "STT",
+        "description": "Attempting illegal event FULFILL from CREATED state",
+        "expected_outcome": "Throws IllegalStateException",
+        "evidence": "any event in a terminal state or illegal event (such as FULFILL from CREATED) throws IllegalStateException."
+      }
+    ]
+  },
+  "evaluation_error": "ValueError",
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

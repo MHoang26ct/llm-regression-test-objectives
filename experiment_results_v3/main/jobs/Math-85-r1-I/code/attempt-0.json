@@ -1,0 +1,62 @@
+{
+  "attempt": 264,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:45:01.377577+00:00",
+  "input_token_estimate": 1898,
+  "max_output_tokens": 8523,
+  "reserved_cost_units": 53292,
+  "request_sha256": "ded36940c88932a8c2ea54b3bf8b1e08116239cc12eb6c005a9935a915f699ea",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.analysis.solvers; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.ConvergenceException; import org.apache.commons.math.FunctionEvaluationException; import org.apache.commons.math.analysis.UnivariateRealFunction; public class GeneratedRegressionTest { @Test(expected=IllegalArgumentException.class) public void testBracketNullFunction() { UnivariateRealSolverUtils.bracket(null, 0.0, -1.0, 1.0); } @Test(expected=IllegalArgumentException.class) public void testBracketInvalidIterations() { UnivariateRealSolverUtils.bracket(x -> x, 0.0, -1.0, 1.0, 0); } @Test(expected=IllegalArgumentException.class) public void testBracketInvalidBounds() { UnivariateRealSolverUtils.bracket(x -> x, 0.5, 1.0, 0.0); } @Test public void testBracketLinearFunction() throws Exception { double[] result = UnivariateRealSolverUtils.bracket(x -> x, 0.0, -2.0, 2.0); Assert.assertTrue(result[0] * result[1] <= 0.0); } @Test(expected=ConvergenceException.class) public void testBracketConvergenceFailure() throws Exception { UnivariateRealSolverUtils.bracket(x -> x * x + 1.0, 0.0, -1.0, 1.0, 1); } @Test public void testMidpointPositive() { Assert.assertEquals(2.0, UnivariateRealSolverUtils.midpoint(1.0, 3.0), 1e-15); } @Test public void testMidpointNegative() { Assert.assertEquals(-1.0, UnivariateRealSolverUtils.midpoint(-2.0, 0.0), 1e-15); } @Test(expected=IllegalArgumentException.class) public void testSolveNullFunction() throws Exception { UnivariateRealSolverUtils.solve(null, 0.0, 1.0); } @Test(expected=ConvergenceException.class) public void testBracketIterationLimit() throws Exception { UnivariateRealSolverUtils.bracket(x -> x * x + 1.0, 0.0, -5.0, 5.0, 2); } @Test public void testBracketRootAtInitial() throws Exception { double[] result = UnivariateRealSolverUtils.bracket(x -> x, 0.0, -1.0, 1.0); Assert.assertEquals(-1.0, result[0], 1e-15); Assert.assertEquals(1.0, result[1], 1e-15); } @Test public void testBracketInitialAtLowerBound() throws Exception { UnivariateRealFunction f = x -> x - 0.5; double[] result = UnivariateRealSolverUtils.bracket(f, -1.0, -1.0, 1.0); Assert.assertTrue(f.value(result[0]) * f.value(result[1]) <= 0.0); } @Test public void testBracketInitialAtUpperBound() throws Exception { UnivariateRealFunction f = x -> x + 0.5; double[] result = UnivariateRealSolverUtils.bracket(f, 1.0, -1.0, 1.0); Assert.assertTrue(f.value(result[0]) * f.value(result[1]) <= 0.0); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPwiPpdyj48TBuGB2t3+hc0bYwebd1K4ejtekEEkoH6khiG18YU70ZO9OOhL3F0sJN3X1ttYg2+RhIwpRkRV35ZEeUhFnOeZZayfJdmCPMQ9m90hXz1wLB7XaIVS384O2D9zcsTPC5pN7X8n8/Jks3xj5IUF0psZ70kU+AcnvT9l/uSqc0dwl5WD5y1kczeholyoSjfLnvJAjtgv0YpMOMNTw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1898,
+        "candidatesTokenCount": 788,
+        "totalTokenCount": 2686,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1898
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "zQoJa_OYNu791e8PipiF6Q4"
+    }
+  },
+  "latency_seconds": 4.794269790999806,
+  "finished_utc": "2026-11-27T04:45:06.179917+00:00",
+  "usage": {
+    "promptTokenCount": 1898,
+    "candidatesTokenCount": 788,
+    "totalTokenCount": 2686,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1898
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6626,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

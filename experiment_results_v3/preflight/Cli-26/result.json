@@ -1,0 +1,49 @@
+{
+  "case": "Cli-26",
+  "project": "Cli",
+  "bug_id": "26",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "5387339e1ac969d085d38dd367de499ce340ca2d8af09f444026f88bca0a6bf9",
+  "revision_buggy": "879c762baac4a9d7aade43d302e730e239a54c21",
+  "revision_fixed": "aa2434d301c49d100f50af544333886a6767ce9d",
+  "modified_classes": [
+    "org.apache.commons.cli.OptionBuilder"
+  ],
+  "started_utc": "2026-11-27T03:39:29.719360+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.cli.OptionBuilder",
+  "source_relative": "src/java/org/apache/commons/cli/OptionBuilder.java",
+  "context_chars": 9239,
+  "source_sha256": "0b71620555252d98b72e2ed9bbab31b2dd19bbf5fa2929f302aecd908f1247fe",
+  "package": "org.apache.commons.cli",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26f/target/classes",
+    "tests.trigger": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26b/target/classes",
+    "tests.trigger": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.cli.OptionBuilderTest::testBuilderIsResettedAlways",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Cli-26b"
+  },
+  "finished_utc": "2026-11-27T03:39:42.676543+00:00"
+}

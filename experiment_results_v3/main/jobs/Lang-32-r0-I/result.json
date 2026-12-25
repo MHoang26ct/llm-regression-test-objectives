@@ -1,0 +1,13 @@
+{
+  "job_id": "Lang-32-r0-I",
+  "case": "Lang-32",
+  "repetition": 0,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:40:42.958109+00:00",
+  "status": "ok",
+  "charged_units": 16082,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:40:54.083306+00:00",
+  "source_sha256": "7032b55fa62487638cf49303e645b3e591d28293b31b74f20e1342ef938878da",
+  "evaluation_classification": "stable_no_detection"
+}

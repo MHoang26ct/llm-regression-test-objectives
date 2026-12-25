@@ -1,0 +1,198 @@
+Focal production class: org.apache.commons.math.stat.Frequency
+The following is the complete production class with comments removed uniformly.
+<source>
+package org.apache.commons.math.stat;
+import java.io.Serializable;
+import java.text.NumberFormat;
+import java.util.Iterator;
+import java.util.Comparator;
+import java.util.TreeMap;
+public class Frequency implements Serializable {
+    private static final long serialVersionUID = -3845586908418844111L;
+    private final TreeMap freqTable;
+    public Frequency() {
+        freqTable = new TreeMap();
+    }
+    public Frequency(Comparator comparator) {
+        freqTable = new TreeMap(comparator);
+    }
+    @Override
+    public String toString() {
+        NumberFormat nf = NumberFormat.getPercentInstance();
+        StringBuffer outBuffer = new StringBuffer();
+        outBuffer.append("Value \t Freq. \t Pct. \t Cum Pct. \n");
+        Iterator iter = freqTable.keySet().iterator();
+        while (iter.hasNext()) {
+            Object value = iter.next();
+            outBuffer.append(value);
+            outBuffer.append('\t');
+            outBuffer.append(getCount(value));
+            outBuffer.append('\t');
+            outBuffer.append(nf.format(getPct(value)));
+            outBuffer.append('\t');
+            outBuffer.append(nf.format(getCumPct(value)));
+            outBuffer.append('\n');
+        }
+        return outBuffer.toString();
+    }
+    @Deprecated
+    public void addValue(Object v) {
+        addValue((Comparable<?>) v);
+    }
+    public void addValue(Comparable<?>v){
+        Object obj = v;
+        if (v instanceof Integer) {
+           obj = Long.valueOf(((Integer) v).longValue());
+        }
+        try {
+            Long count = (Long) freqTable.get(obj);
+            if (count == null) {
+                freqTable.put(obj, Long.valueOf(1));
+            } else {
+                freqTable.put(obj, Long.valueOf(count.longValue() + 1));
+            }
+        } catch (ClassCastException ex) {
+            throw new IllegalArgumentException("Value not comparable to existing values.");
+        }
+    }
+    public void addValue(int v) {
+        addValue(Long.valueOf(v));
+    }
+    public void addValue(Integer v) {
+        addValue(Long.valueOf(v.longValue()));
+    }
+    public void addValue(long v) {
+        addValue(Long.valueOf(v));
+    }
+    public void addValue(char v) {
+        addValue(Character.valueOf(v));
+    }
+    public void clear() {
+        freqTable.clear();
+    }
+    public Iterator valuesIterator() {
+        return freqTable.keySet().iterator();
+    }
+    public long getSumFreq() {
+        long result = 0;
+        Iterator iterator = freqTable.values().iterator();
+        while (iterator.hasNext())  {
+            result += ((Long) iterator.next()).longValue();
+        }
+        return result;
+    }
+    public long getCount(Object v) {
+        if (v instanceof Integer) {
+            return getCount(((Integer) v).longValue());
+        }
+        long result = 0;
+        try {
+            Long count =  (Long) freqTable.get(v);
+            if (count != null) {
+                result = count.longValue();
+            }
+        } catch (ClassCastException ex) {
+        }
+        return result;
+    }
+    public long getCount(int v) {
+        return getCount(Long.valueOf(v));
+    }
+    public long getCount(long v) {
+        return getCount(Long.valueOf(v));
+    }
+    public long getCount(char v) {
+        return getCount(Character.valueOf(v));
+    }
+    public double getPct(Object v) {
+        final long sumFreq = getSumFreq();
+        if (sumFreq == 0) {
+            return Double.NaN;
+        }
+        return (double) getCount(v) / (double) sumFreq;
+    }
+    public double getPct(int v) {
+        return getPct(Long.valueOf(v));
+    }
+    public double getPct(long v) {
+        return getPct(Long.valueOf(v));
+    }
+    public double getPct(char v) {
+        return getPct(Character.valueOf(v));
+    }
+    public long getCumFreq(Object v) {
+        if (getSumFreq() == 0) {
+            return 0;
+        }
+        if (v instanceof Integer) {
+            return getCumFreq(((Integer) v).longValue());
+        }
+        Comparator c = freqTable.comparator();
+        if (c == null) {
+            c = new NaturalComparator();
+        }
+        long result = 0;
+        try {
+            Long value = (Long) freqTable.get(v);
+            if (value != null) {
+                result = value.longValue();
+            }
+        } catch (ClassCastException ex) {
+            return result;
+        }
+        if (c.compare(v, freqTable.firstKey()) < 0) {
+            return 0;
+        }
+        if (c.compare(v, freqTable.lastKey()) >= 0) {
+            return getSumFreq();
+        }
+        Iterator values = valuesIterator();
+        while (values.hasNext()) {
+            Object nextValue = values.next();
+            if (c.compare(v, nextValue) > 0) {
+                result += getCount(nextValue);
+            } else {
+                return result;
+            }
+        }
+        return result;
+    }
+    public long getCumFreq(int v) {
+        return getCumFreq(Long.valueOf(v));
+    }
+    public long getCumFreq(long v) {
+        return getCumFreq(Long.valueOf(v));
+    }
+    public long getCumFreq(char v) {
+        return getCumFreq(Character.valueOf(v));
+    }
+    public double getCumPct(Object v) {
+        final long sumFreq = getSumFreq();
+        if (sumFreq == 0) {
+            return Double.NaN;
+        }
+        return (double) getCumFreq(v) / (double) sumFreq;
+    }
+    public double getCumPct(int v) {
+        return getCumPct(Long.valueOf(v));
+    }
+    public double getCumPct(long v) {
+        return getCumPct(Long.valueOf(v));
+    }
+    public double getCumPct(char v) {
+        return getCumPct(Character.valueOf(v));
+    }
+    private static class NaturalComparator implements Comparator, Serializable {
+        private static final long serialVersionUID = -3852193713161395148L;
+        public int compare(Object o1, Object o2) {
+            return ((Comparable)o1).compareTo(o2);
+        }
+    }
+}
+
+</source>
+Available environment: Java 11; JUnit 4.12 and Hamcrest 1.3; compiled production classes and production dependencies. You have no existing tests, version history, issue reports or external tools.
+Consider applicable equivalence partitions, boundary values, decision combinations, and state transitions. Derive expected results from the supplied code. Generate one self-contained JUnit 4 regression test class with at most 12 @Test methods. Use deterministic inputs and meaningful assertions. Test the focal production class; do not reproduce its implementation in test helpers. Do not access files, network, system properties, environment variables, processes, reflection, class loaders, clocks, random values or existing tests. Do not use mocks or additional libraries. Tests must pass for the supplied source. Declare package org.apache.commons.math.stat; and public class GeneratedRegressionTest. Use org.junit.Test and org.junit.Assert. Return JSON with exactly java_source, containing the full compilable source with imports and no Markdown fences.
+Implement the supplied objectives, reconcile redundant cases, and cite rule IDs in Java comments by the corresponding tests. Use only these rule IDs.
+Candidate plan:
+{"rules": [{"id": "R1", "goal": "Verify adding basic values and calculating sum frequency", "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(1L);", "oracle": "f.getSumFreq() == 3L && f.getCount(1L) == 2L && f.getCount(2L) == 1L"}, {"id": "R2", "goal": "Verify percentage calculation on empty frequency table", "inputs": "f = new Frequency();", "oracle": "Double.isNaN(f.getPct(1L)) && Double.isNaN(f.getCumPct(1L))"}, {"id": "R3", "goal": "Verify cumulative frequency for values present in the table", "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(3L);", "oracle": "f.getCumFreq(2L) == 2L"}, {"id": "R4", "goal": "Verify cumulative frequency for values below the range", "inputs": "f = new Frequency(); f.addValue(10L);", "oracle": "f.getCumFreq(5L) == 0L"}, {"id": "R5", "goal": "Verify cumulative frequency for values above the range", "inputs": "f = new Frequency(); f.addValue(10L);", "oracle": "f.getCumFreq(15L) == 1L"}, {"id": "R6", "goal": "Verify handling of Integer/Long type normalization in addValue", "inputs": "f = new Frequency(); f.addValue(10); f.addValue(10L);", "oracle": "f.getCount(10L) == 2L"}, {"id": "R7", "goal": "Verify clear() resets the frequency table", "inputs": "f = new Frequency(); f.addValue(1L); f.clear();", "oracle": "f.getSumFreq() == 0L && f.getCount(1L) == 0L"}, {"id": "R8", "goal": "Verify character value handling", "inputs": "f = new Frequency(); f.addValue('a'); f.addValue('a');", "oracle": "f.getCount('a') == 2L && f.getPct('a') == 1.0"}, {"id": "R9", "goal": "Verify cumulative percentage calculation", "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L); f.addValue(3L);", "oracle": "f.getCumPct(2L) == 2.0/3.0"}, {"id": "R10", "goal": "Verify invalid type insertion handles gracefully via exception", "inputs": "f = new Frequency(); f.addValue(1L);", "oracle": "try { f.addValue('a'); } catch (IllegalArgumentException e) { return true; } return false;"}, {"id": "R11", "goal": "Verify valuesIterator returns keys", "inputs": "f = new Frequency(); f.addValue(1L); f.addValue(2L);", "oracle": "i = f.valuesIterator(); i.next().equals(1L) && i.next().equals(2L)"}, {"id": "R12", "goal": "Verify getCount for non-existent value", "inputs": "f = new Frequency(); f.addValue(1L);", "oracle": "f.getCount(99L) == 0L"}]}

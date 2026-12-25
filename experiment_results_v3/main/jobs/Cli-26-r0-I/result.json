@@ -1,0 +1,13 @@
+{
+  "job_id": "Cli-26-r0-I",
+  "case": "Cli-26",
+  "repetition": 0,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:51:17.323433+00:00",
+  "status": "ok",
+  "charged_units": 10788,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:51:26.716080+00:00",
+  "source_sha256": "8c501ae67ffd31f4c5757ec3c4a0c6b37250cd5b5bfe100244300a6f0d995f80",
+  "evaluation_classification": "stable_no_detection"
+}

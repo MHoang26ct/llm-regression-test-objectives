@@ -1,0 +1,49 @@
+{
+  "case": "Math-78",
+  "project": "Math",
+  "bug_id": "78",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "38b14601393438956c4e5deb238a0bb6b6a3190c45fd5a0a3f212c728477feee",
+  "revision_buggy": "335572b99ea84b7b0665e6a818cba41e34f97203",
+  "revision_fixed": "f7c0b403d2585912e40b471cf83ac1d72cdd459b",
+  "modified_classes": [
+    "org.apache.commons.math.ode.events.EventState"
+  ],
+  "started_utc": "2026-11-27T03:44:39.518568+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.ode.events.EventState",
+  "source_relative": "src/main/java/org/apache/commons/math/ode/events/EventState.java",
+  "context_chars": 13165,
+  "source_sha256": "2d6a49bb17034171673798b257e243dd058776734b2cef05f33587c4c32d72d3",
+  "package": "org.apache.commons.math.ode.events",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f/target/classes",
+    "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78b/target/classes",
+    "tests.trigger": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.ode.events.EventStateTest::closeEvents",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-78b"
+  },
+  "finished_utc": "2026-11-27T03:45:06.130496+00:00"
+}

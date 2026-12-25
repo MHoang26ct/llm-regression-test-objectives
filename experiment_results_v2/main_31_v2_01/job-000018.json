@@ -1,0 +1,10 @@
+{
+  "unit": "R09_SubscriptionLifecycle",
+  "repeat": 4,
+  "condition": "B0",
+  "job_id": "job-000018",
+  "quality": null,
+  "status": "interrupted",
+  "parsed": null,
+  "last_attempt": "attempt-000028.json"
+}

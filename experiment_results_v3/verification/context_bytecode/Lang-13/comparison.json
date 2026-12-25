@@ -1,0 +1,20 @@
+{
+  "case": "Lang-13",
+  "raw_sha256": "4d8bfe8036574c59b75154f47e216345062eeff361d04421e7164c467440a85f",
+  "sanitized_sha256": "831539cf764232ef4a20ad56690ed4efd2fbee6a45a76decbef9c6511d3daeea",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang3/SerializationUtils$ClassLoaderAwareObjectInputStream.class": "44f3bf28a8aec06ef0bc162e6bff921d2357953bfc78d7818f68c022f8e60756",
+      "org/apache/commons/lang3/SerializationUtils.class": "37e68e401371fa933f5111c60b4a6d2aa5532ee8507cb9b61bbd031b61b60785"
+    },
+    "sanitized": {
+      "org/apache/commons/lang3/SerializationUtils$ClassLoaderAwareObjectInputStream.class": "44f3bf28a8aec06ef0bc162e6bff921d2357953bfc78d7818f68c022f8e60756",
+      "org/apache/commons/lang3/SerializationUtils.class": "37e68e401371fa933f5111c60b4a6d2aa5532ee8507cb9b61bbd031b61b60785"
+    }
+  },
+  "identical_bytecode": true
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 254,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:43:48.663650+00:00",
+  "input_token_estimate": 3296,
+  "max_output_tokens": 9408,
+  "reserved_cost_units": 60000,
+  "request_sha256": "0e76f5b45d17a00cce9e72ce252d9f27031ef3565f2a9391257dc48287942fb1",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.util.Properties; public class GeneratedRegressionTest { @Test public void testSimpleParse() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", \\\"alpha\\\", false, \\\"alpha\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-a\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); } @Test public void testLongOptionWithEqual() throws ParseException { Options options = new Options(); options.addOption(\\\"b\\\", \\\"beta\\\", true, \\\"beta\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--beta=value\\\"}); Assert.assertEquals(\\\"value\\\", cmd.getOptionValue(\\\"beta\\\")); } @Test public void testStopAtNonOption() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", \\\"alpha\\\", false, \\\"alpha\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-a\\\", \\\"non-opt\\\", \\\"-a\\\"}, true); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(2, cmd.getArgList().size()); Assert.assertEquals(\\\"non-opt\\\", cmd.getArgList().get(0)); } @Test public void testPropertiesHandling() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", \\\"alpha\\\", true, \\\"alpha\\\"); Properties props = new Properties(); props.setProperty(\\\"a\\\", \\\"val\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{}, props, false); Assert.assertEquals(\\\"val\\\", cmd.getOptionValue(\\\"a\\\")); } @Test public void testConcatenatedOptions() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", false, \\\"b\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-ab\\\"}); Assert.assertTrue(cmd.hasOption(\\\"a\\\")); Assert.assertTrue(cmd.hasOption(\\\"b\\\")); } @Test public void testMissingArgument() { Options options = new Options(); options.addOption(\\\"a\\\", \\\"alpha\\\", true, \\\"alpha\\\"); DefaultParser parser = new DefaultParser(); try { parser.parse(options, new String[]{\\\"-a\\\"}); Assert.fail(\\\"Should have thrown MissingArgumentException\\\"); } catch (ParseException e) { Assert.assertTrue(e instanceof MissingArgumentException); } } @Test public void testRequiredOptionMissing() { Options options = new Options(); options.addOption(Option.builder(\\\"a\\\").required().build()); DefaultParser parser = new DefaultParser(); try { parser.parse(options, new String[]{}); Assert.fail(\\\"Should have thrown MissingOptionException\\\"); } catch (ParseException e) { Assert.assertTrue(e instanceof MissingOptionException); } } @Test public void testDoubleDash() throws ParseException { Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"--\\\", \\\"-a\\\"}); Assert.assertFalse(cmd.hasOption(\\\"a\\\")); Assert.assertEquals(1, cmd.getArgList().size()); Assert.assertEquals(\\\"-a\\\", cmd.getArgList().get(0)); } @Test public void testJavaPropertyStyle() throws ParseException { Options options = new Options(); options.addOption(Option.builder(\\\"D\\\").hasArgs().valueSeparator('=').build()); DefaultParser parser = new DefaultParser(); CommandLine cmd = parser.parse(options, new String[]{\\\"-Dkey=value\\\"}); Assert.assertEquals(\\\"key\\\", cmd.getOptionValues(\\\"D\\\")[0]); Assert.assertEquals(\\\"value\\\", cmd.getOptionValues(\\\"D\\\")[1]); } @Test public void testAmbiguousOption() { Options options = new Options(); options.addOption(\\\"alpha\\\", false, \\\"a\\\"); options.addOption(\\\"alphabet\\\", false, \\\"a\\\"); DefaultParser parser = new DefaultParser(); try { parser.parse(options, new String[]{\\\"--alp\\\"}); Assert.fail(\\\"Should have thrown AmbiguousOptionException\\\"); } catch (ParseException e) { Assert.assertTrue(e instanceof AmbiguousOptionException); } } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRMpmZkWrKeB/8XTcHMmLb6h7MVVa/mcWHyHkGjn3x1vg2E7e2fE8G91EAut/gB7KYFUTZlywRPjOOqP2T+paIp9NgKFGnwUldILILhOHFOoElDhS1iXU01A7YFx1bCjCmICwPbVHT5gJJwUTAB1xPLnVxV8SMfIjD7X6gNcBCgeAG+z94io9PlLKZbtyQS5I0YxngSqeQX/XW2Fiz852kwIjw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3296,
+        "candidatesTokenCount": 1008,
+        "totalTokenCount": 4304,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3296
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "hQoJa9vnDMq81e8Potqi6QY"
+    }
+  },
+  "latency_seconds": 3.112122250000084,
+  "finished_utc": "2026-11-27T04:43:51.776989+00:00",
+  "usage": {
+    "promptTokenCount": 3296,
+    "candidatesTokenCount": 1008,
+    "totalTokenCount": 4304,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3296
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9344,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

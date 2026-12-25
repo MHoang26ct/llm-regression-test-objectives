@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of simple flag option without arguments",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"test\"); String[] args = {\"-a\"};",
+      "oracle": "CommandLine cmd = parser.parse(options, args); assertTrue(cmd.hasOption(\"a\"));"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify parsing of option with required argument",
+      "inputs": "Options options = new Options().addOption(\"b\", true, \"test\"); String[] args = {\"-b\", \"value\"};",
+      "oracle": "CommandLine cmd = parser.parse(options, args); assertEquals(\"value\", cmd.getOptionValue(\"b\"));"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify MissingOptionException when a required option is missing",
+      "inputs": "Options options = new Options(); Option opt = new Option(\"r\", \"required\"); opt.setRequired(true); options.addOption(opt); String[] args = {};",
+      "oracle": "assertThrows(MissingOptionException.class, () -> parser.parse(options, args));"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify UnrecognizedOptionException for unknown option",
+      "inputs": "Options options = new Options(); String[] args = {\"-x\"};",
+      "oracle": "assertThrows(UnrecognizedOptionException.class, () -> parser.parse(options, args));"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify stopAtNonOption behavior",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"test\"); String[] args = {\"-a\", \"non-opt\", \"-a\"};",
+      "oracle": "CommandLine cmd = parser.parse(options, args, true); assertEquals(1, cmd.getArgList().size()); assertEquals(\"non-opt\", cmd.getArgList().get(0));"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify parsing with '--' separator",
+      "inputs": "Options options = new Options().addOption(\"a\", false, \"test\"); String[] args = {\"-a\", \"--\", \"-a\"};",
+      "oracle": "CommandLine cmd = parser.parse(options, args); assertTrue(cmd.hasOption(\"a\")); assertEquals(1, cmd.getArgList().size()); assertEquals(\"-a\", cmd.getArgList().get(0));"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify processing of properties for options without arguments",
+      "inputs": "Options options = new Options().addOption(\"p\", false, \"test\"); Properties props = new Properties(); props.setProperty(\"p\", \"true\");",
+      "oracle": "CommandLine cmd = parser.parse(options, new String[0], props); assertTrue(cmd.hasOption(\"p\"));"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify MissingArgumentException when option requires arg but none provided",
+      "inputs": "Options options = new Options().addOption(\"a\", true, \"test\"); String[] args = {\"-a\"};",
+      "oracle": "assertThrows(MissingArgumentException.class, () -> parser.parse(options, args));"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify that stopAtNonOption works with '-' as a non-option",
+      "inputs": "Options options = new Options(); String[] args = {\"-\"};",
+      "oracle": "CommandLine cmd = parser.parse(options, args, true); assertEquals(1, cmd.getArgList().size());"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify processing of properties for options with arguments",
+      "inputs": "Options options = new Options().addOption(\"a\", true, \"test\"); Properties props = new Properties(); props.setProperty(\"a\", \"val\");",
+      "oracle": "CommandLine cmd = parser.parse(options, new String[0], props); assertEquals(\"val\", cmd.getOptionValue(\"a\"));"
+    }
+  ]
+}

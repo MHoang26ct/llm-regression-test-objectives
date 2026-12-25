@@ -1,0 +1,8 @@
+{
+  "unit": "R03_PhoneValidation",
+  "repeat": 2,
+  "condition": "B1",
+  "job_id": "job-000170",
+  "quality": null,
+  "status": "service_circuit_open"
+}

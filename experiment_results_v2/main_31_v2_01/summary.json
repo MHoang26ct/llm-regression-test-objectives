@@ -1,0 +1,244 @@
+{
+  "conditions": {
+    "B0": {
+      "successful_jobs": 58,
+      "planned": 60,
+      "available_units": 12,
+      "macro_coverage": 0.7065376984126983,
+      "generated_tests": 321,
+      "executed_tests": 321,
+      "oracle_matches": 302,
+      "statuses": {
+        "ok": 58,
+        "http_error": 1,
+        "interrupted": 1
+      }
+    },
+    "B1": {
+      "successful_jobs": 57,
+      "planned": 60,
+      "available_units": 12,
+      "macro_coverage": 0.7758349867724866,
+      "generated_tests": 287,
+      "executed_tests": 287,
+      "oracle_matches": 273,
+      "statuses": {
+        "ok": 57,
+        "http_error": 3
+      }
+    },
+    "B2": {
+      "successful_jobs": 59,
+      "planned": 60,
+      "available_units": 12,
+      "macro_coverage": 0.7296031746031746,
+      "generated_tests": 318,
+      "executed_tests": 318,
+      "oracle_matches": 305,
+      "statuses": {
+        "ok": 59,
+        "http_error": 1
+      }
+    },
+    "I": {
+      "successful_jobs": 45,
+      "planned": 60,
+      "available_units": 12,
+      "macro_coverage": 0.7817741402116402,
+      "generated_tests": 253,
+      "executed_tests": 253,
+      "oracle_matches": 248,
+      "statuses": {
+        "stage1_http_error": 2,
+        "ok": 45,
+        "network_error": 1,
+        "http_error": 2,
+        "stage1_artifact_validation_error": 10
+      }
+    }
+  },
+  "primary_contrast": {
+    "label": "exploratory",
+    "contrast": "I minus B2",
+    "metric": "metrics.validated_rule_coverage",
+    "paired_units": 12,
+    "unit_details": [
+      {
+        "unit": "R01_Pagination",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "difference": {
+          "numerator": -1,
+          "denominator": 4,
+          "value": -0.25
+        }
+      },
+      {
+        "unit": "R02_PetAgeValidation",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": 8,
+          "denominator": 25,
+          "value": 0.32
+        }
+      },
+      {
+        "unit": "R03_PhoneValidation",
+        "matched_repeats": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R04_CreditApproval",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R05_DiscountShipping",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R06_InsurancePremium",
+        "matched_repeats": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R07_OrderLifecycle",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R08_AccountLockout",
+        "matched_repeats": [
+          2,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": -2,
+          "denominator": 21,
+          "value": -0.09523809523809523
+        }
+      },
+      {
+        "unit": "R09_SubscriptionLifecycle",
+        "matched_repeats": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "difference": {
+          "numerator": -1,
+          "denominator": 14,
+          "value": -0.07142857142857142
+        }
+      },
+      {
+        "unit": "R10_ATMWithdrawal",
+        "matched_repeats": [
+          3
+        ],
+        "difference": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      {
+        "unit": "R11_EcommerceCheckout",
+        "matched_repeats": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "difference": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        }
+      },
+      {
+        "unit": "R12_FlightReservation",
+        "matched_repeats": [
+          3
+        ],
+        "difference": {
+          "numerator": 5,
+          "denominator": 8,
+          "value": 0.625
+        }
+      }
+    ],
+    "mean_unit_difference": {
+      "numerator": 467,
+      "denominator": 7200,
+      "value": 0.0648611111111111
+    },
+    "unit_bootstrap_95_percentile_interval": [
+      -0.047619047619047616,
+      0.1983134920634921
+    ],
+    "bootstrap_seed": 20261119,
+    "bootstrap_draws": 10000
+  },
+  "label": "exploratory"
+}

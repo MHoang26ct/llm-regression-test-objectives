@@ -1,0 +1,17 @@
+{
+  "attempt": 249,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:41:04.631833+00:00",
+  "input_token_estimate": 467,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 7923,
+  "request_sha256": "a16055be5614b93de737f3d27e5cf8fb1b311758672bd7774bff0c39627471e1",
+  "status": "api_or_network_failure",
+  "response": {
+    "network_error": "timeout"
+  },
+  "latency_seconds": 120.2498880420003,
+  "finished_utc": "2026-11-27T04:43:04.886296+00:00",
+  "charged_units": 7923
+}

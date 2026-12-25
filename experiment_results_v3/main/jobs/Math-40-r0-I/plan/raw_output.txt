@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify solving a simple linear function with ANY_SIDE solution",
+      "inputs": "f(x) = x - 2, min = 0, max = 5, startValue = 2.5, allowed = ANY_SIDE",
+      "oracle": "result is approximately 2.0"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify solving a function where the root is exactly at the startValue",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ANY_SIDE",
+      "oracle": "result is 1.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify handling of LEFT_SIDE restriction for a function with a positive root",
+      "inputs": "f(x) = x - 1.5, min = 0, max = 3, startValue = 1.0, allowed = LEFT_SIDE",
+      "oracle": "result is less than or equal to 1.5 within accuracy"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify handling of RIGHT_SIDE restriction for a function with a positive root",
+      "inputs": "f(x) = x - 1.5, min = 0, max = 3, startValue = 2.0, allowed = RIGHT_SIDE",
+      "oracle": "result is greater than or equal to 1.5 within accuracy"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception when no bracketing is found in the interval",
+      "inputs": "f(x) = x^2 + 1 (always positive), min = 0, max = 1, startValue = 0.5",
+      "oracle": "throws NoBracketingException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify constructor throws NumberIsTooSmallException for invalid maximalOrder",
+      "inputs": "absoluteAccuracy = 1e-6, maximalOrder = 1",
+      "oracle": "throws NumberIsTooSmallException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify solving a cubic function with multiple roots",
+      "inputs": "f(x) = (x-1)(x-2)(x-3), min = 0, max = 1.5, startValue = 1.2, allowed = ANY_SIDE",
+      "oracle": "result is approximately 1.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify BELOW_SIDE restriction with a function crossing zero",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = BELOW_SIDE",
+      "oracle": "result corresponds to f(x) <= 0"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify ABOVE_SIDE restriction with a function crossing zero",
+      "inputs": "f(x) = x - 1, min = 0, max = 2, startValue = 1.0, allowed = ABOVE_SIDE",
+      "oracle": "result corresponds to f(x) >= 0"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior with high maximalOrder setting",
+      "inputs": "f(x) = sin(x), min = 3, max = 4, startValue = 3.14, maximalOrder = 10",
+      "oracle": "result is approximately PI (3.14159...)"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify behavior when min equals startValue",
+      "inputs": "f(x) = x - 2, min = 2, max = 4, startValue = 2, allowed = ANY_SIDE",
+      "oracle": "result is 2.0"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify precision handling for a very small interval",
+      "inputs": "f(x) = x - 1, min = 0.999999, max = 1.000001, startValue = 1.0",
+      "oracle": "result is 1.0 within absolute accuracy"
+    }
+  ]
+}

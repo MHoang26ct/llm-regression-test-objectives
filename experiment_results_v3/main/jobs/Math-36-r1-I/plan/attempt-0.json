@@ -1,0 +1,62 @@
+{
+  "attempt": 102,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:17:24.970796+00:00",
+  "input_token_estimate": 4495,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 11951,
+  "request_sha256": "1837614fcbf8d4cbe63f3c35bd3a0013363aca5c1a3d9a32ff15579c61de8e20",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test construction of BigFraction with valid numerator and denominator\",\n      \"inputs\": \"numerator = 3, denominator = 5\",\n      \"oracle\": \"result.getNumerator() == 3 and result.getDenominator() == 5\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test reduction of fractions during construction\",\n      \"inputs\": \"numerator = 2, denominator = 4\",\n      \"oracle\": \"result.getNumerator() == 1 and result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test division by zero exception in constructor\",\n      \"inputs\": \"numerator = 1, denominator = 0\",\n      \"oracle\": \"throw ZeroException\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test addition of two BigFraction objects\",\n      \"inputs\": \"f1 = 1/2, f2 = 1/3\",\n      \"oracle\": \"result.getNumerator() == 5 and result.getDenominator() == 6\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test multiplication of two BigFraction objects\",\n      \"inputs\": \"f1 = 2/3, f2 = 3/4\",\n      \"oracle\": \"result.getNumerator() == 1 and result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test reciprocal operation\",\n      \"inputs\": \"f = 3/5\",\n      \"oracle\": \"result.getNumerator() == 5 and result.getDenominator() == 3\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test power operation with positive exponent\",\n      \"inputs\": \"f = 2/3, exponent = 2\",\n      \"oracle\": \"result.getNumerator() == 4 and result.getDenominator() == 9\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test absolute value of a negative fraction\",\n      \"inputs\": \"f = -3/5\",\n      \"oracle\": \"result.getNumerator() == 3 and result.getDenominator() == 5\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test double value conversion\",\n      \"inputs\": \"f = 1/2\",\n      \"oracle\": \"result == 0.5\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test subtraction of two BigFraction objects\",\n      \"inputs\": \"f1 = 3/4, f2 = 1/4\",\n      \"oracle\": \"result.getNumerator() == 1 and result.getDenominator() == 2\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test equality of fractions\",\n      \"inputs\": \"f1 = 1/2, f2 = 2/4\",\n      \"oracle\": \"f1.equals(f2) == true\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test toString representation\",\n      \"inputs\": \"f = 3/4\",\n      \"oracle\": \"result == \\\"3 / 4\\\"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uw+mWr7OYpXy9LvDeII1soUJRPthh4R/fYhITIumwh+tQBEG7zQRWNe5vSGRfPVgI9whG/XhokZEvX1+gO3pX9DejzLCSWTmitV5BCE8uW/4gvvlQ+nW0Ubp+fg3ndqSDY6HybtEs1Ya/txZK5XYSlyZx1YVPjAsWXDoAC+wkOPx76gWvlQ5ejUkT++/ZbGBtoHoNXQkDNkvKt8mtM2dykgg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4495,
+        "candidatesTokenCount": 803,
+        "totalTokenCount": 5298,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4495
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "VQQJa4PnH8-M0-kP65LQ8QM"
+    }
+  },
+  "latency_seconds": 77.55736999999999,
+  "finished_utc": "2026-11-27T04:18:42.532154+00:00",
+  "usage": {
+    "promptTokenCount": 4495,
+    "candidatesTokenCount": 803,
+    "totalTokenCount": 5298,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4495
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9313,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

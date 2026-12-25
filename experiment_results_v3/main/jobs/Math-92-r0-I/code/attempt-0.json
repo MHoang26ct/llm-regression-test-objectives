@@ -1,0 +1,62 @@
+{
+  "attempt": 381,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:09:07.776633+00:00",
+  "input_token_estimate": 6002,
+  "max_output_tokens": 5185,
+  "reserved_cost_units": 37368,
+  "request_sha256": "19a5c20a7bb4bd3b51fc47c64a3a4e6d4db4905c7d138a8a0d95afb219010b35",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.util; import org.junit.Test; import org.junit.Assert; import java.math.BigDecimal; public class GeneratedRegressionTest { @Test(expected = ArithmeticException.class) public void testAddAndCheckOverflow() { MathUtils.addAndCheck(Integer.MAX_VALUE, 1); } @Test(expected = IllegalArgumentException.class) public void testBinomialCoefficientInvalidNLessThanK() { MathUtils.binomialCoefficient(5, 6); } @Test public void testBinomialCoefficientKnownValue() { Assert.assertEquals(10L, MathUtils.binomialCoefficient(5, 2)); } @Test public void testEqualsDoubleArrays() { Assert.assertTrue(MathUtils.equals(new double[]{1.0, 2.0}, new double[]{1.0, 2.0})); } @Test(expected = ArithmeticException.class) public void testFactorialOverflow() { MathUtils.factorial(21); } @Test public void testGcdWithZero() { Assert.assertEquals(5, MathUtils.gcd(0, 5)); } @Test public void testIndicatorNegativeDouble() { Assert.assertEquals(-1.0, MathUtils.indicator(-1.5), 0.0); } @Test public void testLcmStandard() { Assert.assertEquals(12, MathUtils.lcm(4, 6)); } @Test public void testNormalizeAngle() { double result = MathUtils.normalizeAngle(3.5 * Math.PI, 0.0); Assert.assertEquals(-0.5 * Math.PI, result, 1e-15); } @Test public void testRoundScaleHalfUp() { Assert.assertEquals(1.26, MathUtils.round(1.255, 2, BigDecimal.ROUND_HALF_UP), 1e-15); } @Test public void testSignZeroFloat() { Assert.assertEquals(0.0F, MathUtils.sign(0.0F), 0.0F); } @Test(expected = ArithmeticException.class) public void testSubAndCheckLongOverflow() { MathUtils.subAndCheck(Long.MIN_VALUE, 1); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v5EET4LKQaNMmu8nctkrh0uUjUI9BEBQmY8+qc2kNOpGaxw8uM8c3vJSkg8NW62fgPDq7MmYHJJCKt0SdMFRMr8ThGrWQL4ACpUinklO/pnzWFDlVNHE78wq/VcOS2NFrYx+DGMLLcGa5DxYeOafqLbstCNrUKAwpEOjrvfqg1zmbTZOwDG12mk2b2ztFSeOC2zpI48QDE4WNMhMwWUkstsQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 6002,
+        "candidatesTokenCount": 489,
+        "totalTokenCount": 6491,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 6002
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "dhAJa76JC7Pt2roPj_rgwQo"
+    }
+  },
+  "latency_seconds": 80.70110516600016,
+  "finished_utc": "2026-11-27T05:10:28.480245+00:00",
+  "usage": {
+    "promptTokenCount": 6002,
+    "candidatesTokenCount": 489,
+    "totalTokenCount": 6491,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 6002
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8936,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

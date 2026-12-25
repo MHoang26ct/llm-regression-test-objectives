@@ -1,0 +1,49 @@
+{
+  "case": "Math-58",
+  "project": "Math",
+  "bug_id": "58",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "14efad37d666574d071af4820225fcb6ba92978303c0015f63b6979142f37aae",
+  "revision_buggy": "73a227619d6671f69f9dcfb614f1b6abd83e2d62",
+  "revision_fixed": "26a610776cefacb898994e8e4ea493b6b1263022",
+  "modified_classes": [
+    "org.apache.commons.math.optimization.fitting.GaussianFitter"
+  ],
+  "started_utc": "2026-11-27T03:38:45.016527+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.optimization.fitting.GaussianFitter",
+  "source_relative": "src/main/java/org/apache/commons/math/optimization/fitting/GaussianFitter.java",
+  "context_chars": 12770,
+  "source_sha256": "3357d15c5c03e8a227e017a4bb34ee93c27e37602b0e0c6a38cae9ee5c8ca93f",
+  "package": "org.apache.commons.math.optimization.fitting",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58f/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58b/target/classes",
+    "tests.trigger": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.optimization.fitting.GaussianFitterTest::testMath519",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-58b"
+  },
+  "finished_utc": "2026-11-27T03:39:08.254039+00:00"
+}

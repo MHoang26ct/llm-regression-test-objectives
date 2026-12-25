@@ -1,0 +1,57 @@
+{
+  "case": "Math-86",
+  "project": "Math",
+  "bug_id": "86",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "147720e16c57ee31c77d9a3d2bfe86cb82f583ecd88190c07540ce5c0e86f4a9",
+  "revision_buggy": "59434c2dce49e0104b4c7d51b7502e4eae7d2773",
+  "revision_fixed": "6b547ba222e6d70b0351cfd354e1d3497da9e24f",
+  "modified_classes": [
+    "org.apache.commons.math.linear.CholeskyDecompositionImpl"
+  ],
+  "started_utc": "2026-11-27T03:36:52.251923+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.linear.CholeskyDecompositionImpl",
+  "source_relative": "src/java/org/apache/commons/math/linear/CholeskyDecompositionImpl.java",
+  "context_chars": 11812,
+  "source_sha256": "d61c068ad8ae7972b18b4b0dcc29f8c1e21f6d36b83b7a24abd09180ebad24a4",
+  "package": "org.apache.commons.math.linear",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86f/target/classes",
+    "tests.trigger": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274\norg.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274",
+        "failures": 0
+      },
+      {
+        "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86b/target/classes",
+    "tests.trigger": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274\norg.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testMath274",
+        "failures": 1
+      },
+      {
+        "test": "org.apache.commons.math.linear.CholeskyDecompositionImplTest::testNotPositiveDefinite",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-86b"
+  },
+  "finished_utc": "2026-11-27T03:37:23.927712+00:00"
+}

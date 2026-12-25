@@ -1,0 +1,520 @@
+{
+  "call": 148,
+  "job_id": "job-000112",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R12_FlightReservation: Flight reservation lifecycle (HOLD -> CONFIRMED -> CHECKED_IN or CANCELLED). (1) book(seatsRequested, cabin, isEliteMember, daysBeforeDeparture): seatsRequested must be 1 to 9. If seatsRequested > availableSeats -> FLIGHT_FULL. Base fare: ECONOMY=$200, BUSINESS=$600, FIRST=$1200 per seat. Discount: Elite member gets -20%, booking >= 14 days in advance gets -10%. Deducts availableSeats, transitions to CONFIRMED. (2) checkIn(): only valid in CONFIRMED state, transitions to CHECKED_IN. (3) cancel(daysBeforeDeparture, seatsToReturn): in CONFIRMED or HOLD, restores availableSeats, transitions to CANCELLED. If daysBeforeDeparture >= 7 -> CANCELLED_WITH_REFUND; if < 7 -> CANCELLED_NO_REFUND.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts HOLD with precondition.availableSeats. One snapshot per step. Failed booking has chargedPrice 0 and preserves state/inventory. Successful booking returns total discounted fare. checkIn/cancel return chargedPrice 0. Invalid transitions return INVALID_STATUS. Discounts add. Only cancel a CONFIRMED booking and return its actual seat count; cancellation from HOLD is outside the supported domain. Fare-discount coverage is a specific rubric subset, not all possible pricing behavior.\nIn this single response, apply all applicable techniques among EP, BVA, DTT and STT to design tests. Use empty rule_ids and null rule_basis if those fields are present; no separate rule derivation stage.\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"availableSeats\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}, \"chargedPrice\": {\"minimum\": 0, \"type\": \"number\"}, \"state\": {\"enum\": [\"HOLD\", \"CONFIRMED\", \"CHECKED_IN\", \"CANCELLED\"], \"type\": \"string\"}, \"status\": {\"enum\": [\"SUCCESS\", \"FLIGHT_FULL\", \"INVALID_SEAT_COUNT\", \"INVALID_STATUS\", \"CANCELLED_WITH_REFUND\", \"CANCELLED_NO_REFUND\"], \"type\": \"string\"}}, \"required\": [\"state\", \"availableSeats\", \"status\", \"chargedPrice\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"oneOf\": [{\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"book\", \"type\": \"string\"}, \"cabin\": {\"enum\": [\"ECONOMY\", \"BUSINESS\", \"FIRST\"], \"type\": \"string\"}, \"daysBeforeDeparture\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}, \"isEliteMember\": {\"type\": \"boolean\"}, \"seatsRequested\": {\"maximum\": 2147483647, \"minimum\": -2147483648, \"type\": \"integer\"}}, \"required\": [\"action\", \"seatsRequested\", \"cabin\", \"isEliteMember\", \"daysBeforeDeparture\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"checkIn\", \"type\": \"string\"}}, \"required\": [\"action\"], \"type\": \"object\"}, {\"additionalProperties\": false, \"properties\": {\"action\": {\"const\": \"cancel\", \"type\": \"string\"}, \"daysBeforeDeparture\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}, \"seatsToReturn\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"action\", \"daysBeforeDeparture\", \"seatsToReturn\"], \"type\": \"object\"}]}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {\"availableSeats\": {\"maximum\": 2147483647, \"minimum\": 0, \"type\": \"integer\"}}, \"required\": [\"availableSeats\"], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R12_FlightReservation\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R12_FlightReservation",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "oneOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "book",
+                            "type": "string"
+                          },
+                          "seatsRequested": {
+                            "type": "integer",
+                            "minimum": -2147483648,
+                            "maximum": 2147483647
+                          },
+                          "cabin": {
+                            "enum": [
+                              "ECONOMY",
+                              "BUSINESS",
+                              "FIRST"
+                            ],
+                            "type": "string"
+                          },
+                          "isEliteMember": {
+                            "type": "boolean"
+                          },
+                          "daysBeforeDeparture": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "seatsRequested",
+                          "cabin",
+                          "isEliteMember",
+                          "daysBeforeDeparture"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "checkIn",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "action"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "const": "cancel",
+                            "type": "string"
+                          },
+                          "daysBeforeDeparture": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647
+                          },
+                          "seatsToReturn": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647
+                          }
+                        },
+                        "required": [
+                          "action",
+                          "daysBeforeDeparture",
+                          "seatsToReturn"
+                        ],
+                        "additionalProperties": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {
+                "availableSeats": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "availableSeats"
+              ],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "HOLD",
+                      "CONFIRMED",
+                      "CHECKED_IN",
+                      "CANCELLED"
+                    ],
+                    "type": "string"
+                  },
+                  "availableSeats": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "status": {
+                    "enum": [
+                      "SUCCESS",
+                      "FLIGHT_FULL",
+                      "INVALID_SEAT_COUNT",
+                      "INVALID_STATUS",
+                      "CANCELLED_WITH_REFUND",
+                      "CANCELLED_NO_REFUND"
+                    ],
+                    "type": "string"
+                  },
+                  "chargedPrice": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "state",
+                  "availableSeats",
+                  "status",
+                  "chargedPrice"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R12_FlightReservation",
+    "total_tests": 5,
+    "valid_tests": 1,
+    "invalid_tests": 4,
+    "total_gold_rules": 8,
+    "covered_rule_ids": [],
+    "uncovered_rule_ids": [
+      "G-R12-BVA-SEAT0",
+      "G-R12-BVA-SEAT1",
+      "G-R12-BVA-SEAT10",
+      "G-R12-BVA-SEAT9",
+      "G-R12-DTT-FARE-DISCOUNT",
+      "G-R12-DTT-REFUND-NO",
+      "G-R12-DTT-REFUND-YES",
+      "G-R12-STT-CONFIRM-CHECKIN"
+    ],
+    "coverage": 0.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_Book_Success_Economy_Elite_Early",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "wrong_oracle"
+      },
+      {
+        "index": 1,
+        "id": "T02_Book_Fail_Full",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": []
+      },
+      {
+        "index": 2,
+        "id": "T03_CheckIn_Success",
+        "valid": false,
+        "errors": [
+          "Wrong oracle: expected_outcome differs from deterministic model"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "wrong_oracle"
+      },
+      {
+        "index": 3,
+        "id": "T04_Cancel_Refund_Success",
+        "valid": false,
+        "errors": [
+          "Ambiguous HOLD cancellation creates inventory"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "unsupported_oracle_domain"
+      },
+      {
+        "index": 4,
+        "id": "T05_Cancel_NoRefund_Success",
+        "valid": false,
+        "errors": [
+          "Ambiguous HOLD cancellation creates inventory"
+        ],
+        "covered_rule_ids": [],
+        "error_kind": "unsupported_oracle_domain"
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R12_FlightReservation",
+      "total_tests": 5,
+      "valid_tests": 1,
+      "invalid_tests": 4,
+      "total_gold_rules": 8,
+      "covered_rule_ids": [],
+      "uncovered_rule_ids": [
+        "G-R12-BVA-SEAT0",
+        "G-R12-BVA-SEAT1",
+        "G-R12-BVA-SEAT10",
+        "G-R12-BVA-SEAT9",
+        "G-R12-DTT-FARE-DISCOUNT",
+        "G-R12-DTT-REFUND-NO",
+        "G-R12-DTT-REFUND-YES",
+        "G-R12-STT-CONFIRM-CHECKIN"
+      ],
+      "coverage": 0.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_Book_Success_Economy_Elite_Early",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "wrong_oracle"
+        },
+        {
+          "index": 1,
+          "id": "T02_Book_Fail_Full",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": []
+        },
+        {
+          "index": 2,
+          "id": "T03_CheckIn_Success",
+          "valid": false,
+          "errors": [
+            "Wrong oracle: expected_outcome differs from deterministic model"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "wrong_oracle"
+        },
+        {
+          "index": 3,
+          "id": "T04_Cancel_Refund_Success",
+          "valid": false,
+          "errors": [
+            "Ambiguous HOLD cancellation creates inventory"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "unsupported_oracle_domain"
+        },
+        {
+          "index": 4,
+          "id": "T05_Cancel_NoRefund_Success",
+          "valid": false,
+          "errors": [
+            "Ambiguous HOLD cancellation creates inventory"
+          ],
+          "covered_rule_ids": [],
+          "error_kind": "unsupported_oracle_domain"
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 0,
+        "denominator": 8
+      },
+      "valid_test_rate": {
+        "numerator": 1,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 1,
+        "denominator": 5
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:44:32.284945+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01_Book_Success_Economy_Elite_Early\\\",\\n      \\\"requirement_id\\\": \\\"R12_FlightReservation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"book\\\",\\n            \\\"seatsRequested\\\": 2,\\n            \\\"cabin\\\": \\\"ECONOMY\\\",\\n            \\\"isEliteMember\\\": true,\\n            \\\"daysBeforeDeparture\\\": 15\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"availableSeats\\\": 10\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CONFIRMED\\\",\\n          \\\"availableSeats\\\": 8,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"chargedPrice\\\": 288.0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T02_Book_Fail_Full\\\",\\n      \\\"requirement_id\\\": \\\"R12_FlightReservation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"book\\\",\\n            \\\"seatsRequested\\\": 5,\\n            \\\"cabin\\\": \\\"FIRST\\\",\\n            \\\"isEliteMember\\\": false,\\n            \\\"daysBeforeDeparture\\\": 20\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"availableSeats\\\": 3\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"HOLD\\\",\\n          \\\"availableSeats\\\": 3,\\n          \\\"status\\\": \\\"FLIGHT_FULL\\\",\\n          \\\"chargedPrice\\\": 0.0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T03_CheckIn_Success\\\",\\n      \\\"requirement_id\\\": \\\"R12_FlightReservation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"checkIn\\\"\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"availableSeats\\\": 5\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CHECKED_IN\\\",\\n          \\\"availableSeats\\\": 5,\\n          \\\"status\\\": \\\"SUCCESS\\\",\\n          \\\"chargedPrice\\\": 0.0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T04_Cancel_Refund_Success\\\",\\n      \\\"requirement_id\\\": \\\"R12_FlightReservation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"cancel\\\",\\n            \\\"daysBeforeDeparture\\\": 7,\\n            \\\"seatsToReturn\\\": 1\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"availableSeats\\\": 5\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CANCELLED\\\",\\n          \\\"availableSeats\\\": 6,\\n          \\\"status\\\": \\\"CANCELLED_WITH_REFUND\\\",\\n          \\\"chargedPrice\\\": 0.0\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T05_Cancel_NoRefund_Success\\\",\\n      \\\"requirement_id\\\": \\\"R12_FlightReservation\\\",\\n      \\\"rule_ids\\\": [],\\n      \\\"rule_basis\\\": null,\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\n          {\\n            \\\"action\\\": \\\"cancel\\\",\\n            \\\"daysBeforeDeparture\\\": 6,\\n            \\\"seatsToReturn\\\": 1\\n          }\\n        ]\\n      },\\n      \\\"precondition\\\": {\\n        \\\"availableSeats\\\": 5\\n      },\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"CANCELLED\\\",\\n          \\\"availableSeats\\\": 6,\\n          \\\"status\\\": \\\"CANCELLED_NO_REFUND\\\",\\n          \\\"chargedPrice\\\": 0.0\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfROvku6Nc+WbzW5rFKxtdb5W8V0udJaLa0n17GhB5qPMiGkO4OeuJuuUXFkl0LiOP1Cxy+3L6RAsTT1r31IwN1Fg8GkPMosPbSn1NDoi39v2xJ/SwiGxjX2YLz/g9fv/Dp1HolslpVXHOlf0DGh+vqn1JI8TBoQIGD7zC78PgdV7/0TIHc3lTUA=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1171,\n    \"candidatesTokenCount\": 934,\n    \"totalTokenCount\": 2105,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1171\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"IsL_atKNIdK11e8P6O6M0Ag\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 5.074937041999988,
+  "usage": {
+    "promptTokenCount": 1171,
+    "candidatesTokenCount": 934,
+    "totalTokenCount": 2105,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1171
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_Book_Success_Economy_Elite_Early",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 2,
+              "cabin": "ECONOMY",
+              "isEliteMember": true,
+              "daysBeforeDeparture": 15
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 10
+        },
+        "expected_outcome": [
+          {
+            "state": "CONFIRMED",
+            "availableSeats": 8,
+            "status": "SUCCESS",
+            "chargedPrice": 288.0
+          }
+        ]
+      },
+      {
+        "id": "T02_Book_Fail_Full",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "book",
+              "seatsRequested": 5,
+              "cabin": "FIRST",
+              "isEliteMember": false,
+              "daysBeforeDeparture": 20
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 3
+        },
+        "expected_outcome": [
+          {
+            "state": "HOLD",
+            "availableSeats": 3,
+            "status": "FLIGHT_FULL",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      {
+        "id": "T03_CheckIn_Success",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "checkIn"
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CHECKED_IN",
+            "availableSeats": 5,
+            "status": "SUCCESS",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      {
+        "id": "T04_Cancel_Refund_Success",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "cancel",
+              "daysBeforeDeparture": 7,
+              "seatsToReturn": 1
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "availableSeats": 6,
+            "status": "CANCELLED_WITH_REFUND",
+            "chargedPrice": 0.0
+          }
+        ]
+      },
+      {
+        "id": "T05_Cancel_NoRefund_Success",
+        "requirement_id": "R12_FlightReservation",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            {
+              "action": "cancel",
+              "daysBeforeDeparture": 6,
+              "seatsToReturn": 1
+            }
+          ]
+        },
+        "precondition": {
+          "availableSeats": 5
+        },
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "availableSeats": 6,
+            "status": "CANCELLED_NO_REFUND",
+            "chargedPrice": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

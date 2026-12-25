@@ -1,0 +1,20 @@
+{
+  "case": "Lang-21",
+  "project": "Lang",
+  "bug_id": "21",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "090dffe0dfccb60e860e6609876e797f6e7bb0f930948e23d4bfcb5f390f74d9",
+  "revision_buggy": "a655a3fafbc535b09fa0596635d2c87cf48c428e",
+  "revision_fixed": "3e5d5dc9c0a5047152eedb802bc008ce78b8de0c",
+  "modified_classes": [
+    "org.apache.commons.lang3.time.DateUtils"
+  ],
+  "started_utc": "2026-11-27T03:24:45.912571+00:00",
+  "status": "excluded",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.lang3.time.DateUtils",
+  "context_chars": 78505,
+  "reason": "focal_source_exceeds_context_limit",
+  "error_type": "ValueError",
+  "finished_utc": "2026-11-27T03:24:50.819067+00:00"
+}

@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify default padding values",
+      "inputs": "HelpFormatter formatter = new HelpFormatter();",
+      "oracle": "formatter.getLeftPadding() == 1 && formatter.getDescPadding() == 3"
+    },
+    {
+      "id": "R2",
+      "goal": "Test setWidth and getWidth",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100);",
+      "oracle": "formatter.getWidth() == 100"
+    },
+    {
+      "id": "R3",
+      "goal": "Test setSyntaxPrefix and getSyntaxPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix('mycmd: ');",
+      "oracle": "formatter.getSyntaxPrefix().equals('mycmd: ')"
+    },
+    {
+      "id": "R4",
+      "goal": "Test setArgName and getArgName",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setArgName('value');",
+      "oracle": "formatter.getArgName().equals('value')"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify exception on null cmdLineSyntax in printHelp",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Options opts = new Options(); formatter.printHelp(null, opts);",
+      "oracle": "Throws IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Test createPadding for zero length",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod('createPadding', int.class); m.setAccessible(true); m.invoke(formatter, 0);",
+      "oracle": "Returns empty string"
+    },
+    {
+      "id": "R7",
+      "goal": "Test rtrim with whitespace",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod('rtrim', String.class); m.setAccessible(true); m.invoke(formatter, 'test   ');",
+      "oracle": "Returns 'test'"
+    },
+    {
+      "id": "R8",
+      "goal": "Test rtrim with null input",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod('rtrim', String.class); m.setAccessible(true); m.invoke(formatter, null);",
+      "oracle": "Returns null"
+    },
+    {
+      "id": "R9",
+      "goal": "Test findWrapPos with short text",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod('findWrapPos', String.class, int.class, int.class); m.setAccessible(true); m.invoke(formatter, 'short text', 20, 0);",
+      "oracle": "Returns -1"
+    },
+    {
+      "id": "R10",
+      "goal": "Test OptionComparator sorting order",
+      "inputs": "HelpFormatter.OptionComparator comp = new HelpFormatter.OptionComparator(); Option o1 = new Option('b', 'b'); Option o2 = new Option('a', 'a');",
+      "oracle": "comp.compare(o1, o2) > 0"
+    },
+    {
+      "id": "R11",
+      "goal": "Test setOptPrefix and getOptPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix('/');",
+      "oracle": "formatter.getOptPrefix().equals('/')"
+    },
+    {
+      "id": "R12",
+      "goal": "Test setLongOptPrefix and getLongOptPrefix",
+      "inputs": "HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix('---');",
+      "oracle": "formatter.getLongOptPrefix().equals('---')"
+    }
+  ]
+}

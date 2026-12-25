@@ -1,0 +1,62 @@
+{
+  "attempt": 124,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:29.571402+00:00",
+  "input_token_estimate": 3079,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10535,
+  "request_sha256": "18787ad157bfd7e243a7c74bea8d04d99790ec671da4d2bbdf3db8b29bc4fa2c",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test stringToInt with valid input\",\n      \"inputs\": \"stringToInt(\\\"123\\\")\",\n      \"oracle\": \"123\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test stringToInt with non-numeric input and default value\",\n      \"inputs\": \"stringToInt(\\\"abc\\\", 5)\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test createNumber with valid Integer\",\n      \"inputs\": \"createNumber(\\\"100\\\")\",\n      \"oracle\": \"100\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test createNumber with null input\",\n      \"inputs\": \"createNumber(null)\",\n      \"oracle\": \"null\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test createNumber with empty string throwing NumberFormatException\",\n      \"inputs\": \"createNumber(\\\"\\\")\",\n      \"oracle\": \"NumberFormatException\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test minimum with three positive integers\",\n      \"inputs\": \"minimum(10, 20, 5)\",\n      \"oracle\": \"5\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test maximum with three negative integers\",\n      \"inputs\": \"maximum(-10, -20, -5)\",\n      \"oracle\": \"-5\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test isDigits with valid digits\",\n      \"inputs\": \"isDigits(\\\"12345\\\")\",\n      \"oracle\": \"true\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test isDigits with non-digit characters\",\n      \"inputs\": \"isDigits(\\\"12a45\\\")\",\n      \"oracle\": \"false\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test compare with two identical double values\",\n      \"inputs\": \"compare(1.5, 1.5)\",\n      \"oracle\": \"0\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Test createBigDecimal with valid string\",\n      \"inputs\": \"createBigDecimal(\\\"123.456\\\")\",\n      \"oracle\": \"123.456\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Test isNumber with hexadecimal input\",\n      \"inputs\": \"isNumber(\\\"0x1A\\\")\",\n      \"oracle\": \"true\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRORa9/9nAw2hfgLNnOM1MIToU+QgWO/VC6uBRUtJflRDR7M8lZD2LxI3dBjxW9xa7zYnJUUD9Rhe2csrfUT2hQxbQ1Fr6oROZ32gBz94Jl1Pqgxj7yt+NKUNFItvlVPaR8IV8XM6jRZiMyowomi0tTiDT2pCk6mMUswTGI7Fc2yvcsE60h73l2HAEQE5ejJEC3V10KNofvArpcI4bNBYurJVQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3079,
+        "candidatesTokenCount": 659,
+        "totalTokenCount": 3738,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3079
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "hgUJa6DmBLCPvr0P37LF4A4"
+    }
+  },
+  "latency_seconds": 2.4270097500000247,
+  "finished_utc": "2026-11-27T04:22:32.002948+00:00",
+  "usage": {
+    "promptTokenCount": 3079,
+    "candidatesTokenCount": 659,
+    "totalTokenCount": 3738,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3079
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7033,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

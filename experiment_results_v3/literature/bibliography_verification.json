@@ -1,0 +1,319 @@
+{
+  "verified_utc": "2026-11-27T04:04:26.248110+00:00",
+  "source": "Crossref DOI registration metadata; method claims verified separately against primary text",
+  "references": [
+    {
+      "name": "Defects4J",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "EvalUT",
+      "doi": "10.1145/3691620.3695529",
+      "title": [
+        "On the Evaluation of Large Language Models in Unit Test Generation"
+      ],
+      "authors": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-4475-0925",
+          "authenticated-orcid": false,
+          "given": "Lin",
+          "family": "Yang",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Tianjin University, Tianjin, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-0759-940X",
+          "authenticated-orcid": false,
+          "given": "Chen",
+          "family": "Yang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Tianjin University, Tianjin, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0008-4441-7971",
+          "authenticated-orcid": false,
+          "given": "Shutao",
+          "family": "Gao",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Tianjin University, Tianjin, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-9250-573X",
+          "authenticated-orcid": false,
+          "given": "Weijing",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Tianjin University, Tianjin, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-7944-9182",
+          "authenticated-orcid": false,
+          "given": "Bo",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Beijing Jiaotong University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-8036-2623",
+          "authenticated-orcid": false,
+          "given": "Qihao",
+          "family": "Zhu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Peking University, Beijing, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0002-9041-7020",
+          "authenticated-orcid": false,
+          "given": "Xiao",
+          "family": "Chu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huawei Cloud Computing Co. Ltd., Shenzhen, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-4867-5416",
+          "authenticated-orcid": false,
+          "given": "Jianyi",
+          "family": "Zhou",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huawei Cloud Computing Co. Ltd., Shenzhen, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0004-2454-1706",
+          "authenticated-orcid": false,
+          "given": "Guangtai",
+          "family": "Liang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huawei Cloud Computing Co. Ltd., Shenzhen, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-6598-0041",
+          "authenticated-orcid": false,
+          "given": "Qianxiang",
+          "family": "Wang",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Huawei Cloud Computing Co. Ltd., Shenzhen, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-3056-9962",
+          "authenticated-orcid": false,
+          "given": "Junjie",
+          "family": "Chen",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Tianjin University, Tianjin, China"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2024,
+            10,
+            27
+          ]
+        ]
+      },
+      "volume": null,
+      "pages": "1607-1619",
+      "container": [
+        "Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering"
+      ]
+    },
+    {
+      "name": "IntUT",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "TestPilot",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "name": "Equivalence",
+      "doi": "10.1177/1948550617697177",
+      "title": [
+        "Equivalence Tests"
+      ],
+      "authors": [
+        {
+          "given": "Daniël",
+          "family": "Lakens",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Human Technology Interaction Group, Eindhoven University of Technology, Eindhoven, the Netherlands"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2017,
+            5
+          ]
+        ]
+      },
+      "volume": "8",
+      "pages": "355-362",
+      "container": [
+        "Social Psychological and Personality Science"
+      ]
+    },
+    {
+      "name": "SampleSize",
+      "doi": "10.1525/collabra.33267",
+      "title": [
+        "Sample Size Justification"
+      ],
+      "authors": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-0247-239X",
+          "authenticated-orcid": false,
+          "given": "Daniël",
+          "family": "Lakens",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Human-Technology Interaction 1 ,"
+            },
+            {
+              "name": "Eindhoven University of Technology, Eindhoven, Netherlands 1 ,"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "volume": "8",
+      "pages": null,
+      "container": [
+        "Collabra: Psychology"
+      ]
+    }
+  ]
+}

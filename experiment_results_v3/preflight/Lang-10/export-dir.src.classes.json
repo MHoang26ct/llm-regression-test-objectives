@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "export",
+    "-p",
+    "dir.src.classes",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10f"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Lang-10f",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 0.5768374589999894,
+  "stdout": "src/main/java",
+  "stderr": "Running ant (export.dir.src.classes)....................................... OK\n\n",
+  "finished_utc": "2026-11-27T03:41:26.060227+00:00"
+}

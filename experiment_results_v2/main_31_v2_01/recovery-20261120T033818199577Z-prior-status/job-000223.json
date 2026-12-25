@@ -1,0 +1,8 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 3,
+  "condition": "B2",
+  "job_id": "job-000223",
+  "quality": null,
+  "status": "service_circuit_open"
+}

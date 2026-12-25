@@ -1,0 +1,52 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify translate(CharSequence) returns null when input is null",
+      "inputs": "null",
+      "oracle": "result is null"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify translate(CharSequence, Writer) throws IllegalArgumentException when writer is null",
+      "inputs": "input='test', out=null",
+      "oracle": "IllegalArgumentException is thrown"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify translate(CharSequence, Writer) does nothing when input is null",
+      "inputs": "input=null, out=StringWriter instance",
+      "oracle": "out remains empty"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify hex(int) returns correct uppercase hexadecimal string",
+      "inputs": "codepoint=255",
+      "oracle": "result is 'FF'"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify hex(int) handles zero correctly",
+      "inputs": "codepoint=0",
+      "oracle": "result is '0'"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify translate(CharSequence) handles empty string",
+      "inputs": "input=''",
+      "oracle": "result is ''"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify with(CharSequenceTranslator...) returns a non-null AggregateTranslator",
+      "inputs": "translators=[]",
+      "oracle": "result is an instance of AggregateTranslator"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify translate(CharSequence) handles non-empty string with no translation",
+      "inputs": "input='abc'",
+      "oracle": "result is 'abc'"
+    }
+  ]
+}

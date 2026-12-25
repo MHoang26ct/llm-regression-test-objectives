@@ -1,0 +1,11 @@
+{
+  "job_id": "Cli-37-r0-B2",
+  "case": "Cli-37",
+  "repetition": 0,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:02:16.251533+00:00",
+  "status": "job_budget_exhausted",
+  "charged_units": 59995,
+  "model_version": null,
+  "finished_utc": "2026-11-27T04:02:39.506167+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "job_id": "Lang-9-r1-I",
+  "case": "Lang-9",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:22:54.748442+00:00",
+  "status": "ok",
+  "charged_units": 24229,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:23:05.722617+00:00",
+  "source_sha256": "d6665e3730bf99d8ddefa1ee4f87fbdb2aac46bb36b9644407dbad2199a40d23",
+  "evaluation_classification": "fixed_failing"
+}

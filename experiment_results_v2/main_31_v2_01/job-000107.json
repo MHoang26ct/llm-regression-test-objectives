@@ -1,0 +1,297 @@
+{
+  "unit": "R06_InsurancePremium",
+  "repeat": 2,
+  "condition": "I",
+  "job_id": "job-000107",
+  "quality": {
+    "unit_id": "R06_InsurancePremium",
+    "total_tests": 5,
+    "valid_tests": 5,
+    "invalid_tests": 0,
+    "total_gold_rules": 5,
+    "covered_rule_ids": [
+      "G-R06-ADULT-ACC",
+      "G-R06-ADULT-CLEAN",
+      "G-R06-SUSPENDED",
+      "G-R06-YOUNG-FAST",
+      "G-R06-YOUNG-STD"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-SUSPENDED"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-YOUNG-FAST"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-YOUNG-STD"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-ADULT-ACC"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R06-ADULT-CLEAN"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R06_InsurancePremium",
+      "total_tests": 5,
+      "valid_tests": 5,
+      "invalid_tests": 0,
+      "total_gold_rules": 5,
+      "covered_rule_ids": [
+        "G-R06-ADULT-ACC",
+        "G-R06-ADULT-CLEAN",
+        "G-R06-SUSPENDED",
+        "G-R06-YOUNG-FAST",
+        "G-R06-YOUNG-STD"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-SUSPENDED"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-YOUNG-FAST"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-YOUNG-STD"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-ADULT-ACC"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R06-ADULT-CLEAN"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "valid_test_rate": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "strict_artifact_validity": {
+        "numerator": 5,
+        "denominator": 5
+      },
+      "structural_traceability": {
+        "numerator": 5,
+        "denominator": 5
+      }
+    }
+  },
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R06-01",
+          "technique": "EP",
+          "description": "Verify policy status when license is suspended",
+          "expected_outcome": "DECLINED",
+          "evidence": "licenseSuspended is true -> DECLINED"
+        },
+        {
+          "id": "R06-02",
+          "technique": "BVA",
+          "description": "Verify high risk surcharge for young drivers with powerful cars",
+          "expected_outcome": "HIGH risk (50% surcharge)",
+          "evidence": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)"
+        },
+        {
+          "id": "R06-03",
+          "technique": "BVA",
+          "description": "Verify moderate risk surcharge for young drivers with low power cars",
+          "expected_outcome": "MODERATE risk (20% surcharge)",
+          "evidence": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)"
+        },
+        {
+          "id": "R06-04",
+          "technique": "DTT",
+          "description": "Verify moderate risk surcharge for older drivers with at fault accidents",
+          "expected_outcome": "MODERATE risk (25% surcharge)",
+          "evidence": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)"
+        },
+        {
+          "id": "R06-05",
+          "technique": "DTT",
+          "description": "Verify standard risk for older drivers with clean records",
+          "expected_outcome": "STANDARD risk (0% surcharge)",
+          "evidence": "driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge)"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000141.json"
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [
+          "R06-01"
+        ],
+        "rule_basis": "licenseSuspended is true -> DECLINED",
+        "inputs": {
+          "driverAge": 30,
+          "horsepower": 150,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": true
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "DECLINED",
+          "surchargePercent": 0
+        }
+      },
+      {
+        "id": "T02",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [
+          "R06-02"
+        ],
+        "rule_basis": "driverAge < 25 and horsepower >= 200 -> HIGH risk (50% surcharge)",
+        "inputs": {
+          "driverAge": 20,
+          "horsepower": 250,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "HIGH",
+          "surchargePercent": 50
+        }
+      },
+      {
+        "id": "T03",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [
+          "R06-03"
+        ],
+        "rule_basis": "driverAge < 25 and horsepower < 200 -> MODERATE risk (20% surcharge)",
+        "inputs": {
+          "driverAge": 24,
+          "horsepower": 100,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "MODERATE",
+          "surchargePercent": 20
+        }
+      },
+      {
+        "id": "T04",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [
+          "R06-04"
+        ],
+        "rule_basis": "driverAge >= 25 and hasAtFaultAccidents is true -> MODERATE risk (25% surcharge)",
+        "inputs": {
+          "driverAge": 25,
+          "horsepower": 100,
+          "hasAtFaultAccidents": true,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "MODERATE",
+          "surchargePercent": 25
+        }
+      },
+      {
+        "id": "T05",
+        "requirement_id": "R06_InsurancePremium",
+        "rule_ids": [
+          "R06-05"
+        ],
+        "rule_basis": "driverAge >= 25, no accidents, not suspended -> STANDARD risk (0% surcharge)",
+        "inputs": {
+          "driverAge": 40,
+          "horsepower": 120,
+          "hasAtFaultAccidents": false,
+          "licenseSuspended": false
+        },
+        "precondition": {},
+        "expected_outcome": {
+          "category": "STANDARD",
+          "surchargePercent": 0
+        }
+      }
+    ]
+  },
+  "last_attempt": "attempt-000142.json"
+}

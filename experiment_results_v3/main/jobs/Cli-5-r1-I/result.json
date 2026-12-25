@@ -1,0 +1,11 @@
+{
+  "job_id": "Cli-5-r1-I",
+  "case": "Cli-5",
+  "repetition": 1,
+  "condition": "I",
+  "started_utc": "2026-11-27T04:41:03.005086+00:00",
+  "status": "parse_or_structure_failure",
+  "charged_units": 11240,
+  "failed_stage": "plan",
+  "finished_utc": "2026-11-27T04:43:22.660708+00:00"
+}

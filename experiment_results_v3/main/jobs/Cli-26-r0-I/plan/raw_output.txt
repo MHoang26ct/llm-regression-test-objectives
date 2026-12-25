@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify creation of an Option with a single character",
+      "inputs": "OptionBuilder.create('f')",
+      "oracle": "Option object returned with opt='f', description=null, longOpt=null"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify creation of an Option with a long option string",
+      "inputs": "OptionBuilder.withLongOpt('file').create('f')",
+      "oracle": "Option object returned with opt='f', longOpt='file'"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify creation of an Option without a short option but with a long option",
+      "inputs": "OptionBuilder.withLongOpt('file').create()",
+      "oracle": "Option object returned with opt=null, longOpt='file'"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify exception when creating an Option without short or long option",
+      "inputs": "OptionBuilder.create()",
+      "oracle": "IllegalArgumentException thrown"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify setting required property",
+      "inputs": "OptionBuilder.isRequired().create('r')",
+      "oracle": "Option.isRequired() returns true"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify setting argument count to 1",
+      "inputs": "OptionBuilder.hasArg().create('a')",
+      "oracle": "Option.getArgs() returns 1"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify setting unlimited argument count",
+      "inputs": "OptionBuilder.hasArgs().create('a')",
+      "oracle": "Option.getArgs() returns -2 (Option.UNLIMITED_VALUES)"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify setting argument name",
+      "inputs": "OptionBuilder.withArgName('filename').create('f')",
+      "oracle": "Option.getArgName() returns 'filename'"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify setting optional argument flag",
+      "inputs": "OptionBuilder.hasOptionalArg().create('o')",
+      "oracle": "Option.hasOptionalArg() returns true and Option.getArgs() returns 1"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify setting value separator",
+      "inputs": "OptionBuilder.withValueSeparator(':').create('s')",
+      "oracle": "Option.getValueSeparator() returns ':'"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify setting option type",
+      "inputs": "OptionBuilder.withType(Integer.class).create('i')",
+      "oracle": "Option.getType() returns Integer.class"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify state reset after creation",
+      "inputs": "OptionBuilder.withLongOpt('opt1').create('o1'); OptionBuilder.create('o2')",
+      "oracle": "Second call to create('o2') results in an Option with longOpt=null"
+    }
+  ]
+}

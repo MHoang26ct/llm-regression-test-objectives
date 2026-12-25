@@ -1,0 +1,10 @@
+{
+  "finished_utc": "2026-11-19T17:08:03.444842+00:00",
+  "request_reservations": 9,
+  "planned_jobs": 8,
+  "job_statuses": {
+    "ok": 7,
+    "stage1_artifact_validation_error": 1
+  },
+  "all_jobs_successful": false
+}

@@ -1,0 +1,303 @@
+{
+  "unit": "R07_OrderLifecycle",
+  "repeat": 2,
+  "condition": "B1",
+  "job_id": "job-000136",
+  "quality": {
+    "unit_id": "R07_OrderLifecycle",
+    "total_tests": 6,
+    "valid_tests": 6,
+    "invalid_tests": 0,
+    "total_gold_rules": 6,
+    "covered_rule_ids": [
+      "G-R07-INV-CREATE-FULFILL",
+      "G-R07-T1-PAY",
+      "G-R07-T2-CANCEL",
+      "G-R07-T3-FULFILL",
+      "G-R07-T4-REFUND"
+    ],
+    "uncovered_rule_ids": [
+      "G-R07-INV-TERM"
+    ],
+    "coverage": 0.8333333333333334,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_CreatedToPaid",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_CreatedToCancelled",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T2-CANCEL"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_PaidToFulfilled",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY",
+          "G-R07-T3-FULFILL"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_PaidToRefunded",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T1-PAY",
+          "G-R07-T4-REFUND"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_IllegalFulfillFromCreated",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-INV-CREATE-FULFILL"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06_TerminalStateAction",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R07-T2-CANCEL"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R07_OrderLifecycle",
+      "total_tests": 6,
+      "valid_tests": 6,
+      "invalid_tests": 0,
+      "total_gold_rules": 6,
+      "covered_rule_ids": [
+        "G-R07-INV-CREATE-FULFILL",
+        "G-R07-T1-PAY",
+        "G-R07-T2-CANCEL",
+        "G-R07-T3-FULFILL",
+        "G-R07-T4-REFUND"
+      ],
+      "uncovered_rule_ids": [
+        "G-R07-INV-TERM"
+      ],
+      "coverage": 0.8333333333333334,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_CreatedToPaid",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_CreatedToCancelled",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T2-CANCEL"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_PaidToFulfilled",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY",
+            "G-R07-T3-FULFILL"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_PaidToRefunded",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T1-PAY",
+            "G-R07-T4-REFUND"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_IllegalFulfillFromCreated",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-INV-CREATE-FULFILL"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06_TerminalStateAction",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R07-T2-CANCEL"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 5,
+        "denominator": 6
+      },
+      "valid_test_rate": {
+        "numerator": 6,
+        "denominator": 6
+      },
+      "strict_artifact_validity": {
+        "numerator": 6,
+        "denominator": 6
+      }
+    }
+  },
+  "status": "ok",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_CreatedToPaid",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T02_CreatedToCancelled",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T03_PaidToFulfilled",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY",
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "FULFILLED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T04_PaidToRefunded",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "PAY",
+            "CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "PAID",
+            "exception": null
+          },
+          {
+            "state": "REFUNDED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T05_IllegalFulfillFromCreated",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "FULFILL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CREATED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      },
+      {
+        "id": "T06_TerminalStateAction",
+        "requirement_id": "R07_OrderLifecycle",
+        "rule_ids": [],
+        "rule_basis": null,
+        "inputs": {
+          "steps": [
+            "CANCEL",
+            "PAY"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "CANCELLED",
+            "exception": null
+          },
+          {
+            "state": "CANCELLED",
+            "exception": "IllegalStateException"
+          }
+        ]
+      }
+    ]
+  },
+  "last_attempt": "attempt-000176.json"
+}

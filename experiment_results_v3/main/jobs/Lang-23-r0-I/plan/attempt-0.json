@@ -1,0 +1,62 @@
+{
+  "attempt": 51,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:02:51.958454+00:00",
+  "input_token_estimate": 3116,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 10572,
+  "request_sha256": "90e242e2b4915dc3fc5dcc34eba2393bb236188c0655298f8424469ad849da0f",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify basic pattern application without custom registry\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0,number,integer}\\\");\",\n      \"oracle\": \"emf.toPattern() should be \\\"{0,number,integer}\\\"\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify equality of two instances with identical patterns\",\n      \"inputs\": \"ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\\\"test\\\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\\\"test\\\");\",\n      \"oracle\": \"emf1.equals(emf2) should be true\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify handling of escaped quotes in pattern\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"''{0}''\\\");\",\n      \"oracle\": \"emf.toPattern() should be \\\"''{0}''\\\"\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify UnsupportedOperationException on setFormat\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0}\\\");\",\n      \"oracle\": \"emf.setFormat(0, null) should throw UnsupportedOperationException\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify constructor with null registry defaults to standard MessageFormat\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0}\\\", (Map)null);\",\n      \"oracle\": \"emf.toPattern() should be \\\"{0}\\\"\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify hashCode consistency\",\n      \"inputs\": \"ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\\\"{0}\\\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\\\"{0}\\\");\",\n      \"oracle\": \"emf1.hashCode() should equal emf2.hashCode()\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify behavior when provided with an empty pattern\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"\\\");\",\n      \"oracle\": \"emf.toPattern() should be \\\"\\\"\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify exception on unterminated format element\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0,number\\\");\",\n      \"oracle\": \"constructor should throw IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify exception on invalid argument index\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{a}\\\");\",\n      \"oracle\": \"constructor should throw IllegalArgumentException\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify behavior with multiple format elements\",\n      \"inputs\": \"ExtendedMessageFormat emf = new ExtendedMessageFormat(\\\"{0} {1}\\\");\",\n      \"oracle\": \"emf.toPattern() should be \\\"{0} {1}\\\"\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRO2wDHkSEtV+DaNL1KRH7kBQjY8Sn7Lt0Wv95aIBDIZ4usuDdXEwwvjCXn7XJg6ooRVqa6Ex0Z0hKkz8FvwDn1iv8HzCqfcWXAwsHt2Hec6guk9WRm0WiWo/r71K3zcYGtBqxeO2UcMSd+BS9wpMDUQvfjhjaXq0ehZHy7dKMLkGnSVmUjq21/3UGqPoIaZbT6M259bdDXitM7aGeQheqPubw=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3116,
+        "candidatesTokenCount": 740,
+        "totalTokenCount": 3856,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "7QAJa-qjH8aXosUP69HQ4Ao"
+    }
+  },
+  "latency_seconds": 5.398190291999981,
+  "finished_utc": "2026-11-27T04:02:57.358264+00:00",
+  "usage": {
+    "promptTokenCount": 3116,
+    "candidatesTokenCount": 740,
+    "totalTokenCount": 3856,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3116
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7556,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

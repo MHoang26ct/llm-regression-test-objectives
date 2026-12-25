@@ -1,0 +1,20 @@
+{
+  "case": "Lang-65",
+  "raw_sha256": "76f8035fc241e19ef4dfd4605109e86f1e73ae622ee9e1aec7543f814e4beb3b",
+  "sanitized_sha256": "817e1bf7eceda3ccaedf653aa5ea921a9dd93e1ba5221b75bbb9f2bd90bce44b",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+      "org/apache/commons/lang/time/DateUtils.class": "4a22e3669bdecf4354c7d9a5dcf3e298b4e43d5072ab104de9aaa6661ddc94f9"
+    },
+    "sanitized": {
+      "org/apache/commons/lang/time/DateUtils$DateIterator.class": "ad5c4d20de61f67f0c13ec65f7e9dc34976ca2480d985d3397a09ed41e100b3c",
+      "org/apache/commons/lang/time/DateUtils.class": "05e93be0cd94f3de9ee6f674979443e380bd278dfb2adab5b7e8e26e5cca2203"
+    }
+  },
+  "identical_bytecode": false
+}

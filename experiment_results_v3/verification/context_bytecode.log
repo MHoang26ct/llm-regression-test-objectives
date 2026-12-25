@@ -1,0 +1,68 @@
+Lang-52 identical_bytecode=True
+Lang-65 identical_bytecode=False
+Lang-43 identical_bytecode=True
+Lang-22 identical_bytecode=True
+Lang-62 identical_bytecode=True
+Lang-32 identical_bytecode=True
+Lang-9 identical_bytecode=True
+Lang-46 identical_bytecode=True
+Lang-10 identical_bytecode=True
+Lang-53 identical_bytecode=False
+Lang-28 identical_bytecode=True
+Lang-4 identical_bytecode=True
+Lang-13 identical_bytecode=True
+Lang-44 identical_bytecode=False
+Lang-8 identical_bytecode=True
+Lang-55 identical_bytecode=True
+Lang-19 identical_bytecode=True
+Lang-63 identical_bytecode=True
+Lang-23 identical_bytecode=True
+Lang-49 identical_bytecode=True
+Math-102 identical_bytecode=False
+Math-33 identical_bytecode=True
+Math-86 identical_bytecode=True
+Math-58 identical_bytecode=True
+Math-70 identical_bytecode=True
+Math-42 identical_bytecode=True
+Math-92 identical_bytecode=True
+Math-36 identical_bytecode=True
+Math-90 identical_bytecode=True
+Math-74 identical_bytecode=True
+Math-44 identical_bytecode=True
+Math-88 identical_bytecode=True
+Math-85 identical_bytecode=True
+Math-97 identical_bytecode=True
+Math-56 identical_bytecode=True
+Math-78 identical_bytecode=True
+Math-27 identical_bytecode=True
+Math-9 identical_bytecode=True
+Math-40 identical_bytecode=True
+Math-104 identical_bytecode=True
+Cli-7 identical_bytecode=True
+Cli-20 identical_bytecode=True
+Cli-3 identical_bytecode=True
+Cli-24 identical_bytecode=False
+Cli-1 identical_bytecode=True
+Cli-22 identical_bytecode=True
+Cli-39 identical_bytecode=True
+Cli-38 identical_bytecode=True
+Cli-18 identical_bytecode=True
+Cli-15 identical_bytecode=True
+Cli-4 identical_bytecode=True
+Cli-26 identical_bytecode=True
+Cli-19 identical_bytecode=True
+Cli-9 identical_bytecode=True
+Cli-28 identical_bytecode=False
+Cli-8 identical_bytecode=False
+Cli-37 identical_bytecode=True
+Cli-35 identical_bytecode=True
+Cli-5 identical_bytecode=True
+Cli-2 identical_bytecode=True
+{
+  "checked_utc": "2026-11-27T04:27:25.731691+00:00",
+  "purpose": "Post-freeze descriptive context integrity; no outcome filtering or prompt changes",
+  "method": "javac Java11 -g:none -proc:none -implicit:none; identical source filename and classpath; compare all emitted classfiles",
+  "cases": 60,
+  "identical_cases": 53,
+  "all_identical": false
+}

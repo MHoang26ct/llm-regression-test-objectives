@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getName returns the name passed to the constructor",
+      "inputs": "new MockIntegrator('TestIntegrator')",
+      "oracle": "getName() equals 'TestIntegrator'"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify clearStepHandlers removes all registered handlers",
+      "inputs": "addStepHandler(mockHandler); clearStepHandlers();",
+      "oracle": "getStepHandlers() is empty"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify max evaluations are set correctly",
+      "inputs": "setMaxEvaluations(100)",
+      "oracle": "getMaxEvaluations() returns 100"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify evaluations count is reset",
+      "inputs": "computeDerivatives() called once; resetEvaluations();",
+      "oracle": "getEvaluations() returns 0"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify integration throws DimensionMismatchException for invalid y0 length",
+      "inputs": "integrate(equations, t0, y0_invalid, t, y)",
+      "oracle": "throws DimensionMismatchException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify integration throws DimensionMismatchException for invalid result y length",
+      "inputs": "integrate(equations, t0, y0, t, y_invalid)",
+      "oracle": "throws DimensionMismatchException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify clearEventHandlers removes all registered event states",
+      "inputs": "addEventHandler(mockHandler, 1.0, 1e-6, 100); clearEventHandlers();",
+      "oracle": "getEventHandlers() is empty"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify sanityChecks throws NumberIsTooSmallException for very small interval",
+      "inputs": "sanityChecks(equations, t_very_close_to_t0)",
+      "oracle": "throws NumberIsTooSmallException"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify event handlers are retrieved correctly",
+      "inputs": "addEventHandler(handler1, ...); addEventHandler(handler2, ...);",
+      "oracle": "getEventHandlers() contains handler1 and handler2"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify step handlers are retrieved correctly",
+      "inputs": "addStepHandler(handler1); addStepHandler(handler2);",
+      "oracle": "getStepHandlers() contains handler1 and handler2"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify negative max evaluations sets count to Integer.MAX_VALUE",
+      "inputs": "setMaxEvaluations(-1)",
+      "oracle": "getMaxEvaluations() returns Integer.MAX_VALUE"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify computeDerivatives increments evaluation count",
+      "inputs": "setEquations(exp); computeDerivatives(0, y, yDot);",
+      "oracle": "getEvaluations() returns 1"
+    }
+  ]
+}

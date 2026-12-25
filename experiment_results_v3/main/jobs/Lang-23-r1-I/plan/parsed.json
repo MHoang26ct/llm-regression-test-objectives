@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify construction with simple pattern",
+      "inputs": "new ExtendedMessageFormat(\"Hello {0}\")",
+      "oracle": "toPattern() should return \"Hello {0}\""
+    },
+    {
+      "id": "R2",
+      "goal": "Verify exception on invalid format index",
+      "inputs": "new ExtendedMessageFormat(\"Hello {a}\")",
+      "oracle": "Expect IllegalArgumentException"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify behavior with empty registry",
+      "inputs": "new ExtendedMessageFormat(\"Test {0}\", new java.util.HashMap<String, org.apache.commons.lang3.text.FormatFactory>())",
+      "oracle": "toPattern() should return \"Test {0}\""
+    },
+    {
+      "id": "R4",
+      "goal": "Verify equals method for identical objects",
+      "inputs": "ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\"Test\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\"Test\"); emf1.equals(emf2)",
+      "oracle": "Result should be true"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify behavior with unterminated quoted string",
+      "inputs": "new ExtendedMessageFormat(\"Test '{0}\")",
+      "oracle": "Expect IllegalArgumentException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify hashCode consistency",
+      "inputs": "ExtendedMessageFormat emf1 = new ExtendedMessageFormat(\"A\"); ExtendedMessageFormat emf2 = new ExtendedMessageFormat(\"A\"); emf1.hashCode() == emf2.hashCode()",
+      "oracle": "Result should be true"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify setFormat throws UnsupportedOperationException",
+      "inputs": "new ExtendedMessageFormat(\"{0}\").setFormat(0, java.text.NumberFormat.getInstance())",
+      "oracle": "Expect UnsupportedOperationException"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify applyPattern with empty string",
+      "inputs": "ExtendedMessageFormat emf = new ExtendedMessageFormat(\"old\"); emf.applyPattern(\"\");",
+      "oracle": "toPattern() should return \"\""
+    },
+    {
+      "id": "R9",
+      "goal": "Verify constructor with null registry",
+      "inputs": "new ExtendedMessageFormat(\"{0}\", null)",
+      "oracle": "Should successfully initialize as a normal MessageFormat"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify behavior with nested braces in format description",
+      "inputs": "new ExtendedMessageFormat(\"{0,test,{1}}\")",
+      "oracle": "Should correctly parse nested format if registry supports it"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify handling of escaped quotes in pattern",
+      "inputs": "new ExtendedMessageFormat(\"''{0}''\")",
+      "oracle": "toPattern() should return \"''{0}''\""
+    },
+    {
+      "id": "R12",
+      "goal": "Verify behavior with whitespace in format element",
+      "inputs": "new ExtendedMessageFormat(\"{ 0 }\")",
+      "oracle": "toPattern() should return \"{0}\""
+    }
+  ]
+}

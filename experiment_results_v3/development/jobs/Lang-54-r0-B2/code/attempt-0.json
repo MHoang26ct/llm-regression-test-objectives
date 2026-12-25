@@ -1,0 +1,72 @@
+{
+  "attempt": 10,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:38:59.529020+00:00",
+  "input_token_estimate": 2993,
+  "max_output_tokens": 9458,
+  "reserved_cost_units": 59997,
+  "request_sha256": "491b782086a0b3e56c8ea68f7cd4529410f44e902adfec05f1c98954d7cc5ebc",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.util.Locale; import java.util.List; import java.util.Set; public class GeneratedRegressionTest { @Test public void testToLocaleValid() { Assert.assertEquals(new Locale(\\\"en\\\", \\\"\\\"), LocaleUtils.toLocale(\\\"en\\\")); Assert.assertEquals(new Locale(\\\"en\\\", \\\"GB\\\"), LocaleUtils.toLocale(\\\"en_GB\\\")); Assert.assertEquals(new Locale(\\\"en\\\", \\\"GB\\\", \\\"xxx\\\"), LocaleUtils.toLocale(\\\"en_GB_xxx\\\")); } @Test(expected = IllegalArgumentException.class) public void testToLocaleInvalidFormat() { LocaleUtils.toLocale(\\\"e\\\"); } @Test public void testLocaleLookupList() { Locale loc = new Locale(\\\"fr\\\", \\\"CA\\\", \\\"xxx\\\"); List list = LocaleUtils.localeLookupList(loc, new Locale(\\\"en\\\")); Assert.assertEquals(4, list.size()); Assert.assertEquals(loc, list.get(0)); Assert.assertEquals(new Locale(\\\"fr\\\", \\\"CA\\\"), list.get(1)); Assert.assertEquals(new Locale(\\\"fr\\\", \\\"\\\"), list.get(2)); Assert.assertEquals(new Locale(\\\"en\\\", \\\"\\\"), list.get(3)); } @Test public void testAvailableLocaleList() { List list = LocaleUtils.availableLocaleList(); Assert.assertNotNull(list); Assert.assertTrue(list.size() > 0); } @Test public void testAvailableLocaleSet() { Set set = LocaleUtils.availableLocaleSet(); Assert.assertNotNull(set); Assert.assertTrue(set.size() > 0); } @Test public void testIsAvailableLocale() { Assert.assertTrue(LocaleUtils.isAvailableLocale(Locale.US)); Assert.assertFalse(LocaleUtils.isAvailableLocale(new Locale(\\\"xx\\\", \\\"YY\\\"))); } @Test public void testLanguagesByCountry() { List list = LocaleUtils.languagesByCountry(\\\"US\\\"); Assert.assertNotNull(list); Assert.assertTrue(list.size() > 0); for (Object obj : list) { Locale loc = (Locale) obj; Assert.assertEquals(\\\"US\\\", loc.getCountry()); } } @Test public void testCountriesByLanguage() { List list = LocaleUtils.countriesByLanguage(\\\"en\\\"); Assert.assertNotNull(list); Assert.assertTrue(list.size() > 0); for (Object obj : list) { Locale loc = (Locale) obj; Assert.assertEquals(\\\"en\\\", loc.getLanguage()); } } @Test public void testToLocaleNull() { Assert.assertNull(LocaleUtils.toLocale(null)); } @Test public void testLanguagesByCountryNull() { Assert.assertEquals(0, LocaleUtils.languagesByCountry(null).size()); } @Test public void testCountriesByLanguageNull() { Assert.assertEquals(0, LocaleUtils.countriesByLanguage(null).size()); } @Test public void testLocaleLookupListNoVariant() { Locale loc = new Locale(\\\"en\\\", \\\"GB\\\"); List list = LocaleUtils.localeLookupList(loc); Assert.assertEquals(2, list.size()); Assert.assertEquals(loc, list.get(0)); Assert.assertEquals(new Locale(\\\"en\\\", \\\"\\\"), list.get(1)); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPUOBbUoQgnRqxm9zsl+sJ+Ou6WvTxvx74CW2gooYIoBjhRPcaQUJJZOlDt1ghC74SVw5MPJva9Zgilm1RVNmkZKTA0GfpQtUYRxhOD3w3sd36gcwc3kE83nuN2KsRmqONipcqmNOjIXcmDYv9N8htqB7KbcbZ+02n2ZBrYa9dqp4Cu3oezFmbYJnvkNu/LvtbmZfqSJXRelyrr8N5pWHM4xA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0,
+          "citationMetadata": {
+            "citationSources": [
+              {
+                "startIndex": 1361,
+                "endIndex": 1595,
+                "uri": "https://github.com/Cwendkuuni/CCTR",
+                "license": ""
+              }
+            ]
+          }
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2993,
+        "candidatesTokenCount": 739,
+        "totalTokenCount": 3732,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2993
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "VfsIa6azBOT11e8Pkv-16QU"
+    }
+  },
+  "latency_seconds": 4.812837416000001,
+  "finished_utc": "2026-11-27T03:39:04.342311+00:00",
+  "usage": {
+    "promptTokenCount": 2993,
+    "candidatesTokenCount": 739,
+    "totalTokenCount": 3732,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2993
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7427,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,1474 @@
+{
+  "created_utc": "2026-11-27T03:57:12.344326+00:00",
+  "phase": "main",
+  "config": {
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.7,
+    "thinking_level": "minimal",
+    "job_cost_units": 60000,
+    "output_token_weight": 6,
+    "plan_max_output_tokens": 1200,
+    "max_test_methods": 12,
+    "transport_retries": 2,
+    "min_generation_interval_seconds": 6.5,
+    "stage_timeout_seconds": 120,
+    "job_generation_timeout_seconds": 360,
+    "max_generation_attempts": 450,
+    "max_reserved_cost_units": 20000000,
+    "global_paid_equivalent_usd_ceiling": 5.0,
+    "input_usd_per_million": 0.25,
+    "output_usd_per_million": 1.5,
+    "pricing_source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "pricing_checked_date": "2026-11-27",
+    "stability_repeats": 3
+  },
+  "manifest_sha256": "d1dc0097a3183426374f4c4bd89eb8804706d3b0378e568f34e23ed28fbd20f9",
+  "jobs": [
+    {
+      "job_id": "Lang-46-r0-B2",
+      "case": "Lang-46",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-46-r0-I",
+      "case": "Lang-46",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-85-r0-I",
+      "case": "Math-85",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-85-r0-B2",
+      "case": "Math-85",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-90-r0-B2",
+      "case": "Math-90",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-90-r0-I",
+      "case": "Math-90",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-3-r1-I",
+      "case": "Cli-3",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-3-r1-B2",
+      "case": "Cli-3",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-55-r1-B2",
+      "case": "Lang-55",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-55-r1-I",
+      "case": "Lang-55",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-8-r0-B2",
+      "case": "Lang-8",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-8-r0-I",
+      "case": "Lang-8",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-88-r0-B2",
+      "case": "Math-88",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-88-r0-I",
+      "case": "Math-88",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-1-r0-B2",
+      "case": "Cli-1",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-1-r0-I",
+      "case": "Cli-1",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-7-r1-I",
+      "case": "Cli-7",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-7-r1-B2",
+      "case": "Cli-7",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-37-r0-I",
+      "case": "Cli-37",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-37-r0-B2",
+      "case": "Cli-37",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-23-r0-B2",
+      "case": "Lang-23",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-23-r0-I",
+      "case": "Lang-23",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-32-r1-B2",
+      "case": "Lang-32",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-32-r1-I",
+      "case": "Lang-32",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-46-r1-B2",
+      "case": "Lang-46",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-46-r1-I",
+      "case": "Lang-46",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-63-r0-B2",
+      "case": "Lang-63",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-63-r0-I",
+      "case": "Lang-63",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-19-r1-B2",
+      "case": "Lang-19",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-19-r1-I",
+      "case": "Lang-19",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-9-r0-I",
+      "case": "Lang-9",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-9-r0-B2",
+      "case": "Lang-9",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-78-r1-I",
+      "case": "Math-78",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-78-r1-B2",
+      "case": "Math-78",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-39-r1-I",
+      "case": "Cli-39",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-39-r1-B2",
+      "case": "Cli-39",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-24-r0-I",
+      "case": "Cli-24",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-24-r0-B2",
+      "case": "Cli-24",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-18-r0-I",
+      "case": "Cli-18",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-18-r0-B2",
+      "case": "Cli-18",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-9-r0-B2",
+      "case": "Math-9",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-9-r0-I",
+      "case": "Math-9",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-49-r0-B2",
+      "case": "Lang-49",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-49-r0-I",
+      "case": "Lang-49",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-44-r0-B2",
+      "case": "Math-44",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-44-r0-I",
+      "case": "Math-44",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-15-r1-I",
+      "case": "Cli-15",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-15-r1-B2",
+      "case": "Cli-15",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-22-r0-B2",
+      "case": "Cli-22",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-22-r0-I",
+      "case": "Cli-22",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-7-r0-B2",
+      "case": "Cli-7",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-7-r0-I",
+      "case": "Cli-7",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-19-r1-I",
+      "case": "Cli-19",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-19-r1-B2",
+      "case": "Cli-19",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-36-r1-I",
+      "case": "Math-36",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-36-r1-B2",
+      "case": "Math-36",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-86-r1-I",
+      "case": "Math-86",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-86-r1-B2",
+      "case": "Math-86",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-104-r1-I",
+      "case": "Math-104",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-104-r1-B2",
+      "case": "Math-104",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-42-r0-I",
+      "case": "Math-42",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-42-r0-B2",
+      "case": "Math-42",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-8-r1-B2",
+      "case": "Lang-8",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-8-r1-I",
+      "case": "Lang-8",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-8-r1-B2",
+      "case": "Cli-8",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-8-r1-I",
+      "case": "Cli-8",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-9-r1-B2",
+      "case": "Math-9",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-9-r1-I",
+      "case": "Math-9",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-44-r0-B2",
+      "case": "Lang-44",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-44-r0-I",
+      "case": "Lang-44",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-65-r1-I",
+      "case": "Lang-65",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-65-r1-B2",
+      "case": "Lang-65",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-9-r1-I",
+      "case": "Lang-9",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-9-r1-B2",
+      "case": "Lang-9",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-38-r1-I",
+      "case": "Cli-38",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-38-r1-B2",
+      "case": "Cli-38",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-37-r1-B2",
+      "case": "Cli-37",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-37-r1-I",
+      "case": "Cli-37",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-13-r1-B2",
+      "case": "Lang-13",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-13-r1-I",
+      "case": "Lang-13",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-56-r0-B2",
+      "case": "Math-56",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-56-r0-I",
+      "case": "Math-56",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-27-r0-B2",
+      "case": "Math-27",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-27-r0-I",
+      "case": "Math-27",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-28-r0-I",
+      "case": "Cli-28",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-28-r0-B2",
+      "case": "Cli-28",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-63-r1-I",
+      "case": "Lang-63",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-63-r1-B2",
+      "case": "Lang-63",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-20-r0-B2",
+      "case": "Cli-20",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-20-r0-I",
+      "case": "Cli-20",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-35-r0-B2",
+      "case": "Cli-35",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-35-r0-I",
+      "case": "Cli-35",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-78-r0-I",
+      "case": "Math-78",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-78-r0-B2",
+      "case": "Math-78",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-49-r1-B2",
+      "case": "Lang-49",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-49-r1-I",
+      "case": "Lang-49",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-90-r1-B2",
+      "case": "Math-90",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-90-r1-I",
+      "case": "Math-90",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-28-r1-B2",
+      "case": "Cli-28",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-28-r1-I",
+      "case": "Cli-28",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-28-r1-B2",
+      "case": "Lang-28",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-28-r1-I",
+      "case": "Lang-28",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-56-r1-I",
+      "case": "Math-56",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-56-r1-B2",
+      "case": "Math-56",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-102-r0-I",
+      "case": "Math-102",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-102-r0-B2",
+      "case": "Math-102",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-40-r1-I",
+      "case": "Math-40",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-40-r1-B2",
+      "case": "Math-40",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-15-r0-I",
+      "case": "Cli-15",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-15-r0-B2",
+      "case": "Cli-15",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-102-r1-I",
+      "case": "Math-102",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-102-r1-B2",
+      "case": "Math-102",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-10-r0-I",
+      "case": "Lang-10",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-10-r0-B2",
+      "case": "Lang-10",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-92-r1-I",
+      "case": "Math-92",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-92-r1-B2",
+      "case": "Math-92",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-4-r0-I",
+      "case": "Cli-4",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-4-r0-B2",
+      "case": "Cli-4",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-104-r0-B2",
+      "case": "Math-104",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-104-r0-I",
+      "case": "Math-104",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-97-r0-B2",
+      "case": "Math-97",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-97-r0-I",
+      "case": "Math-97",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-33-r1-I",
+      "case": "Math-33",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-33-r1-B2",
+      "case": "Math-33",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-65-r0-I",
+      "case": "Lang-65",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-65-r0-B2",
+      "case": "Lang-65",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-18-r1-I",
+      "case": "Cli-18",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-18-r1-B2",
+      "case": "Cli-18",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-22-r1-B2",
+      "case": "Lang-22",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-22-r1-I",
+      "case": "Lang-22",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-40-r0-B2",
+      "case": "Math-40",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-40-r0-I",
+      "case": "Math-40",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-27-r1-I",
+      "case": "Math-27",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-27-r1-B2",
+      "case": "Math-27",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-23-r1-I",
+      "case": "Lang-23",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-23-r1-B2",
+      "case": "Lang-23",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-28-r0-I",
+      "case": "Lang-28",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-28-r0-B2",
+      "case": "Lang-28",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-97-r1-B2",
+      "case": "Math-97",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-97-r1-I",
+      "case": "Math-97",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-88-r1-I",
+      "case": "Math-88",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-88-r1-B2",
+      "case": "Math-88",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-62-r0-I",
+      "case": "Lang-62",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-62-r0-B2",
+      "case": "Lang-62",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-43-r0-B2",
+      "case": "Lang-43",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-43-r0-I",
+      "case": "Lang-43",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-70-r0-I",
+      "case": "Math-70",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-70-r0-B2",
+      "case": "Math-70",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-19-r0-I",
+      "case": "Cli-19",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-19-r0-B2",
+      "case": "Cli-19",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-32-r0-B2",
+      "case": "Lang-32",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-32-r0-I",
+      "case": "Lang-32",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-5-r1-B2",
+      "case": "Cli-5",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-5-r1-I",
+      "case": "Cli-5",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-35-r1-B2",
+      "case": "Cli-35",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-35-r1-I",
+      "case": "Cli-35",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-38-r0-B2",
+      "case": "Cli-38",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-38-r0-I",
+      "case": "Cli-38",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-62-r1-B2",
+      "case": "Lang-62",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-62-r1-I",
+      "case": "Lang-62",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-20-r1-B2",
+      "case": "Cli-20",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-20-r1-I",
+      "case": "Cli-20",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-85-r1-I",
+      "case": "Math-85",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-85-r1-B2",
+      "case": "Math-85",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-1-r1-I",
+      "case": "Cli-1",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-1-r1-B2",
+      "case": "Cli-1",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-58-r1-B2",
+      "case": "Math-58",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-58-r1-I",
+      "case": "Math-58",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-52-r1-B2",
+      "case": "Lang-52",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-52-r1-I",
+      "case": "Lang-52",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-8-r0-I",
+      "case": "Cli-8",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-8-r0-B2",
+      "case": "Cli-8",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-43-r1-I",
+      "case": "Lang-43",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-43-r1-B2",
+      "case": "Lang-43",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-19-r0-I",
+      "case": "Lang-19",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-19-r0-B2",
+      "case": "Lang-19",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-55-r0-B2",
+      "case": "Lang-55",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-55-r0-I",
+      "case": "Lang-55",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-26-r0-B2",
+      "case": "Cli-26",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-26-r0-I",
+      "case": "Cli-26",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-2-r0-I",
+      "case": "Cli-2",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-2-r0-B2",
+      "case": "Cli-2",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-5-r0-B2",
+      "case": "Cli-5",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-5-r0-I",
+      "case": "Cli-5",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-22-r0-I",
+      "case": "Lang-22",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-22-r0-B2",
+      "case": "Lang-22",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-44-r1-B2",
+      "case": "Lang-44",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-44-r1-I",
+      "case": "Lang-44",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-53-r1-I",
+      "case": "Lang-53",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-53-r1-B2",
+      "case": "Lang-53",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-26-r1-I",
+      "case": "Cli-26",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-26-r1-B2",
+      "case": "Cli-26",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-86-r0-I",
+      "case": "Math-86",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-86-r0-B2",
+      "case": "Math-86",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-42-r1-I",
+      "case": "Math-42",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-42-r1-B2",
+      "case": "Math-42",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-3-r0-I",
+      "case": "Cli-3",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-3-r0-B2",
+      "case": "Cli-3",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-4-r0-I",
+      "case": "Lang-4",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-4-r0-B2",
+      "case": "Lang-4",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-70-r1-B2",
+      "case": "Math-70",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-70-r1-I",
+      "case": "Math-70",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-36-r0-B2",
+      "case": "Math-36",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-36-r0-I",
+      "case": "Math-36",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-44-r1-I",
+      "case": "Math-44",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-44-r1-B2",
+      "case": "Math-44",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-33-r0-B2",
+      "case": "Math-33",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-33-r0-I",
+      "case": "Math-33",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-9-r1-I",
+      "case": "Cli-9",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-9-r1-B2",
+      "case": "Cli-9",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-24-r1-B2",
+      "case": "Cli-24",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-24-r1-I",
+      "case": "Cli-24",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-4-r1-B2",
+      "case": "Lang-4",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-4-r1-I",
+      "case": "Lang-4",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-53-r0-B2",
+      "case": "Lang-53",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-53-r0-I",
+      "case": "Lang-53",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-74-r0-I",
+      "case": "Math-74",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-74-r0-B2",
+      "case": "Math-74",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-13-r0-I",
+      "case": "Lang-13",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-13-r0-B2",
+      "case": "Lang-13",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-52-r0-I",
+      "case": "Lang-52",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-52-r0-B2",
+      "case": "Lang-52",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-9-r0-B2",
+      "case": "Cli-9",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-9-r0-I",
+      "case": "Cli-9",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-39-r0-B2",
+      "case": "Cli-39",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-39-r0-I",
+      "case": "Cli-39",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Lang-10-r1-B2",
+      "case": "Lang-10",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Lang-10-r1-I",
+      "case": "Lang-10",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-4-r1-I",
+      "case": "Cli-4",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-4-r1-B2",
+      "case": "Cli-4",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-2-r1-I",
+      "case": "Cli-2",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Cli-2-r1-B2",
+      "case": "Cli-2",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-22-r1-B2",
+      "case": "Cli-22",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Cli-22-r1-I",
+      "case": "Cli-22",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-58-r0-I",
+      "case": "Math-58",
+      "repetition": 0,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-58-r0-B2",
+      "case": "Math-58",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-74-r1-B2",
+      "case": "Math-74",
+      "repetition": 1,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-74-r1-I",
+      "case": "Math-74",
+      "repetition": 1,
+      "condition": "I"
+    },
+    {
+      "job_id": "Math-92-r0-B2",
+      "case": "Math-92",
+      "repetition": 0,
+      "condition": "B2"
+    },
+    {
+      "job_id": "Math-92-r0-I",
+      "case": "Math-92",
+      "repetition": 0,
+      "condition": "I"
+    }
+  ],
+  "source_hashes": {
+    "run_experiment_v3.py": "007cf9a5f4affba25154fb0d001fe5940b75795e8e7489b0cb17844e3993d40c",
+    "evaluate_v3.py": "429e97281d83eb27de6d2d28d6d4fcd683ee8ae3d72cb4f761ac5b4d281b9818",
+    "v3_junit_runner.java": "075c5aa50bb5a11b6b96ed08952174a3e670dee32c2321f5f77593cf7f469d1e",
+    "v3_common.py": "5c6fbd8ead22d7547f28a4b75335571fdc3d02cc2441bc7ad62f563e08d5a75a"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "case": "Math-90",
+  "project": "Math",
+  "bug_id": "90",
+  "framework_commit": "8c16da8230843cdc918eaf4ddb449637f02b83c6",
+  "selection_key": "20f3e09b483d3a097d9911bea1d2f9aaf003ee9f14f7a5bbd4782af83f0f9074",
+  "revision_buggy": "04d470232ee8de204fad5d0339c32d646be3a5c5",
+  "revision_fixed": "aa13ac4d77bed5c1c8b8394ea92c48aeb75277d0",
+  "modified_classes": [
+    "org.apache.commons.math.stat.Frequency"
+  ],
+  "started_utc": "2026-11-27T03:41:05.593038+00:00",
+  "status": "eligible",
+  "max_context_chars": 40000,
+  "focal_class": "org.apache.commons.math.stat.Frequency",
+  "source_relative": "src/java/org/apache/commons/math/stat/Frequency.java",
+  "context_chars": 14728,
+  "source_sha256": "0c05768b681c96420a62d9f18666ce134c9f420a3e373f9e246048a4d9e9e916",
+  "package": "org.apache.commons.math.stat",
+  "f": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90f/target/classes",
+    "tests.trigger": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+        "failures": 0
+      }
+    ]
+  },
+  "b": {
+    "dir.bin.classes": "target/classes",
+    "dir.bin.tests": "target/test-classes",
+    "cp.compile": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b/target/classes",
+    "tests.trigger": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+    "trigger_verification": [
+      {
+        "test": "org.apache.commons.math.stat.FrequencyTest::testAddNonComparable",
+        "failures": 1
+      }
+    ]
+  },
+  "checkouts": {
+    "f": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90f",
+    "b": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-90b"
+  },
+  "finished_utc": "2026-11-27T03:41:33.104243+00:00"
+}

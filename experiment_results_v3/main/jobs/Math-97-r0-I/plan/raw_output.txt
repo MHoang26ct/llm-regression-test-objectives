@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test solve(min, max, initial) when initial guess is root",
+      "inputs": "f(x)=x-2, min=0, max=5, initial=2",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R2",
+      "goal": "Test solve(min, max, initial) when min is root",
+      "inputs": "f(x)=x-1, min=1, max=5, initial=3",
+      "oracle": "result should be 1.0"
+    },
+    {
+      "id": "R3",
+      "goal": "Test solve(min, max, initial) when max is root",
+      "inputs": "f(x)=x-4, min=0, max=4, initial=2",
+      "oracle": "result should be 4.0"
+    },
+    {
+      "id": "R4",
+      "goal": "Test solve(min, max) when endpoints have same sign and no root",
+      "inputs": "f(x)=x^2+1, min=0, max=1",
+      "oracle": "expect IllegalArgumentException"
+    },
+    {
+      "id": "R5",
+      "goal": "Test solve(min, max) with standard root finding",
+      "inputs": "f(x)=x^2-4, min=0, max=5",
+      "oracle": "result should be 2.0"
+    },
+    {
+      "id": "R6",
+      "goal": "Test solve(min, max, initial) with invalid initial guess",
+      "inputs": "f(x)=x, min=0, max=1, initial=5",
+      "oracle": "expect IllegalArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Test solve(min, max) when min is zero",
+      "inputs": "f(x)=x, min=0, max=5",
+      "oracle": "result should be 0.0"
+    },
+    {
+      "id": "R8",
+      "goal": "Test solve(min, max) when max is zero",
+      "inputs": "f(x)=x, min=-5, max=0",
+      "oracle": "result should be 0.0"
+    },
+    {
+      "id": "R9",
+      "goal": "Test solve(min, max) when root is in middle",
+      "inputs": "f(x)=x-0.5, min=0, max=1",
+      "oracle": "result should be 0.5"
+    },
+    {
+      "id": "R10",
+      "goal": "Test solve(min, max) with non-linear function",
+      "inputs": "f(x)=sin(x), min=3, max=4",
+      "oracle": "result should be close to 3.14159"
+    }
+  ]
+}

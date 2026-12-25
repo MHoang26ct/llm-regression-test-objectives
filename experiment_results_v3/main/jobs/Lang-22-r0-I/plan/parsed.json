@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify fraction reduction logic",
+      "inputs": "Fraction.getReducedFraction(2, 4)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify fraction addition",
+      "inputs": "Fraction.getFraction(1, 2).add(Fraction.getFraction(1, 3))",
+      "oracle": "result.getNumerator() == 5 && result.getDenominator() == 6"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify fraction multiplication",
+      "inputs": "Fraction.getFraction(1, 2).multiplyBy(Fraction.getFraction(2, 3))",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 3"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify fraction inversion",
+      "inputs": "Fraction.getFraction(3, 4).invert()",
+      "oracle": "result.getNumerator() == 4 && result.getDenominator() == 3"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify proper string representation for improper fractions",
+      "inputs": "Fraction.getFraction(5, 2).toProperString()",
+      "oracle": "result == \"2 1/2\""
+    },
+    {
+      "id": "R6",
+      "goal": "Verify string parsing of mixed fractions",
+      "inputs": "Fraction.getFraction(\"1 1/2\")",
+      "oracle": "result.getNumerator() == 3 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify fraction comparison",
+      "inputs": "Fraction.getFraction(1, 2).compareTo(Fraction.getFraction(1, 3))",
+      "oracle": "result == 1"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify power operation",
+      "inputs": "Fraction.getFraction(1, 2).pow(3)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 8"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify denominator zero check throws exception",
+      "inputs": "Fraction.getFraction(1, 0)",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify division by zero check throws exception",
+      "inputs": "Fraction.getFraction(1, 1).divideBy(Fraction.ZERO)",
+      "oracle": "ArithmeticException"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify absolute value for negative fraction",
+      "inputs": "Fraction.getFraction(-1, 2).abs()",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify reduced fraction with negative input",
+      "inputs": "Fraction.getReducedFraction(-2, -4)",
+      "oracle": "result.getNumerator() == 1 && result.getDenominator() == 2"
+    }
+  ]
+}

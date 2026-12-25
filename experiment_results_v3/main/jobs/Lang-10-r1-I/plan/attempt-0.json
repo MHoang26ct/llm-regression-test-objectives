@@ -1,0 +1,62 @@
+{
+  "attempt": 361,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:01:58.769982+00:00",
+  "input_token_estimate": 5337,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 12793,
+  "request_sha256": "8c5886a8226d548daf95a6f345f44e6f36f58ab9e27e0f2ec0dc5f501e082d3d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify parsing of a standard date format\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"2023-10-27\\\"\",\n      \"oracle\": \"The returned Date object should represent October 27, 2023.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify parsing of month as text\",\n      \"inputs\": \"pattern: \\\"MMMM dd, yyyy\\\", input: \\\"January 01, 2023\\\", locale: Locale.US\",\n      \"oracle\": \"The returned Date object should represent January 1, 2023.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify parsing of two-digit years using adjustYear logic\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"23-01-01\\\" (or similar context-dependent)\",\n      \"oracle\": \"The parser should correctly map the two-digit year based on the internal thisYear field.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify behavior when parsing invalid date format\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd\\\", input: \\\"2023/10/27\\\"\",\n      \"oracle\": \"The parser should throw a ParseException.\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify parsing with a specific TimeZone\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd HH:mm\\\", input: \\\"2023-10-27 10:00\\\", TimeZone: GMT\",\n      \"oracle\": \"The resulting Date object should reflect the time adjusted to the specified TimeZone.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify parsing with AM/PM indicator\",\n      \"inputs\": \"pattern: \\\"hh:mm a\\\", input: \\\"10:30 PM\\\", locale: Locale.US\",\n      \"oracle\": \"The resulting Date object should represent 22:30 hours.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify that equals() and hashCode() correctly compare instances\",\n      \"inputs\": \"parser1: FastDateParser(\\\"yyyy\\\", TZ, Locale.US), parser2: FastDateParser(\\\"yyyy\\\", TZ, Locale.US)\",\n      \"oracle\": \"parser1.equals(parser2) should be true and hashCode() should be equal.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify behavior with Japanese Imperial locale restriction\",\n      \"inputs\": \"locale: JAPANESE_IMPERIAL, input: \\\"0001-01-01\\\"\",\n      \"oracle\": \"The parser should throw a ParseException with the specific error message regarding the 1868 AD limitation.\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify parsing with literal characters in pattern\",\n      \"inputs\": \"pattern: \\\"'Date:' yyyy-MM-dd\\\", input: \\\"Date: 2023-10-27\\\"\",\n      \"oracle\": \"The parser should successfully extract the date ignoring the quoted literal prefix.\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify parsing of day of the week\",\n      \"inputs\": \"pattern: \\\"EEEE, dd MMMM yyyy\\\", input: \\\"Friday, 27 October 2023\\\", locale: Locale.US\",\n      \"oracle\": \"The parser should correctly set the calendar fields based on the day name.\"\n    },\n    {\n      \"id\": \"R11\",\n      \"goal\": \"Verify parsing with custom TimeZone string\",\n      \"inputs\": \"pattern: \\\"yyyy-MM-dd z\\\", input: \\\"2023-10-27 PST\\\"\",\n      \"oracle\": \"The parser should correctly identify and set the TimeZone from the short name.\"\n    },\n    {\n      \"id\": \"R12\",\n      \"goal\": \"Verify parsing of month as number with zero-based adjustment\",\n      \"inputs\": \"pattern: \\\"MM\\\", input: \\\"01\\\"\",\n      \"oracle\": \"The Calendar object should have the MONTH field set to 0 (January).\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tsiEDnat3exf92YrPQGRtXkBkYqTMdR4jqY8pZFzRhv1Mbnv14PDprInGuBUiECsnIOb2Nv7enY7hL8Sn/hlT4SFQxilhShDJaLmUL4NEUm60Y8wSSNuw3aeujdVNE7y8BjLpVT/NRjwNpnZ/c3jUBPNdJIcJ4a8TU4C1cCHxMzZD0lsbPn7adkl9DGO6eUljarAqIm/ACeCafP5lKTzNlJg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5337,
+        "candidatesTokenCount": 1023,
+        "totalTokenCount": 6360,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5337
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "xw4Ja-DyLcaX9tMPlNuuwAE"
+    }
+  },
+  "latency_seconds": 4.947141291000207,
+  "finished_utc": "2026-11-27T05:02:03.718671+00:00",
+  "usage": {
+    "promptTokenCount": 5337,
+    "candidatesTokenCount": 1023,
+    "totalTokenCount": 6360,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5337
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 11475,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

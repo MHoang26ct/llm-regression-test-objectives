@@ -1,0 +1,62 @@
+{
+  "attempt": 318,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:56:22.077995+00:00",
+  "input_token_estimate": 1264,
+  "max_output_tokens": 8909,
+  "reserved_cost_units": 54974,
+  "request_sha256": "e32e04c3be66535783524b66eba73e34ef68878a935adae71160f0233005390b",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang3.text.translate;import org.junit.Test;import org.junit.Assert;import java.io.StringWriter;import java.io.IOException;public class GeneratedRegressionTest {@Test public void testSingleCharMatch() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"a\\\", \\\"1\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"a\\\", 0, sw);Assert.assertEquals(1, res);Assert.assertEquals(\\\"1\\\", sw.toString());} @Test public void testMultiCharMatch() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"abc\\\", \\\"123\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"abc\\\", 0, sw);Assert.assertEquals(3, res);Assert.assertEquals(\\\"123\\\", sw.toString());} @Test public void testNoMatch() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"a\\\", \\\"1\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"b\\\", 0, sw);Assert.assertEquals(0, res);Assert.assertEquals(\\\"\\\", sw.toString());} @Test public void testLongestMatchPreference() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"a\\\", \\\"1\\\"}, {\\\"ab\\\", \\\"2\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"ab\\\", 0, sw);Assert.assertEquals(2, res);Assert.assertEquals(\\\"2\\\", sw.toString());} @Test public void testNonZeroIndexMatch() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"b\\\", \\\"2\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"abc\\\", 1, sw);Assert.assertEquals(1, res);Assert.assertEquals(\\\"2\\\", sw.toString());} @Test public void testNullLookupArray() throws IOException {LookupTranslator lt = new LookupTranslator((CharSequence[][]) null);StringWriter sw = new StringWriter();int res = lt.translate(\\\"abc\\\", 0, sw);Assert.assertEquals(0, res);Assert.assertEquals(\\\"\\\", sw.toString());} @Test public void testPartialMatchAtEndOfBoundary() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"abc\\\", \\\"1\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"ab\\\", 0, sw);Assert.assertEquals(0, res);Assert.assertEquals(\\\"\\\", sw.toString());} @Test public void testShortestMatchingSequenceBoundary() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"aa\\\", \\\"1\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"a\\\", 0, sw);Assert.assertEquals(0, res);Assert.assertEquals(\\\"\\\", sw.toString());} @Test public void testExactMatchAtBoundary() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"abc\\\", \\\"1\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"abc\\\", 0, sw);Assert.assertEquals(3, res);Assert.assertEquals(\\\"1\\\", sw.toString());} @Test public void testMultipleMatchesSameLength() throws IOException {LookupTranslator lt = new LookupTranslator(new CharSequence[][]{{\\\"a\\\", \\\"1\\\"}, {\\\"a\\\", \\\"2\\\"}});StringWriter sw = new StringWriter();int res = lt.translate(\\\"a\\\", 0, sw);Assert.assertEquals(1, res);Assert.assertEquals(\\\"2\\\", sw.toString());}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tSual69xs94OK0wUBp9uAYqT73ko1BBTVWvX8OYB94255o8/eG9ljcxTLSXPpYzE8mrt+mpWaB/8oIN1Ol+x3CMnIfS9IDE1IKZ5t/yFfcWSmughzL2FOGg04PMqRkgsxBmuGu2DoTCC2c1znc8dkkd2PV0KEBAn941x8pPuIDKpUAysjIqbDRUR8b7Ta6pU95FRx3QcFb0chkyU8728lhqg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1264,
+        "candidatesTokenCount": 825,
+        "totalTokenCount": 2089,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1264
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "dw0Ja4iDLfnV9tMPs_iagAw"
+    }
+  },
+  "latency_seconds": 25.321375499999704,
+  "finished_utc": "2026-11-27T04:56:47.402343+00:00",
+  "usage": {
+    "promptTokenCount": 1264,
+    "candidatesTokenCount": 825,
+    "totalTokenCount": 2089,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1264
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6214,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 153,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:27:48.838428+00:00",
+  "input_token_estimate": 1231,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8687,
+  "request_sha256": "6736a2159a718aa5d7b84920cc40c779f0d96b583fde6130913de245a47a9f23",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Verify flattening of simple long option with equals sign\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"f\\\", \\\"file\\\", true, \\\"file\\\"); String[] args = {\\\"--file=test.txt\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"--file\\\", \\\"test.txt\\\"]\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Verify stopAtNonOption behavior when non-option encountered\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-a\\\", \\\"non-option\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"-a\\\", \\\"--\\\", \\\"non-option\\\"]\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Verify bursting of grouped short options\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", false, \\\"b\\\"); String[] args = {\\\"-ab\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"-a\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Verify burst token with argument in middle of group\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); options.addOption(\\\"b\\\", true, \\\"b\\\"); String[] args = {\\\"-abvalue\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"-a\\\", \\\"-b\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Verify handling of lone dash\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-\\\"};\",\n      \"oracle\": \"flatten(options, args, false) should return [\\\"-\\\"]\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Verify long option without equals sign\",\n      \"inputs\": \"Options options = new Options(); options.addOption(null, \\\"long\\\", false, \\\"long\\\"); String[] args = {\\\"--long\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"--long\\\"]\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Verify stopAtNonOption is ignored when option is recognized\",\n      \"inputs\": \"Options options = new Options(); options.addOption(\\\"a\\\", false, \\\"a\\\"); String[] args = {\\\"-a\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"-a\\\"]\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Verify behavior when option is not found during burst\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"-abc\\\"};\",\n      \"oracle\": \"flatten(options, args, false) should return [\\\"-abc\\\"]\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Verify long option not found with stopAtNonOption true\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"--unknown\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"--\\\", \\\"--unknown\\\"]\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Verify multiple arguments handling with eatTheRest\",\n      \"inputs\": \"Options options = new Options(); String[] args = {\\\"arg1\\\", \\\"arg2\\\"};\",\n      \"oracle\": \"flatten(options, args, true) should return [\\\"--\\\", \\\"arg1\\\", \\\"arg2\\\"]\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPOyGMaUTu6HkrFHLv58qRjbl2lSLU+G7CYUtXIn88oYj+sShvTkQnJYFCFMz6nSymPNLT3lR80MaFP5XEpnLkZ8AzffHLZqMztLSgLlxQB3cbxeyjA6M+UNdMcRy7O3RWXi4wwW2wIHX1+F35rGr3Yib/Hr73hYgoinR/6WkQkWIyNDUZ6tFWbRPZty9QVwo5IiE10NqFab7t70OHAXkSwHg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1231,
+        "candidatesTokenCount": 908,
+        "totalTokenCount": 2139,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1231
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "xgYJa5jyFp7p1e8Pr7eikQo"
+    }
+  },
+  "latency_seconds": 4.287566665999975,
+  "finished_utc": "2026-11-27T04:27:53.126852+00:00",
+  "usage": {
+    "promptTokenCount": 1231,
+    "candidatesTokenCount": 908,
+    "totalTokenCount": 2139,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1231
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6679,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 370,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T05:03:49.703475+00:00",
+  "input_token_estimate": 1169,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8625,
+  "request_sha256": "bd45cd94e5872c7e8b553403335aafb2ca445b9490b74041f852fc24e8619a25",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test flattening of standard long options with equality assignment\",\n      \"inputs\": \"Options: {--foo}, Arguments: [\\\"--foo=bar\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"--foo\\\", \\\"bar\\\"]\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test short option bursting behavior\",\n      \"inputs\": \"Options: {-a, -b}, Arguments: [\\\"-ab\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"-a\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test stopping at non-option token when stopAtNonOption is true\",\n      \"inputs\": \"Options: {-a}, Arguments: [\\\"-a\\\", \\\"non-opt\\\", \\\"-b\\\"], stopAtNonOption: true\",\n      \"oracle\": \"tokens should be [\\\"-a\\\", \\\"--\\\", \\\"non-opt\\\", \\\"-b\\\"]\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test handling of solitary dash token\",\n      \"inputs\": \"Options: {}, Arguments: [\\\"-\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"-\\\"]\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test bursting with an option that requires an argument\",\n      \"inputs\": \"Options: {-a (hasArg), -b}, Arguments: [\\\"-ab\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"-a\\\", \\\"b\\\"]\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test long option that is not defined in options\",\n      \"inputs\": \"Options: {}, Arguments: [\\\"--unknown\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"--unknown\\\"]\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test behavior when stopAtNonOption is true and current option does not require argument\",\n      \"inputs\": \"Options: {-a (noArg)}, Arguments: [\\\"-a\\\", \\\"value\\\"], stopAtNonOption: true\",\n      \"oracle\": \"tokens should be [\\\"-a\\\", \\\"--\\\", \\\"value\\\"]\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test mixed short and long options\",\n      \"inputs\": \"Options: {-a, --long}, Arguments: [\\\"-a\\\", \\\"--long\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"-a\\\", \\\"--long\\\"]\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test bursting failure when option is unknown and stopAtNonOption is false\",\n      \"inputs\": \"Options: {-a}, Arguments: [\\\"-ax\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"-ax\\\"]\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test long option without equals sign\",\n      \"inputs\": \"Options: {--foo}, Arguments: [\\\"--foo\\\"], stopAtNonOption: false\",\n      \"oracle\": \"tokens should be [\\\"--foo\\\"]\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3tRLUt+yCJX5c/QLkkZGyGgIIynsW7fAIhdClDJ/BdtiexbkOm2dacYhQhJRjOCMse+iJuu9IIS6y4Utq0yLfxNgGDRe6GGYTd+py4t4Z+DQSEBphh2P+j/Z7Q3HOFo5WGXmVnlQpr+Ry686JJQQVXzPgqVl9gBW49z0RuQcd4Pw+UR1qp0GYluQtD8HY+LTFwcg9dtzkO0OoUt4JL1W+V5Bg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1169,
+        "candidatesTokenCount": 797,
+        "totalTokenCount": 1966,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1169
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "Nw8Ja6LaBrWWosUP--_ZiA8"
+    }
+  },
+  "latency_seconds": 118.9976212079996,
+  "finished_utc": "2026-11-27T05:05:48.703689+00:00",
+  "usage": {
+    "promptTokenCount": 1169,
+    "candidatesTokenCount": 797,
+    "totalTokenCount": 1966,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1169
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5951,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

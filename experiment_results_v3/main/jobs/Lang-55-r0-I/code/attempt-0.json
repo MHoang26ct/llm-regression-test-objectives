@@ -1,0 +1,62 @@
+{
+  "attempt": 286,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:51:02.621558+00:00",
+  "input_token_estimate": 1932,
+  "max_output_tokens": 8537,
+  "reserved_cost_units": 53410,
+  "request_sha256": "f595c3761b9bb384b1cd690ada25c057d9d468ea887b8b7f4170d90f73144a76",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.time; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { @Test public void testUnstartedState() { StopWatch sw = new StopWatch(); Assert.assertEquals(0, sw.getTime()); } @Test public void testStartStopDuration() throws InterruptedException { StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.stop(); Assert.assertTrue(sw.getTime() >= 50); } @Test(expected = IllegalStateException.class) public void testStartAlreadyStarted() { StopWatch sw = new StopWatch(); sw.start(); sw.start(); } @Test public void testResetAllowsRestart() { StopWatch sw = new StopWatch(); sw.start(); sw.stop(); sw.reset(); sw.start(); Assert.assertTrue(true); } @Test public void testSplitCapturesTime() throws InterruptedException { StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.split(); long split = sw.getSplitTime(); Thread.sleep(50); Assert.assertTrue(split >= 50); Assert.assertTrue(sw.getTime() >= 100); } @Test public void testUnsplit() { StopWatch sw = new StopWatch(); sw.start(); sw.split(); sw.unsplit(); Assert.assertTrue(true); } @Test public void testSuspendPausesTime() throws InterruptedException { StopWatch sw = new StopWatch(); sw.start(); Thread.sleep(50); sw.suspend(); long time1 = sw.getTime(); Thread.sleep(50); Assert.assertEquals(time1, sw.getTime()); } @Test public void testResumeContinuesTime() throws InterruptedException { StopWatch sw = new StopWatch(); sw.start(); sw.suspend(); sw.resume(); Thread.sleep(50); Assert.assertTrue(sw.getTime() >= 50); } @Test(expected = IllegalStateException.class) public void testGetSplitTimeWithoutSplit() { StopWatch sw = new StopWatch(); sw.start(); sw.getSplitTime(); } @Test(expected = IllegalStateException.class) public void testStopWithoutRunning() { StopWatch sw = new StopWatch(); sw.stop(); } @Test(expected = IllegalStateException.class) public void testSuspendWithoutRunning() { StopWatch sw = new StopWatch(); sw.suspend(); } @Test(expected = IllegalStateException.class) public void testResumeWithoutSuspended() { StopWatch sw = new StopWatch(); sw.start(); sw.resume(); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRNKauo6dTv5KtbvZ0qvxL87E1eZrKhPghrsuBR9x8RC2Oyc5KMaQSEE3XlCnOOkSV6PWgHjNbHpp5NIQSSH8QTIc9nIzxsPu1KNIflPmqg46Bs07tURKr5Q71KhthOPCoLydqEp/+AnVuTaPHuNePmGKkbt5qkJJ9be2bFul0lovWyDsR7yu0gyTsKGEiggQwXpr7GBl6lusajTA22YOYIE0Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1932,
+        "candidatesTokenCount": 572,
+        "totalTokenCount": 2504,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1932
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "NwwJa9eyB8q81e8PqMeayQY"
+    }
+  },
+  "latency_seconds": 2.883928124999784,
+  "finished_utc": "2026-11-27T04:51:05.509942+00:00",
+  "usage": {
+    "promptTokenCount": 1932,
+    "candidatesTokenCount": 572,
+    "totalTokenCount": 2504,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1932
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5364,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

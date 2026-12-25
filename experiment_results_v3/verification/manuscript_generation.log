@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-01T13:59:24.250159+00:00",
+  "source_summary_sha256": "e4f61254587d3c2722a74cb61436b0e9aefe01dc58be7c47b19a2b1ad26fe800",
+  "source_supplement_sha256": "3e4c71076f8beddfd44bbd57372e09c06eacbfb14cdfb550aa9f8e4cdb5b9ec2",
+  "manuscript_sha256": "46febecc636714410f740b723937b0749abe5a6ffb6011a41210b1ca304025f5",
+  "scheduled_jobs": 240,
+  "B2_detections": 12,
+  "I_detections": 7,
+  "effect_percentage_points": -4.166666666666666,
+  "ci95_percentage_points": "[-11.11, +1.46]",
+  "conservative95_percentage_points": "[-51.65, +43.31]",
+  "decision": "insufficient_precision",
+  "audit_candidates": 19,
+  "audit_accepted": 19,
+  "audit_uncertain": 0,
+  "I_catalog_comment_issues": 111,
+  "section_word_counts": {
+    "Abstract": 157,
+    "1. Introduction": 333,
+    "2. Related Work": 275,
+    "3. Study Design": 1150,
+    "4. Results": 940,
+    "5. Discussion and Threats to Validity": 397,
+    "6. Conclusion": 93,
+    "7. Artifact Availability and AI Disclosure": 132,
+    "References": 284
+  }
+}

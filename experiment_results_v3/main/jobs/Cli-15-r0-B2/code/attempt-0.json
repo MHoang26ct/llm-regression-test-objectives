@@ -1,0 +1,62 @@
+{
+  "attempt": 184,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:31:18.150183+00:00",
+  "input_token_estimate": 1964,
+  "max_output_tokens": 9630,
+  "reserved_cost_units": 60000,
+  "request_sha256": "853680256bb7bef35343e093aec1640992942e90ce445ae249cab06ff4bbad64",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli2.commandline;import java.util.ArrayList;import java.util.Arrays;import java.util.Collections;import java.util.List;import java.util.Set;import org.apache.commons.cli2.Option;import org.apache.commons.cli2.option.ArgumentImpl;import org.apache.commons.cli2.option.Command;import org.apache.commons.cli2.option.DefaultOption;import org.junit.Assert;import org.junit.Test;public class GeneratedRegressionTest {private static class MockOption extends DefaultOption {public MockOption(String trigger) {super(trigger, \\\"description\\\", false, null, null, null, null, 0, null, null, null);}}@Test public void testAddAndGetOption() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");wcli.addOption(opt);Assert.assertTrue(wcli.hasOption(opt));Assert.assertEquals(opt, wcli.getOption(\\\"test\\\"));}@Test public void testAddAndGetValues() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");wcli.addValue(opt, \\\"val1\\\");List values = wcli.getValues(opt, null);Assert.assertEquals(1, values.size());Assert.assertEquals(\\\"val1\\\", values.get(0));}@Test public void testAddAndGetSwitch() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");wcli.addSwitch(opt, true);Assert.assertEquals(Boolean.TRUE, wcli.getSwitch(opt, null));}@Test public void testDefaultValues() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");List defaults = Arrays.asList(\\\"d1\\\", \\\"d2\\\");wcli.setDefaultValues(opt, defaults);Assert.assertEquals(defaults, wcli.getValues(opt, null));}@Test public void testDefaultSwitch() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");wcli.setDefaultSwitch(opt, Boolean.TRUE);Assert.assertEquals(Boolean.TRUE, wcli.getSwitch(opt, null));}@Test public void testAddProperty() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());wcli.addProperty(\\\"key\\\", \\\"val\\\");Assert.assertEquals(\\\"val\\\", wcli.getProperty(\\\"key\\\"));Set props = wcli.getProperties();Assert.assertTrue(props.contains(\\\"key\\\"));}@Test public void testLooksLikeOption() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new DefaultOption(\\\"-\\\", \\\"desc\\\", false, null, null, null, null, 0, null, null, null), new ArrayList());Assert.assertTrue(wcli.looksLikeOption(\\\"-test\\\"));Assert.assertFalse(wcli.looksLikeOption(\\\"test\\\"));}@Test public void testToString() {List args = Arrays.asList(\\\"cmd\\\", \\\"arg with space\\\");WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), args);Assert.assertEquals(\\\"cmd \\\\\\\"arg with space\\\\\\\"\\\", wcli.toString());}@Test public void testGetUndefaultedValues() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");Assert.assertEquals(Collections.EMPTY_LIST, wcli.getUndefaultedValues(opt));wcli.addValue(opt, \\\"val\\\");Assert.assertEquals(1, wcli.getUndefaultedValues(opt).size());}@Test(expected = IllegalStateException.class) public void testDuplicateSwitchThrowsException() {WriteableCommandLineImpl wcli = new WriteableCommandLineImpl(new MockOption(\\\"root\\\"), new ArrayList());Option opt = new MockOption(\\\"test\\\");wcli.addSwitch(opt, true);wcli.addSwitch(opt, false);}}\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3u6odzgfiVO9pCY1u8n6lTmO7rIpl9bUYFWCxnh+V4O1lLbikdlT0sn9Zl1mwTuB2CTMezng9gmahEtRwYW2dtuHnVYzO+dVZ/3u+BG85A2xCmA+WntEL4hj5OCzdmuf/FxmmVvlkEddx6wEwnpBYr8SFlvsrYR23svdPAeVJcnn0LJ5mxP7A+vEJeEWpP3XBSrhbKCRMUwHLFNo7Y3VFQIeg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1964,
+        "candidatesTokenCount": 1003,
+        "totalTokenCount": 2967,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1964
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "lgcJa5PFJ_Wz1e8P5Mil8Ag"
+    }
+  },
+  "latency_seconds": 3.3885947090000172,
+  "finished_utc": "2026-11-27T04:31:21.542573+00:00",
+  "usage": {
+    "promptTokenCount": 1964,
+    "candidatesTokenCount": 1003,
+    "totalTokenCount": 2967,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1964
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 7982,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

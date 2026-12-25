@@ -1,0 +1,591 @@
+{
+  "call": 35,
+  "job_id": "job-000023",
+  "stage": "tests",
+  "retry": 0,
+  "prompt": "Requirement R09_SubscriptionLifecycle: Subscription starts in TRIAL. Rules: (1) TRIAL + UPGRADE -> ACTIVE; (2) TRIAL + CYCLE_END -> EXPIRED; (3) ACTIVE + PAYMENT_FAILS -> PAST_DUE; (4) ACTIVE + USER_CANCEL -> CANCELED; (5) PAST_DUE + PAYMENT_RECOVERS -> ACTIVE; (6) PAST_DUE + GRACE_EXCEEDED -> EXPIRED; (7) CANCELED + REACTIVATE -> ACTIVE; (8) CANCELED + CYCLE_END -> EXPIRED.\nExecutable interface conventions (shared by all conditions): Use concrete values, not prose placeholders. Empty precondition is {}. All required expected fields describe observable values, not explanatory text. Each test starts in TRIAL and lists every event and one snapshot after each. exception is null on specified transitions; illegal events preserve state and use IllegalStateException. EXPIRED+UPGRADE is outside the supported domain.\nGenerate tests from supplied rules. Reconcile redundant inputs and link each test to valid rule IDs.\nCandidate rules: [{\"id\": \"R09_01\", \"technique\": \"STT\", \"description\": \"Transition from TRIAL to ACTIVE upon UPGRADE\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"TRIAL + UPGRADE -> ACTIVE\"}, {\"id\": \"R09_02\", \"technique\": \"STT\", \"description\": \"Transition from TRIAL to EXPIRED upon CYCLE_END\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"TRIAL + CYCLE_END -> EXPIRED\"}, {\"id\": \"R09_03\", \"technique\": \"STT\", \"description\": \"Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS\", \"expected_outcome\": \"PAST_DUE\", \"evidence\": \"ACTIVE + PAYMENT_FAILS -> PAST_DUE\"}, {\"id\": \"R09_04\", \"technique\": \"STT\", \"description\": \"Transition from ACTIVE to CANCELED upon USER_CANCEL\", \"expected_outcome\": \"CANCELED\", \"evidence\": \"ACTIVE + USER_CANCEL -> CANCELED\"}, {\"id\": \"R09_05\", \"technique\": \"STT\", \"description\": \"Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"PAST_DUE + PAYMENT_RECOVERS -> ACTIVE\"}, {\"id\": \"R09_06\", \"technique\": \"STT\", \"description\": \"Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"PAST_DUE + GRACE_EXCEEDED -> EXPIRED\"}, {\"id\": \"R09_07\", \"technique\": \"STT\", \"description\": \"Transition from CANCELED to ACTIVE upon REACTIVATE\", \"expected_outcome\": \"ACTIVE\", \"evidence\": \"CANCELED + REACTIVATE -> ACTIVE\"}, {\"id\": \"R09_08\", \"technique\": \"STT\", \"description\": \"Transition from CANCELED to EXPIRED upon CYCLE_END\", \"expected_outcome\": \"EXPIRED\", \"evidence\": \"CANCELED + CYCLE_END -> EXPIRED\"}]\nReturn JSON exactly matching this schema. Do not repair or infer missing requirements.\n{\"additionalProperties\": false, \"properties\": {\"tests\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"expected_outcome\": {\"items\": {\"additionalProperties\": false, \"properties\": {\"exception\": {\"enum\": [null, \"IllegalStateException\"], \"type\": [\"null\", \"string\"]}, \"state\": {\"enum\": [\"TRIAL\", \"ACTIVE\", \"PAST_DUE\", \"CANCELED\", \"EXPIRED\"], \"type\": \"string\"}}, \"required\": [\"state\", \"exception\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}, \"id\": {\"minLength\": 1, \"type\": \"string\"}, \"inputs\": {\"additionalProperties\": false, \"properties\": {\"steps\": {\"items\": {\"enum\": [\"UPGRADE\", \"PAYMENT_FAILS\", \"PAYMENT_RECOVERS\", \"USER_CANCEL\", \"REACTIVATE\", \"GRACE_EXCEEDED\", \"CYCLE_END\"], \"type\": \"string\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"steps\"], \"type\": \"object\"}, \"precondition\": {\"additionalProperties\": false, \"properties\": {}, \"required\": [], \"type\": \"object\"}, \"requirement_id\": {\"const\": \"R09_SubscriptionLifecycle\", \"type\": \"string\"}, \"rule_basis\": {\"type\": [\"string\", \"null\"]}, \"rule_ids\": {\"items\": {\"minLength\": 1, \"type\": \"string\"}, \"type\": \"array\", \"uniqueItems\": true}}, \"required\": [\"id\", \"requirement_id\", \"rule_ids\", \"rule_basis\", \"inputs\", \"precondition\", \"expected_outcome\"], \"type\": \"object\"}, \"minItems\": 1, \"type\": \"array\"}}, \"required\": [\"tests\"], \"type\": \"object\"}",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "tests": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "requirement_id": {
+              "const": "R09_SubscriptionLifecycle",
+              "type": "string"
+            },
+            "rule_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "rule_basis": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "inputs": {
+              "type": "object",
+              "properties": {
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "UPGRADE",
+                      "PAYMENT_FAILS",
+                      "PAYMENT_RECOVERS",
+                      "USER_CANCEL",
+                      "REACTIVATE",
+                      "GRACE_EXCEEDED",
+                      "CYCLE_END"
+                    ],
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "steps"
+              ],
+              "additionalProperties": false
+            },
+            "precondition": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            },
+            "expected_outcome": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "TRIAL",
+                      "ACTIVE",
+                      "PAST_DUE",
+                      "CANCELED",
+                      "EXPIRED"
+                    ],
+                    "type": "string"
+                  },
+                  "exception": {
+                    "enum": [
+                      null,
+                      "IllegalStateException"
+                    ],
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "exception"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "id",
+            "requirement_id",
+            "rule_ids",
+            "rule_basis",
+            "inputs",
+            "precondition",
+            "expected_outcome"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "tests"
+    ],
+    "additionalProperties": false
+  },
+  "status": "ok",
+  "quality": {
+    "unit_id": "R09_SubscriptionLifecycle",
+    "total_tests": 8,
+    "valid_tests": 8,
+    "invalid_tests": 0,
+    "total_gold_rules": 7,
+    "covered_rule_ids": [
+      "G-R09-T1-UPGRADE",
+      "G-R09-T2-TRIAL-EXP",
+      "G-R09-T3-PAST-DUE",
+      "G-R09-T4-RECOVER",
+      "G-R09-T5-CANCEL",
+      "G-R09-T6-REACTIVATE",
+      "G-R09-T7-GRACE-EXP"
+    ],
+    "uncovered_rule_ids": [],
+    "coverage": 1.0,
+    "suite_errors": [],
+    "results": [
+      {
+        "index": 0,
+        "id": "T01_TrialUpgrade",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE"
+        ]
+      },
+      {
+        "index": 1,
+        "id": "T02_TrialCycleEnd",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T2-TRIAL-EXP"
+        ]
+      },
+      {
+        "index": 2,
+        "id": "T03_ActivePastDue",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T3-PAST-DUE"
+        ]
+      },
+      {
+        "index": 3,
+        "id": "T04_ActiveCanceled",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T5-CANCEL"
+        ]
+      },
+      {
+        "index": 4,
+        "id": "T05_PastDueRecover",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T3-PAST-DUE",
+          "G-R09-T4-RECOVER"
+        ]
+      },
+      {
+        "index": 5,
+        "id": "T06_PastDueExpired",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T3-PAST-DUE",
+          "G-R09-T7-GRACE-EXP"
+        ]
+      },
+      {
+        "index": 6,
+        "id": "T07_CanceledReactivate",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T5-CANCEL",
+          "G-R09-T6-REACTIVATE"
+        ]
+      },
+      {
+        "index": 7,
+        "id": "T08_CanceledExpired",
+        "valid": true,
+        "errors": [],
+        "covered_rule_ids": [
+          "G-R09-T1-UPGRADE",
+          "G-R09-T5-CANCEL"
+        ]
+      }
+    ],
+    "semantic_only": {
+      "unit_id": "R09_SubscriptionLifecycle",
+      "total_tests": 8,
+      "valid_tests": 8,
+      "invalid_tests": 0,
+      "total_gold_rules": 7,
+      "covered_rule_ids": [
+        "G-R09-T1-UPGRADE",
+        "G-R09-T2-TRIAL-EXP",
+        "G-R09-T3-PAST-DUE",
+        "G-R09-T4-RECOVER",
+        "G-R09-T5-CANCEL",
+        "G-R09-T6-REACTIVATE",
+        "G-R09-T7-GRACE-EXP"
+      ],
+      "uncovered_rule_ids": [],
+      "coverage": 1.0,
+      "suite_errors": [],
+      "results": [
+        {
+          "index": 0,
+          "id": "T01_TrialUpgrade",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE"
+          ]
+        },
+        {
+          "index": 1,
+          "id": "T02_TrialCycleEnd",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T2-TRIAL-EXP"
+          ]
+        },
+        {
+          "index": 2,
+          "id": "T03_ActivePastDue",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T3-PAST-DUE"
+          ]
+        },
+        {
+          "index": 3,
+          "id": "T04_ActiveCanceled",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T5-CANCEL"
+          ]
+        },
+        {
+          "index": 4,
+          "id": "T05_PastDueRecover",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T3-PAST-DUE",
+            "G-R09-T4-RECOVER"
+          ]
+        },
+        {
+          "index": 5,
+          "id": "T06_PastDueExpired",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T3-PAST-DUE",
+            "G-R09-T7-GRACE-EXP"
+          ]
+        },
+        {
+          "index": 6,
+          "id": "T07_CanceledReactivate",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T5-CANCEL",
+            "G-R09-T6-REACTIVATE"
+          ]
+        },
+        {
+          "index": 7,
+          "id": "T08_CanceledExpired",
+          "valid": true,
+          "errors": [],
+          "covered_rule_ids": [
+            "G-R09-T1-UPGRADE",
+            "G-R09-T5-CANCEL"
+          ]
+        }
+      ]
+    },
+    "metrics": {
+      "validated_rule_coverage": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "valid_test_rate": {
+        "numerator": 8,
+        "denominator": 8
+      },
+      "strict_artifact_validity": {
+        "numerator": 8,
+        "denominator": 8
+      },
+      "structural_traceability": {
+        "numerator": 8,
+        "denominator": 8
+      }
+    }
+  },
+  "started_utc": "2026-11-20T03:34:10.217400+00:00",
+  "response": {
+    "http_status": 200,
+    "body": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"tests\\\": [\\n    {\\n      \\\"id\\\": \\\"T01_TrialUpgrade\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from TRIAL to ACTIVE upon UPGRADE\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T02_TrialCycleEnd\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_02\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from TRIAL to EXPIRED upon CYCLE_END\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"CYCLE_END\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"EXPIRED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T03_ActivePastDue\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_03\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"PAYMENT_FAILS\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"PAST_DUE\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T04_ActiveCanceled\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_04\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from ACTIVE to CANCELED upon USER_CANCEL\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"USER_CANCEL\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"CANCELED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T05_PastDueRecover\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_03\\\", \\\"R09_05\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"PAYMENT_FAILS\\\", \\\"PAYMENT_RECOVERS\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"PAST_DUE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T06_PastDueExpired\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_03\\\", \\\"R09_06\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"PAYMENT_FAILS\\\", \\\"GRACE_EXCEEDED\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"PAST_DUE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"EXPIRED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T07_CanceledReactivate\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_04\\\", \\\"R09_07\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from CANCELED to ACTIVE upon REACTIVATE\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"USER_CANCEL\\\", \\\"REACTIVATE\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"CANCELED\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    },\\n    {\\n      \\\"id\\\": \\\"T08_CanceledExpired\\\",\\n      \\\"requirement_id\\\": \\\"R09_SubscriptionLifecycle\\\",\\n      \\\"rule_ids\\\": [\\\"R09_01\\\", \\\"R09_04\\\", \\\"R09_08\\\"],\\n      \\\"rule_basis\\\": \\\"Transition from CANCELED to EXPIRED upon CYCLE_END\\\",\\n      \\\"inputs\\\": {\\n        \\\"steps\\\": [\\\"UPGRADE\\\", \\\"USER_CANCEL\\\", \\\"CYCLE_END\\\"]\\n      },\\n      \\\"precondition\\\": {},\\n      \\\"expected_outcome\\\": [\\n        {\\n          \\\"state\\\": \\\"ACTIVE\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"CANCELED\\\",\\n          \\\"exception\\\": null\\n        },\\n        {\\n          \\\"state\\\": \\\"EXPIRED\\\",\\n          \\\"exception\\\": null\\n        }\\n      ]\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"Eo8BCowBAWkUfRN0PlnR875hPJF4ZCiAQXXymef949i6p6/Tmh8QrZoA/8a5tLavPmoED1AYh3YCFOWpilSMpmNS2v2Mzj5yJw37DGRc8J2ROAjXM1PYJEyA87UaCa/5tye+YM4Ab3R2BtxdtRbokTgzsimYim0W/9GbCDZjPvcsHTOz9g8WUZ7Jx0ahK7eKXeY=\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 1119,\n    \"candidatesTokenCount\": 1389,\n    \"totalTokenCount\": 2508,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 1119\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"s7__aq6JJfb32roPnMD--Ao\"\n}\n",
+    "retry_after": null
+  },
+  "duration_seconds": 4.221269749999998,
+  "usage": {
+    "promptTokenCount": 1119,
+    "candidatesTokenCount": 1389,
+    "totalTokenCount": 2508,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1119
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "model_version": "gemini-3.1-flash-lite",
+  "parsed": {
+    "tests": [
+      {
+        "id": "T01_TrialUpgrade",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01"
+        ],
+        "rule_basis": "Transition from TRIAL to ACTIVE upon UPGRADE",
+        "inputs": {
+          "steps": [
+            "UPGRADE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T02_TrialCycleEnd",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_02"
+        ],
+        "rule_basis": "Transition from TRIAL to EXPIRED upon CYCLE_END",
+        "inputs": {
+          "steps": [
+            "CYCLE_END"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "EXPIRED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T03_ActivePastDue",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_03"
+        ],
+        "rule_basis": "Transition from ACTIVE to PAST_DUE upon PAYMENT_FAILS",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T04_ActiveCanceled",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_04"
+        ],
+        "rule_basis": "Transition from ACTIVE to CANCELED upon USER_CANCEL",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "USER_CANCEL"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "CANCELED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T05_PastDueRecover",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_03",
+          "R09_05"
+        ],
+        "rule_basis": "Transition from PAST_DUE to ACTIVE upon PAYMENT_RECOVERS",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS",
+            "PAYMENT_RECOVERS"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T06_PastDueExpired",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_03",
+          "R09_06"
+        ],
+        "rule_basis": "Transition from PAST_DUE to EXPIRED upon GRACE_EXCEEDED",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "PAYMENT_FAILS",
+            "GRACE_EXCEEDED"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "PAST_DUE",
+            "exception": null
+          },
+          {
+            "state": "EXPIRED",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T07_CanceledReactivate",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_04",
+          "R09_07"
+        ],
+        "rule_basis": "Transition from CANCELED to ACTIVE upon REACTIVATE",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "USER_CANCEL",
+            "REACTIVATE"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "CANCELED",
+            "exception": null
+          },
+          {
+            "state": "ACTIVE",
+            "exception": null
+          }
+        ]
+      },
+      {
+        "id": "T08_CanceledExpired",
+        "requirement_id": "R09_SubscriptionLifecycle",
+        "rule_ids": [
+          "R09_01",
+          "R09_04",
+          "R09_08"
+        ],
+        "rule_basis": "Transition from CANCELED to EXPIRED upon CYCLE_END",
+        "inputs": {
+          "steps": [
+            "UPGRADE",
+            "USER_CANCEL",
+            "CYCLE_END"
+          ]
+        },
+        "precondition": {},
+        "expected_outcome": [
+          {
+            "state": "ACTIVE",
+            "exception": null
+          },
+          {
+            "state": "CANCELED",
+            "exception": null
+          },
+          {
+            "state": "EXPIRED",
+            "exception": null
+          }
+        ]
+      }
+    ]
+  },
+  "will_retry": false,
+  "retry_delay_seconds": null
+}

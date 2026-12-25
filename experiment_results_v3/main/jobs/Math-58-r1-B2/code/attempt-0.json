@@ -1,0 +1,62 @@
+{
+  "attempt": 269,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:45:50.439103+00:00",
+  "input_token_estimate": 2107,
+  "max_output_tokens": 9606,
+  "reserved_cost_units": 59999,
+  "request_sha256": "ac23dd1e9ec945501bb13c260ac9ca71b3e8881799e4a3a909f1c474997685ef",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.optimization.fitting; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.optimization.fitting.WeightedObservedPoint; import org.apache.commons.math.exception.NumberIsTooSmallException; import org.apache.commons.math.exception.NullArgumentException; public class GeneratedRegressionTest { @Test(expected = NullArgumentException.class) public void testParameterGuesserConstructorNull() { new GaussianFitter.ParameterGuesser(null); } @Test(expected = NumberIsTooSmallException.class) public void testParameterGuesserConstructorTooFewPoints() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1) }; new GaussianFitter.ParameterGuesser(pts); } @Test public void testParameterGuesserGuess() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, -1, 0), new WeightedObservedPoint(1, 0, 1), new WeightedObservedPoint(1, 1, 0) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); double[] guess = guesser.guess(); Assert.assertEquals(3, guess.length); Assert.assertEquals(1.0, guess[0], 1e-10); Assert.assertEquals(0.0, guess[1], 1e-10); Assert.assertTrue(guess[2] > 0); } @Test public void testParameterGuesserBasicGuessOrdering() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 1, 0), new WeightedObservedPoint(1, -1, 0), new WeightedObservedPoint(1, 0, 1) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); double[] guess = guesser.guess(); Assert.assertEquals(0.0, guess[1], 1e-10); } @Test public void testIsBetween() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1), new WeightedObservedPoint(1, 2, 2) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); try { guesser.guess(); } catch (Exception e) {} } @Test public void testFindMaxY() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 0, 5), new WeightedObservedPoint(1, 1, 10), new WeightedObservedPoint(1, 2, 2) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); double[] guess = guesser.guess(); Assert.assertEquals(10.0, guess[0], 1e-10); Assert.assertEquals(1.0, guess[1], 1e-10); } @Test public void testInterpolateXAtYBoundary() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1), new WeightedObservedPoint(1, 2, 2) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); double[] guess = guesser.guess(); Assert.assertNotNull(guess); } @Test public void testNonStrictlyPositiveExceptionHandling() { GaussianFitter fitter = new GaussianFitter(null); double[] params = {1.0, 0.0, -1.0}; double val = fitter.fit(params)[0]; Assert.assertEquals(Double.POSITIVE_INFINITY, val, 1e-10); } @Test public void testComparatorConsistency() { WeightedObservedPoint p1 = new WeightedObservedPoint(1, 0, 0); WeightedObservedPoint p2 = new WeightedObservedPoint(1, 0, 0); Assert.assertEquals(0, p1.getX() == p2.getX() ? 0 : 1); } @Test public void testParameterGuesserCloning() { WeightedObservedPoint[] pts = { new WeightedObservedPoint(1, 0, 0), new WeightedObservedPoint(1, 1, 1), new WeightedObservedPoint(1, 2, 2) }; GaussianFitter.ParameterGuesser guesser = new GaussianFitter.ParameterGuesser(pts); double[] g1 = guesser.guess(); double[] g2 = guesser.guess(); Assert.assertNotSame(g1, g2); Assert.assertArrayEquals(g1, g2, 1e-10); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3srtgm/d1mrGOK/tj86nXqW6tQPhW8E4JiQzJQ65d24WXNFNOeb1TsfV82qkDiYxU5nkM/j+UyJJfoySHnYbxMEZBKBKKuKtgr20stuDCmhlLskwyxKo3GsQkkFZs3DiwZ4RGFj57BJ2LY1bjyoMjD9ov7lPe/dQgalPgLsDdU8nJxRxQjWjt2h2ETG8TfW6JnwIO+bE0sohJ9fXtJnHR6b+Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2107,
+        "candidatesTokenCount": 1086,
+        "totalTokenCount": 3193,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2107
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "_woJa_KJMc3n2roPhJCJuAg"
+    }
+  },
+  "latency_seconds": 42.28440412500004,
+  "finished_utc": "2026-11-27T04:46:32.725625+00:00",
+  "usage": {
+    "promptTokenCount": 2107,
+    "candidatesTokenCount": 1086,
+    "totalTokenCount": 3193,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2107
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8623,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

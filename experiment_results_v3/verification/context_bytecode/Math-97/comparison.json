@@ -1,0 +1,18 @@
+{
+  "case": "Math-97",
+  "raw_sha256": "c56dca9b6c55db56f819a5bb9f688f12ae18292e958a247a3056db999f93fea2",
+  "sanitized_sha256": "b7b9f226460cb8668c963e6cf0f3182c6f79f79af8393a19d7a83509c9a8d6bb",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/analysis/BrentSolver.class": "d6b68c1186f94e003f95d8ba168c2355c5cc614a47eacbef1cf3d66884d370c8"
+    },
+    "sanitized": {
+      "org/apache/commons/math/analysis/BrentSolver.class": "d6b68c1186f94e003f95d8ba168c2355c5cc614a47eacbef1cf3d66884d370c8"
+    }
+  },
+  "identical_bytecode": true
+}

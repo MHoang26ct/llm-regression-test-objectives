@@ -1,0 +1,14 @@
+{
+  "unit": "R05_DiscountShipping",
+  "repeat": 4,
+  "condition": "I",
+  "job_id": "job-000008",
+  "quality": null,
+  "stage1": {
+    "status": "http_error",
+    "quality": null,
+    "parsed": null,
+    "last_attempt": "attempt-000011.json"
+  },
+  "status": "stage1_http_error"
+}

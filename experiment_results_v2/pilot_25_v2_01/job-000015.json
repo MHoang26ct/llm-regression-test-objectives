@@ -1,0 +1,14 @@
+{
+  "unit": "R07_OrderLifecycle",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000015",
+  "quality": null,
+  "stage1": {
+    "status": "http_error",
+    "quality": null,
+    "parsed": null,
+    "last_attempt": "attempt-000015.json"
+  },
+  "status": "stage1_http_error"
+}

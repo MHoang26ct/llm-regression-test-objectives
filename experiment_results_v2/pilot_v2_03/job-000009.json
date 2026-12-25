@@ -1,0 +1,54 @@
+{
+  "unit": "R04_CreditApproval",
+  "repeat": 1,
+  "condition": "I",
+  "job_id": "job-000009",
+  "quality": null,
+  "stage1": {
+    "status": "ok",
+    "quality": null,
+    "parsed": {
+      "rules": [
+        {
+          "id": "R04_CreditApproval_1",
+          "technique": "BVA",
+          "description": "Credit score >= 720 and DTI <= 0.35 results in APPROVED_TIER_1 with 4.5% rate",
+          "expected_outcome": "APPROVED_TIER_1 (4.5% rate)",
+          "evidence": "creditScore >= 720 and DTI <= 0.35 -> APPROVED_TIER_1 (4.5% rate)"
+        },
+        {
+          "id": "R04_CreditApproval_2",
+          "technique": "EP",
+          "description": "Credit score in 650-719, DTI <= 0.35, and employmentYears >= 2 results in APPROVED_TIER_2 with 6.5% rate",
+          "expected_outcome": "APPROVED_TIER_2 (6.5% rate)",
+          "evidence": "creditScore in 650-719 and DTI <= 0.35 and employmentYears >= 2 -> APPROVED_TIER_2 (6.5% rate)"
+        },
+        {
+          "id": "R04_CreditApproval_3",
+          "technique": "EP",
+          "description": "Credit score in 650-719, DTI in 0.36-0.45, and employmentYears >= 3 results in MANUAL_REVIEW",
+          "expected_outcome": "MANUAL_REVIEW",
+          "evidence": "creditScore in 650-719 and DTI in 0.36-0.45 and employmentYears >= 3 -> MANUAL_REVIEW"
+        },
+        {
+          "id": "R04_CreditApproval_4",
+          "technique": "BVA",
+          "description": "Credit score < 650 or DTI > 0.45 results in REJECTED",
+          "expected_outcome": "REJECTED",
+          "evidence": "creditScore < 650 or DTI > 0.45 -> REJECTED"
+        },
+        {
+          "id": "R04_CreditApproval_5",
+          "technique": "EP",
+          "description": "Otherwise results in REJECTED",
+          "expected_outcome": "REJECTED",
+          "evidence": "otherwise REJECTED"
+        }
+      ]
+    },
+    "last_attempt": "attempt-000010.json"
+  },
+  "status": "http_error",
+  "parsed": null,
+  "last_attempt": "attempt-000011.json"
+}

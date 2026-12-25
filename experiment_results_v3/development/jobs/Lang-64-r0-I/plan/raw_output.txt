@@ -1,0 +1,58 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify getValue returns the correct value set during initialization",
+      "inputs": "Create a subclass of ValuedEnum with name 'Test' and value 5. Call getValue().",
+      "oracle": "The returned integer should be 5."
+    },
+    {
+      "id": "R2",
+      "goal": "Verify getEnum throws IllegalArgumentException when class is null",
+      "inputs": "Call ValuedEnum.getEnum(null, 10).",
+      "oracle": "An IllegalArgumentException with message 'The Enum Class must not be null' is thrown."
+    },
+    {
+      "id": "R3",
+      "goal": "Verify getEnum returns null when value does not exist in the enum class",
+      "inputs": "Define a dummy enum class with no items. Call getEnum on that class with any integer.",
+      "oracle": "The method should return null."
+    },
+    {
+      "id": "R4",
+      "goal": "Verify compareTo returns 0 when comparing the same object",
+      "inputs": "Create an instance 'e1'. Call e1.compareTo(e1).",
+      "oracle": "The result should be 0."
+    },
+    {
+      "id": "R5",
+      "goal": "Verify compareTo throws ClassCastException for different enum classes",
+      "inputs": "Create instances of two different ValuedEnum subclasses. Call compareTo between them.",
+      "oracle": "A ClassCastException should be thrown."
+    },
+    {
+      "id": "R6",
+      "goal": "Verify compareTo works correctly for same class instances",
+      "inputs": "Create two instances of the same subclass with values 10 and 20. Call compareTo.",
+      "oracle": "10.compareTo(20) should return a negative value, 20.compareTo(10) a positive value."
+    },
+    {
+      "id": "R7",
+      "goal": "Verify toString returns correctly formatted string",
+      "inputs": "Create an instance with name 'Test' and value 1. Call toString().",
+      "oracle": "The result should match the pattern 'ShortClassName[Test=1]'."
+    },
+    {
+      "id": "R8",
+      "goal": "Verify compareTo throws NullPointerException when parameter is null",
+      "inputs": "Call compareTo(null) on a ValuedEnum instance.",
+      "oracle": "A NullPointerException should be thrown."
+    },
+    {
+      "id": "R9",
+      "goal": "Verify getValueInOtherClassLoader works via reflection",
+      "inputs": "Simulate two instances of the same class loaded by different loaders (or mock behavior) where names match but class objects differ.",
+      "oracle": "compareTo should return the difference of the values."
+    }
+  ]
+}

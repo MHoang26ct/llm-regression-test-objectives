@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify parsing of null arguments list",
+      "inputs": "options = new Options(), arguments = null",
+      "oracle": "CommandLine object returned with no options and no arguments"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify parsing stops at non-option when stopAtNonOption is true",
+      "inputs": "options = new Options(), arguments = {'-a', 'arg1', 'extra'}, stopAtNonOption = true",
+      "oracle": "CommandLine contains '-a', 'arg1' as arguments but not 'extra' as an option"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify handling of -- terminator",
+      "inputs": "options = new Options(), arguments = {'-a', '--', 'arg1', 'arg2'}",
+      "oracle": "CommandLine contains '-a' as option, 'arg1' and 'arg2' as remaining arguments"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify MissingOptionException when required option is not provided",
+      "inputs": "options = new Options().addOption(Option.builder('r').required(true).build()), arguments = {}",
+      "oracle": "Throws MissingOptionException"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify UnrecognizedOptionException for unknown option",
+      "inputs": "options = new Options(), arguments = {'-unknown'}",
+      "oracle": "Throws UnrecognizedOptionException"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify MissingArgumentException when required argument is missing",
+      "inputs": "options = new Options().addOption(Option.builder('a').hasArg().build()), arguments = {'-a'}",
+      "oracle": "Throws MissingArgumentException"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify processing properties when option is not present in command line",
+      "inputs": "options = new Options().addOption('p', true, 'desc'), properties = {'p': 'val'}",
+      "oracle": "CommandLine object contains option 'p' with value 'val'"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify processing properties for boolean flag",
+      "inputs": "options = new Options().addOption('f', false, 'desc'), properties = {'f': 'true'}",
+      "oracle": "CommandLine object contains option 'f'"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify that processing properties does not overwrite existing command line options",
+      "inputs": "options = new Options().addOption('p', true, 'desc'), arguments = {'-p', 'cmdVal'}, properties = {'p': 'propVal'}",
+      "oracle": "CommandLine object contains option 'p' with value 'cmdVal', ignoring 'propVal'"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify that multiple arguments are correctly consumed",
+      "inputs": "options = new Options().addOption(Option.builder('a').hasArgs().build()), arguments = {'-a', 'val1', 'val2'}",
+      "oracle": "CommandLine option 'a' has values ['val1', 'val2']"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify that argument processing stops at next option",
+      "inputs": "options = new Options().addOption('a', true, 'desc').addOption('b', false, 'desc'), arguments = {'-a', 'val1', '-b'}",
+      "oracle": "Option 'a' has value 'val1', Option 'b' is present"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify that OptionGroup requirement is correctly tracked",
+      "inputs": "options = new Options().addOptionGroup(new OptionGroup().setRequired(true).addOption(new Option('a', 'a')).addOption(new Option('b', 'b'))), arguments = {'-a'}",
+      "oracle": "CommandLine contains 'a', no MissingOptionException thrown"
+    }
+  ]
+}

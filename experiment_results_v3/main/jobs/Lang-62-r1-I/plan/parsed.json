@@ -1,0 +1,76 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test basic XML entity escaping",
+      "inputs": "Entities.XML.escape(\"&<\\\"'\")",
+      "oracle": "result equals \"&amp;&lt;&quot;&apos;\""
+    },
+    {
+      "id": "R2",
+      "goal": "Test XML entity unescaping for known entities",
+      "inputs": "Entities.XML.unescape(\"&amp;&lt;&quot;&apos;\")",
+      "oracle": "result equals \"&<\\\"'\""
+    },
+    {
+      "id": "R3",
+      "goal": "Test unescaping of numeric decimal entities",
+      "inputs": "Entities.XML.unescape(\"&#65;\")",
+      "oracle": "result equals \"A\""
+    },
+    {
+      "id": "R4",
+      "goal": "Test unescaping of numeric hexadecimal entities",
+      "inputs": "Entities.XML.unescape(\"&#x41;\")",
+      "oracle": "result equals \"A\""
+    },
+    {
+      "id": "R5",
+      "goal": "Test handling of invalid entity names during unescape",
+      "inputs": "Entities.XML.unescape(\"&invalid;\")",
+      "oracle": "result equals \"&invalid;\""
+    },
+    {
+      "id": "R6",
+      "goal": "Test HTML40 character escaping for non-ASCII characters",
+      "inputs": "Entities.HTML40.escape(\"\\u00A0\")",
+      "oracle": "result equals \"&nbsp;\""
+    },
+    {
+      "id": "R7",
+      "goal": "Test escaping of characters > 0x7F without defined entities",
+      "inputs": "Entities.XML.escape(\"\\u0100\")",
+      "oracle": "result equals \"&#256;\""
+    },
+    {
+      "id": "R8",
+      "goal": "Test unescape with malformed entity (missing semicolon)",
+      "inputs": "Entities.XML.unescape(\"&amp\")",
+      "oracle": "result equals \"&amp\""
+    },
+    {
+      "id": "R9",
+      "goal": "Test unescape with nested ampersands",
+      "inputs": "Entities.XML.unescape(\"&amp;&\")",
+      "oracle": "result equals \"&&\""
+    },
+    {
+      "id": "R10",
+      "goal": "Test HTML40 specific entity lookup",
+      "inputs": "Entities.HTML40.entityName(8364)",
+      "oracle": "result equals \"euro\""
+    },
+    {
+      "id": "R11",
+      "goal": "Test unescape with empty numeric entity",
+      "inputs": "Entities.XML.unescape(\"&#;\")",
+      "oracle": "result equals \"&#;\""
+    },
+    {
+      "id": "R12",
+      "goal": "Test boundary condition for unescaping large numeric value",
+      "inputs": "Entities.XML.unescape(\"&#65536;\")",
+      "oracle": "result equals \"&#65536;\""
+    }
+  ]
+}

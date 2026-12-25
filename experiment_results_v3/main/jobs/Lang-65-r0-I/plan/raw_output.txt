@@ -1,0 +1,73 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Verify isSameDay returns true for two dates on the same calendar day",
+      "inputs": "Date date1 = new GregorianCalendar(2023, 0, 1, 10, 0).getTime(); Date date2 = new GregorianCalendar(2023, 0, 1, 15, 0).getTime();",
+      "oracle": "assertTrue(DateUtils.isSameDay(date1, date2))"
+    },
+    {
+      "id": "R2",
+      "goal": "Verify isSameDay returns false for two dates on different days",
+      "inputs": "Date date1 = new GregorianCalendar(2023, 0, 1).getTime(); Date date2 = new GregorianCalendar(2023, 0, 2).getTime();",
+      "oracle": "assertFalse(DateUtils.isSameDay(date1, date2))"
+    },
+    {
+      "id": "R3",
+      "goal": "Verify isSameInstant returns false for different timestamps on the same day",
+      "inputs": "Date date1 = new Date(1000L); Date date2 = new Date(2000L);",
+      "oracle": "assertFalse(DateUtils.isSameInstant(date1, date2))"
+    },
+    {
+      "id": "R4",
+      "goal": "Verify addDays adds the correct amount of time",
+      "inputs": "Date date = new GregorianCalendar(2023, 0, 1).getTime(); int amount = 5;",
+      "oracle": "assertEquals(new GregorianCalendar(2023, 0, 6).getTime(), DateUtils.addDays(date, amount))"
+    },
+    {
+      "id": "R5",
+      "goal": "Verify truncate to Calendar.MONTH sets date to the first of the month",
+      "inputs": "Date date = new GregorianCalendar(2023, 5, 15).getTime();",
+      "oracle": "assertEquals(new GregorianCalendar(2023, 5, 1).getTime(), DateUtils.truncate(date, Calendar.MONTH))"
+    },
+    {
+      "id": "R6",
+      "goal": "Verify round to Calendar.HOUR_OF_DAY rounds down for minutes < 30",
+      "inputs": "Date date = new GregorianCalendar(2023, 0, 1, 10, 20).getTime();",
+      "oracle": "assertEquals(new GregorianCalendar(2023, 0, 1, 10, 0).getTime(), DateUtils.round(date, Calendar.HOUR_OF_DAY))"
+    },
+    {
+      "id": "R7",
+      "goal": "Verify round to Calendar.HOUR_OF_DAY rounds up for minutes >= 30",
+      "inputs": "Date date = new GregorianCalendar(2023, 0, 1, 10, 40).getTime();",
+      "oracle": "assertEquals(new GregorianCalendar(2023, 0, 1, 11, 0).getTime(), DateUtils.round(date, Calendar.HOUR_OF_DAY))"
+    },
+    {
+      "id": "R8",
+      "goal": "Verify parseDate throws ParseException for invalid date string format",
+      "inputs": "String str = \"invalid\"; String[] patterns = {\"yyyy-MM-dd\"};",
+      "oracle": "assertThrows(ParseException.class, () -> DateUtils.parseDate(str, patterns))"
+    },
+    {
+      "id": "R9",
+      "goal": "Verify isSameDay throws IllegalArgumentException for null inputs",
+      "inputs": "Date d = null;",
+      "oracle": "assertThrows(IllegalArgumentException.class, () -> DateUtils.isSameDay(d, new Date()))"
+    },
+    {
+      "id": "R10",
+      "goal": "Verify addYears handles leap year transition correctly",
+      "inputs": "Date date = new GregorianCalendar(2020, 1, 29).getTime();",
+      "oracle": "assertEquals(new GregorianCalendar(2021, 1, 28).getTime(), DateUtils.addYears(date, 1))"
+    },
+    {
+      "id": "R11",
+      "goal": "Verify iterator produces correct sequence of days for RANGE_WEEK_SUNDAY",
+      "inputs": "Calendar cal = new GregorianCalendar(2023, 0, 4); Iterator it = DateUtils.iterator(cal, DateUtils.RANGE_WEEK_SUNDAY);",
+      "oracle": "int count = 0; while(it.hasNext()) { it.next(); count++; } assertEquals(7, count);"
+    },
+    {
+      "id": "R12",
+      "goal": "Verify truncate throws ClassCastException for invalid object type",
+      "inputs": "Object obj = \"not a date\";",
+      

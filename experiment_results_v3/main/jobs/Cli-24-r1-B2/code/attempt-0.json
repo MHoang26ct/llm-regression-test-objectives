@@ -1,0 +1,62 @@
+{
+  "attempt": 336,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:59:03.008392+00:00",
+  "input_token_estimate": 3775,
+  "max_output_tokens": 9328,
+  "reserved_cost_units": 59999,
+  "request_sha256": "6fb55a417623e927a27d6811eff6423d3744975f4dbf30adf65813d025f1eb78",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.io.PrintWriter; import java.io.StringWriter; import java.util.Comparator; public class GeneratedRegressionTest { @Test public void testWidthSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(80); Assert.assertEquals(80, formatter.getWidth()); } @Test public void testPaddingSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setLeftPadding(2); formatter.setDescPadding(4); Assert.assertEquals(2, formatter.getLeftPadding()); Assert.assertEquals(4, formatter.getDescPadding()); } @Test public void testComparatorSettings() { HelpFormatter formatter = new HelpFormatter(); Comparator<Object> customComp = (o1, o2) -> 0; formatter.setOptionComparator(customComp); Assert.assertEquals(customComp, formatter.getOptionComparator()); formatter.setOptionComparator(null); Assert.assertNotEquals(customComp, formatter.getOptionComparator()); } @Test public void testPrefixSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix(\\\"/\\\"); formatter.setLongOptPrefix(\\\"!!\\\"); Assert.assertEquals(\\\"/\\\", formatter.getOptPrefix()); Assert.assertEquals(\\\"!!\\\", formatter.getLongOptPrefix()); } @Test public void testArgNameSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setArgName(\\\"value\\\"); Assert.assertEquals(\\\"value\\\", formatter.getArgName()); } @Test public void testCreatePadding() { HelpFormatter formatter = new HelpFormatter(); Assert.assertEquals(\\\"  \\\", formatter.createPadding(2)); Assert.assertEquals(\\\"\\\", formatter.createPadding(0)); } @Test public void testRtrim() { HelpFormatter formatter = new HelpFormatter(); Assert.assertEquals(\\\"abc\\\", formatter.rtrim(\\\"abc   \\\")); Assert.assertEquals(\\\"abc\\\", formatter.rtrim(\\\"abc\\\")); Assert.assertEquals(\\\"\\\", formatter.rtrim(\\\"  \\\")); } @Test public void testPrintUsageWithEmptyOptions() { HelpFormatter formatter = new HelpFormatter(); StringWriter sw = new StringWriter(); PrintWriter pw = new PrintWriter(sw); Options options = new Options(); formatter.printUsage(pw, 80, \\\"app\\\", options); pw.flush(); Assert.assertTrue(sw.toString().contains(\\\"usage: app\\\")); } @Test public void testFindWrapPos() { HelpFormatter formatter = new HelpFormatter(); Assert.assertEquals(3, formatter.findWrapPos(\\\"abc def\\\", 5, 0)); Assert.assertEquals(-1, formatter.findWrapPos(\\\"abc\\\", 5, 0)); } @Test public void testNewLineSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setNewLine(\\\"\\\\n\\\"); Assert.assertEquals(\\\"\\\\n\\\", formatter.getNewLine()); } @Test(expected = IllegalArgumentException.class) public void testPrintHelpNullSyntax() { HelpFormatter formatter = new HelpFormatter(); formatter.printHelp(null, new Options()); } @Test public void testSyntaxPrefix() { HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix(\\\"cmd: \\\"); Assert.assertEquals(\\\"cmd: \\\", formatter.getSyntaxPrefix()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v6ZNz1iLcUj/CaPa5JSnNu7lHeWWi90Bpl75drXJgaV2qRwVIHh/531HlkUVHJ9s/F3OlrJpn9WzQrGRLSmn/3286B5h24LBoSFXhr091MX8TPmNgCoyEPxCsW7BOQc/ZBY3lot2V8msPS/bydW9kPrGj8l+a7zv9QOTSHIsqKj3KDmltTcRXJTgOfeTMp17FmqR3ENRjkzkm4L/JhNwJKCA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3775,
+        "candidatesTokenCount": 719,
+        "totalTokenCount": 4494,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3775
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "GA4Ja_XzMsCw2roPk6m3gAs"
+    }
+  },
+  "latency_seconds": 4.3998890000002575,
+  "finished_utc": "2026-11-27T04:59:07.410693+00:00",
+  "usage": {
+    "promptTokenCount": 3775,
+    "candidatesTokenCount": 719,
+    "totalTokenCount": 4494,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3775
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8089,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

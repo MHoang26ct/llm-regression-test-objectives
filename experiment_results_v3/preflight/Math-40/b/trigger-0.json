@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/tools/defects4j/framework/bin/defects4j",
+    "test",
+    "-t",
+    "org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716",
+    "-w",
+    "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b"
+  ],
+  "cwd": "/private/var/folders/00/xpsgrlyj7vdc740lcnss8k8h0000gn/T/opencode/testing-paper-v3/work/checkouts/Math-40b",
+  "returncode": 0,
+  "timeout": false,
+  "duration_seconds": 3.403946417000043,
+  "stdout": "Failing tests: 1\n  - org.apache.commons.math.analysis.solvers.BracketingNthOrderBrentSolverTest::testIssue716\n",
+  "stderr": "Running ant (compile.tests)................................................ OK\nRunning ant (run.dev.tests)................................................ OK\n",
+  "finished_utc": "2026-11-27T03:46:30.814304+00:00"
+}

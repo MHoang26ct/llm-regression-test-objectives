@@ -1,0 +1,76 @@
+{
+  "attempt": 325,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:57:30.637469+00:00",
+  "input_token_estimate": 5095,
+  "max_output_tokens": 7588,
+  "reserved_cost_units": 50879,
+  "request_sha256": "5b2c57701d3a3366ec92083339ff4ff2aca44fc3d9bd410b7feca40c4fedcda8",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.math.fraction; import org.junit.Test; import org.junit.Assert; import org.apache.commons.math.exception.ZeroException; import java.math.BigInteger; public class GeneratedRegressionTest { @Test(expected = ZeroException.class) public void testConstructorZeroDenominator() { new BigFraction(1, 0); } @Test public void testConstructorReducesFractions() { BigFraction f = new BigFraction(2, 4); Assert.assertEquals(1, f.getNumeratorAsInt()); Assert.assertEquals(2, f.getDenominatorAsInt()); } @Test public void testAdd() { BigFraction f = BigFraction.ONE_THIRD.add(BigFraction.ONE_THIRD); Assert.assertEquals(2, f.getNumeratorAsInt()); Assert.assertEquals(3, f.getDenominatorAsInt()); } @Test public void testSubtract() { BigFraction f = BigFraction.THREE_QUARTERS.subtract(BigFraction.ONE_QUARTER); Assert.assertEquals(1, f.getNumeratorAsInt()); Assert.assertEquals(2, f.getDenominatorAsInt()); } @Test public void testMultiply() { BigFraction f = BigFraction.ONE_HALF.multiply(BigFraction.ONE_THIRD); Assert.assertEquals(1, f.getNumeratorAsInt()); Assert.assertEquals(6, f.getDenominatorAsInt()); } @Test public void testDivide() { BigFraction f = BigFraction.ONE_HALF.divide(BigFraction.ONE_QUARTER); Assert.assertEquals(2, f.getNumeratorAsInt()); Assert.assertEquals(1, f.getDenominatorAsInt()); } @Test public void testAbs() { BigFraction f = new BigFraction(-1, 2).abs(); Assert.assertEquals(1, f.getNumeratorAsInt()); Assert.assertEquals(2, f.getDenominatorAsInt()); } @Test public void testReciprocal() { BigFraction f = new BigFraction(2, 3).reciprocal(); Assert.assertEquals(3, f.getNumeratorAsInt()); Assert.assertEquals(2, f.getDenominatorAsInt()); } @Test public void testPowPositive() { BigFraction f = new BigFraction(2, 3).pow(2); Assert.assertEquals(4, f.getNumeratorAsInt()); Assert.assertEquals(9, f.getDenominatorAsInt()); } @Test public void testPowNegative() { BigFraction f = new BigFraction(2, 3).pow(-1); Assert.assertEquals(3, f.getNumeratorAsInt()); Assert.assertEquals(2, f.getDenominatorAsInt()); } @Test public void testEquals() { BigFraction f1 = new BigFraction(1, 2); BigFraction f2 = new BigFraction(2, 4); Assert.assertTrue(f1.equals(f2)); } @Test public void testToString() { BigFraction f = new BigFraction(3, 4); Assert.assertEquals(\\\"3 / 4\\\", f.toString()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3sBGk+hX+5fW9/Bq600RU+rUN3nPRKkRfONKvAGqzwD/3fc8zNqcj7K6MiBwpac/iGcNRxDwv/Cuf5OtWQmmbvNOytwkJEso0RiLqo9nxi1BAvstOFxggopHSrH9+o/XqbCWhj0jH63GLrDXS4wFwHyeJRyAWQcqE6pE1ic+W4Tsis3tSuq619ZY+sTo2mN0Z8g5VwB/9xGVblBL9qAzb+kuA=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 5095,
+        "candidatesTokenCount": 662,
+        "totalTokenCount": 5757,
+        "cachedContentTokenCount": 1976,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5095
+          }
+        ],
+        "cacheTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1976
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "uw0Ja4nkC_vI0-kP0pfmqQI"
+    }
+  },
+  "latency_seconds": 2.3153652500000135,
+  "finished_utc": "2026-11-27T04:57:32.957297+00:00",
+  "usage": {
+    "promptTokenCount": 5095,
+    "candidatesTokenCount": 662,
+    "totalTokenCount": 5757,
+    "cachedContentTokenCount": 1976,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 5095
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1976
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 9067,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 4,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:35:30.934206+00:00",
+  "input_token_estimate": 3547,
+  "max_output_tokens": 8157,
+  "reserved_cost_units": 52745,
+  "request_sha256": "9bea56f7a4087d9288f72bdf1f2c6743c7aca87c19b2f40732d04c63d99101c0",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.util.Locale; import java.util.List; import java.util.Set; import java.util.Arrays; public class GeneratedRegressionTest { @Test public void testToLocaleValidLanguage() { Assert.assertEquals(new Locale(\\\"en\\\", \\\"\\\"), LocaleUtils.toLocale(\\\"en\\\")); } @Test public void testToLocaleValidLanguageCountry() { Assert.assertEquals(new Locale(\\\"en\\\", \\\"GB\\\"), LocaleUtils.toLocale(\\\"en_GB\\\")); } @Test public void testToLocaleValidLanguageCountryVariant() { Assert.assertEquals(new Locale(\\\"en\\\", \\\"GB\\\", \\\"xxx\\\"), LocaleUtils.toLocale(\\\"en_GB_xxx\\\")); } @Test public void testToLocaleNull() { Assert.assertNull(LocaleUtils.toLocale(null)); } @Test(expected = IllegalArgumentException.class) public void testToLocaleInvalidLength() { LocaleUtils.toLocale(\\\"a\\\"); } @Test public void testLocaleLookupListSimple() { List result = LocaleUtils.localeLookupList(new Locale(\\\"en\\\", \\\"GB\\\")); Assert.assertTrue(result.contains(new Locale(\\\"en\\\", \\\"GB\\\"))); Assert.assertTrue(result.contains(new Locale(\\\"en\\\", \\\"\\\"))); Assert.assertEquals(2, result.size()); } @Test public void testLocaleLookupListVariantAndDefault() { Locale locale = new Locale(\\\"fr\\\", \\\"CA\\\", \\\"xxx\\\"); Locale def = new Locale(\\\"en\\\"); List result = LocaleUtils.localeLookupList(locale, def); Assert.assertEquals(4, result.size()); Assert.assertEquals(locale, result.get(0)); Assert.assertEquals(def, result.get(3)); } @Test public void testIsAvailableLocale() { Assert.assertTrue(LocaleUtils.isAvailableLocale(Locale.US)); } @Test public void testLanguagesByCountry() { List result = LocaleUtils.languagesByCountry(\\\"GB\\\"); Assert.assertNotNull(result); } @Test public void testCountriesByLanguage() { List result = LocaleUtils.countriesByLanguage(\\\"en\\\"); Assert.assertNotNull(result); } @Test(expected = IllegalArgumentException.class) public void testToLocaleInvalidCase() { LocaleUtils.toLocale(\\\"EN\\\"); } @Test public void testAvailableLocaleSetUnmodifiable() { Set set = LocaleUtils.availableLocaleSet(); try { set.add(Locale.ENGLISH); Assert.fail(\\\"Should be unmodifiable\\\"); } catch (UnsupportedOperationException e) { } } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPHUQ+vHQTRQkCCC8g6/LGJcGYOWtSwUJrsFFMQzTHPFwrWZ/vT5bHzDpqd3dnyf0cWoUavnQ+RjqwOBcnk+0bRUP35aty04lfI2Uh0IGYRTjUTaUunTG41OoKT1KZf+vQf4orkrZ4/jnvTlInBdYNGVpbaXnuQ0Th7Lt1KlAlkm2UWx/qfRtmxAOCDSWJYHSUtx2LV/4dtk+KtXd5kfyPt2A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3547,
+        "candidatesTokenCount": 575,
+        "totalTokenCount": 4122,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3547
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "hPoIa8aQIfGZ0-kPp8_GGA"
+    }
+  },
+  "latency_seconds": 3.263106541999999,
+  "finished_utc": "2026-11-27T03:35:34.201120+00:00",
+  "usage": {
+    "promptTokenCount": 3547,
+    "candidatesTokenCount": 575,
+    "totalTokenCount": 4122,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3547
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6997,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

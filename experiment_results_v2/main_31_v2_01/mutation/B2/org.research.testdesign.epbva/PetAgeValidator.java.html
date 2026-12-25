@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>PetAgeValidator.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package org.research.testdesign.epbva;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.LocalDate;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.time.Period;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class PetAgeValidator {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public static final int MAX_LIFESPAN_YEARS = 30;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public void validateBirthDate(LocalDate birthDate, LocalDate referenceDate) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_10'/>
+10
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_10'>1</a>
+<span>
+1. validateBirthDate : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (birthDate == null) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Birth date must not be null&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_13'/>
+13
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_13'>1</a>
+<span>
+1. validateBirthDate : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (referenceDate == null) {</span></pre></td></tr>
+
+<tr>
+<td class='uncovered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='uncovered'><pre><span  class=''>            referenceDate = LocalDate.now();</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_16'/>
+16
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_16'>1</a>
+<span>
+1. validateBirthDate : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (birthDate.isAfter(referenceDate)) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Birth date cannot be in the future&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        int age = Period.between(birthDate, referenceDate).getYears();</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_20'/>
+20
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_20'>2</a>
+<span>
+1. validateBirthDate : changed conditional boundary &rarr; KILLED<br/>
+2. validateBirthDate : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (age &#62; MAX_LIFESPAN_YEARS) {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Pet age exceeds maximum allowable lifespan of 30 years (age: &#34; + age + &#34;)&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@7e27f603_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e27f603_10'>10</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_10'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>validateBirthDate<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_4()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e27f603_13'>13</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_13'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>validateBirthDate<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_1()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e27f603_16'>16</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_16'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>validateBirthDate<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_1()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@7e27f603_20'>20</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@7e27f603_20'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>validateBirthDate<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000032_3()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>validateBirthDate<br/><b>Killed by : </b>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000033_0()]</span></span> negated conditional &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000032_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000186_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000033_1()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000033_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000032_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000186_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000186_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_4()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000032_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000186_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000032_2()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_3()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000085_0()] (0 ms)</li><li>org.research.testdesign.generated.GeneratedB2Test.[engine:junit-jupiter]/[class:org.research.testdesign.generated.GeneratedB2Test]/[method:job_000007_0()] (5 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.18.2
+
+</body>
+</html>

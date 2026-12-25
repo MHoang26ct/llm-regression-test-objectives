@@ -1,0 +1,62 @@
+{
+  "attempt": 19,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:40:48.403155+00:00",
+  "input_token_estimate": 2343,
+  "max_output_tokens": 9566,
+  "reserved_cost_units": 59995,
+  "request_sha256": "de431934b12fc0b274dbb9292d2a57eb4f5d00469399db71c5290da0e4ee6bd3",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.enums; import org.junit.Test; import org.junit.Assert; import java.util.Iterator; import java.util.List; public class GeneratedRegressionTest { private static final class TestEnum extends ValuedEnum { public static final int VAL_1 = 1; public static final int VAL_2 = 2; public static final TestEnum E1 = new TestEnum(\\\"E1\\\", VAL_1); public static final TestEnum E2 = new TestEnum(\\\"E2\\\", VAL_2); private TestEnum(String name, int value) { super(name, value); } } @Test public void testGetValue() { Assert.assertEquals(1, TestEnum.E1.getValue()); Assert.assertEquals(2, TestEnum.E2.getValue()); } @Test public void testGetEnumByValue() { Assert.assertEquals(TestEnum.E1, ValuedEnum.getEnum(TestEnum.class, 1)); Assert.assertEquals(TestEnum.E2, ValuedEnum.getEnum(TestEnum.class, 2)); } @Test public void testGetEnumByValueNotFound() { Assert.assertNull(ValuedEnum.getEnum(TestEnum.class, 999)); } @Test(expected = IllegalArgumentException.class) public void testGetEnumNullClass() { ValuedEnum.getEnum(null, 1); } @Test public void testCompareToSame() { Assert.assertEquals(0, TestEnum.E1.compareTo(TestEnum.E1)); } @Test public void testCompareToLess() { Assert.assertTrue(TestEnum.E1.compareTo(TestEnum.E2) < 0); } @Test public void testCompareToGreater() { Assert.assertTrue(TestEnum.E2.compareTo(TestEnum.E1) > 0); } @Test(expected = ClassCastException.class) public void testCompareToDifferentClass() { TestEnum.E1.compareTo(new Object()); } @Test public void testToString() { String str = TestEnum.E1.toString(); Assert.assertTrue(str.contains(\\\"TestEnum\\\")); Assert.assertTrue(str.contains(\\\"E1\\\")); Assert.assertTrue(str.contains(\\\"1\\\")); } @Test public void testGetEnumList() { List list = Enum.getEnumList(TestEnum.class); Assert.assertEquals(2, list.size()); Assert.assertTrue(list.contains(TestEnum.E1)); Assert.assertTrue(list.contains(TestEnum.E2)); } @Test public void testIterator() { Iterator it = Enum.iterator(TestEnum.class); int count = 0; while(it.hasNext()) { it.next(); count++; } Assert.assertEquals(2, count); } @Test public void testGetName() { Assert.assertEquals(\\\"E1\\\", TestEnum.E1.getName()); Assert.assertEquals(\\\"E2\\\", TestEnum.E2.getName()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPtScq3yHd/7IgiVnVih2sX5k3kePrAw2sNFe5CGyN2y+f4KYqfRyUPwllkKFec8+N/S7L+i4SfAUK/YNASN25YjMnbIAoRjAQki0kMAmvRoz6nOyNRKJZBZ+Alhv1EyOG8orMwykZwemoTO+n6d5PHyhrgTo2SC29Klc1mJCv6PY6qyJ9/wE38oGwQQV8R997qMJ54VSQZwfJA015V8uK3+A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2343,
+        "candidatesTokenCount": 655,
+        "totalTokenCount": 2998,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2343
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "wPsIa7KpOKTcvr0Pl-z04QQ"
+    }
+  },
+  "latency_seconds": 14.729701417000001,
+  "finished_utc": "2026-11-27T03:41:03.134104+00:00",
+  "usage": {
+    "promptTokenCount": 2343,
+    "candidatesTokenCount": 655,
+    "totalTokenCount": 2998,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2343
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 6273,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

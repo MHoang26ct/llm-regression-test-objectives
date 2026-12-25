@@ -1,0 +1,62 @@
+{
+  "attempt": 13,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T03:39:21.636183+00:00",
+  "input_token_estimate": 2906,
+  "max_output_tokens": 8405,
+  "reserved_cost_units": 53592,
+  "request_sha256": "1da14be5d6e0776a838cc3b531de87603c05a86d66a15b0b809439bc1bb378b4",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang.enums; import org.junit.Test; import org.junit.Assert; public class GeneratedRegressionTest { private static final class MockEnum extends ValuedEnum { protected MockEnum(String name, int value) { super(name, value); } } private static final class OtherMockEnum extends ValuedEnum { protected OtherMockEnum(String name, int value) { super(name, value); } } @Test public void testGetValue() { MockEnum e = new MockEnum(\\\"Test\\\", 5); Assert.assertEquals(5, e.getValue()); } @Test(expected = IllegalArgumentException.class) public void testGetEnumNullClass() { ValuedEnum.getEnum(null, 10); } @Test public void testGetEnumNonExistentValue() { Assert.assertNull(ValuedEnum.getEnum(MockEnum.class, 999)); } @Test public void testCompareToSameObject() { MockEnum e = new MockEnum(\\\"E1\\\", 10); Assert.assertEquals(0, e.compareTo(e)); } @Test(expected = ClassCastException.class) public void testCompareToDifferentClasses() { MockEnum e1 = new MockEnum(\\\"E1\\\", 10); OtherMockEnum e2 = new OtherMockEnum(\\\"E2\\\", 20); e1.compareTo(e2); } @Test public void testCompareToSameClass() { MockEnum e1 = new MockEnum(\\\"E1\\\", 10); MockEnum e2 = new MockEnum(\\\"E2\\\", 20); Assert.assertTrue(e1.compareTo(e2) < 0); Assert.assertTrue(e2.compareTo(e1) > 0); } @Test public void testToString() { MockEnum e = new MockEnum(\\\"Test\\\", 1); Assert.assertEquals(\\\"GeneratedRegressionTest$MockEnum[Test=1]\\\", e.toString()); } @Test(expected = NullPointerException.class) public void testCompareToNull() { MockEnum e = new MockEnum(\\\"Test\\\", 1); e.compareTo(null); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPZzhH/0mRRvR6D3WQ0San8+0N/rgRITyZFgOg32dU9KIyLxqgfhLPtXO7xSysuaMv/qU8H3mbOnxMDN9IEIp0He2jy/7g1JwSxhLPriGFZSdFdAnqnYJ8KC+/toUnflAVqwWMAjJE7xXyqOSksVHb70xM7ADbRvRYodfnEZIW5XJH2Zakz7axxtfpRiKfTOhmMYkF0pdP/FWOTISfRDErTJQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 2906,
+        "candidatesTokenCount": 473,
+        "totalTokenCount": 3379,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 2906
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "avsIa8jACo791e8PprP80As"
+    }
+  },
+  "latency_seconds": 2.065834499999994,
+  "finished_utc": "2026-11-27T03:39:23.702841+00:00",
+  "usage": {
+    "promptTokenCount": 2906,
+    "candidatesTokenCount": 473,
+    "totalTokenCount": 3379,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 2906
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 5744,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

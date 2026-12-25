@@ -1,0 +1,62 @@
+{
+  "attempt": 123,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:22:23.063796+00:00",
+  "input_token_estimate": 3059,
+  "max_output_tokens": 9447,
+  "reserved_cost_units": 59997,
+  "request_sha256": "e53a900b02c24a5420d417e1b7534d15b3ddbcff3dd8e12ae597b45680adf041",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.lang; import org.junit.Test; import org.junit.Assert; import java.math.BigDecimal; import java.math.BigInteger; public class GeneratedRegressionTest { @Test public void testStringToInt() { Assert.assertEquals(123, NumberUtils.stringToInt(\\\"123\\\")); Assert.assertEquals(0, NumberUtils.stringToInt(\\\"abc\\\")); Assert.assertEquals(5, NumberUtils.stringToInt(\\\"abc\\\", 5)); } @Test public void testCreateNumber() { Assert.assertEquals(123, NumberUtils.createNumber(\\\"123\\\")); Assert.assertEquals(123L, NumberUtils.createNumber(\\\"123L\\\")); Assert.assertEquals(123.0f, NumberUtils.createNumber(\\\"123.0f\\\")); Assert.assertEquals(123.0d, NumberUtils.createNumber(\\\"123.0d\\\")); Assert.assertEquals(new BigInteger(\\\"12345678901234567890\\\"), NumberUtils.createNumber(\\\"12345678901234567890\\\")); } @Test public void testCreateNumberExceptions() { try { NumberUtils.createNumber(\\\"\\\"); Assert.fail(); } catch (NumberFormatException e) {} try { NumberUtils.createNumber(\\\"a\\\"); Assert.fail(); } catch (NumberFormatException e) {} } @Test public void testMinimum() { Assert.assertEquals(1, NumberUtils.minimum(1, 2, 3)); Assert.assertEquals(1, NumberUtils.minimum(3, 2, 1)); Assert.assertEquals(2, NumberUtils.minimum(2, 2, 2)); } @Test public void testMaximum() { Assert.assertEquals(3, NumberUtils.maximum(1, 2, 3)); Assert.assertEquals(3, NumberUtils.maximum(3, 2, 1)); Assert.assertEquals(2, NumberUtils.maximum(2, 2, 2)); } @Test public void testCompare() { Assert.assertEquals(-1, NumberUtils.compare(1.0, 2.0)); Assert.assertEquals(1, NumberUtils.compare(2.0, 1.0)); Assert.assertEquals(0, NumberUtils.compare(1.0, 1.0)); Assert.assertEquals(-1, NumberUtils.compare(1.0f, 2.0f)); Assert.assertEquals(1, NumberUtils.compare(2.0f, 1.0f)); Assert.assertEquals(0, NumberUtils.compare(1.0f, 1.0f)); } @Test public void testIsDigits() { Assert.assertTrue(NumberUtils.isDigits(\\\"123\\\")); Assert.assertFalse(NumberUtils.isDigits(\\\"12a\\\")); Assert.assertFalse(NumberUtils.isDigits(\\\"\\\")); Assert.assertFalse(NumberUtils.isDigits(null)); } @Test public void testIsNumber() { Assert.assertTrue(NumberUtils.isNumber(\\\"123\\\")); Assert.assertTrue(NumberUtils.isNumber(\\\"123.45\\\")); Assert.assertTrue(NumberUtils.isNumber(\\\"0xABC\\\")); Assert.assertFalse(NumberUtils.isNumber(\\\"123L\\\")); Assert.assertFalse(NumberUtils.isNumber(\\\"abc\\\")); } @Test public void testCreateDecimals() { Assert.assertEquals(new BigDecimal(\\\"123.45\\\"), NumberUtils.createBigDecimal(\\\"123.45\\\")); Assert.assertEquals(new BigInteger(\\\"12345\\\"), NumberUtils.createBigInteger(\\\"12345\\\")); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRPeJ0xMbTOVjjmdmllGcRZsnmu+C/T5m9MTxksvqUnoiAHHG70bi7Z+OKMorDJwFXVEsYPY7QC14u5/Tfk3Axjjtw5GLQOrByz4U8lNY5kXImatw0qZU2Oc22zLWEP9cUlgV97bp2KxIlP0ziSCMz3Te2BGHeIBVPTEpfsB0pp1CEhBz/x/Z9aCPRvLfh6dHWK8LkAfFuzuBF+eq6oBaB2c3A=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 3059,
+        "candidatesTokenCount": 844,
+        "totalTokenCount": 3903,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3059
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "fwUJa8P2IfuM1e8PjN79mAY"
+    }
+  },
+  "latency_seconds": 3.1440772910000305,
+  "finished_utc": "2026-11-27T04:22:26.209602+00:00",
+  "usage": {
+    "promptTokenCount": 3059,
+    "candidatesTokenCount": 844,
+    "totalTokenCount": 3903,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 3059
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8123,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

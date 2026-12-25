@@ -1,0 +1,62 @@
+{
+  "attempt": 224,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:37:38.966506+00:00",
+  "input_token_estimate": 666,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8122,
+  "request_sha256": "e16419268a0e69f8148848788da33dd1d821b827674af70d6224aa62e882719b",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"rules\": [\n    {\n      \"id\": \"R1\",\n      \"goal\": \"Test decimal numeric entity unescaping\",\n      \"inputs\": \"&#65;\",\n      \"oracle\": \"translate returns 4 and output is A\"\n    },\n    {\n      \"id\": \"R2\",\n      \"goal\": \"Test hexadecimal numeric entity unescaping with lowercase x\",\n      \"inputs\": \"&#x41;\",\n      \"oracle\": \"translate returns 5 and output is A\"\n    },\n    {\n      \"id\": \"R3\",\n      \"goal\": \"Test hexadecimal numeric entity unescaping with uppercase X\",\n      \"inputs\": \"&#X41;\",\n      \"oracle\": \"translate returns 5 and output is A\"\n    },\n    {\n      \"id\": \"R4\",\n      \"goal\": \"Test supplementary character (Unicode > 0xFFFF) unescaping\",\n      \"inputs\": \"&#x1F600;\",\n      \"oracle\": \"translate returns 9 and output is Unicode emoji U+1F600\"\n    },\n    {\n      \"id\": \"R5\",\n      \"goal\": \"Test non-numeric entity (no ampersand prefix)\",\n      \"inputs\": \"A\",\n      \"oracle\": \"translate returns 0\"\n    },\n    {\n      \"id\": \"R6\",\n      \"goal\": \"Test malformed entity (missing semicolon)\",\n      \"inputs\": \"&#65\",\n      \"oracle\": \"Throws StringIndexOutOfBoundsException\"\n    },\n    {\n      \"id\": \"R7\",\n      \"goal\": \"Test invalid number format in entity\",\n      \"inputs\": \"&#abc;\",\n      \"oracle\": \"translate returns 0\"\n    },\n    {\n      \"id\": \"R8\",\n      \"goal\": \"Test index pointer at end of string\",\n      \"inputs\": \"&\",\n      \"oracle\": \"Throws StringIndexOutOfBoundsException\"\n    },\n    {\n      \"id\": \"R9\",\n      \"goal\": \"Test entity with leading zeros in decimal\",\n      \"inputs\": \"&#0065;\",\n      \"oracle\": \"translate returns 6 and output is A\"\n    },\n    {\n      \"id\": \"R10\",\n      \"goal\": \"Test entity with leading zeros in hex\",\n      \"inputs\": \"&#x0041;\",\n      \"oracle\": \"translate returns 7 and output is A\"\n    }\n  ]\n}",
+                "thoughtSignature": "EqkBCqYBAVjVB3v7qKNTWAgbtRI52w6kj/nPWveotMdH+G/n+PxG8XDXVMrzmr2ERy8pHGZENn9ao3uZInjTHZnePQNrgTESecDSCrOmqMO4kpAVQiAl4I0DSkso2IRg+b/vir0Cb2+y8pRxy752rIS9kpB5Q+FMvSusZHZgAKuhK2ALIa7m8CE3M0b+oWjM15vQcX0ojAwfvbUWq3zluC5osBijK7WMy7d04Q=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 666,
+        "candidatesTokenCount": 555,
+        "totalTokenCount": 1221,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 666
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "FAkJa5XKA_Wz1e8Prcil6Ag"
+    }
+  },
+  "latency_seconds": 2.9902326249998623,
+  "finished_utc": "2026-11-27T04:37:41.960106+00:00",
+  "usage": {
+    "promptTokenCount": 666,
+    "candidatesTokenCount": 555,
+    "totalTokenCount": 1221,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 666
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 3996,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

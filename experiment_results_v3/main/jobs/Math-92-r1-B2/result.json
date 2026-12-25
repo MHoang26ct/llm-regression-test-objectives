@@ -1,0 +1,13 @@
+{
+  "job_id": "Math-92-r1-B2",
+  "case": "Math-92",
+  "repetition": 1,
+  "condition": "B2",
+  "started_utc": "2026-11-27T04:32:41.824331+00:00",
+  "status": "ok",
+  "charged_units": 10511,
+  "model_version": "gemini-3.1-flash-lite",
+  "finished_utc": "2026-11-27T04:32:46.956579+00:00",
+  "source_sha256": "1eb8e4dabe2b29811f1280b64d658b5ea06c584d4f692d8929b4a352395b483b",
+  "evaluation_classification": "stable_no_detection"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 305,
+  "stage": "plan",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:53:08.861459+00:00",
+  "input_token_estimate": 1224,
+  "max_output_tokens": 1200,
+  "reserved_cost_units": 8680,
+  "request_sha256": "b49399fe8918ec0e51342a146384e81774fca03b75596574a4fc1e08f03a7170",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"rules\":[{\"id\":\"R1\",\"goal\":\"Verify creation of a simple Option with a short name\",\"inputs\":\"OptionBuilder.create('a')\",\"oracle\":\"The returned Option should have the opt 'a' and description null.\"},{\"id\":\"R2\",\"goal\":\"Verify creation of an Option with a long option name\",\"inputs\":\"OptionBuilder.withLongOpt('long').create('l')\",\"oracle\":\"The returned Option should have opt 'l' and longOpt 'long'.\"},{\"id\":\"R3\",\"goal\":\"Verify creation of an Option fails when no short or long option is provided\",\"inputs\":\"OptionBuilder.create()\",\"oracle\":\"Should throw an IllegalArgumentException with message 'must specify longopt'.\"},{\"id\":\"R4\",\"goal\":\"Verify setting and retrieving an argument name\",\"inputs\":\"OptionBuilder.withArgName('testArg').create('t')\",\"oracle\":\"The returned Option should have argName 'testArg'.\"},{\"id\":\"R5\",\"goal\":\"Verify setting an option as required\",\"inputs\":\"OptionBuilder.isRequired().create('r')\",\"oracle\":\"The returned Option should return true for isRequired().\"},{\"id\":\"R6\",\"goal\":\"Verify setting an option with a specific number of arguments\",\"inputs\":\"OptionBuilder.hasArgs(5).create('a')\",\"oracle\":\"The returned Option should have argument count set to 5.\"},{\"id\":\"R7\",\"goal\":\"Verify setting an option with unlimited arguments\",\"inputs\":\"OptionBuilder.hasArgs().create('u')\",\"oracle\":\"The returned Option should have argument count set to Option.UNLIMITED_VALUES.\"},{\"id\":\"R8\",\"goal\":\"Verify setting a value separator character\",\"inputs\":\"OptionBuilder.withValueSeparator(':').create('v')\",\"oracle\":\"The returned Option should have value separator ':'.\"},{\"id\":\"R9\",\"goal\":\"Verify setting an optional argument\",\"inputs\":\"OptionBuilder.hasOptionalArg().create('o')\",\"oracle\":\"The returned Option should have optionalArg set to true and arg count 1.\"},{\"id\":\"R10\",\"goal\":\"Verify setting the type of an option\",\"inputs\":\"OptionBuilder.withType(Integer.class).create('i')\",\"oracle\":\"The returned Option should have type Integer.class.\"},{\"id\":\"R11\",\"goal\":\"Verify that reset is called after creation\",\"inputs\":\"OptionBuilder.withLongOpt('l').create('l'); OptionBuilder.create('a')\",\"oracle\":\"The second call to create('a') should succeed without longopt side effects from the first call.\"},{\"id\":\"R12\",\"goal\":\"Verify description is set correctly\",\"inputs\":\"OptionBuilder.withDescription('test description').create('d')\",\"oracle\":\"The returned Option should return 'test description' from getDescription().\"}]}",
+                "thoughtSignature": "EqkBCqYBAVjVB3uiPxl8FS50HAw1KyZovnr7Rz7XiBzeiX22MTMa3jyO/GJW4E89v2terfK+ldb1laE89mT/blzDlpUU8alZqh/A9Yd01LyF3JWB+3C8yIK/cXkc8wNO5UvT6BmMrUBmtlVPTP6yXlTRisXvZFhRbofV8BkpXRJXLrphl83fA/YWSScAXt2UFHza25kGhVhxEOyjOhRUKKGpgaKG989DTjhhNg=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 1224,
+        "candidatesTokenCount": 568,
+        "totalTokenCount": 1792,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1224
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "tQwJa7qqCbTcvr0PjMeQkQ8"
+    }
+  },
+  "latency_seconds": 2.477090583000063,
+  "finished_utc": "2026-11-27T04:53:11.339474+00:00",
+  "usage": {
+    "promptTokenCount": 1224,
+    "candidatesTokenCount": 568,
+    "totalTokenCount": 1792,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1224
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 4632,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

@@ -1,0 +1,62 @@
+{
+  "attempt": 119,
+  "stage": "code",
+  "retry": 0,
+  "started_utc": "2026-11-27T04:21:57.037804+00:00",
+  "input_token_estimate": 4508,
+  "max_output_tokens": 7628,
+  "reserved_cost_units": 50532,
+  "request_sha256": "3c8e3eeb2cfe6502342062d8564efbe6976c1bb72f99357a9c698ac44146387d",
+  "status": "ok",
+  "response": {
+    "http_status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\n  \"java_source\": \"package org.apache.commons.cli; import org.junit.Assert; import org.junit.Test; import java.lang.reflect.Method; public class GeneratedRegressionTest { @Test public void testDefaultValues() { HelpFormatter formatter = new HelpFormatter(); Assert.assertEquals(1, formatter.getLeftPadding()); Assert.assertEquals(3, formatter.getDescPadding()); } @Test public void testWidthSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setWidth(100); Assert.assertEquals(100, formatter.getWidth()); } @Test public void testSyntaxPrefixSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setSyntaxPrefix(\\\"mycmd: \\\"); Assert.assertEquals(\\\"mycmd: \\\", formatter.getSyntaxPrefix()); } @Test public void testArgNameSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setArgName(\\\"value\\\"); Assert.assertEquals(\\\"value\\\", formatter.getArgName()); } @Test(expected = IllegalArgumentException.class) public void testPrintHelpNullSyntax() { HelpFormatter formatter = new HelpFormatter(); Options opts = new Options(); formatter.printHelp(null, opts); } @Test public void testCreatePaddingZero() throws Exception { HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod(\\\"createPadding\\\", int.class); m.setAccessible(true); String result = (String) m.invoke(formatter, 0); Assert.assertEquals(\\\"\\\", result); } @Test public void testRTrimWhitespace() throws Exception { HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod(\\\"rtrim\\\", String.class); m.setAccessible(true); String result = (String) m.invoke(formatter, \\\"test   \\\"); Assert.assertEquals(\\\"test\\\", result); } @Test public void testRTrimNull() throws Exception { HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod(\\\"rtrim\\\", String.class); m.setAccessible(true); String result = (String) m.invoke(formatter, (Object) null); Assert.assertNull(result); } @Test public void testFindWrapPosShortText() throws Exception { HelpFormatter formatter = new HelpFormatter(); Method m = HelpFormatter.class.getDeclaredMethod(\\\"findWrapPos\\\", String.class, int.class, int.class); m.setAccessible(true); int result = (Integer) m.invoke(formatter, \\\"short text\\\", 20, 0); Assert.assertEquals(-1, result); } @Test public void testOptPrefixSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setOptPrefix(\\\"/\\\"); Assert.assertEquals(\\\"/\\\", formatter.getOptPrefix()); } @Test public void testLongOptPrefixSettings() { HelpFormatter formatter = new HelpFormatter(); formatter.setLongOptPrefix(\\\"---\\\"); Assert.assertEquals(\\\"---\\\", formatter.getLongOptPrefix()); } }\"\n}",
+                "thoughtSignature": "EqkBCqYBAWkUfRM79tqpcVTGgbNSDT9PmOVIkkC8Y64s7R8DkMN8xamlcrkTofvbfzpBro8NnTrbCwjbBcwOhfpl8i4dY8Aqa5acIAJEuVTy4K/XKnQnzRlxasK3M8KW01IeblwLRGFSHy3DwACG96hSGJTBjnYZhz17cxUMYWKrIHrWZRmCOTxU9IndflMOO4hnjZ5tbHBC1Vuh/bIO6RwT+vpxuswWpfA1CQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 4508,
+        "candidatesTokenCount": 648,
+        "totalTokenCount": 5156,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 4508
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "modelVersion": "gemini-3.1-flash-lite",
+      "responseId": "ZQUJa7SZIrTcvr0PjMeQkQ8"
+    }
+  },
+  "latency_seconds": 2.624917584000059,
+  "finished_utc": "2026-11-27T04:21:59.665531+00:00",
+  "usage": {
+    "promptTokenCount": 4508,
+    "candidatesTokenCount": 648,
+    "totalTokenCount": 5156,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 4508
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "charged_units": 8396,
+  "model_version": "gemini-3.1-flash-lite",
+  "finish_reason": "STOP"
+}

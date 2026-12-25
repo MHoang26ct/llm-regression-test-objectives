@@ -1,0 +1,20 @@
+{
+  "case": "Math-44",
+  "raw_sha256": "1636bde1ec27a8ff2537e9602409dae37026242c4384e608f72a1cd28284f69f",
+  "sanitized_sha256": "df01b906c02a9926265edd21964bb810100a1786b3575a535b7bfc105e65d89a",
+  "compiled": {
+    "raw": true,
+    "sanitized": true
+  },
+  "classfile_hashes": {
+    "raw": {
+      "org/apache/commons/math/ode/AbstractIntegrator$1.class": "224a5421a419e69241882ab183d8a9f535d9aa8f8a08752d5f3aa95ad346f016",
+      "org/apache/commons/math/ode/AbstractIntegrator.class": "55dbf590775e0e2cbec236009155883c47052623a464b837cb2cb488452e5eff"
+    },
+    "sanitized": {
+      "org/apache/commons/math/ode/AbstractIntegrator$1.class": "224a5421a419e69241882ab183d8a9f535d9aa8f8a08752d5f3aa95ad346f016",
+      "org/apache/commons/math/ode/AbstractIntegrator.class": "55dbf590775e0e2cbec236009155883c47052623a464b837cb2cb488452e5eff"
+    }
+  },
+  "identical_bytecode": true
+}

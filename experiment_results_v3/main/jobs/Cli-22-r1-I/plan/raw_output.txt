@@ -1,0 +1,64 @@
+{
+  "rules": [
+    {
+      "id": "R1",
+      "goal": "Test flattening of standard long options with equality assignment",
+      "inputs": "Options: {--foo}, Arguments: [\"--foo=bar\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"--foo\", \"bar\"]"
+    },
+    {
+      "id": "R2",
+      "goal": "Test short option bursting behavior",
+      "inputs": "Options: {-a, -b}, Arguments: [\"-ab\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"-a\", \"-b\"]"
+    },
+    {
+      "id": "R3",
+      "goal": "Test stopping at non-option token when stopAtNonOption is true",
+      "inputs": "Options: {-a}, Arguments: [\"-a\", \"non-opt\", \"-b\"], stopAtNonOption: true",
+      "oracle": "tokens should be [\"-a\", \"--\", \"non-opt\", \"-b\"]"
+    },
+    {
+      "id": "R4",
+      "goal": "Test handling of solitary dash token",
+      "inputs": "Options: {}, Arguments: [\"-\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"-\"]"
+    },
+    {
+      "id": "R5",
+      "goal": "Test bursting with an option that requires an argument",
+      "inputs": "Options: {-a (hasArg), -b}, Arguments: [\"-ab\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"-a\", \"b\"]"
+    },
+    {
+      "id": "R6",
+      "goal": "Test long option that is not defined in options",
+      "inputs": "Options: {}, Arguments: [\"--unknown\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"--unknown\"]"
+    },
+    {
+      "id": "R7",
+      "goal": "Test behavior when stopAtNonOption is true and current option does not require argument",
+      "inputs": "Options: {-a (noArg)}, Arguments: [\"-a\", \"value\"], stopAtNonOption: true",
+      "oracle": "tokens should be [\"-a\", \"--\", \"value\"]"
+    },
+    {
+      "id": "R8",
+      "goal": "Test mixed short and long options",
+      "inputs": "Options: {-a, --long}, Arguments: [\"-a\", \"--long\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"-a\", \"--long\"]"
+    },
+    {
+      "id": "R9",
+      "goal": "Test bursting failure when option is unknown and stopAtNonOption is false",
+      "inputs": "Options: {-a}, Arguments: [\"-ax\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"-ax\"]"
+    },
+    {
+      "id": "R10",
+      "goal": "Test long option without equals sign",
+      "inputs": "Options: {--foo}, Arguments: [\"--foo\"], stopAtNonOption: false",
+      "oracle": "tokens should be [\"--foo\"]"
+    }
+  ]
+}
